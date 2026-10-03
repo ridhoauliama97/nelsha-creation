@@ -290,7 +290,8 @@
             "dineIn": "Dine-In",
             "operations": "Operasional",
             "userManagement": "Manajemen User",
-            "settings": "Pengaturan"
+            "settings": "Pengaturan",
+            "help": "Bantuan"
         },
         "items": {
             "dashboard": "Dashboard",
@@ -338,14 +339,16 @@
             "priceLists": "Price List",
             "warehouses": "Gudang / Cabang",
             "units": "Satuan",
-            "whatsApp": "WhatsApp"
+            "whatsApp": "WhatsApp",
+            "documentation": "Dokumentasi"
         }
     },
     "components": {
         "navbar": {
             "toggleSidebar": "Buka / tutup sidebar",
             "lightMode": "Mode terang",
-            "darkMode": "Mode gelap"
+            "darkMode": "Mode gelap",
+            "documentation": "Dokumentasi"
         },
         "authDropdown": {
             "profile": "Profil",
@@ -1605,5 +1608,42 @@
         "capacity": "Kapasitas",
         "addArea": "Tambah Area",
         "addTable": "Tambah Meja"
+    },
+    "documentation": {
+        "badge": "Dokumentasi",
+        "heading": "Dokumentasi Lengkap",
+        "intro": "Semua panduan aplikasi tersedia di dalam aplikasi ini — selalu ikut versi yang sedang kamu jalankan.",
+        "search": "Cari dokumentasi",
+        "searchPlaceholder": "Cari judul, modul, atau topik...",
+        "results": "{{count}} dokumen",
+        "empty": "Tidak ada dokumentasi yang cocok.",
+        "emptyHint": "Coba kata kunci lain, atau telusuri daftar lengkap.",
+        "breadcrumb": "Breadcrumb dokumentasi",
+        "backToIndex": "Semua dokumentasi",
+        "onThisPage": "Di halaman ini",
+        "viewSource": "Lihat di GitHub",
+        "previous": "Sebelumnya",
+        "next": "Berikutnya",
+        "ctaHeading": "Dokumentasi kurang jelas?",
+        "ctaBody": "Dokumentasi ini open source — perbaiki dan kirim PR, atau tanya di GitHub Discussions.",
+        "ctaGithub": "Lihat semua docs di GitHub",
+        "ctaDiscussions": "Tanya di Discussions",
+        "dashboardHeading": "Dokumentasi",
+        "dashboardIntro": "Panduan penggunaan dan referensi teknis Larapos, tersedia di dalam dashboard.",
+        "categories": {
+            "gettingStarted": "Mulai Cepat",
+            "pos": "POS & Transaksi",
+            "inventory": "Inventory & Warehouse",
+            "purchasing": "Purchasing & Finance",
+            "crm": "CRM & Loyalty",
+            "admin": "Admin & Tools",
+            "contributing": "Kontribusi & Proses",
+            "unlisted": "Lainnya"
+        },
+        "languageLabel": "Bahasa",
+        "untranslatedTitle": "Belum diterjemahkan",
+        "untranslatedNotice": "Dokumen ini belum tersedia dalam {{language}}. Yang ditampilkan adalah versi Bahasa Indonesia.",
+        "untranslatedIndexNotice": "{{count}} dari {{total}} dokumen belum diterjemahkan ke {{language}} dan ditampilkan dalam Bahasa Indonesia.",
+        "translatedFallback": "Dokumen ini belum diterjemahkan — versi Bahasa Indonesia yang ditampilkan."
     }
 }

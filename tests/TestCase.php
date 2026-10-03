@@ -15,6 +15,19 @@ abstract class TestCase extends BaseTestCase
 
         // PDF generation is stubbed so tests never depend on a live Gotenberg engine
         Pdf::fake();
+
+        // Pin the ambient locale once, here, instead of per test.
+        //
+        // Symfony's Request::create seeds `Accept-Language: en-us,en;q=0.5` on every
+        // request the test client makes, which meant a test that never mentioned a
+        // locale was silently asserting against English — the opposite of what a real
+        // visitor with no language preference gets, since SetLocale's own default is
+        // `id`. Left alone that also made assertions about rendered content flip
+        // meaning the moment a translation landed.
+        //
+        // A request that passes its own Accept-Language still wins over this default,
+        // so the language tests stay explicit where it matters.
+        $this->withHeader('Accept-Language', 'id');
     }
 
     protected function botGuardPayload(): array

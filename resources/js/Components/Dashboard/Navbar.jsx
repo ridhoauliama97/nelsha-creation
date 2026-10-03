@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { usePage } from '@inertiajs/react';
-import { IconMenu2, IconMoon, IconSun, IconBook } from '@tabler/icons-react';
+import { Link, usePage } from '@inertiajs/react';
+import { IconMenu2, IconMoon, IconSun, IconBook, IconBook2 } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import AuthDropdown from '@/Components/Dashboard/AuthDropdown';
 import Breadcrumb from '@/Components/Dashboard/Breadcrumb';
@@ -68,6 +68,16 @@ export default function Navbar({ toggleSidebar, themeSwitcher, darkMode }) {
                 >
                     <IconBook size={20} strokeWidth={1.5} />
                 </button>
+
+                {/* Documentation — the in-app reader, not the tour. */}
+                <Link
+                    href={route('docs.index')}
+                    className="rounded-xl p-2.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                    title={t('components.navbar.documentation')}
+                    aria-label={t('components.navbar.documentation')}
+                >
+                    <IconBook2 size={20} strokeWidth={1.5} />
+                </Link>
 
                 {/* Language Switcher */}
                 <LanguageSwitcher />

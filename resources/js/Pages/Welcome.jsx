@@ -21,8 +21,10 @@ import {
 } from '@tabler/icons-react';
 
 const GITHUB_URL = 'https://github.com/ridhoauliama97/larapos';
-const DOCS_URL = `${GITHUB_URL}/blob/main/docs/getting-started.md`;
-const GALLERY_URL = `${GITHUB_URL}/blob/main/docs/screenshots.md`;
+// Both now point at the in-app reader rather than raw markdown on GitHub: a guest
+// who lands here should be able to read the docs without leaving the site.
+const DOCS_URL = '/dokumentasi';
+const GALLERY_URL = '/dokumentasi/screenshots';
 
 const stats = [
     { value: '200+', label: 'GitHub Stars' },
@@ -276,15 +278,13 @@ export default function Welcome() {
                     </div>
 
                     <div className="mt-8 text-center">
-                        <a
+                        <Link
                             href={GALLERY_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 text-sm font-medium text-primary-600 transition-colors hover:text-primary-700 dark:text-primary-400"
                         >
                             Lihat galeri lengkap (33 screenshot)
                             <IconArrowRight size={16} />
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -388,15 +388,13 @@ export default function Welcome() {
                     </div>
 
                     <div className="mt-6 text-center">
-                        <a
+                        <Link
                             href={DOCS_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 text-sm font-medium text-primary-600 transition-colors hover:text-primary-700 dark:text-primary-400"
                         >
                             Baca dokumentasi lengkap
                             <IconArrowRight size={16} />
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </section>

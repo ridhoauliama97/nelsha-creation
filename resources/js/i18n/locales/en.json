@@ -291,7 +291,8 @@
             "dineIn": "Dine-In",
             "operations": "Operations & Control",
             "userManagement": "User Management",
-            "settings": "Settings"
+            "settings": "Settings",
+            "help": "Help"
         },
         "items": {
             "dashboard": "Dashboard",
@@ -339,14 +340,16 @@
             "priceLists": "Price Lists",
             "warehouses": "Warehouses / Branches",
             "units": "Units",
-            "whatsApp": "WhatsApp"
+            "whatsApp": "WhatsApp",
+            "documentation": "Documentation"
         }
     },
     "components": {
         "navbar": {
             "toggleSidebar": "Toggle sidebar",
             "lightMode": "Light mode",
-            "darkMode": "Dark mode"
+            "darkMode": "Dark mode",
+            "documentation": "Documentation"
         },
         "authDropdown": {
             "profile": "Profile",
@@ -1616,5 +1619,42 @@
         "capacity": "Capacity",
         "addArea": "Add Area",
         "addTable": "Add Table"
+    },
+    "documentation": {
+        "badge": "Documentation",
+        "heading": "Full Documentation",
+        "intro": "Every guide lives inside the app itself — always in step with the version you are running.",
+        "search": "Search documentation",
+        "searchPlaceholder": "Search titles, modules, or topics...",
+        "results": "{{count}} documents",
+        "empty": "No documentation matched.",
+        "emptyHint": "Try another keyword, or browse the full list.",
+        "breadcrumb": "Documentation breadcrumb",
+        "backToIndex": "All documentation",
+        "onThisPage": "On this page",
+        "viewSource": "View on GitHub",
+        "previous": "Previous",
+        "next": "Next",
+        "ctaHeading": "Documentation unclear?",
+        "ctaBody": "These docs are open source — fix something and send a PR, or ask on GitHub Discussions.",
+        "ctaGithub": "See all docs on GitHub",
+        "ctaDiscussions": "Ask on Discussions",
+        "dashboardHeading": "Documentation",
+        "dashboardIntro": "Operating guides and technical reference for Larapos, available from inside the dashboard.",
+        "categories": {
+            "gettingStarted": "Getting Started",
+            "pos": "POS & Transactions",
+            "inventory": "Inventory & Warehouse",
+            "purchasing": "Purchasing & Finance",
+            "crm": "CRM & Loyalty",
+            "admin": "Admin & Tools",
+            "contributing": "Contributing & Process",
+            "unlisted": "Other"
+        },
+        "languageLabel": "Language",
+        "untranslatedTitle": "Not translated yet",
+        "untranslatedNotice": "This document is not available in {{language}} yet. The Bahasa Indonesia version is shown instead.",
+        "untranslatedIndexNotice": "{{count}} of {{total}} documents are not yet available in {{language}} and are shown in Bahasa Indonesia.",
+        "translatedFallback": "This document has not been translated — the Bahasa Indonesia version is shown."
     }
 }

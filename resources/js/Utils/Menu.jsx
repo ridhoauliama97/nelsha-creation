@@ -36,6 +36,7 @@ import {
     IconListDetails,
     IconBrandWhatsapp,
     IconToolsKitchen2,
+    IconBook2,
 } from '@tabler/icons-react';
 import checkPermission from './Permission';
 import { isActiveUrl } from './activeUrl';
@@ -492,6 +493,27 @@ export default function Menu() {
                     active: isActiveUrl(url, '/dashboard/settings/whatsapp'),
                     icon: <IconBrandWhatsapp size={20} strokeWidth={1.5} />,
                     permissions: hasAnyPermission(['whatsapp-settings-access']),
+                },
+            ],
+        },
+        {
+            // 'key' is a stable, locale-independent id. Sidebar persists the
+            // collapsed-sections set in localStorage, so it must never key off
+            // 'title' — switching language would orphan the saved state.
+            key: 'help',
+            title: t('sidebar.sections.help'),
+            details: [
+                {
+                    // Not gated behind a permission: documentation is not data,
+                    // and the reader route only asks for auth + verified. `true`
+                    // is what Sidebar and Breadcrumb check, so spelling it out here
+                    // is what makes the item visible to a cashier with no
+                    // dashboard-access permission at all.
+                    title: t('sidebar.items.documentation'),
+                    href: route('docs.index'),
+                    active: isActiveUrl(url, '/dashboard/documentation'),
+                    icon: <IconBook2 size={20} strokeWidth={1.5} />,
+                    permissions: true,
                 },
             ],
         },
