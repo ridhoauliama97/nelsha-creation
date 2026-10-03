@@ -21,12 +21,32 @@ services:
       DB_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - app-storage:/var/www/html/storage/app/public
-      - app-wa-session:/var/www/html/whatsapp-service/.wwebjs_auth
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_started
+      whatsapp:
+        condition: service_healthy
+
+  # whatsapp-web.js gateway. Its port is deliberately NOT published: the service
+  # has no authentication at all, so exposing 3001 on the host would let anyone
+  # on the LAN send WhatsApp messages as the business. The app reaches it over
+  # this network by the service name, and proxies /status — including the login
+  # QR — through the authenticated settings routes.
+  whatsapp:
+    build:
+      context: ./whatsapp-service
+      dockerfile: Dockerfile
+    image: point-of-sales-whatsapp:latest
+    restart: unless-stopped
+    # No `ports:`. See above.
+    environment:
+      PORT: "3001"
+    volumes:
+      # Must be ./session relative to server.js's WORKDIR, i.e. /app/session.
+      # This is the WhatsApp login: lose it and every restart demands a new QR.
+      - wa-session:/app/session
 
   postgres:
     image: postgres:17-alpine
@@ -54,4 +74,4 @@ volumes:
   pg-data:
   redis-data:
   app-storage:
-  app-wa-session:
+  wa-session:

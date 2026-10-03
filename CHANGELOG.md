@@ -7,6 +7,9 @@ All notable application releases are listed here. Git tags using the same
 
 ### Fixed
 
+- Fixed the WhatsApp gateway being unusable under Docker. `wa_service_url` pointed at `http://localhost:3001`, which inside the app container is the app container itself, so every `/status` call was a connection refusal. It now points at the compose service name.
+- Fixed the WhatsApp session volume pointing at `.wwebjs_auth`, a directory `server.js` never writes to (`LocalAuth({ dataPath: './session' })`), inside the app container rather than the gateway. The WhatsApp login was therefore lost on every restart.
+- Fixed `WA_SERVICE_URL` sitting in `.env.production*` as if it configured anything. `WhatsAppService` reads the `wa_service_url` settings row; the env var was never read, and its `host.docker.internal:3001` value was not reachable from the app container either.
 - Fixed a high-severity denial of service in `league/commonmark` (2.10.1 → 2.10.3): a quadratic-time scan in the GitHub Flavored Markdown table extension. `/dokumentasi` and `/dashboard/documentation` render `docs/` on a public route and most of that tree is tables. `composer audit` now reports no advisories at all.
 - Fixed a fresh production install locking its owner out. `UserSeeder` creates no accounts in production, so `./deploy.sh --seed` leaves an empty user table and `/setup` is the only way in — but the wizard created its user without `email_verified_at` and then set `app_setup_completed`, which closes `/setup` for good. Since every dashboard route requires `verified` and `MAIL_MAILER=log` means no verification email ever arrives, the wizard finished by telling the user to log in when login was impossible, with no second account and no second visit available. The wizard now marks its user verified.
 - Fixed `./deploy.sh` conflating seeding with data migration. `--seed` runs the seeders, which only create permissions, roles, settings and the PUSAT warehouse, and never read `database/database.sqlite` — so it silently does nothing about local products, customers and transactions no matter how often it is run. The two commands now say so on screen, and `./deploy.sh --help` prints the usage block, which previously existed only as a comment in the script.
@@ -26,6 +29,8 @@ All notable application releases are listed here. Git tags using the same
 - Fixed two concurrent pushes interleaving their checkouts, migrations and builds on the same web root. Deploys are now serialised by a concurrency group that queues rather than cancels.
 
 ### Added
+
+- Added the WhatsApp gateway to the Docker stack as a first-class `whatsapp` service, built from `whatsapp-service/Dockerfile` with `context: ./whatsapp-service`, so `./deploy.sh` brings it up alongside the app. It had no image at all before and was expected to run separately on the host.
 
 - Added mail validation to `deploy.sh`. `MAIL_MAILER=resend` without a `RESEND_KEY` now stops the deploy, `smtp` without a host or username warns, and `MAIL_MAILER=log` warns with its consequence spelled out rather than staying silent. It warns instead of dying on `log` on purpose: that is the default in `.env.production.example`, and refusing it would make a first deploy on a fresh clone impossible.
 - Added a production-configuration block to the end of every deploy — app url, database, mailer, from address, PDF engine and account count — with an explicit note when `APP_URL` is localhost, since that decides whether a password-reset link is openable anywhere but the host.

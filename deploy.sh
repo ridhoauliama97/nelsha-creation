@@ -194,7 +194,7 @@ case "$MAIL_MAILER" in
 esac
 
 # ---------- build & run ----------
-info "Building and starting containers (postgres 17, redis 7, app + bundled Gotenberg PDF engine)..."
+info "Building and starting containers (postgres 17, redis 7, app + bundled Gotenberg PDF engine, whatsapp gateway)..."
 if [ "$BUILD" = "1" ]; then
   "${COMPOSE[@]}" up -d --build
 else
@@ -219,6 +219,19 @@ until "${COMPOSE[@]}" exec -T app curl -sf -o /dev/null http://localhost:3000/he
   sleep 2
 done
 ok "Gotenberg PDF engine is ready"
+
+# ---------- whatsapp gateway ----------
+# `app` already declares depends_on: whatsapp service_healthy, so compose cannot
+# start the app without the gateway being healthy first. This poll is a report,
+# not a gate: WhatsApp being down degrades invoice delivery and CRM reminders,
+# it does not take the till offline, so it must not fail an otherwise good deploy.
+info "Checking the WhatsApp gateway (in-network http://whatsapp:3001)..."
+WA_STATE="$("${COMPOSE[@]}" exec -T app curl -s --max-time 5 http://whatsapp:3001/status 2>/dev/null || true)"
+case "$WA_STATE" in
+  *'"connected":true'*) ok "WhatsApp gateway linked" ;;
+  *connected*)          warn "WhatsApp gateway is up but not linked to a phone. Open /dashboard/settings/whatsapp and scan the QR; the login lives in the wa-session volume." ;;
+  *)                    warn "WhatsApp gateway unreachable from the app container, so messages will not send. Check: ${COMPOSE[*]} logs whatsapp" ;;
+esac
 
 # ---------- how many accounts exist ----------
 # `|| true` is required, not defensive noise. This script runs under
@@ -301,12 +314,19 @@ case "$MAIL_MAILER" in
   smtp)   MAIL_NOTE=" (${MAIL_MAILER} via $(env_value MAIL_HOST):$(env_value MAIL_PORT))" ;;
 esac
 
+case "$WA_STATE" in
+  *'"connected":true'*) WA_SUMMARY="linked (internal :3001, not published to the host)" ;;
+  *connected*)          WA_SUMMARY="running, not linked — scan the QR in Settings" ;;
+  *)                    WA_SUMMARY="UNREACHABLE — see: ${COMPOSE[*]} logs whatsapp" ;;
+esac
+
 printf '\n  Production configuration\n'
 printf '    app url       : %s\n' "$APP_URL"
 printf '    database      : %s (postgres:17)\n' "${DB_CONNECTION:-pgsql}"
 printf '    mail          : %s%s\n' "${MAIL_MAILER:-log}" "$MAIL_NOTE"
 printf '    from address  : %s\n' "$(env_value MAIL_FROM_ADDRESS)"
 printf '    pdf engine    : gotenberg (bundled, in-container :3000)\n'
+printf '    whatsapp      : %s\n' "$WA_SUMMARY"
 printf '    accounts      : %s\n' "${USER_COUNT:-unknown}"
 case "$APP_URL" in
   *localhost*)
