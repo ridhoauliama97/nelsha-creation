@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, router, useForm } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
@@ -72,6 +73,7 @@ function TableShape({ table, onDragStart, isSelected, onClick }) {
 }
 
 export default function Index({ tables, areas, filters }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canCreate = can('dine-tables-create');
     const canUpdate = can('dine-tables-update');
@@ -234,7 +236,7 @@ export default function Index({ tables, areas, filters }) {
                                 className={
                                     'bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600'
                                 }
-                                label={'Tambah Meja'}
+                                label={t('dineIn.addTable')}
                                 onClick={openCreate}
                             />
                         )}
@@ -307,14 +309,14 @@ export default function Index({ tables, areas, filters }) {
                     </svg>
                 </div>
             ) : tables.length > 0 ? (
-                <Table.Card title={'Daftar Meja'}>
+                <Table.Card title={t('dineIn.tableList')}>
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Meja</Table.Th>
-                                <Table.Th>Area</Table.Th>
-                                <Table.Th>Kapasitas</Table.Th>
-                                <Table.Th>Status</Table.Th>
+                                <Table.Th>{t('dineIn.tableName')}</Table.Th>
+                                <Table.Th>{t('dineIn.areaName')}</Table.Th>
+                                <Table.Th>{t('dineIn.capacity')}</Table.Th>
+                                <Table.Th>{t('common.labels.status')}</Table.Th>
                                 <Table.Th></Table.Th>
                             </tr>
                         </Table.Thead>
@@ -417,7 +419,7 @@ export default function Index({ tables, areas, filters }) {
                             type={'link'}
                             icon={<IconCirclePlus size={18} />}
                             className={'bg-primary-500 text-white hover:bg-primary-600'}
-                            label={'Tambah Meja'}
+                            label={t('dineIn.addTable')}
                             onClick={openCreate}
                         />
                     )}
@@ -513,7 +515,7 @@ export default function Index({ tables, areas, filters }) {
                     <div className="flex justify-end gap-3 pt-2">
                         <Button
                             type={'button'}
-                            label={'Batal'}
+                            label={t('common.buttons.cancel')}
                             onClick={() => setModalOpen(false)}
                         />
                         <Button

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import axios from 'axios';
@@ -41,6 +42,8 @@ const blankCustomer = {
 
 // Customer Card for Grid View
 function CustomerCard({ customer, canUpdate, canDelete, onEdit }) {
+    const { t } = useTranslation();
+
     return (
         <div className="group rounded-2xl border border-slate-200 bg-white p-5 transition-all duration-200 hover:border-slate-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
             {/* Avatar & Name */}
@@ -68,10 +71,14 @@ function CustomerCard({ customer, canUpdate, canDelete, onEdit }) {
                         </h3>
                         <div className="mt-1 flex flex-wrap gap-1">
                             <span className="inline-flex rounded-full bg-primary-100 px-2 py-0.5 text-[11px] font-semibold text-primary-700 dark:bg-primary-950/40 dark:text-primary-300">
-                                {customer.is_loyalty_member ? customer.loyalty_tier : 'non-member'}
+                                {customer.is_loyalty_member
+                                    ? customer.loyalty_tier
+                                    : t('customers.nonMember')}
                             </span>
                             <span className="inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                                {customer.loyalty_points || 0} poin
+                                {t('customers.pointsCount', {
+                                    count: customer.loyalty_points || 0,
+                                })}
                             </span>
                         </div>
                     </div>
@@ -103,7 +110,7 @@ function CustomerCard({ customer, canUpdate, canDelete, onEdit }) {
                             className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-warning-100 py-2 text-sm font-medium text-warning-600 transition-colors hover:bg-warning-200 dark:bg-warning-900/50 dark:text-warning-400"
                         >
                             <IconPencilCog size={16} />
-                            <span>Edit</span>
+                            <span>{t('common.buttons.edit')}</span>
                         </button>
                     )}
                     {canDelete && (
@@ -124,6 +131,7 @@ function CustomerCard({ customer, canUpdate, canDelete, onEdit }) {
 }
 
 export default function Index({ customers }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const [viewMode, setViewMode] = useState('grid');
     const canCreateCustomers = can('customers-create');
@@ -240,13 +248,11 @@ export default function Index({ customers }) {
     const handleSubmit = (e) => {
         e.preventDefault();
         const onSuccess = () => {
-            toast.success(
-                editing ? 'Pelanggan berhasil diperbarui' : 'Pelanggan berhasil ditambahkan'
-            );
+            toast.success(editing ? t('customers.updateSuccess') : t('customers.createSuccess'));
             setDrawerOpen(false);
         };
         const onError = () =>
-            toast.error(editing ? 'Gagal memperbarui pelanggan' : 'Gagal menyimpan pelanggan');
+            toast.error(editing ? t('customers.updateFailed') : t('customers.createFailed'));
 
         // `customers.update` only answers PUT|PATCH, so the update keeps the existing
         // POST + `_method` spoofing rather than switching to put().
@@ -259,17 +265,19 @@ export default function Index({ customers }) {
 
     return (
         <>
-            <Head title="Pelanggan" />
+            <Head title={t('customers.title')} />
 
             {/* Header */}
             <div className="mb-6">
                 <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                            Pelanggan
+                            {t('customers.title')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            {customers.total || customers.data?.length || 0} pelanggan terdaftar
+                            {t('customers.registeredCount', {
+                                count: customers.total || customers.data?.length || 0,
+                            })}
                         </p>
                     </div>
                     {canCreateCustomers && (
@@ -279,7 +287,7 @@ export default function Index({ customers }) {
                                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                             >
                                 <IconDownload size={18} />
-                                Export
+                                {t('common.buttons.export')}
                             </a>
                             <button
                                 type="button"
@@ -289,7 +297,7 @@ export default function Index({ customers }) {
                                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                             >
                                 <IconUpload size={18} />
-                                Import
+                                {t('common.buttons.import')}
                             </button>
                             <input
                                 id="import-customers-input"
@@ -307,7 +315,7 @@ export default function Index({ customers }) {
                                 className={
                                     'bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600'
                                 }
-                                label={'Tambah Pelanggan'}
+                                label={t('customers.addCustomer')}
                                 onClick={openCreate}
                             />
                         </div>
@@ -318,7 +326,10 @@ export default function Index({ customers }) {
             {/* Toolbar */}
             <div className="mb-4 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
                 <div className="w-full sm:w-80">
-                    <Search url={route('customers.index')} placeholder="Cari pelanggan..." />
+                    <Search
+                        url={route('customers.index')}
+                        placeholder={t('customers.searchPlaceholder')}
+                    />
                 </div>
                 <div className="flex items-center gap-2">
                     <button
@@ -363,15 +374,17 @@ export default function Index({ customers }) {
                     </div>
                 ) : (
                     /* List View */
-                    <Table.Card title={'Data Pelanggan'}>
+                    <Table.Card title={t('customers.customerList')}>
                         <Table>
                             <Table.Thead>
                                 <tr>
-                                    <Table.Th className="w-10">No</Table.Th>
-                                    <Table.Th>Pelanggan</Table.Th>
-                                    <Table.Th>Loyalty</Table.Th>
-                                    <Table.Th>No. Telepon</Table.Th>
-                                    <Table.Th>Alamat</Table.Th>
+                                    <Table.Th className="w-10">
+                                        {t('common.labels.rowNumber')}
+                                    </Table.Th>
+                                    <Table.Th>{t('customers.title')}</Table.Th>
+                                    <Table.Th>{t('customers.loyalty')}</Table.Th>
+                                    <Table.Th>{t('customers.phone')}</Table.Th>
+                                    <Table.Th>{t('customers.address')}</Table.Th>
                                     <Table.Th></Table.Th>
                                 </tr>
                             </Table.Thead>
@@ -413,10 +426,12 @@ export default function Index({ customers }) {
                                                 <span className="text-xs font-semibold text-primary-600 dark:text-primary-300">
                                                     {customer.is_loyalty_member
                                                         ? customer.loyalty_tier
-                                                        : 'non-member'}
+                                                        : t('customers.nonMember')}
                                                 </span>
                                                 <span className="text-xs text-slate-500 dark:text-slate-400">
-                                                    {customer.loyalty_points || 0} poin
+                                                    {t('customers.pointsCount', {
+                                                        count: customer.loyalty_points || 0,
+                                                    })}
                                                 </span>
                                             </div>
                                         </Table.Td>
@@ -480,16 +495,16 @@ export default function Index({ customers }) {
                         <IconDatabaseOff size={32} className="text-slate-400" strokeWidth={1.5} />
                     </div>
                     <h3 className="mb-1 text-lg font-medium text-slate-800 dark:text-slate-200">
-                        Belum Ada Pelanggan
+                        {t('customers.empty.title')}
                     </h3>
                     <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-                        Tambahkan pelanggan pertama Anda.
+                        {t('customers.empty.description')}
                     </p>
                     <Button
                         type={'link'}
                         icon={<IconCirclePlus size={18} />}
                         className={'bg-primary-500 text-white hover:bg-primary-600'}
-                        label={'Tambah Pelanggan'}
+                        label={t('customers.addCustomer')}
                         onClick={openCreate}
                     />
                 </div>
@@ -500,21 +515,21 @@ export default function Index({ customers }) {
             <Drawer
                 show={drawerOpen}
                 onClose={() => setDrawerOpen(false)}
-                title={editing ? 'Edit Pelanggan' : 'Tambah Pelanggan'}
+                title={editing ? t('customers.editCustomer') : t('customers.addCustomer')}
                 width="lg"
             >
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <Input
                         type="text"
-                        label="Nama Pelanggan"
-                        placeholder="Masukkan nama lengkap"
+                        label={t('customers.customerName')}
+                        placeholder={t('customers.namePlaceholder')}
                         errors={errors.name}
                         onChange={(e) => setData('name', e.target.value)}
                         value={data.name}
                     />
                     <Input
                         type="text"
-                        label="No. Handphone"
+                        label={t('customers.phoneNumber')}
                         placeholder="08xxxxxxxxxx"
                         errors={errors.no_telp}
                         onChange={(e) => setData('no_telp', e.target.value)}
@@ -525,10 +540,10 @@ export default function Index({ customers }) {
                         <div className="flex items-center justify-between gap-4">
                             <div>
                                 <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                                    Aktivasi Loyalty Member
+                                    {t('customers.loyaltyActivate')}
                                 </p>
                                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                                    Member mendapat poin, voucher, dan harga khusus.
+                                    {t('customers.loyaltyActivateHint')}
                                 </p>
                             </div>
                             <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
@@ -538,14 +553,14 @@ export default function Index({ customers }) {
                                     onChange={(e) => setData('is_loyalty_member', e.target.checked)}
                                     className="h-4 w-4 rounded border-slate-300 text-primary-500"
                                 />
-                                Member
+                                {t('customers.member')}
                             </label>
                         </div>
 
                         {data.is_loyalty_member && (
                             <div className="mt-4">
                                 <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Tier Awal
+                                    {t('customers.initialTier')}
                                 </label>
                                 <Select
                                     value={data.loyalty_tier}
@@ -559,7 +574,7 @@ export default function Index({ customers }) {
 
                     <div>
                         <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Provinsi
+                            {t('customers.province')}
                         </label>
                         <Select
                             value={data.province_id}
@@ -568,7 +583,7 @@ export default function Index({ customers }) {
                                 value: prov.code,
                                 label: prov.name,
                             }))}
-                            placeholder="Pilih Provinsi"
+                            placeholder={t('customers.selectProvince')}
                             className="w-full"
                         />
                         {errors.province_id && (
@@ -577,7 +592,7 @@ export default function Index({ customers }) {
                     </div>
                     <div>
                         <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Kota/Kabupaten
+                            {t('customers.city')}
                         </label>
                         <Select
                             value={data.regency_id}
@@ -586,7 +601,7 @@ export default function Index({ customers }) {
                                 value: item.code,
                                 label: item.name,
                             }))}
-                            placeholder="Pilih Kota/Kabupaten"
+                            placeholder={t('customers.selectCity')}
                             disabled={!data.province_id}
                             className="w-full"
                         />
@@ -596,7 +611,7 @@ export default function Index({ customers }) {
                     </div>
                     <div>
                         <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Kecamatan
+                            {t('customers.district')}
                         </label>
                         <Select
                             value={data.district_id}
@@ -605,7 +620,7 @@ export default function Index({ customers }) {
                                 value: item.code,
                                 label: item.name,
                             }))}
-                            placeholder="Pilih Kecamatan"
+                            placeholder={t('customers.selectDistrict')}
                             disabled={!data.regency_id}
                             className="w-full"
                         />
@@ -615,7 +630,7 @@ export default function Index({ customers }) {
                     </div>
                     <div>
                         <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Kelurahan
+                            {t('customers.village')}
                         </label>
                         <Select
                             value={data.village_id}
@@ -624,7 +639,7 @@ export default function Index({ customers }) {
                                 value: item.code,
                                 label: item.name,
                             }))}
-                            placeholder="Pilih Kelurahan"
+                            placeholder={t('customers.selectVillage')}
                             disabled={!data.district_id}
                             className="w-full"
                         />
@@ -634,8 +649,8 @@ export default function Index({ customers }) {
                     </div>
 
                     <Textarea
-                        label="Alamat Detail"
-                        placeholder="Alamat lengkap pelanggan"
+                        label={t('customers.addressDetail')}
+                        placeholder={t('customers.addressPlaceholder')}
                         errors={errors.address}
                         onChange={(e) => setData('address', e.target.value)}
                         value={data.address}
@@ -648,7 +663,7 @@ export default function Index({ customers }) {
                             onClick={() => setDrawerOpen(false)}
                             className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                         >
-                            Batal
+                            {t('common.buttons.cancel')}
                         </button>
                         <button
                             type="submit"
@@ -656,7 +671,7 @@ export default function Index({ customers }) {
                             className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-600 disabled:opacity-50"
                         >
                             <IconDeviceFloppy size={18} />
-                            {processing ? 'Menyimpan...' : 'Simpan'}
+                            {processing ? t('common.labels.processing') : t('common.buttons.save')}
                         </button>
                     </div>
                 </form>

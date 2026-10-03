@@ -27,9 +27,14 @@ export default function Sidebar({ sidebarOpen }) {
     // collapse state lives here in the real component instead.
     const menuNavigation = Menu();
 
-    // Sections the user has explicitly collapsed. Anything not in this list renders
-    // expanded, so a new section added to Menu.jsx shows up open by default.
-    const [collapsedSections, setCollapsedSections] = useState(readCollapsed);
+    // Collapse state is stored by section `key`, never by title: titles are
+    // translated, so keying on them reset every section the moment the user
+    // switched language. Anything unrecognised (including entries written by the
+    // old title-based build) is dropped on read so localStorage cannot grow junk.
+    const sectionKeys = menuNavigation.map((section) => section.key);
+    const [collapsedSections, setCollapsedSections] = useState(() =>
+        readCollapsed().filter((key) => sectionKeys.includes(key))
+    );
 
     const activeHrefs = resolveActiveHrefs(
         url,
@@ -55,27 +60,25 @@ export default function Sidebar({ sidebarOpen }) {
     // link stays hidden inside a section collapsed earlier. Adjusting state during
     // render (guarded by the key comparison) instead of in an effect avoids the extra
     // cascading render pass.
-    const activeSectionTitles = new Set(
+    const activeSectionKeys = new Set(
         menuNavigation
             .filter((section) => sectionHrefs(section).some((href) => activeHrefs.has(href)))
-            .map((section) => section.title)
+            .map((section) => section.key)
     );
-    const activeSectionKey = [...activeSectionTitles].join('|');
+    const activeSectionKey = [...activeSectionKeys].join('|');
     const [revealedKey, setRevealedKey] = useState(activeSectionKey);
 
     if (revealedKey !== activeSectionKey) {
         setRevealedKey(activeSectionKey);
         setCollapsedSections((previous) => {
-            const next = previous.filter((title) => !activeSectionTitles.has(title));
+            const next = previous.filter((key) => !activeSectionKeys.has(key));
             return next.length === previous.length ? previous : next;
         });
     }
 
-    const toggleSection = (title) => {
+    const toggleSection = (key) => {
         setCollapsedSections((previous) =>
-            previous.includes(title)
-                ? previous.filter((item) => item !== title)
-                : [...previous, title]
+            previous.includes(key) ? previous.filter((item) => item !== key) : [...previous, key]
         );
     };
 
@@ -122,21 +125,21 @@ export default function Sidebar({ sidebarOpen }) {
 
             {/* Navigation */}
             <nav className="dashboard-scrollbar min-h-0 flex-1 overflow-y-auto py-3">
-                {menuNavigation.map((section, index) => {
+                {menuNavigation.map((section) => {
                     const hasPermission = section.details.some(
                         (detail) => detail.permissions === true
                     );
                     if (!hasPermission) return null;
 
-                    const isCollapsed = collapsedSections.includes(section.title);
+                    const isCollapsed = collapsedSections.includes(section.key);
 
                     return (
-                        <div key={index} className="mb-2">
+                        <div key={section.key} className="mb-2">
                             {/* Section Title — doubles as the show/hide toggle */}
                             {sidebarOpen && (
                                 <button
                                     type="button"
-                                    onClick={() => toggleSection(section.title)}
+                                    onClick={() => toggleSection(section.key)}
                                     aria-expanded={!isCollapsed}
                                     className="flex w-full items-center justify-between gap-2 px-4 py-2 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
                                 >

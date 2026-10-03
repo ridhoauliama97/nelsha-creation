@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, useForm, usePage } from '@inertiajs/react';
 import axios from 'axios';
 import toast from 'react-hot-toast';
@@ -39,6 +40,7 @@ const blankSupplier = {
 };
 
 function SupplierCard({ supplier, canManage, onEdit }) {
+    const { t } = useTranslation();
     const region = [supplier.regency_name, supplier.province_name].filter(Boolean).join(', ');
 
     return (
@@ -52,7 +54,7 @@ function SupplierCard({ supplier, canManage, onEdit }) {
                         {supplier.name}
                     </h3>
                     <p className="truncate text-xs text-slate-500 dark:text-slate-400">
-                        {region || 'Wilayah belum diisi'}
+                        {region || t('suppliers.noRegion')}
                     </p>
                 </div>
             </div>
@@ -85,7 +87,7 @@ function SupplierCard({ supplier, canManage, onEdit }) {
                         className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-warning-100 py-2 text-sm font-medium text-warning-600 transition-colors hover:bg-warning-200 dark:bg-warning-900/50 dark:text-warning-400"
                     >
                         <IconPencilCog size={16} strokeWidth={1.5} />
-                        <span>Edit</span>
+                        <span>{t('common.buttons.edit')}</span>
                     </button>
                     <Button
                         type="delete"
@@ -101,6 +103,7 @@ function SupplierCard({ supplier, canManage, onEdit }) {
 }
 
 export default function SuppliersIndex({ suppliers }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canManageSuppliers = can('suppliers-access');
     const [viewMode, setViewMode] = useState('grid');
@@ -215,13 +218,11 @@ export default function SuppliersIndex({ suppliers }) {
     const handleSubmit = (e) => {
         e.preventDefault();
         const onSuccess = () => {
-            toast.success(
-                editing ? 'Supplier berhasil diperbarui' : 'Supplier berhasil ditambahkan'
-            );
+            toast.success(editing ? t('suppliers.updateSuccess') : t('suppliers.createSuccess'));
             setDrawerOpen(false);
         };
         const onError = () =>
-            toast.error(editing ? 'Gagal memperbarui supplier' : 'Gagal menyimpan supplier');
+            toast.error(editing ? t('suppliers.updateFailed') : t('suppliers.createFailed'));
 
         // `suppliers.update` only answers PUT, so the update keeps the existing
         // POST + `_method` spoofing rather than switching to put().
@@ -234,16 +235,16 @@ export default function SuppliersIndex({ suppliers }) {
 
     return (
         <>
-            <Head title="Supplier" />
+            <Head title={t('suppliers.title')} />
 
             <div className="mb-6">
                 <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                            Supplier
+                            {t('suppliers.title')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            {suppliers.total || 0} supplier terdaftar
+                            {t('suppliers.registeredCount', { count: suppliers.total || 0 })}
                         </p>
                     </div>
                     {canManageSuppliers && (
@@ -251,7 +252,7 @@ export default function SuppliersIndex({ suppliers }) {
                             type="link"
                             icon={<IconCirclePlus size={18} strokeWidth={1.5} />}
                             className="bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600"
-                            label="Tambah Supplier"
+                            label={t('suppliers.addSupplier')}
                             onClick={openCreate}
                         />
                     )}
@@ -260,7 +261,10 @@ export default function SuppliersIndex({ suppliers }) {
 
             <div className="mb-4 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
                 <div className="w-full sm:w-80">
-                    <Search url={route('suppliers.index')} placeholder="Cari supplier..." />
+                    <Search
+                        url={route('suppliers.index')}
+                        placeholder={t('suppliers.searchPlaceholder')}
+                    />
                 </div>
                 <div className="flex items-center gap-2">
                     <button
@@ -301,15 +305,17 @@ export default function SuppliersIndex({ suppliers }) {
                         ))}
                     </div>
                 ) : (
-                    <Table.Card title="Data Supplier">
+                    <Table.Card title={t('suppliers.supplierList')}>
                         <Table>
                             <Table.Thead>
                                 <tr>
-                                    <Table.Th className="w-10">No</Table.Th>
-                                    <Table.Th>Supplier</Table.Th>
-                                    <Table.Th>Kontak</Table.Th>
-                                    <Table.Th>Wilayah</Table.Th>
-                                    <Table.Th>Alamat</Table.Th>
+                                    <Table.Th className="w-10">
+                                        {t('common.labels.rowNumber')}
+                                    </Table.Th>
+                                    <Table.Th>{t('suppliers.title')}</Table.Th>
+                                    <Table.Th>{t('suppliers.contact')}</Table.Th>
+                                    <Table.Th>{t('suppliers.region')}</Table.Th>
+                                    <Table.Th>{t('suppliers.address')}</Table.Th>
                                     <Table.Th></Table.Th>
                                 </tr>
                             </Table.Thead>
@@ -398,17 +404,17 @@ export default function SuppliersIndex({ suppliers }) {
                         <IconDatabaseOff size={32} className="text-slate-400" strokeWidth={1.5} />
                     </div>
                     <h3 className="mb-1 text-lg font-medium text-slate-800 dark:text-slate-200">
-                        Belum Ada Supplier
+                        {t('suppliers.empty.title')}
                     </h3>
                     <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-                        Tambahkan supplier pertama Anda.
+                        {t('suppliers.empty.description')}
                     </p>
                     {canManageSuppliers && (
                         <Button
                             type="link"
                             icon={<IconCirclePlus size={18} />}
                             className="bg-primary-500 text-white hover:bg-primary-600"
-                            label="Tambah Supplier"
+                            label={t('suppliers.addSupplier')}
                             onClick={openCreate}
                         />
                     )}
@@ -420,21 +426,21 @@ export default function SuppliersIndex({ suppliers }) {
             <Drawer
                 show={drawerOpen}
                 onClose={() => setDrawerOpen(false)}
-                title={editing ? 'Edit Supplier' : 'Tambah Supplier'}
+                title={editing ? t('suppliers.editSupplier') : t('suppliers.addSupplier')}
                 width="lg"
             >
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <Input
                         type="text"
-                        label="Nama Supplier"
-                        placeholder="Masukkan nama supplier"
+                        label={t('suppliers.supplierName')}
+                        placeholder={t('suppliers.namePlaceholder')}
                         errors={errors.name}
                         onChange={(e) => setData('name', e.target.value)}
                         value={data.name}
                     />
                     <Input
                         type="text"
-                        label="No. Telepon"
+                        label={t('suppliers.phone')}
                         placeholder="021-12345678"
                         errors={errors.phone}
                         onChange={(e) => setData('phone', e.target.value)}
@@ -451,7 +457,7 @@ export default function SuppliersIndex({ suppliers }) {
 
                     <div>
                         <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Provinsi
+                            {t('suppliers.province')}
                         </label>
                         <Select
                             value={data.province_id}
@@ -460,7 +466,7 @@ export default function SuppliersIndex({ suppliers }) {
                                 value: prov.code,
                                 label: prov.name,
                             }))}
-                            placeholder="Pilih Provinsi"
+                            placeholder={t('suppliers.selectProvince')}
                             className="w-full"
                         />
                         {errors.province_id && (
@@ -469,7 +475,7 @@ export default function SuppliersIndex({ suppliers }) {
                     </div>
                     <div>
                         <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Kota/Kabupaten
+                            {t('suppliers.city')}
                         </label>
                         <Select
                             value={data.regency_id}
@@ -478,7 +484,7 @@ export default function SuppliersIndex({ suppliers }) {
                                 value: item.code,
                                 label: item.name,
                             }))}
-                            placeholder="Pilih Kota/Kabupaten"
+                            placeholder={t('suppliers.selectCity')}
                             disabled={!data.province_id}
                             className="w-full"
                         />
@@ -488,7 +494,7 @@ export default function SuppliersIndex({ suppliers }) {
                     </div>
                     <div>
                         <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Kecamatan
+                            {t('suppliers.district')}
                         </label>
                         <Select
                             value={data.district_id}
@@ -497,7 +503,7 @@ export default function SuppliersIndex({ suppliers }) {
                                 value: item.code,
                                 label: item.name,
                             }))}
-                            placeholder="Pilih Kecamatan"
+                            placeholder={t('suppliers.selectDistrict')}
                             disabled={!data.regency_id}
                             className="w-full"
                         />
@@ -507,7 +513,7 @@ export default function SuppliersIndex({ suppliers }) {
                     </div>
                     <div>
                         <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Kelurahan
+                            {t('suppliers.village')}
                         </label>
                         <Select
                             value={data.village_id}
@@ -516,7 +522,7 @@ export default function SuppliersIndex({ suppliers }) {
                                 value: item.code,
                                 label: item.name,
                             }))}
-                            placeholder="Pilih Kelurahan"
+                            placeholder={t('suppliers.selectVillage')}
                             disabled={!data.district_id}
                             className="w-full"
                         />
@@ -526,8 +532,8 @@ export default function SuppliersIndex({ suppliers }) {
                     </div>
 
                     <Textarea
-                        label="Alamat Detail"
-                        placeholder="Alamat lengkap supplier"
+                        label={t('suppliers.addressDetail')}
+                        placeholder={t('suppliers.addressPlaceholder')}
                         errors={errors.address}
                         onChange={(e) => setData('address', e.target.value)}
                         value={data.address}
@@ -540,7 +546,7 @@ export default function SuppliersIndex({ suppliers }) {
                             onClick={() => setDrawerOpen(false)}
                             className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                         >
-                            Batal
+                            {t('common.buttons.cancel')}
                         </button>
                         <button
                             type="submit"
@@ -548,7 +554,7 @@ export default function SuppliersIndex({ suppliers }) {
                             className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-600 disabled:opacity-50"
                         >
                             <IconDeviceFloppy size={18} />
-                            {processing ? 'Menyimpan...' : 'Simpan'}
+                            {processing ? t('common.labels.processing') : t('common.buttons.save')}
                         </button>
                     </div>
                 </form>

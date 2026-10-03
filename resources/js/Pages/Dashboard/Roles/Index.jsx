@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, useForm, usePage } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
@@ -211,6 +212,7 @@ function RoleCard({ role, onEdit, onDelete, canUpdate, canDelete }) {
 }
 
 export default function Index() {
+    const { t } = useTranslation();
     const { roles, permissions, errors } = usePage().props;
     const { can } = useAuthorization();
     const canCreateRoles = can('roles-create');
@@ -313,7 +315,7 @@ export default function Index() {
                             className={
                                 'bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600'
                             }
-                            label={'Tambah Group'}
+                            label={t('roles.addRole')}
                             onClick={() => setData('isOpen', true)}
                         />
                     )}
@@ -323,7 +325,7 @@ export default function Index() {
             {/* Toolbar */}
             <div className="mb-4 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
                 <div className="w-full sm:w-80">
-                    <Search url={route('roles.index')} placeholder="Cari akses group..." />
+                    <Search url={route('roles.index')} placeholder={t('roles.searchPlaceholder')} />
                 </div>
                 <div className="flex items-center gap-2">
                     <button
@@ -355,15 +357,15 @@ export default function Index() {
             <Modal
                 show={data.isOpen}
                 onClose={closeModal}
-                title={data.isUpdate ? 'Ubah Akses Group' : 'Tambah Akses Group'}
+                title={data.isUpdate ? t('roles.editRole') : t('roles.addRole')}
                 maxWidth="lg"
             >
                 <form onSubmit={data.isUpdate ? updateRole : saveRole}>
                     <div className="mb-4">
                         <Input
-                            label={'Nama group'}
+                            label={t('roles.roleName')}
                             type={'text'}
-                            placeholder={'Masukan nama group'}
+                            placeholder={t('roles.namePlaceholder')}
                             value={data.name}
                             onChange={(e) => setData('name', e.target.value)}
                             errors={errors.name}
@@ -411,14 +413,16 @@ export default function Index() {
                         ))}
                     </div>
                 ) : (
-                    <Table.Card title="Data Akses Group">
+                    <Table.Card title={t('roles.roleList')}>
                         <Table>
                             <Table.Thead>
                                 <tr>
-                                    <Table.Th className="w-10">No</Table.Th>
-                                    <Table.Th>Akses Group</Table.Th>
-                                    <Table.Th>Hak Akses</Table.Th>
-                                    <Table.Th>Modul</Table.Th>
+                                    <Table.Th className="w-10">
+                                        {t('common.labels.rowNumber')}
+                                    </Table.Th>
+                                    <Table.Th>{t('roles.title')}</Table.Th>
+                                    <Table.Th>{t('roles.permissions')}</Table.Th>
+                                    <Table.Th>{t('auditLogs.module')}</Table.Th>
                                     <Table.Th></Table.Th>
                                 </tr>
                             </Table.Thead>
@@ -521,7 +525,7 @@ export default function Index() {
                         type={'button'}
                         icon={<IconCirclePlus size={18} />}
                         className={'bg-primary-500 text-white hover:bg-primary-600'}
-                        label={'Tambah Group'}
+                        label={t('roles.addRole')}
                         onClick={() => setData('isOpen', true)}
                     />
                 </div>

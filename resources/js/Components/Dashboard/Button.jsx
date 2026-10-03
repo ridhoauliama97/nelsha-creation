@@ -1,15 +1,29 @@
 import { Link } from '@inertiajs/react';
 import { useForm } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 import Swal from 'sweetalert2';
 
 /**
  * Polymorphic button.
  *
- * `processing` is destructured out on purpose. It used to fall into ...props and
- * land on the DOM node as an invalid attribute (React logged
- * "Received `false` for a non-boolean attribute `processing`"), while doing
- * nothing functionally. It is honoured below instead: the button disables itself
- * and shows a spinner, so a double-click cannot submit a form twice.
+ * Two things were fixed here, both about consistency rather than looks:
+ *
+ * 1. Height. Labelled buttons were `px-4 py-2.5 text-sm`, which computes to 40px —
+ *    visibly short next to the `h-11` form controls they sit in line with. They are
+ *    now `h-11` too. Icon-only types (`edit` / `delete` / `modal`) are left on
+ *    caller-supplied sizing on purpose: those are small squares overlaid on
+ *    product imagery, and forcing 44px on them makes the hover overlay swallow the
+ *    card.
+ *
+ * 2. `type`. `edit` / `delete` / `modal` rendered a bare `<button>` with no `type`,
+ *    which HTML defaults to `submit`. Any of them sitting inside a form submitted
+ *    that form as a side effect of clicking delete. They are now `type="button"`.
+ *
+ * `processing` is also destructured out on purpose. It used to fall into ...props
+ * and land on the DOM node as an invalid attribute (React logged "Received
+ * `false` for a non-boolean attribute `processing`") while doing nothing. It is
+ * honoured below instead: the button disables itself and shows a spinner, so a
+ * double-click cannot submit a form twice.
  */
 export default function Button({
     className,
@@ -23,25 +37,26 @@ export default function Button({
     processing = false,
     ...props
 }) {
+    const { t } = useTranslation();
     const { delete: destroy } = useForm();
 
     const deleteData = async (url) => {
         Swal.fire({
-            title: 'Hapus Data?',
-            text: 'Data yang dihapus tidak dapat dikembalikan!',
+            title: t('components.button.deleteTitle'),
+            text: t('components.button.deleteText'),
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#6366f1',
             cancelButtonColor: '#64748b',
-            confirmButtonText: 'Ya, Hapus!',
-            cancelButtonText: 'Batal',
+            confirmButtonText: t('components.button.confirmDelete'),
+            cancelButtonText: t('components.button.cancelDelete'),
         }).then((result) => {
             if (result.isConfirmed) {
                 destroy(url);
 
                 Swal.fire({
-                    title: 'Berhasil!',
-                    text: 'Data berhasil dihapus!',
+                    title: t('components.button.deletedTitle'),
+                    text: t('components.button.deletedText'),
                     icon: 'success',
                     showConfirmButton: false,
                     timer: 1500,
@@ -51,9 +66,9 @@ export default function Button({
     };
 
     const baseStyles =
-        'inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 active:scale-[0.98]';
-    const sizeStyles = 'px-4 py-2.5 text-sm rounded-xl';
-    const smallStyles = 'px-3 py-2 rounded-xl';
+        'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50';
+    const sizeStyles = 'h-11 px-4 text-sm';
+    const smallStyles = 'h-11 px-3 text-sm';
 
     return (
         <>
@@ -88,13 +103,13 @@ export default function Button({
                     type="submit"
                     disabled={processing}
                     aria-busy={processing || undefined}
-                    className={`${baseStyles} ${sizeStyles} ${processing ? 'cursor-not-allowed opacity-70' : ''} ${className}`}
+                    className={`${baseStyles} ${sizeStyles} ${className}`}
                     {...props}
                 >
                     {processing ? (
                         <span
                             aria-hidden="true"
-                            className="mr-1 inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent align-[-2px]"
+                            className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"
                         />
                     ) : (
                         icon
@@ -104,7 +119,9 @@ export default function Button({
             )}
             {type === 'delete' && (
                 <button
+                    type="button"
                     onClick={() => deleteData(url)}
+                    aria-label={label || t('common.buttons.delete')}
                     className={`${baseStyles} ${smallStyles} ${className}`}
                     {...props}
                 >
@@ -112,21 +129,29 @@ export default function Button({
                 </button>
             )}
             {type === 'modal' && (
-                <button className={`${baseStyles} ${smallStyles} ${className}`} {...props}>
+                <button
+                    type="button"
+                    aria-label={label || t('common.buttons.edit')}
+                    className={`${baseStyles} ${smallStyles} ${className}`}
+                    {...props}
+                >
                     {icon}
                 </button>
             )}
             {type === 'edit' && (
                 <Link
                     href={href}
+                    aria-label={label || t('common.buttons.edit')}
                     className={`${baseStyles} ${smallStyles} ${className}`}
                     {...props}
-                >
-                    {icon}
-                </Link>
+                />
             )}
             {type === 'bulk' && (
-                <button {...props} className={`${baseStyles} ${sizeStyles} ${className}`}>
+                <button
+                    type="button"
+                    className={`${baseStyles} ${sizeStyles} ${className}`}
+                    {...props}
+                >
                     {icon}{' '}
                     <span className={`${added === true ? 'hidden lg:block' : ''}`}>{label}</span>
                 </button>

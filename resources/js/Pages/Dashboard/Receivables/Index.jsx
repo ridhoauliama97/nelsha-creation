@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Select from '@/Components/Dashboard/Select';
@@ -11,48 +12,51 @@ import {
     IconUsers,
 } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
+import { formatCurrency, formatDate } from '@/Utils/format';
 
-const formatCurrency = (value = 0) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(value);
-
-const formatDate = (value) => {
-    if (!value) return '-';
-    const d = new Date(value);
-    if (Number.isNaN(d.getTime())) return value;
-    return d.toLocaleDateString('id-ID', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-    });
-};
-
-const statusBadge = (value) => {
+// Both helpers live at module scope, so they cannot call useTranslation — `t` is
+// threaded in from the component instead. The status vocabulary is shared with
+// the payables screens, so the keys live in the `common` namespace.
+const statusBadge = (t, value) => {
     const base = 'px-2 py-1 text-xs font-semibold rounded-full';
     switch (value) {
         case 'paid':
-            return <span className={`${base} bg-success-100 text-success-700`}>Lunas</span>;
+            return (
+                <span className={`${base} bg-success-100 text-success-700`}>
+                    {t('common.status.paid')}
+                </span>
+            );
         case 'partial':
-            return <span className={`${base} bg-primary-100 text-primary-700`}>Parsial</span>;
+            return (
+                <span className={`${base} bg-primary-100 text-primary-700`}>
+                    {t('common.status.partial')}
+                </span>
+            );
         case 'overdue':
-            return <span className={`${base} bg-rose-100 text-rose-700`}>Jatuh Tempo</span>;
+            return (
+                <span className={`${base} bg-rose-100 text-rose-700`}>
+                    {t('common.status.overdue')}
+                </span>
+            );
         default:
-            return <span className={`${base} bg-amber-100 text-amber-700`}>Belum Lunas</span>;
+            return (
+                <span className={`${base} bg-amber-100 text-amber-700`}>
+                    {t('common.status.unpaid')}
+                </span>
+            );
     }
 };
 
-const statusOptions = [
-    { value: '', label: 'Semua Status' },
-    { value: 'unpaid', label: 'Belum Lunas' },
-    { value: 'partial', label: 'Parsial' },
-    { value: 'paid', label: 'Lunas' },
-    { value: 'overdue', label: 'Jatuh Tempo' },
+const statusOptions = (t) => [
+    { value: '', label: t('common.status.all') },
+    { value: 'unpaid', label: t('common.status.unpaid') },
+    { value: 'partial', label: t('common.status.partial') },
+    { value: 'paid', label: t('common.status.paid') },
+    { value: 'overdue', label: t('common.status.overdue') },
 ];
 
 export default function ReceivablesIndex({ receivables, filters = {} }) {
+    const { t } = useTranslation();
     const { flash } = usePage().props;
     const [search, setSearch] = useState(filters.invoice || '');
     const [status, setStatus] = useState(filters.status || '');
@@ -76,9 +80,9 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
             })
             .catch(() => {
                 setLoadingAging(false);
-                toast.error('Gagal memuat data aging');
+                toast.error(t('receivables.agingLoadFailed'));
             });
-    }, [activeTab]);
+    }, [activeTab, t]);
 
     const applyFilter = (e) => {
         e.preventDefault();
@@ -93,16 +97,16 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
 
     return (
         <>
-            <Head title="Nota Barang" />
+            <Head title={t('receivables.title')} />
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                         <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                             <IconHistory size={26} className="text-primary-500" />
-                            Nota Barang (Piutang)
+                            {t('receivables.heading')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Pantau piutang pelanggan dan pembayaran parsialnya.
+                            {t('receivables.subtitle')}
                         </p>
                     </div>
                     <div className="flex items-center gap-2">
@@ -115,7 +119,7 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                         : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
                                 }`}
                             >
-                                Daftar
+                                {t('common.tabs.list')}
                             </button>
                             <button
                                 onClick={() => setActiveTab('aging')}
@@ -126,14 +130,14 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                 }`}
                             >
                                 <IconChartBar size={16} />
-                                Aging
+                                {t('common.tabs.aging')}
                             </button>
                         </div>
                         <Link
                             href={route('transactions.index')}
                             className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-600"
                         >
-                            Buat Dari POS
+                            {t('common.buttons.createFromPos')}
                         </Link>
                     </div>
                 </div>
@@ -149,7 +153,7 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                 <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
                                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                                         <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-                                            Total Piutang
+                                            {t('receivables.totalReceivable')}
                                         </p>
                                         <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
                                             {formatCurrency(
@@ -160,7 +164,7 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                     </div>
                                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                                         <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-                                            Sudah Dibayar
+                                            {t('receivables.totalPaid')}
                                         </p>
                                         <p className="mt-2 text-2xl font-bold text-success-600">
                                             {formatCurrency(
@@ -170,7 +174,7 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                     </div>
                                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                                         <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-                                            Collection Rate
+                                            {t('receivables.collectionRate')}
                                         </p>
                                         <p className="mt-2 text-2xl font-bold text-primary-600">
                                             {agingData.collection_rate?.collection_rate || 0}%
@@ -178,7 +182,7 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                     </div>
                                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                                         <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-                                            Lunas / Total
+                                            {t('receivables.paidOverTotal')}
                                         </p>
                                         <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
                                             {agingData.collection_rate?.paid_count || 0} /{' '}
@@ -190,7 +194,7 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                 <div className="grid grid-cols-1 gap-6 md:grid-cols-5">
                                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 md:col-span-2">
                                         <h3 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                                            Aging Piutang
+                                            {t('receivables.aging')}
                                         </h3>
                                         <div className="space-y-3">
                                             {agingData.aging_summary?.map((bucket) => {
@@ -202,11 +206,11 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                                     '90+': 'bg-danger-100 text-danger-700',
                                                 };
                                                 const bucketLabels = {
-                                                    current: 'Belum Jatuh Tempo',
-                                                    '0-30': '1-30 Hari',
-                                                    '31-60': '31-60 Hari',
-                                                    '61-90': '61-90 Hari',
-                                                    '90+': '90+ Hari',
+                                                    current: t('common.agingBuckets.current'),
+                                                    '0-30': t('common.agingBuckets.days30'),
+                                                    '31-60': t('common.agingBuckets.days60'),
+                                                    '61-90': t('common.agingBuckets.days90'),
+                                                    '90+': t('common.agingBuckets.days90Plus'),
                                                 };
                                                 return (
                                                     <div
@@ -224,7 +228,9 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                                                 {formatCurrency(bucket.remaining)}
                                                             </p>
                                                             <p className="text-xs text-slate-500">
-                                                                {bucket.count} nota
+                                                                {t('common.notesCount', {
+                                                                    count: bucket.count,
+                                                                })}
                                                             </p>
                                                         </div>
                                                     </div>
@@ -236,7 +242,7 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 md:col-span-3">
                                         <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-white">
                                             <IconUsers size={20} />
-                                            Pelanggan Terbesar
+                                            {t('receivables.topCustomers')}
                                         </h3>
                                         <div className="space-y-3">
                                             {agingData.top_customers?.length > 0 ? (
@@ -250,7 +256,7 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                                                 {customer.name}
                                                             </p>
                                                             <p className="text-xs text-slate-500">
-                                                                Piutang
+                                                                {t('receivables.receivable')}
                                                             </p>
                                                         </div>
                                                         <div className="text-right">
@@ -258,7 +264,7 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                                                 {formatCurrency(customer.remaining)}
                                                             </p>
                                                             <p className="text-xs text-slate-500">
-                                                                Total:{' '}
+                                                                {t('common.labels.total')}:{' '}
                                                                 {formatCurrency(
                                                                     customer.total_receivable
                                                                 )}
@@ -268,7 +274,7 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                                 ))
                                             ) : (
                                                 <p className="py-4 text-center text-sm text-slate-500">
-                                                    Belum ada data piutang.
+                                                    {t('receivables.noData')}
                                                 </p>
                                             )}
                                         </div>
@@ -291,14 +297,14 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                 <input
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
-                                    placeholder="Cari invoice / nomor nota"
+                                    placeholder={t('receivables.searchPlaceholder')}
                                     className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800"
                                 />
                             </div>
                             <Select
                                 value={status}
                                 onChange={(value) => setStatus(value)}
-                                options={statusOptions}
+                                options={statusOptions(t)}
                                 size="sm"
                                 icon={<IconCalendar size={18} />}
                                 className="w-full"
@@ -307,7 +313,7 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                 type="submit"
                                 className="inline-flex w-full items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white sm:w-auto"
                             >
-                                Terapkan
+                                {t('common.buttons.apply')}
                             </button>
                         </form>
 
@@ -315,12 +321,22 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                             <div className="w-full overflow-x-auto">
                                 <div className="min-w-[720px]">
                                     <div className="grid grid-cols-12 border-b border-slate-100 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                                        <div className="col-span-2">Invoice</div>
-                                        <div className="col-span-2">Pelanggan</div>
-                                        <div className="col-span-2 text-right">Total</div>
-                                        <div className="col-span-2 text-right">Sisa</div>
-                                        <div className="col-span-2 text-right">Jatuh Tempo</div>
-                                        <div className="col-span-2 text-center">Status</div>
+                                        <div className="col-span-2">
+                                            {t('transactions.invoice')}
+                                        </div>
+                                        <div className="col-span-2">{t('customers.title')}</div>
+                                        <div className="col-span-2 text-right">
+                                            {t('common.labels.total')}
+                                        </div>
+                                        <div className="col-span-2 text-right">
+                                            {t('common.labels.remaining')}
+                                        </div>
+                                        <div className="col-span-2 text-right">
+                                            {t('common.labels.dueDate')}
+                                        </div>
+                                        <div className="col-span-2 text-center">
+                                            {t('common.labels.status')}
+                                        </div>
                                     </div>
                                     {rows.length > 0 ? (
                                         rows.map((item) => (
@@ -335,13 +351,16 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                                     </p>
                                                     {item.transaction_id && (
                                                         <p className="text-[11px] text-slate-500">
-                                                            POS #{item.transaction_id}
+                                                            {t('transactions.posNumber', {
+                                                                id: item.transaction_id,
+                                                            })}
                                                         </p>
                                                     )}
                                                 </div>
                                                 <div className="col-span-2">
                                                     <p className="text-sm text-slate-700 dark:text-slate-200">
-                                                        {item.customer?.name || 'Umum'}
+                                                        {item.customer?.name ||
+                                                            t('transactions.generalCustomer')}
                                                     </p>
                                                 </div>
                                                 <div className="col-span-2 text-right text-sm font-semibold text-slate-900 dark:text-white">
@@ -354,14 +373,14 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                                     {formatDate(item.due_date)}
                                                 </div>
                                                 <div className="col-span-2 flex justify-center">
-                                                    {statusBadge(item.status)}
+                                                    {statusBadge(t, item.status)}
                                                 </div>
                                             </Link>
                                         ))
                                     ) : (
                                         <div className="p-8 text-center text-slate-500 dark:text-slate-400">
                                             <IconAlertCircle size={28} className="mx-auto mb-2" />
-                                            Belum ada data nota barang.
+                                            {t('receivables.noInvoices')}
                                         </div>
                                     )}
                                 </div>
@@ -370,7 +389,9 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
 
                         <div className="flex items-center justify-between text-sm text-slate-500">
                             <div>
-                                Menampilkan {rows.length} dari {receivables?.total || 0} data
+                                {t('common.pagination.showing')} {rows.length}{' '}
+                                {t('common.pagination.of')} {receivables?.total || 0}{' '}
+                                {t('common.pagination.entries')}
                             </div>
                             <div className="flex gap-2">
                                 {receivables?.links?.map((link, idx) => (

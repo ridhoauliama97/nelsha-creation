@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
 import Table from '@/Components/Dashboard/Table';
@@ -50,6 +51,7 @@ const statusBadge = (status) => {
 };
 
 export default function Show({ order }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canEdit = can('purchase-orders-update');
     const canCreateReceiving = can('goods-receivings-create');
@@ -154,12 +156,12 @@ export default function Show({ order }) {
                         <Table>
                             <Table.Thead>
                                 <tr>
-                                    <Table.Th>Produk</Table.Th>
-                                    <Table.Th>Qty Dipesan</Table.Th>
-                                    <Table.Th>Qty Diterima</Table.Th>
-                                    <Table.Th>Sisa</Table.Th>
-                                    <Table.Th>Harga Satuan</Table.Th>
-                                    <Table.Th>Subtotal</Table.Th>
+                                    <Table.Th>{t('products.title')}</Table.Th>
+                                    <Table.Th>{t('purchaseOrders.orderedQty')}</Table.Th>
+                                    <Table.Th>{t('purchaseOrders.receivedQty')}</Table.Th>
+                                    <Table.Th>{t('purchaseOrders.remaining')}</Table.Th>
+                                    <Table.Th>{t('purchaseOrders.unitPrice')}</Table.Th>
+                                    <Table.Th>{t('common.labels.subtotal')}</Table.Th>
                                 </tr>
                             </Table.Thead>
                             <Table.Tbody>
@@ -226,10 +228,10 @@ export default function Show({ order }) {
                             <Table>
                                 <Table.Thead>
                                     <tr>
-                                        <Table.Th>Dokumen</Table.Th>
-                                        <Table.Th>Tanggal Terima</Table.Th>
-                                        <Table.Th>Item</Table.Th>
-                                        <Table.Th>Aksi</Table.Th>
+                                        <Table.Th>{t('purchaseOrders.document')}</Table.Th>
+                                        <Table.Th>{t('goodsReceivings.receivedDate')}</Table.Th>
+                                        <Table.Th>{t('purchaseOrders.items')}</Table.Th>
+                                        <Table.Th>{t('common.labels.action')}</Table.Th>
                                     </tr>
                                 </Table.Thead>
                                 <Table.Tbody>

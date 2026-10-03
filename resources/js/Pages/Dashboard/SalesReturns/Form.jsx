@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Button from '@/Components/Dashboard/Button';
@@ -32,6 +33,7 @@ export default function SalesReturnForm({
     canComplete = false,
     completeRoute = null,
 }) {
+    const { t } = useTranslation();
     const itemDefaults = useMemo(
         () =>
             transaction.details.map((detail) => ({
@@ -246,14 +248,14 @@ export default function SalesReturnForm({
                         <Table>
                             <Table.Thead>
                                 <tr>
-                                    <Table.Th>Produk</Table.Th>
-                                    <Table.Th>Qty Beli</Table.Th>
-                                    <Table.Th>Sudah Retur</Table.Th>
-                                    <Table.Th>Sisa</Table.Th>
-                                    <Table.Th>Qty Retur</Table.Th>
-                                    <Table.Th>Alasan</Table.Th>
-                                    <Table.Th>Restock</Table.Th>
-                                    <Table.Th>Subtotal</Table.Th>
+                                    <Table.Th>{t('products.title')}</Table.Th>
+                                    <Table.Th>{t('salesReturns.purchasedQty')}</Table.Th>
+                                    <Table.Th>{t('salesReturns.alreadyReturned')}</Table.Th>
+                                    <Table.Th>{t('purchaseOrders.remaining')}</Table.Th>
+                                    <Table.Th>{t('salesReturns.returnQty')}</Table.Th>
+                                    <Table.Th>{t('salesReturns.returnReason')}</Table.Th>
+                                    <Table.Th>{t('salesReturns.restock')}</Table.Th>
+                                    <Table.Th>{t('common.labels.subtotal')}</Table.Th>
                                 </tr>
                             </Table.Thead>
                             <Table.Tbody>

@@ -45,3 +45,9 @@ storage/framework/lsp-*
 bun.lock
 whatsapp-service/bun.lock
 /storage/pail
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

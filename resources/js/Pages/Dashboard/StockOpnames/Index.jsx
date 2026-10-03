@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
 import Table from '@/Components/Dashboard/Table';
@@ -17,6 +18,7 @@ function formatDateTime(value) {
 }
 
 export default function Index({ stockOpnames, filters, warehouses = [] }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canCreateStockOpnames = can('stock-opnames-create');
 
@@ -112,16 +114,18 @@ export default function Index({ stockOpnames, filters, warehouses = [] }) {
                 </div>
             </div>
 
-            <Table.Card title="Daftar Sesi Stock Opname">
+            <Table.Card title={t('stock.opname.sessionList')}>
                 <Table>
                     <Table.Thead>
                         <tr>
-                            <Table.Th>Kode</Table.Th>
-                            <Table.Th>Status</Table.Th>
-                            <Table.Th>Jumlah Item</Table.Th>
-                            <Table.Th>Dibuat Oleh</Table.Th>
-                            <Table.Th>Finalized</Table.Th>
-                            <Table.Th className="w-24 text-center">Aksi</Table.Th>
+                            <Table.Th>{t('stock.opname.code')}</Table.Th>
+                            <Table.Th>{t('common.labels.status')}</Table.Th>
+                            <Table.Th>{t('stock.opname.itemCount')}</Table.Th>
+                            <Table.Th>{t('stock.createdBy')}</Table.Th>
+                            <Table.Th>{t('stock.opname.finalizedAt')}</Table.Th>
+                            <Table.Th className="w-24 text-center">
+                                {t('common.labels.action')}
+                            </Table.Th>
                         </tr>
                     </Table.Thead>
                     <Table.Tbody>
@@ -176,7 +180,7 @@ export default function Index({ stockOpnames, filters, warehouses = [] }) {
                                 colSpan={6}
                                 message={
                                     <div className="text-slate-500 dark:text-slate-400">
-                                        Belum ada sesi stock opname.
+                                        {t('stock.opname.empty')}
                                     </div>
                                 }
                             >

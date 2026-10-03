@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, Link } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
@@ -20,19 +21,14 @@ import Search from '@/Components/Dashboard/Search';
 import Table from '@/Components/Dashboard/Table';
 import Pagination from '@/Components/Dashboard/Pagination';
 import { getProductImageUrl } from '@/Utils/imageUrl';
+import { formatCurrency } from '@/Utils/format';
 import BarcodePrintModal from '@/Components/Barcode/BarcodePrintModal';
 import { useAuthorization } from '@/Utils/authorization';
 import { router } from '@inertiajs/react';
 
-const formatCurrency = (value = 0) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(value);
-
 // Product Card for Grid View
 function ProductCard({ product, isSelected, onToggle, canUpdate, canDelete }) {
+    const { t } = useTranslation();
     const lowStock = product.stock > 0 && product.stock <= 5;
     const outOfStock = product.stock === 0;
     const isComposite = product.is_composite;
@@ -77,20 +73,20 @@ function ProductCard({ product, isSelected, onToggle, canUpdate, canDelete }) {
                 <div className="absolute right-2 top-2 flex flex-col items-end gap-1">
                     {isComposite && (
                         <span className="rounded-full bg-primary-500 px-2 py-1 text-xs font-semibold text-white">
-                            Komposit
+                            {t('products.status.composite')}
                         </span>
                     )}
                     {outOfStock ? (
                         <span className="rounded-full bg-danger-500 px-2 py-1 text-xs font-semibold text-white">
-                            Habis
+                            {t('products.status.outOfStock')}
                         </span>
                     ) : lowStock ? (
                         <span className="rounded-full bg-warning-500 px-2 py-1 text-xs font-semibold text-white">
-                            Stok: {product.stock}
+                            {t('products.stock')}: {product.stock}
                         </span>
                     ) : (
                         <span className="rounded-full bg-slate-900/60 px-2 py-1 text-xs font-medium text-white">
-                            Stok: {product.stock}
+                            {t('products.stock')}: {product.stock}
                         </span>
                     )}
                 </div>
@@ -124,7 +120,7 @@ function ProductCard({ product, isSelected, onToggle, canUpdate, canDelete }) {
             <div className="p-3 sm:p-4">
                 <div className="mb-2 flex items-start justify-between gap-2">
                     <span className="truncate rounded-md bg-primary-100 px-2 py-0.5 text-xs font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-400">
-                        {product.category?.name || 'Kategori'}
+                        {product.category?.name || t('products.category')}
                     </span>
                 </div>
                 <h3 className="mb-1 line-clamp-2 text-sm font-semibold text-slate-800 dark:text-slate-200">
@@ -134,12 +130,12 @@ function ProductCard({ product, isSelected, onToggle, canUpdate, canDelete }) {
                     <div className="mb-2 space-y-0.5">
                         {product.barcode && (
                             <p className="line-clamp-1 text-xs text-slate-500 dark:text-slate-400">
-                                Barcode: {product.barcode}
+                                {t('products.barcode')}: {product.barcode}
                             </p>
                         )}
                         {product.sku && (
                             <p className="line-clamp-1 text-xs text-slate-500 dark:text-slate-400">
-                                SKU: {product.sku}
+                                {t('products.sku')}: {product.sku}
                             </p>
                         )}
                     </div>
@@ -154,7 +150,7 @@ function ProductCard({ product, isSelected, onToggle, canUpdate, canDelete }) {
                     {/* Buy Price - Subtle */}
                     <div className="mt-1 flex items-center justify-between">
                         <p className="text-xs text-slate-400 dark:text-slate-500">
-                            Modal: {formatCurrency(product.buy_price)}
+                            {t('products.capitalLabel')}: {formatCurrency(product.buy_price)}
                         </p>
                         {/* Profit Indicator */}
                         {product.sell_price > product.buy_price && (
@@ -170,6 +166,7 @@ function ProductCard({ product, isSelected, onToggle, canUpdate, canDelete }) {
 }
 
 export default function Index({ products }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'list'
     const [showBarcodeModal, setShowBarcodeModal] = useState(false);
@@ -220,17 +217,17 @@ export default function Index({ products }) {
 
     return (
         <>
-            <Head title="Produk" />
+            <Head title={t('products.title')} />
 
             {/* Header */}
             <div data-tour="products-header" className="mb-6">
                 <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                            Produk
+                            {t('products.title')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            {products.total} produk terdaftar
+                            {t('products.registeredCount', { count: products.total })}
                         </p>
                     </div>
                     <div
@@ -242,7 +239,7 @@ export default function Index({ products }) {
                             className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 sm:w-auto"
                         >
                             <IconBarcode size={18} />
-                            Cetak All Barcode
+                            {t('products.actions.printAllBarcode')}
                         </button>
                         {canCreateProducts && (
                             <>
@@ -251,7 +248,7 @@ export default function Index({ products }) {
                                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 sm:w-auto"
                                 >
                                     <IconDownload size={18} />
-                                    Export
+                                    {t('products.actions.exportProducts')}
                                 </a>
                                 <button
                                     type="button"
@@ -261,7 +258,7 @@ export default function Index({ products }) {
                                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 sm:w-auto"
                                 >
                                     <IconUpload size={18} />
-                                    Import
+                                    {t('products.actions.importProducts')}
                                 </button>
                                 <input
                                     id="import-products-input"
@@ -282,7 +279,7 @@ export default function Index({ products }) {
                                 className={
                                     'w-full justify-center bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600 sm:w-auto'
                                 }
-                                label={'Tambah Produk'}
+                                label={t('products.addProduct')}
                                 href={route('products.create')}
                             />
                         )}
@@ -297,7 +294,10 @@ export default function Index({ products }) {
             >
                 <div className="flex items-center gap-3">
                     <div className="w-full sm:w-80">
-                        <Search url={route('products.index')} placeholder="Cari produk..." />
+                        <Search
+                            url={route('products.index')}
+                            placeholder={t('products.searchPlaceholder')}
+                        />
                     </div>
                     {/* Select All Checkbox */}
                     <label className="flex cursor-pointer items-center gap-2">
@@ -311,7 +311,7 @@ export default function Index({ products }) {
                             className="h-4 w-4 rounded border-slate-300 text-primary-500 focus:ring-primary-500"
                         />
                         <span className="hidden text-sm text-slate-600 dark:text-slate-400 sm:inline">
-                            Pilih Semua
+                            {t('common.buttons.selectAll')}
                         </span>
                     </label>
                 </div>
@@ -323,7 +323,9 @@ export default function Index({ products }) {
                             className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-600"
                         >
                             <IconPrinter size={18} />
-                            Cetak Terpilih ({selectedProducts.length})
+                            {t('products.actions.printSelected', {
+                                count: selectedProducts.length,
+                            })}
                         </button>
                     )}
                     <button
@@ -333,7 +335,8 @@ export default function Index({ products }) {
                                 ? 'bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400'
                                 : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
-                        title="Grid View"
+                        title={t('common.ui.gridView')}
+                        aria-label={t('common.ui.gridView')}
                     >
                         <IconLayoutGrid size={20} />
                     </button>
@@ -344,7 +347,8 @@ export default function Index({ products }) {
                                 ? 'bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400'
                                 : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
-                        title="List View"
+                        title={t('common.ui.listView')}
+                        aria-label={t('common.ui.listView')}
                     >
                         <IconList size={20} />
                     </button>
@@ -370,16 +374,18 @@ export default function Index({ products }) {
                         </div>
                     ) : (
                         /* List View */
-                        <Table.Card title={'Data Produk'}>
+                        <Table.Card title={t('products.productList')}>
                             <Table>
                                 <Table.Thead>
                                     <tr>
-                                        <Table.Th className="w-10">No</Table.Th>
-                                        <Table.Th>Produk</Table.Th>
-                                        <Table.Th>Kategori</Table.Th>
-                                        <Table.Th>Harga Beli</Table.Th>
-                                        <Table.Th>Harga Jual</Table.Th>
-                                        <Table.Th>Stok</Table.Th>
+                                        <Table.Th className="w-10">
+                                            {t('common.labels.rowNumber')}
+                                        </Table.Th>
+                                        <Table.Th>{t('products.title')}</Table.Th>
+                                        <Table.Th>{t('products.category')}</Table.Th>
+                                        <Table.Th>{t('products.buyPrice')}</Table.Th>
+                                        <Table.Th>{t('products.sellPrice')}</Table.Th>
+                                        <Table.Th>{t('products.stock')}</Table.Th>
                                         <Table.Th></Table.Th>
                                     </tr>
                                 </Table.Thead>
@@ -419,10 +425,16 @@ export default function Index({ products }) {
                                                         </p>
                                                         <div className="space-y-0.5 text-xs text-slate-500 dark:text-slate-400">
                                                             {product.barcode && (
-                                                                <p>Barcode: {product.barcode}</p>
+                                                                <p>
+                                                                    {t('products.barcode')}:{' '}
+                                                                    {product.barcode}
+                                                                </p>
                                                             )}
                                                             {product.sku && (
-                                                                <p>SKU: {product.sku}</p>
+                                                                <p>
+                                                                    {t('products.sku')}:{' '}
+                                                                    {product.sku}
+                                                                </p>
                                                             )}
                                                         </div>
                                                     </div>
@@ -507,17 +519,17 @@ export default function Index({ products }) {
                             />
                         </div>
                         <h3 className="mb-1 text-lg font-medium text-slate-800 dark:text-slate-200">
-                            Belum Ada Produk
+                            {t('products.empty.title')}
                         </h3>
                         <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-                            Tambahkan produk pertama Anda untuk memulai.
+                            {t('products.empty.description')}
                         </p>
                         {canCreateProducts && (
                             <Button
                                 type={'link'}
                                 icon={<IconCirclePlus size={18} />}
                                 className={'bg-primary-500 text-white hover:bg-primary-600'}
-                                label={'Tambah Produk'}
+                                label={t('products.addProduct')}
                                 href={route('products.create')}
                             />
                         )}

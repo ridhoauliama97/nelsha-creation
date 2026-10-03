@@ -1,19 +1,14 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, router } from '@inertiajs/react';
 import Table from '@/Components/Dashboard/Table';
 import Pagination from '@/Components/Dashboard/Pagination';
 import Select from '@/Components/Dashboard/Select';
 import { IconHistory } from '@tabler/icons-react';
-
-const formatDateTime = (value) =>
-    value
-        ? new Intl.DateTimeFormat('id-ID', {
-              dateStyle: 'medium',
-              timeStyle: 'short',
-          }).format(new Date(value))
-        : '-';
+import { formatDateTime } from '@/Utils/format';
 
 export default function Index({ stockMutations, products, warehouses = [], filters }) {
+    const { t } = useTranslation();
     const updateFilter = (key, value) => {
         router.get(
             route('stock-mutations.index'),
@@ -93,18 +88,18 @@ export default function Index({ stockMutations, products, warehouses = [], filte
                 />
             </div>
 
-            <Table.Card title="Histori Mutasi Stok">
+            <Table.Card title={t('stock.mutation.historyCard')}>
                 <Table>
                     <Table.Thead>
                         <tr>
-                            <Table.Th>Produk</Table.Th>
-                            <Table.Th>Tipe</Table.Th>
-                            <Table.Th>Qty</Table.Th>
-                            <Table.Th>Before / After</Table.Th>
-                            <Table.Th>Gudang</Table.Th>
-                            <Table.Th>Referensi</Table.Th>
-                            <Table.Th>Dibuat Oleh</Table.Th>
-                            <Table.Th>Waktu</Table.Th>
+                            <Table.Th>{t('products.title')}</Table.Th>
+                            <Table.Th>{t('stock.mutation.type')}</Table.Th>
+                            <Table.Th>{t('common.labels.quantity')}</Table.Th>
+                            <Table.Th>{t('stock.mutation.beforeAfter')}</Table.Th>
+                            <Table.Th>{t('settings.warehouse.title')}</Table.Th>
+                            <Table.Th>{t('stock.mutation.reference')}</Table.Th>
+                            <Table.Th>{t('stock.createdBy')}</Table.Th>
+                            <Table.Th>{t('common.labels.time')}</Table.Th>
                         </tr>
                     </Table.Thead>
                     <Table.Tbody>

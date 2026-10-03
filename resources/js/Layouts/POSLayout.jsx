@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { usePage, Link } from '@inertiajs/react';
 import { Toaster } from 'react-hot-toast';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/Context/ThemeSwitcherContext';
 import { useOnlineStatus } from '@/Context/OnlineStatusContext';
 import {
@@ -19,10 +20,11 @@ import {
 } from '@tabler/icons-react';
 import Notification from '@/Components/Dashboard/Notification';
 import { useTour } from '@/Hooks/useTour';
-import i18n from '@/i18n';
+import { formatCurrency, formatDate, formatTime } from '@/Utils/format';
 import { getPendingCount } from '@/Utils/offlineDb';
 
 export default function POSLayout({ children }) {
+    const { t } = useTranslation();
     const { auth, storeProfile, activeCashierShift, appVersion } = usePage().props;
     const { darkMode, themeSwitcher } = useTheme();
     const { start: startTour, isActive: tourActive } = useTour('pos');
@@ -76,22 +78,6 @@ export default function POSLayout({ children }) {
             clearInterval(timer);
         };
     }, []);
-
-    const formatTime = (date) => {
-        return date.toLocaleTimeString('id-ID', {
-            hour: '2-digit',
-            minute: '2-digit',
-        });
-    };
-
-    const formatDate = (date) => {
-        return date.toLocaleDateString('id-ID', {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
-        });
-    };
 
     return (
         <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
@@ -154,14 +140,14 @@ export default function POSLayout({ children }) {
                             className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
                         >
                             <IconHome size={18} />
-                            <span>Dashboard</span>
+                            <span>{t('sidebar.items.dashboard')}</span>
                         </Link>
                         <Link
                             href={route('transactions.history')}
                             className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
                         >
                             <IconHistory size={18} />
-                            <span>Riwayat</span>
+                            <span>{t('layout.pos.history')}</span>
                         </Link>
                     </nav>
 
@@ -183,7 +169,7 @@ export default function POSLayout({ children }) {
                         onClick={startTour}
                         disabled={tourActive}
                         className="flex min-h-touch min-w-touch items-center justify-center rounded-lg p-2.5 transition-colors hover:bg-slate-100 disabled:opacity-50 dark:hover:bg-slate-800"
-                        title={i18n.t('tour.button')}
+                        title={t('tour.button')}
                     >
                         <IconBook size={20} className="text-slate-500" />
                     </button>
@@ -192,7 +178,11 @@ export default function POSLayout({ children }) {
                     <button
                         onClick={toggleFullscreen}
                         className="flex min-h-touch min-w-touch items-center justify-center rounded-lg p-2.5 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800"
-                        title={isFullscreen ? 'Keluar Fullscreen' : 'Fullscreen'}
+                        title={
+                            isFullscreen
+                                ? t('layout.pos.exitFullscreen')
+                                : t('layout.pos.fullscreen')
+                        }
                     >
                         {isFullscreen ? (
                             <IconArrowsMinimize size={20} className="text-slate-500" />
@@ -205,7 +195,11 @@ export default function POSLayout({ children }) {
                     <button
                         onClick={themeSwitcher}
                         className="flex min-h-touch min-w-touch items-center justify-center rounded-lg p-2.5 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800"
-                        title={darkMode ? 'Light Mode' : 'Dark Mode'}
+                        title={
+                            darkMode
+                                ? t('components.navbar.lightMode')
+                                : t('components.navbar.darkMode')
+                        }
                     >
                         {darkMode ? (
                             <IconSun size={20} className="text-amber-500" />
@@ -228,10 +222,11 @@ export default function POSLayout({ children }) {
                             >
                                 <IconWallet size={16} />
                                 <span>
-                                    Shift aktif •{' '}
-                                    {new Intl.NumberFormat('id-ID').format(
-                                        activeCashierShift.expected_cash || 0
-                                    )}
+                                    {t('layout.pos.shiftActive', {
+                                        amount: formatCurrency(
+                                            activeCashierShift.expected_cash || 0
+                                        ),
+                                    })}
                                 </span>
                             </Link>
                         )}
@@ -246,7 +241,7 @@ export default function POSLayout({ children }) {
                         method="post"
                         as="button"
                         className="hidden min-h-touch min-w-touch items-center justify-center rounded-lg p-2.5 text-slate-500 transition-colors hover:bg-danger-50 hover:text-danger-600 dark:hover:bg-danger-950/50 lg:flex"
-                        title="Logout"
+                        title={t('components.authDropdown.logout')}
                     >
                         <IconLogout size={20} />
                     </Link>
@@ -255,13 +250,13 @@ export default function POSLayout({ children }) {
 
             {!isOnline && (
                 <div className="bg-amber-500 px-4 py-1 text-center text-xs font-medium text-white">
-                    Transaksi disimpan offline — akan dikirim saat online kembali
+                    {t('layout.pos.offline')}
                 </div>
             )}
 
             {isOnline && pendingSyncCount > 0 && (
                 <div className="bg-amber-100 px-4 py-1 text-center text-xs font-medium text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
-                    {pendingSyncCount} transaksi menunggu sinkronisasi
+                    {t('layout.pos.pendingSync', { count: pendingSyncCount })}
                 </div>
             )}
 
@@ -281,21 +276,25 @@ export default function POSLayout({ children }) {
                                 className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                             >
                                 <IconHome size={20} />
-                                <span className="font-medium">Dashboard</span>
+                                <span className="font-medium">{t('sidebar.items.dashboard')}</span>
                             </Link>
                             <Link
                                 href={route('transactions.history')}
                                 className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                             >
                                 <IconHistory size={20} />
-                                <span className="font-medium">Riwayat Transaksi</span>
+                                <span className="font-medium">
+                                    {t('sidebar.items.transactionHistory')}
+                                </span>
                             </Link>
                             <Link
                                 href={route('profile.edit')}
                                 className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                             >
                                 <IconUser size={20} />
-                                <span className="font-medium">Profil</span>
+                                <span className="font-medium">
+                                    {t('components.authDropdown.profile')}
+                                </span>
                             </Link>
                             <hr className="border-slate-200 dark:border-slate-700" />
                             <Link
@@ -305,7 +304,9 @@ export default function POSLayout({ children }) {
                                 className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-danger-600 transition-colors hover:bg-danger-50 dark:hover:bg-danger-950/50"
                             >
                                 <IconLogout size={20} />
-                                <span className="font-medium">Keluar</span>
+                                <span className="font-medium">
+                                    {t('components.authDropdown.logout')}
+                                </span>
                             </Link>
                         </nav>
                     </div>

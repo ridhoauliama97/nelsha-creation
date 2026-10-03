@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router } from '@inertiajs/react';
 import Pagination from '@/Components/Dashboard/Pagination';
 import Select from '@/Components/Dashboard/Select';
@@ -6,6 +7,7 @@ import Table from '@/Components/Dashboard/Table';
 import { IconBellRinging, IconBrandWhatsapp } from '@tabler/icons-react';
 
 export default function Index({ campaigns, filters }) {
+    const { t } = useTranslation();
     const handleFilterChange = (key, value) => {
         router.get(
             route('crm-reminders.index'),
@@ -69,14 +71,14 @@ export default function Index({ campaigns, filters }) {
                     </div>
                 </div>
 
-                <Table.Card title="Reminder & Campaign Queue">
+                <Table.Card title={t('campaigns.queueCard')}>
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Campaign</Table.Th>
-                                <Table.Th>Status</Table.Th>
-                                <Table.Th>Target</Table.Th>
-                                <Table.Th>Aksi Cepat</Table.Th>
+                                <Table.Th>{t('campaigns.title')}</Table.Th>
+                                <Table.Th>{t('common.labels.status')}</Table.Th>
+                                <Table.Th>{t('campaigns.target')}</Table.Th>
+                                <Table.Th>{t('campaigns.quickActions')}</Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -117,10 +119,7 @@ export default function Index({ campaigns, filters }) {
                                     </tr>
                                 ))
                             ) : (
-                                <Table.Empty
-                                    colSpan={4}
-                                    message="Belum ada reminder atau campaign queue."
-                                >
+                                <Table.Empty colSpan={4} message={t('campaigns.emptyQueue')}>
                                     <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
                                         <IconBellRinging size={28} className="text-slate-400" />
                                     </div>

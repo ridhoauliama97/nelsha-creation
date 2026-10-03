@@ -1,0 +1,269 @@
+import { test, expect } from '@playwright/test';
+
+/**
+ * Chrome translation + component-consistency checks.
+ *
+ * This is the only automated check that can actually *run* this interface — there
+ * is no JS unit test runner, and `npm run build` only proves the code compiles.
+ * A behaviour refactor (this is one) is otherwise unverifiable in CI.
+ *
+ * Requires the app to be served with a seeded database:
+ *   php artisan migrate --seed
+ *   npm run build
+ *   php artisan serve --port=8123
+ */
+
+const ADMIN = { email: 'admin.nelsha@gmail.com', password: 'password' };
+
+/** BotGuard rejects any submit issued sooner than this after the form renders. */
+const BOT_GUARD_MIN_SUBMIT_SECONDS = 2;
+
+async function login(page) {
+    await page.goto('/login');
+
+    // The honeypot must stay empty, or BotGuard blocks with `honeypot_filled`.
+    await expect(page.locator('input[name="company_website"]')).toHaveValue('');
+
+    await page.fill('input[type="email"]', ADMIN.email);
+    await page.fill('input[type="password"]', ADMIN.password);
+
+    // The wait is not laziness: config('security.bot_guard.min_submit_seconds')
+    // is 2, and a faster submit is answered with a 422 that never redirects.
+    await page.waitForTimeout((BOT_GUARD_MIN_SUBMIT_SECONDS + 1) * 1000);
+
+    await Promise.all([
+        // Admins are redirected to the POS screen, not /dashboard, so match any
+        // dashboard path rather than the bare one.
+        page.waitForURL('**/dashboard**', { timeout: 20_000 }),
+        page.click('button[type="submit"]'),
+    ]);
+
+    // POSLayout has no breadcrumb; move onto a DashboardLayout page for the rest.
+    await gotoRendered(page, '/dashboard', 'h1');
+}
+
+/**
+ * Inertia renders after the document load event, so `goto` alone hands Playwright
+ * an unrendered page and every measurement races React. Waiting on a real element
+ * is the fix; there is no `networkidle` signal for a client-side render.
+ */
+async function gotoRendered(page, url, selector) {
+    await page.goto(url);
+    await page.locator(selector).first().waitFor({ state: 'visible', timeout: 20_000 });
+}
+
+/**
+ * The breadcrumb nav.
+ *
+ * Scoped by role+name on purpose: `aria-current="page"` also appears on the
+ * active sidebar link, so a bare `[aria-current="page"]` selector is ambiguous and
+ * trips Playwright's strict-mode check.
+ */
+function crumbNav(page) {
+    return page.getByRole('navigation', { name: /remah roti|breadcrumb/i });
+}
+
+function currentCrumb(page) {
+    return crumbNav(page).locator('[aria-current="page"]');
+}
+
+/**
+ * Switch UI language through the real switcher, no page reload.
+ *
+ * The options are HeadlessUI `Menu.Item`s, so their ARIA role is `menuitem`, not
+ * `button` — querying by role "button" silently finds nothing. Their accessible
+ * name also carries the flag emoji ("🇬🇧 English"), so the matcher is unanchored.
+ *
+ * The UI flips synchronously (setLanguage writes the cookie), but persistence to
+ * the session and the user row is a separate background POST. Without waiting for
+ * it, a navigation right after the switch re-renders in the old language,
+ * because SetLocale reads the user column ahead of the cookie.
+ */
+async function switchTo(page, languageLabel) {
+    await page
+        .getByRole('button', { name: /ganti bahasa|change language/i })
+        .first()
+        .click();
+
+    const option = page.getByRole('menuitem', { name: new RegExp(languageLabel) });
+    await expect(option).toBeVisible();
+
+    const persisted = page.waitForResponse(
+        (r) => r.url().includes('/language/switch') && r.request().method() === 'POST',
+        { timeout: 15_000 }
+    );
+    await option.click();
+    await persisted;
+
+    // Belt and braces: the document attribute must agree before any assertion.
+    await expect(page.locator('html')).toHaveAttribute(
+        'lang',
+        languageLabel === 'English' ? 'en' : 'id'
+    );
+}
+
+/**
+ * Pin the UI language before a test.
+ *
+ * Language is persisted in the session, the user column *and* a cookie, so a test
+ * that switches language leaks into every later test — and into the next run of
+ * the suite, since the user column outlives the browser context.
+ */
+async function useLocale(page, code) {
+    const current = await page.locator('html').getAttribute('lang');
+    if ((current || 'id').split('-')[0] === code) return;
+    await switchTo(page, code === 'en' ? 'English' : 'Indonesia');
+}
+
+async function controlHeights(page, selectors) {
+    return page.evaluate((sels) => {
+        const out = {};
+        for (const [name, sel] of Object.entries(sels)) {
+            const el = document.querySelector(sel);
+            out[name] = el ? Math.round(el.getBoundingClientRect().height) : null;
+        }
+        return out;
+    }, selectors);
+}
+
+test.describe('translation + component consistency', () => {
+    test.beforeEach(async ({ page }) => {
+        await login(page);
+        // The account's stored locale survives browser contexts, so a previous run
+        // (or a failed one) can leave it on either language. Most assertions below
+        // expect Indonesian, so normalise here rather than in every test.
+        await useLocale(page, 'id');
+    });
+
+    test.afterEach(async ({ page }) => {
+        // Leave the account on Indonesian so a failed run cannot poison the next one.
+        await useLocale(page, 'id');
+    });
+
+    test('dashboard shows a breadcrumb, not a bare page title', async ({ page }) => {
+        await gotoRendered(page, '/dashboard/products', 'form[role="search"]');
+
+        // Master Data > Produk
+        await expect(crumbNav(page).getByRole('link', { name: 'Master Data' })).toBeVisible();
+        await expect(currentCrumb(page)).toHaveText('Produk');
+    });
+
+    test('breadcrumb picks the deepest match, not the dashboard prefix', async ({ page }) => {
+        // /dashboard is a prefix of every dashboard path, so a first-match walk
+        // would render "Overview > Dashboard" on every screen.
+        await gotoRendered(page, '/dashboard/products', 'form[role="search"]');
+        await expect(crumbNav(page).getByRole('link', { name: 'Overview' })).toHaveCount(0);
+
+        await gotoRendered(page, '/dashboard/cashier-shifts', 'h1');
+        await expect(crumbNav(page).getByRole('link', { name: 'Operasional' })).toBeVisible();
+        await expect(currentCrumb(page)).toHaveText('Shift Kasir');
+    });
+
+    test('breadcrumb tracks the sidebar across several modules', async ({ page }) => {
+        await gotoRendered(page, '/dashboard/customers', 'h1');
+        await expect(crumbNav(page).getByRole('link', { name: 'Master Data' })).toBeVisible();
+        await expect(currentCrumb(page)).toHaveText('Pelanggan');
+
+        await gotoRendered(page, '/dashboard/suppliers', 'h1');
+        await expect(currentCrumb(page)).toHaveText('Supplier');
+    });
+
+    test('breadcrumb follows a language switch without a reload', async ({ page }) => {
+        await useLocale(page, 'id');
+        await gotoRendered(page, '/dashboard/products', 'form[role="search"]');
+        await expect(currentCrumb(page)).toHaveText('Produk');
+
+        await switchTo(page, 'English');
+
+        // Re-rendered client-side from the same sidebar definition.
+        await expect(currentCrumb(page)).toHaveText('Products');
+
+        // And the cookie carries the choice into the next full request.
+        await page.reload();
+        await expect(currentCrumb(page)).toHaveText('Products');
+    });
+
+    test('toolbar controls share one height', async ({ page }) => {
+        await gotoRendered(page, '/dashboard/products', 'form[role="search"] input');
+
+        const measured = await controlHeights(page, {
+            search: 'form[role="search"] input',
+            action: 'a[href$="/dashboard/products/create"]',
+        });
+
+        expect(measured.search, 'search input missing').not.toBeNull();
+        expect(measured.action, 'primary action missing').not.toBeNull();
+
+        // These sit on one toolbar and were 36px vs 40px before the polish pass.
+        // 1px tolerance for sub-pixel rounding.
+        expect(Math.abs(measured.search - measured.action)).toBeLessThanOrEqual(1);
+        expect(measured.search).toBeGreaterThanOrEqual(43);
+    });
+
+    test('select trigger matches the input height next to it', async ({ page }) => {
+        await gotoRendered(page, '/dashboard/payables', 'button[aria-haspopup="listbox"]');
+
+        const measured = await controlHeights(page, {
+            select: 'button[aria-haspopup="listbox"]',
+        });
+
+        expect(measured.select, 'select trigger missing').not.toBeNull();
+        expect(measured.select).toBeGreaterThanOrEqual(43);
+    });
+
+    test('search field has an accessible name, not placeholder-only', async ({ page }) => {
+        await gotoRendered(page, '/dashboard/suppliers', 'form[role="search"] input');
+        await expect(page.locator('form[role="search"] input')).toHaveAccessibleName(
+            /cari supplier|search suppliers/i
+        );
+    });
+
+    test('no Indonesian copy leaks into the English shell', async ({ page }) => {
+        await useLocale(page, 'en');
+        await gotoRendered(page, '/dashboard/products', 'form[role="search"]');
+        await expect(currentCrumb(page)).toHaveText('Products');
+
+        const body = await page.locator('body').innerText();
+
+        for (const leaked of [
+            'Pilih Semua',
+            'Cari supplier',
+            'Tambah Produk',
+            'Tidak ada',
+            'Belum ada',
+            'per halaman',
+            'Data Produk',
+            'Data Kategori',
+            'Stok:', // the product card stock badge
+            'Modal:', // the cost line on a product card
+        ]) {
+            expect(body, `"${leaked}" still visible in the English UI`).not.toContain(leaked);
+        }
+
+        // And the badge really did translate rather than merely disappear.
+        await expect(page.getByText(/^Stock:\s*\d+$/).first()).toBeVisible();
+    });
+
+    test('table headers and empty states are translated', async ({ page }) => {
+        await useLocale(page, 'id');
+        await gotoRendered(page, '/dashboard/cashier-shifts', 'table');
+
+        // A component string, not page copy: Table.Card title.
+        await expect(page.getByText('Histori Shift Kasir').first()).toBeVisible();
+        await expect(page.getByRole('columnheader', { name: 'Selisih' })).toBeVisible();
+
+        await switchTo(page, 'English');
+        await expect(page.getByText('Cashier shift history').first()).toBeVisible();
+        await expect(page.getByRole('columnheader', { name: 'Difference' })).toBeVisible();
+    });
+
+    test('pagination chrome is translated', async ({ page }) => {
+        await useLocale(page, 'id');
+        await gotoRendered(page, '/dashboard/products', 'form[role="search"] input');
+
+        const pager = page.getByRole('navigation', { name: /navigasi halaman|pagination/i });
+        test.skip((await pager.count()) === 0, 'only one page of products in this database');
+
+        await expect(pager).toContainText('Halaman');
+    });
+});

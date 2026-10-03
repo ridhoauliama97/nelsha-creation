@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, useForm, usePage, Link } from '@inertiajs/react';
 import ImageDropzone from '@/Components/Dashboard/ImageDropzone';
@@ -7,6 +8,7 @@ import Textarea from '@/Components/Dashboard/TextArea';
 import InputSelect from '@/Components/Dashboard/InputSelect';
 import toast from 'react-hot-toast';
 import { slugify, uniqueSlug } from '@/Utils/slug';
+import { formatCurrency, formatNumber } from '@/Utils/format';
 import {
     IconPackage,
     IconDeviceFloppy,
@@ -20,6 +22,7 @@ import {
 } from '@tabler/icons-react';
 
 export default function Create({ categories, products, units = [], existingSkus = [] }) {
+    const { t } = useTranslation();
     const { errors } = usePage().props;
 
     const { data, setData, post, processing } = useForm({
@@ -167,14 +170,14 @@ export default function Create({ categories, products, units = [], existingSkus 
             setData('stock', 0);
         }
         post(route('products.store'), {
-            onSuccess: () => toast.success('Produk berhasil ditambahkan'),
-            onError: () => toast.error('Gagal menyimpan produk'),
+            onSuccess: () => toast.success(t('products.createSuccess')),
+            onError: () => toast.error(t('products.createFailed')),
         });
     };
 
     return (
         <>
-            <Head title="Tambah Produk" />
+            <Head title={t('products.addProduct')} />
 
             {/* Header */}
             <div className="mb-6">
@@ -183,11 +186,11 @@ export default function Create({ categories, products, units = [], existingSkus 
                     className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
                 >
                     <IconArrowLeft size={16} />
-                    Kembali ke Produk
+                    {t('products.backToList')}
                 </Link>
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                     <IconPackage size={28} className="text-primary-500" />
-                    Tambah Produk Baru
+                    {t('products.createHeading')}
                 </h1>
             </div>
 
@@ -198,7 +201,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
                                 <IconPhoto size={18} />
-                                Gambar Produk
+                                {t('products.image')}
                             </h3>
                             <ImageDropzone
                                 preview={imagePreview}
@@ -216,16 +219,16 @@ export default function Create({ categories, products, units = [], existingSkus 
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
                                 <IconBarcode size={18} />
-                                Informasi Dasar
+                                {t('products.basicInfo')}
                             </h3>
                             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                 <div className="md:col-span-2">
                                     <InputSelect
-                                        label="Kategori"
+                                        label={t('products.category')}
                                         data={categories}
                                         selected={selectedCategory}
                                         setSelected={setSelectedCategoryHandler}
-                                        placeholder="Pilih kategori"
+                                        placeholder={t('products.selectCategory')}
                                         errors={errors.category_id}
                                         searchable={true}
                                         displayKey="name"
@@ -234,11 +237,11 @@ export default function Create({ categories, products, units = [], existingSkus 
 
                                 <Input
                                     type="text"
-                                    label="Nama Produk"
+                                    label={t('products.productName')}
                                     value={data.title}
                                     onChange={(e) => handleTitleChange(e.target.value)}
                                     errors={errors.title}
-                                    placeholder="Masukkan nama produk"
+                                    placeholder={t('products.titlePlaceholder')}
                                 />
                                 <Input
                                     type="text"
@@ -249,7 +252,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                                     className="cursor-not-allowed opacity-70"
                                 />
                                 <p className="mt-1.5 text-xs text-slate-400 dark:text-slate-500">
-                                    Dibuat otomatis dari nama produk.
+                                    {t('products.skuAutoHint')}
                                 </p>
                                 <div className="md:col-span-2">
                                     <Input
@@ -261,14 +264,13 @@ export default function Create({ categories, products, units = [], existingSkus 
                                         className="cursor-not-allowed opacity-70"
                                     />
                                     <p className="mt-1.5 text-xs text-slate-400 dark:text-slate-500">
-                                        Dibuat otomatis setelah disimpan: PROD + ID produk (4 digit)
-                                        + tanggal.
+                                        {t('products.barcodeAutoHint')}
                                     </p>
                                 </div>
                                 <div className="md:col-span-2">
                                     <Textarea
-                                        label="Deskripsi"
-                                        placeholder="Deskripsi produk (opsional)"
+                                        label={t('products.description')}
+                                        placeholder={t('products.descriptionPlaceholder')}
                                         errors={errors.description}
                                         onChange={(e) => setData('description', e.target.value)}
                                         value={data.description}
@@ -282,7 +284,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
                                 <IconCurrencyDollar size={18} />
-                                Harga & Stok
+                                {t('products.pricingAndStock')}
                             </h3>
                             <label className="mb-4 flex cursor-pointer items-center gap-2">
                                 <input
@@ -293,13 +295,13 @@ export default function Create({ categories, products, units = [], existingSkus 
                                 />
                                 <span className="flex items-center gap-1 text-sm font-medium text-slate-700 dark:text-slate-300">
                                     <IconPackages size={16} />
-                                    Produk Komposit (bundling / paket)
+                                    {t('products.compositeLabel')}
                                 </span>
                             </label>
                             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                                 <Input
                                     type="number"
-                                    label="Harga Beli"
+                                    label={t('products.buyPrice')}
                                     value={data.buy_price}
                                     onChange={(e) => setData('buy_price', e.target.value)}
                                     errors={errors.buy_price}
@@ -307,28 +309,32 @@ export default function Create({ categories, products, units = [], existingSkus 
                                 />
                                 <Input
                                     type="number"
-                                    label="Harga Jual"
+                                    label={t('products.sellPrice')}
                                     value={data.is_composite ? '' : data.sell_price}
                                     disabled={data.is_composite}
                                     onChange={(e) => setData('sell_price', e.target.value)}
                                     errors={errors.sell_price}
-                                    placeholder={data.is_composite ? 'Otomatis dari komponen' : '0'}
+                                    placeholder={
+                                        data.is_composite ? t('products.autoFromComponents') : '0'
+                                    }
                                 />
                                 <Input
                                     type="number"
-                                    label="Stok"
+                                    label={t('products.stock')}
                                     value={data.is_composite ? '' : data.stock}
                                     disabled={data.is_composite}
                                     onChange={(e) => setData('stock', e.target.value)}
                                     errors={errors.stock}
-                                    placeholder={data.is_composite ? 'Dari stok komponen' : '0'}
+                                    placeholder={
+                                        data.is_composite ? t('products.fromComponentStock') : '0'
+                                    }
                                 />
                             </div>
 
                             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <Input
                                     type="number"
-                                    label="Stok Minimum"
+                                    label={t('products.minStock')}
                                     value={data.min_stock}
                                     onChange={(e) => setData('min_stock', e.target.value)}
                                     errors={errors.min_stock}
@@ -336,23 +342,21 @@ export default function Create({ categories, products, units = [], existingSkus 
                                 />
                                 <Input
                                     type="number"
-                                    label="Stok Maksimum"
+                                    label={t('products.maxStock')}
                                     value={data.max_stock}
                                     onChange={(e) => setData('max_stock', e.target.value)}
                                     errors={errors.max_stock}
                                     placeholder="0"
                                 />
                                 <p className="text-xs text-slate-500 dark:text-slate-400 sm:col-span-2">
-                                    Dipakai untuk reorder point: saat stok menyentuh minimum, draft
-                                    purchase order otomatis dibuat oleh sistem (reorder:generate
-                                    harian).
+                                    {t('products.reorderPointHint')}
                                 </p>
                             </div>
 
                             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Tipe Pajak
+                                        {t('products.taxType')}
                                     </label>
                                     <div className="flex gap-4">
                                         <label className="flex items-center gap-2 text-sm">
@@ -365,7 +369,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                                                     setData('tax_type', e.target.value)
                                                 }
                                             />
-                                            Exclusive
+                                            {t('products.taxExclusive')}
                                         </label>
                                         <label className="flex items-center gap-2 text-sm">
                                             <input
@@ -377,7 +381,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                                                     setData('tax_type', e.target.value)
                                                 }
                                             />
-                                            Inclusive
+                                            {t('products.taxInclusive')}
                                         </label>
                                     </div>
                                     {errors.tax_type && (
@@ -388,7 +392,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                                 </div>
                                 <Input
                                     type="number"
-                                    label="Persentase Pajak (%)"
+                                    label={t('products.taxRate')}
                                     value={data.tax_rate}
                                     onChange={(e) => setData('tax_rate', e.target.value)}
                                     errors={errors.tax_rate}
@@ -402,18 +406,15 @@ export default function Create({ categories, products, units = [], existingSkus 
                                     <div className="flex items-center justify-between">
                                         <div>
                                             <p className="text-sm font-medium text-success-700 dark:text-success-400">
-                                                Estimasi Profit per Item
+                                                {t('products.estimatedProfit')}
                                             </p>
                                             <p className="mt-1 text-2xl font-bold text-success-600 dark:text-success-500">
-                                                + Rp{' '}
-                                                {(data.sell_price - data.buy_price).toLocaleString(
-                                                    'id-ID'
-                                                )}
+                                                + {formatCurrency(data.sell_price - data.buy_price)}
                                             </p>
                                         </div>
                                         <div className="text-right">
                                             <p className="text-sm font-medium text-success-700 dark:text-success-400">
-                                                Margin
+                                                {t('products.margin')}
                                             </p>
                                             <p className="mt-1 text-xl font-bold text-success-600 dark:text-success-500">
                                                 {(
@@ -435,7 +436,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                                 <div className="mb-4 flex items-center justify-between">
                                     <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
                                         <IconRulerMeasure size={18} />
-                                        Satuan
+                                        {t('products.units')}
                                     </h3>
                                     <button
                                         type="button"
@@ -443,7 +444,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                                         disabled={data.units.length >= units.length}
                                         className="text-sm font-medium text-primary-600 hover:text-primary-700 disabled:opacity-40"
                                     >
-                                        + Tambah Satuan
+                                        {t('products.addUnit')}
                                     </button>
                                 </div>
                                 {errors.units && (
@@ -451,9 +452,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                                 )}
                                 {data.units.length === 0 && (
                                     <p className="text-sm text-slate-500">
-                                        Satuan dasar otomatis dibuat jika tidak ditambahkan.
-                                        Tambahkan satuan (box, kg, dll) untuk penjualan
-                                        multi-satuan.
+                                        {t('products.unitsHint')}
                                     </p>
                                 )}
                                 <div className="space-y-3">
@@ -473,7 +472,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                                                             value?.id ?? ''
                                                         )
                                                     }
-                                                    placeholder="Pilih satuan"
+                                                    placeholder={t('products.selectUnit')}
                                                     errors={errors[`units.${index}.unit_id`]}
                                                     searchable={true}
                                                     displayKey="code"
@@ -495,7 +494,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                                                     errors={
                                                         errors[`units.${index}.conversion_factor`]
                                                     }
-                                                    placeholder="Konversi"
+                                                    placeholder={t('products.conversion')}
                                                     disabled={row.is_base}
                                                 />
                                             </div>
@@ -512,7 +511,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                                                         )
                                                     }
                                                     errors={errors[`units.${index}.sell_price`]}
-                                                    placeholder="Harga jual"
+                                                    placeholder={t('products.sellPrice')}
                                                 />
                                             </div>
                                             <div className="w-44">
@@ -527,7 +526,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                                                         )
                                                     }
                                                     errors={errors[`units.${index}.barcode`]}
-                                                    placeholder="Barcode (opsional)"
+                                                    placeholder={t('products.barcodeOptional')}
                                                 />
                                             </div>
                                             <label className="flex items-center gap-1 whitespace-nowrap pb-3 text-xs text-slate-600 dark:text-slate-300">
@@ -543,7 +542,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                                                     }
                                                     className="rounded border-slate-300 text-primary-600 focus:ring-primary-500"
                                                 />
-                                                Dasar
+                                                {t('products.baseUnit')}
                                             </label>
                                             <button
                                                 type="button"
@@ -564,14 +563,14 @@ export default function Create({ categories, products, units = [], existingSkus 
                                 <div className="mb-4 flex items-center justify-between">
                                     <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
                                         <IconPackages size={18} />
-                                        Komponen Paket
+                                        {t('products.components')}
                                     </h3>
                                     <button
                                         type="button"
                                         onClick={addComponent}
                                         className="text-sm font-medium text-primary-600 hover:text-primary-700"
                                     >
-                                        + Tambah Komponen
+                                        {t('products.addComponent')}
                                     </button>
                                 </div>
                                 {errors.components && (
@@ -581,8 +580,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                                 )}
                                 {data.components.length === 0 && (
                                     <p className="text-sm text-slate-500">
-                                        Belum ada komponen. Stok dan harga jual dihitung otomatis
-                                        dari komponen.
+                                        {t('products.componentsHint')}
                                     </p>
                                 )}
                                 <div className="space-y-3">
@@ -607,7 +605,9 @@ export default function Create({ categories, products, units = [], existingSkus 
                                                             value?.id ?? ''
                                                         )
                                                     }
-                                                    placeholder="Pilih produk komponen"
+                                                    placeholder={t(
+                                                        'products.selectComponentProduct'
+                                                    )}
                                                     errors={
                                                         errors[
                                                             `components.${index}.component_product_id`
@@ -645,9 +645,11 @@ export default function Create({ categories, products, units = [], existingSkus 
                                 </div>
                                 {data.is_composite && estimatedSellPrice > 0 && (
                                     <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
-                                        Estimasi harga jual dari komponen:{' '}
+                                        {t('products.estimatedFromComponents', {
+                                            price: formatNumber(estimatedSellPrice),
+                                        })}{' '}
                                         <span className="font-semibold text-slate-700 dark:text-slate-200">
-                                            Rp {estimatedSellPrice.toLocaleString('id-ID')}
+                                            {formatCurrency(estimatedSellPrice)}
                                         </span>
                                     </p>
                                 )}
@@ -660,7 +662,7 @@ export default function Create({ categories, products, units = [], existingSkus 
                                 href={route('products.index')}
                                 className="rounded-xl border border-slate-200 px-6 py-2.5 font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                             >
-                                Batal
+                                {t('common.buttons.cancel')}
                             </Link>
                             <button
                                 type="submit"
@@ -668,7 +670,9 @@ export default function Create({ categories, products, units = [], existingSkus 
                                 className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-6 py-2.5 font-medium text-white transition-colors hover:bg-primary-600 disabled:opacity-50"
                             >
                                 <IconDeviceFloppy size={18} />
-                                {processing ? 'Menyimpan...' : 'Simpan Produk'}
+                                {processing
+                                    ? t('common.labels.processing')
+                                    : t('products.saveProduct')}
                             </button>
                         </div>
                     </div>

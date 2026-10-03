@@ -68,7 +68,11 @@
             "dueDate": "Due Date",
             "paidDate": "Payment Date",
             "overdue": "Overdue",
-            "days": "days"
+            "days": "days",
+            "rowNumber": "#",
+            "optionalOnly": "Optional",
+            "paymentMethod": "Payment method",
+            "type": "Type"
         },
         "messages": {
             "confirmDelete": "Are you sure you want to delete this data?",
@@ -86,8 +90,45 @@
             "of": "of",
             "entries": "entries",
             "previous": "Previous",
-            "next": "Next"
-        }
+            "next": "Next",
+            "label": "Pagination",
+            "page": "Page",
+            "show": "Show",
+            "perPage": "per page",
+            "previousPage": "Previous page",
+            "nextPage": "Next page"
+        },
+        "ui": {
+            "close": "Close",
+            "choose": "Select...",
+            "searchOptions": "Search...",
+            "noOptions": "No options available",
+            "noResults": "No results found",
+            "toggle": "Show / hide",
+            "gridView": "Grid view",
+            "listView": "List view",
+            "breadcrumb": "Breadcrumb"
+        },
+        "status": {
+            "paid": "Paid",
+            "unpaid": "Unpaid",
+            "partial": "Partial",
+            "overdue": "Overdue",
+            "all": "All statuses"
+        },
+        "agingBuckets": {
+            "current": "Not yet due",
+            "days30": "1-30 days",
+            "days60": "31-60 days",
+            "days90": "61-90 days",
+            "days90Plus": "90+ days"
+        },
+        "tabs": {
+            "list": "List",
+            "aging": "Aging"
+        },
+        "notesCount_one": "{{count}} note",
+        "notesCount_other": "{{count}} notes"
     },
     "setup": {
         "title": "Initial Setup",
@@ -191,7 +232,11 @@
             "registerLink": "Register Now",
             "heroTitle": "Manage Your Business with Ease",
             "heroDescription": "A modern Point of Sale system that helps you manage transactions, inventory, and financial reports efficiently.",
-            "features": ["Fast Transactions", "Real-time Reports", "Multi User"]
+            "features": [
+                "Fast Transactions",
+                "Real-time Reports",
+                "Multi User"
+            ]
         },
         "register": {
             "title": "Register",
@@ -286,77 +331,119 @@
             "warehouses": "Warehouses / Branches",
             "units": "Units",
             "whatsApp": "WhatsApp"
+        }
+    },
+    "components": {
+        "navbar": {
+            "toggleSidebar": "Toggle sidebar",
+            "lightMode": "Light mode",
+            "darkMode": "Dark mode"
         },
-        "menu": {
-            "overview": "Overview",
-            "dashboard": "Dashboard",
-            "masterData": "Master Data",
-            "categories": "Categories",
-            "products": "Products",
-            "customers": "Customers",
-            "suppliers": "Suppliers",
-            "sales": "Sales",
-            "transactions": "Transactions",
-            "transactionHistory": "Transaction History",
-            "salesReturns": "Sales Returns",
-            "receivables": "Receivables",
-            "agingReminders": "Aging & Reminders",
-            "approval": "Approval",
-            "discountApproval": "Discount Approval",
-            "inventory": "Inventory",
-            "stockOpname": "Stock Opname",
-            "stockMutation": "Stock Mutation",
-            "stockTransfer": "Stock Transfer",
-            "procurement": "Procurement",
-            "purchaseOrders": "Purchase Orders",
-            "goodsReceiving": "Goods Receiving",
-            "supplierReturns": "Supplier Returns",
-            "payables": "Payables",
-            "crmPricing": "CRM & Pricing",
-            "members": "Members",
-            "priceRules": "Pricing Rules",
-            "priceLists": "Price Lists",
-            "vouchers": "Vouchers",
-            "customerSegments": "Customer Segments",
-            "campaigns": "CRM Campaigns",
-            "reminders": "CRM Reminders",
-            "reports": "Reports",
-            "salesReport": "Sales Report",
-            "profitReport": "Profit Report",
-            "operations": "Operations",
-            "cashierShifts": "Cashier Shifts",
-            "auditLogs": "Audit Logs",
-            "userManagement": "User Management",
-            "accessControl": "Access Control",
-            "accessGroups": "Access Groups",
-            "users": "Users",
-            "userData": "User Data",
-            "addUser": "Add User",
-            "settings": "Settings",
-            "paymentGateway": "Payment Gateway",
-            "storeProfile": "Store Profile",
-            "bankAccounts": "Bank Accounts",
-            "loyalty": "Loyalty",
-            "salesTarget": "Sales Target",
-            "warehouses": "Warehouses",
-            "whatsapp": "WhatsApp",
-            "printers": "Printers",
-            "taxSettings": "Tax"
+        "authDropdown": {
+            "profile": "Profile",
+            "logout": "Log out"
+        },
+        "languageSwitcher": {
+            "button": "Change language",
+            "select": "Select language",
+            "switching": "Switching..."
+        },
+        "notification": {
+            "title": "Notifications",
+            "markAllRead": "Mark all as read",
+            "markRead": "Read",
+            "alreadyRead": "Read",
+            "empty": "No notifications",
+            "openItem": "Open {{title}}",
+            "stockOut": "Out of stock: {{title}}",
+            "stockLabel": "Stock: {{stock}}",
+            "batchExpired": "Expired batch: {{title}}"
+        },
+        "drawer": {
+            "close": "Close panel"
+        },
+        "imageDropzone": {
+            "previewAlt": "Image preview",
+            "dropHere": "Drop an image here",
+            "orClick": "or click to choose from your device",
+            "replace": "Replace",
+            "cancel": "Cancel",
+            "remove": "Remove",
+            "hint": "JPG, PNG, or WebP. Max 2 MB."
+        },
+        "inputSelect": {
+            "search": "Search..."
+        },
+        "button": {
+            "deleteTitle": "Delete data?",
+            "deleteText": "Deleted data cannot be recovered!",
+            "confirmDelete": "Yes, delete!",
+            "cancelDelete": "Cancel",
+            "deletedTitle": "Success!",
+            "deletedText": "Data deleted successfully!"
+        }
+    },
+    "layout": {
+        "dashboard": {
+            "securityWarning": "Production security baseline warning"
+        },
+        "pos": {
+            "history": "History",
+            "fullscreen": "Fullscreen",
+            "exitFullscreen": "Exit fullscreen",
+            "shiftActive": "Active shift • {{amount}}",
+            "offline": "Transactions saved offline — they will be sent once you are back online",
+            "pendingSync_one": "{{count}} transaction waiting to sync",
+            "pendingSync_other": "{{count}} transactions waiting to sync"
         }
     },
     "dashboard": {
         "title": "Dashboard",
-        "welcome": "Welcome",
-        "widgets": {
-            "categories": "Categories",
-            "products": "Products",
-            "transactions": "Transactions",
-            "users": "Users",
-            "totalCategories": "Total Categories",
-            "totalProducts": "Total Products",
-            "totalTransactions": "Total Transactions",
-            "totalUsers": "Total Users"
-        }
+        "subtitle": "A summary of your business activity",
+        "newTransaction": "New transaction",
+        "stats": {
+            "todaySales": "Today's sales",
+            "todaySalesSubtitle": "Total sales today",
+            "todayProfit": "Today's profit",
+            "todayProfitSubtitle": "Net profit today",
+            "monthlyTarget": "This month's target",
+            "todayTransactions": "Today's transactions",
+            "transactionsUnit": "Transactions"
+        },
+        "totals": {
+            "categories": "Total categories",
+            "products": "Total products",
+            "transactions": "Total transactions",
+            "customers": "Total customers"
+        },
+        "revenueTrend": "Revenue trend",
+        "lastTwelvePoints": "Last 12 data points",
+        "noRevenueData": "No revenue data yet",
+        "revenueLabel": "Revenue",
+        "activeShifts": "Active shifts",
+        "cashierMonitor": "Cashier monitoring",
+        "noActiveShifts": "No active shifts",
+        "transactionCount_one": "{{count}} transaction",
+        "transactionCount_other": "{{count}} transactions",
+        "bestSellers": "Best sellers",
+        "bestSellerSubtitle": "Best seller",
+        "noDataYet": "No data yet",
+        "sold": "Sold",
+        "slowMoving": "Slow moving",
+        "notSoldIn30Days": "Not sold in 30 days",
+        "allProductsSelling": "Every product is selling",
+        "bestCustomers": "Best customers",
+        "topSpender": "Top spender",
+        "topLocations": "Top locations",
+        "bySubdistrict": "Based on the transaction subdistrict",
+        "recentTransactions": "Recent transactions",
+        "lastFiveTransactions": "Last 5 transactions",
+        "noTransactionsYet": "No transactions yet",
+        "lowStock": "Low stock",
+        "stockBelowTen": "Stock < 10",
+        "allStockSafe": "All stock levels are fine",
+        "pieces_one": "{{count}} pc",
+        "pieces_other": "{{count}} pcs"
     },
     "products": {
         "title": "Products",
@@ -388,17 +475,65 @@
             "printBarcode": "Print Barcode",
             "printAllBarcode": "Print All Barcodes",
             "exportProducts": "Export Products",
-            "importProducts": "Import Products"
+            "importProducts": "Import Products",
+            "printSelected_one": "Print selected ({{count}})",
+            "printSelected_other": "Print selected ({{count}})"
         },
         "status": {
             "inStock": "In Stock",
             "outOfStock": "Out of Stock",
-            "lowStock": "Low Stock"
+            "lowStock": "Low Stock",
+            "composite": "Composite"
         },
         "empty": {
             "title": "No Products Yet",
             "description": "Start by adding your first product"
-        }
+        },
+        "capitalLabel": "Cost",
+        "registeredCount_one": "{{count}} product registered",
+        "registeredCount_other": "{{count}} products registered",
+        "searchPlaceholder": "Search products...",
+        "backToList": "Back to products",
+        "createHeading": "Add New Product",
+        "editHeading": "Edit Product",
+        "createSuccess": "Product added successfully",
+        "createFailed": "Failed to save the product",
+        "updateSuccess": "Product updated successfully",
+        "updateFailed": "Failed to update the product",
+        "saveProduct": "Save Product",
+        "basicInfo": "Basic Information",
+        "pricingAndStock": "Price & Stock",
+        "selectCategory": "Select a category",
+        "titlePlaceholder": "Enter the product name",
+        "descriptionPlaceholder": "Product description (optional)",
+        "skuAutoHint": "Generated automatically from the product name.",
+        "barcodeAutoHint": "Generated automatically after saving: PROD + product ID (4 digits) + date.",
+        "compositeLabel": "Composite product (bundling / package)",
+        "autoFromComponents": "Automatic from components",
+        "fromComponentStock": "From component stock",
+        "reorderPointHint": "Used for the reorder point: when stock reaches the minimum, the system creates a draft purchase order automatically (reorder:generate runs daily).",
+        "estimatedProfit": "Estimated profit per item",
+        "margin": "Margin",
+        "addUnit": "+ Add unit",
+        "unitsHint": "A base unit is created automatically if none is added. Add units (box, kg, etc.) for multi-unit selling.",
+        "selectUnit": "Select a unit",
+        "conversion": "Conversion",
+        "barcodeOptional": "Barcode (optional)",
+        "baseUnit": "Base",
+        "addComponent": "+ Add component",
+        "componentsHint": "No components yet. Stock and selling price are calculated automatically from the components.",
+        "selectComponentProduct": "Select a component product",
+        "estimatedFromComponents": "Estimated selling price from the components:",
+        "units": "Units",
+        "skuUnique": "Unique SKU",
+        "barcodeEditHint": "Generated automatically: PROD01 + date (DDMMYY).",
+        "descriptionPlain": "Product description",
+        "productPricing": "Product Price",
+        "compositeStock": "Composite stock",
+        "currentStock": "Current stock",
+        "computedFromComponents": "Calculated from component stock",
+        "stockChangeHint": "Stock is changed through a transaction or a stock opname.",
+        "saveChanges": "Save Changes"
     },
     "categories": {
         "title": "Categories",
@@ -408,7 +543,22 @@
         "parentCategory": "Parent Category",
         "noParent": "No Parent",
         "icon": "Icon",
-        "image": "Image"
+        "image": "Image",
+        "categoryList": "Category list",
+        "createSuccess": "Category added successfully",
+        "updateSuccess": "Category updated successfully",
+        "createFailed": "Failed to save the category",
+        "updateFailed": "Failed to update the category",
+        "registeredCount_one": "{{count}} category registered",
+        "registeredCount_other": "{{count}} categories registered",
+        "imageHint": "A 4:3 ratio is recommended.",
+        "namePlaceholder": "Enter a name",
+        "descriptionPlaceholder": "Category description",
+        "empty": {
+            "title": "No Categories Yet",
+            "description": "Add your first category."
+        },
+        "searchPlaceholder": "Search categories..."
     },
     "customers": {
         "title": "Customers",
@@ -432,7 +582,32 @@
             "platinum": "Platinum"
         },
         "history": "Transaction History",
-        "segments": "Segments"
+        "segments": "Segments",
+        "customerList": "Customer list",
+        "createSuccess": "Customer added successfully",
+        "updateSuccess": "Customer updated successfully",
+        "createFailed": "Failed to save the customer",
+        "updateFailed": "Failed to update the customer",
+        "registeredCount_one": "{{count}} customer registered",
+        "registeredCount_other": "{{count}} customers registered",
+        "searchPlaceholder": "Search customers...",
+        "nonMember": "non-member",
+        "loyalty": "Loyalty",
+        "phoneNumber": "Mobile number",
+        "namePlaceholder": "Enter the full name",
+        "loyaltyActivate": "Activate Loyalty Member",
+        "loyaltyActivateHint": "Members get points, vouchers, and special prices.",
+        "initialTier": "Starting tier",
+        "phonePlaceholder": "08xxxxxxxxxx",
+        "selectCity": "Select a city/regency",
+        "addressDetail": "Detailed address",
+        "addressPlaceholder": "The customer's full address",
+        "pointsCount_one": "{{count}} point",
+        "pointsCount_other": "{{count}} points",
+        "empty": {
+            "title": "No Customers Yet",
+            "description": "Add your first customer."
+        }
     },
     "transactions": {
         "title": "Transactions",
@@ -475,7 +650,9 @@
         "noHeldCarts": "No held transactions",
         "searchProduct": "Search product (barcode/name)...",
         "productNotFound": "Product not found",
-        "stockInsufficient": "Insufficient stock"
+        "stockInsufficient": "Insufficient stock",
+        "invoice": "Invoice",
+        "posNumber": "POS #{{id}}"
     },
     "receivables": {
         "title": "Receivables",
@@ -493,18 +670,34 @@
             "days31to60": "31-60 Days",
             "days61to90": "61-90 Days",
             "over90": ">90 Days"
-        }
+        },
+        "heading": "Sales Notes (Receivables)",
+        "subtitle": "Track customer receivables and their partial payments.",
+        "totalReceivable": "Total receivable",
+        "totalPaid": "Already paid",
+        "collectionRate": "Collection rate",
+        "paidOverTotal": "Settled / total",
+        "aging": "Receivables aging",
+        "topCustomers": "Largest customers",
+        "receivable": "Receivable",
+        "noData": "No receivable data yet.",
+        "noInvoices": "No sales notes yet.",
+        "agingLoadFailed": "Failed to load the aging data",
+        "searchPlaceholder": "Search invoice / note number"
     },
     "salesReturns": {
         "title": "Sales Returns",
         "createReturn": "Create Return",
-        "returnReason": "Return Reason",
-        "returnQty": "Return Quantity",
+        "returnReason": "Return reason",
+        "returnQty": "Return qty",
         "refundMethod": "Refund Method",
         "refundAmount": "Refund Amount",
         "exchangeItem": "Exchange Item",
         "cashRefund": "Cash Refund",
-        "storeCredit": "Store Credit"
+        "storeCredit": "Store Credit",
+        "purchasedQty": "Purchased qty",
+        "alreadyReturned": "Already returned",
+        "restock": "Restock"
     },
     "cashierShifts": {
         "title": "Cashier Shifts",
@@ -520,17 +713,30 @@
         "totalCash": "Total Cash",
         "totalNonCash": "Total Non-Cash",
         "totalRefund": "Total Refund",
-        "selectWarehouse": "Select Warehouse"
+        "selectWarehouse": "Select Warehouse",
+        "historyCard": "Cashier shift history",
+        "historyEmpty": "No cashier shift history yet.",
+        "table": {
+            "openedAt": "Opened",
+            "closedAt": "Closed"
+        }
     },
     "stock": {
         "opname": {
             "title": "Stock Opname",
             "create": "Create Stock Opname",
             "finalize": "Finalize",
-            "systemStock": "System Stock",
+            "systemStock": "System stock",
             "actualStock": "Actual Stock",
             "difference": "Difference",
-            "adjustmentReason": "Adjustment Reason"
+            "adjustmentReason": "Adjustment Reason",
+            "sessionList": "Stock opname sessions",
+            "code": "Code",
+            "itemCount": "Item count",
+            "finalizedAt": "Finalized",
+            "empty": "No stock opname sessions yet.",
+            "physicalStock": "Physical stock",
+            "saveColumn": "Save"
         },
         "mutation": {
             "title": "Stock Mutation",
@@ -539,7 +745,10 @@
             "out": "Out",
             "adjustment": "Adjustment",
             "source": "Source",
-            "reference": "Reference"
+            "reference": "Reference",
+            "historyCard": "Stock mutation history",
+            "type": "Type",
+            "beforeAfter": "Before / After"
         },
         "transfer": {
             "title": "Stock Transfer",
@@ -554,8 +763,12 @@
                 "sent": "Sent",
                 "received": "Received",
                 "cancelled": "Cancelled"
-            }
-        }
+            },
+            "listCard": "Stock transfer list",
+            "from": "From",
+            "to": "To"
+        },
+        "createdBy": "Created by"
     },
     "purchaseOrders": {
         "title": "Purchase Orders",
@@ -567,14 +780,19 @@
         "expectedDate": "Expected Date",
         "items": "Items",
         "qty": "Quantity",
-        "unitPrice": "Unit Price",
+        "unitPrice": "Unit price",
         "status": {
             "draft": "Draft",
             "ordered": "Ordered",
             "partial": "Partial",
             "completed": "Completed",
             "cancelled": "Cancelled"
-        }
+        },
+        "listCard": "Purchase order list",
+        "document": "Document",
+        "orderedQty": "Ordered qty",
+        "receivedQty": "Received qty",
+        "remaining": "Remaining"
     },
     "goodsReceivings": {
         "title": "Goods Receiving",
@@ -582,18 +800,30 @@
         "purchaseOrder": "Purchase Order",
         "receiveItems": "Receive Items",
         "batchNumber": "Batch Number",
-        "expiredDate": "Expired Date"
+        "expiredDate": "Expired Date",
+        "listCard": "Goods receipt list",
+        "referencePO": "Reference PO",
+        "receivedDate": "Received date",
+        "receivedBy": "Received by"
     },
     "supplierReturns": {
         "title": "Supplier Returns",
         "createReturn": "Create Return",
         "complete": "Complete",
-        "reason": "Return Reason"
+        "reason": "Reason",
+        "listCard": "Supplier return list",
+        "returnQty": "Return qty"
     },
     "payables": {
-        "title": "Payables",
+        "title": "Supplier payables",
         "supplierStatement": "Supplier Statement",
-        "recordPayment": "Record Payment"
+        "recordPayment": "Record Payment",
+        "subtitle": "Record and track payments owed to suppliers.",
+        "documentNumber": "Document number",
+        "document": "Document",
+        "notePlaceholder": "Additional note (optional)",
+        "searchPlaceholder": "Search document number",
+        "noData": "No payable data yet."
     },
     "pricingRules": {
         "title": "Pricing Rules",
@@ -621,7 +851,10 @@
             "bundlePrice": "Bundle Price",
             "buyXGetY": "Buy X Get Y"
         },
-        "preview": "Preview"
+        "preview": "Preview",
+        "listCard": "Pricing rule list",
+        "targetLabel": "Target",
+        "empty": "No pricing rules yet."
     },
     "priceLists": {
         "title": "Price Lists",
@@ -649,7 +882,12 @@
             "active": "Active",
             "expired": "Expired",
             "usedUp": "Used Up"
-        }
+        },
+        "searchPlaceholder": "Search code, voucher, customer...",
+        "listCard": "Voucher list",
+        "benefit": "Benefit",
+        "expiresAt": "Expires",
+        "empty": "No customer vouchers yet."
     },
     "segments": {
         "title": "Customer Segments",
@@ -660,7 +898,12 @@
         "typeAuto": "Automatic",
         "members": "Members",
         "addMembers": "Add Members",
-        "criteria": "Criteria"
+        "criteria": "Criteria",
+        "listCard": "Segment list",
+        "source": "Source",
+        "matched": "Matched",
+        "noMembers": "No segment members yet.",
+        "empty": "No customer segments yet."
     },
     "campaigns": {
         "title": "CRM Campaigns",
@@ -683,7 +926,16 @@
             "processing": "Processing",
             "completed": "Completed",
             "cancelled": "Cancelled"
-        }
+        },
+        "listCard": "CRM campaign list",
+        "log": "Log",
+        "payload": "Payload",
+        "noLogs": "No delivery log for this campaign yet.",
+        "empty": "No CRM campaigns yet.",
+        "queueCard": "Reminder & campaign queue",
+        "target": "Target",
+        "quickActions": "Quick actions",
+        "emptyQueue": "No reminder or campaign queue yet."
     },
     "discountApprovals": {
         "title": "Discount Approvals",
@@ -764,7 +1016,7 @@
             "currentProgress": "Current Progress"
         },
         "warehouse": {
-            "title": "Warehouses",
+            "title": "Warehouse",
             "warehouseCode": "Warehouse Code",
             "warehouseName": "Warehouse Name",
             "isMain": "Main Warehouse",
@@ -809,15 +1061,7 @@
             "salesByCategory": "Sales by Category",
             "salesByPayment": "Sales by Payment Method"
         },
-        "profit": {
-            "title": "Profit Report",
-            "totalRevenue": "Total Revenue",
-            "totalCost": "Total Cost",
-            "totalProfit": "Total Profit",
-            "profitMargin": "Profit Margin",
-            "profitByProduct": "Profit by Product",
-            "profitByCategory": "Profit by Category"
-        },
+        "profit": "Profit",
         "insights": {
             "title": "Advanced Sales Insights",
             "hourlySales": "Sales by Hour",
@@ -825,6 +1069,38 @@
             "repeatCustomers": "Repeat Customers",
             "productTrends": "Product Trends",
             "lowPerformers": "Low Performers"
+        },
+        "topSelling": "Top selling products",
+        "lowPerforming": "Low performing products",
+        "cashierPerformance": "Cashier performance",
+        "repeatCustomer": "Repeat customer metrics",
+        "stockCoverage": "Stock coverage analysis",
+        "promoMonitor": "Active promo monitor",
+        "loyaltySummary": "Loyalty performance summary",
+        "crmSnapshot": "CRM operational snapshot",
+        "qtySold": "Qty sold",
+        "lastSold": "Last sold",
+        "marginPercent": "Margin %",
+        "itemsSold": "Items sold",
+        "avgBasket": "Avg basket",
+        "lastPurchase": "Last purchase",
+        "avgPerDay": "Avg / day",
+        "coverage": "Coverage",
+        "period": "Period",
+        "processed": "Processed",
+        "revenue": "Revenue",
+        "cashier": "Cashier",
+        "transactions": "Transactions",
+        "empty": {
+            "topSelling": "No top selling data for this period.",
+            "lowPerforming": "No low performing data for this period.",
+            "margin": "No margin data for this period.",
+            "cashier": "No cashier performance data for this period.",
+            "repeat": "No repeat customers for this period.",
+            "stockCoverage": "No stock coverage data for this period.",
+            "promo": "No active or scheduled promos.",
+            "loyalty": "No loyalty members yet.",
+            "crm": "No recent CRM campaigns yet."
         }
     },
     "auditLogs": {
@@ -836,7 +1112,12 @@
         "before": "Before",
         "after": "After",
         "ipAddress": "IP Address",
-        "userAgent": "User Agent"
+        "userAgent": "User Agent",
+        "historyCard": "Audit history",
+        "time": "Time",
+        "actor": "Actor",
+        "target": "Target",
+        "empty": "No audit log entries yet."
     },
     "users": {
         "title": "Users",
@@ -848,14 +1129,19 @@
         "userStatus": "Status",
         "changePassword": "Change Password",
         "newPassword": "New Password",
-        "confirmPassword": "Confirm Password"
+        "confirmPassword": "Confirm Password",
+        "userList": "User list",
+        "searchPlaceholder": "Search users..."
     },
     "roles": {
         "title": "Roles",
         "addRole": "Add Role",
         "editRole": "Edit Role",
-        "roleName": "Role Name",
-        "permissions": "Permissions"
+        "roleName": "Group name",
+        "permissions": "Permissions",
+        "roleList": "Access group list",
+        "searchPlaceholder": "Search access groups...",
+        "namePlaceholder": "Enter a group name"
     },
     "pdf": {
         "invoice": "Invoice",
@@ -877,7 +1163,6 @@
     },
     "tour": {
         "button": "Guided Tour",
-        "reset": "Replay Guided Tours",
         "dashboard": {
             "title": "Dashboard Page",
             "desc": "This is your business summary hub. Let's take a quick look around.",
@@ -997,5 +1282,62 @@
             "customer": "Register your first customer",
             "transaction": "Complete your first transaction"
         }
+    },
+    "suppliers": {
+        "title": "Suppliers",
+        "supplierList": "Supplier list",
+        "addSupplier": "Add Supplier",
+        "editSupplier": "Edit Supplier",
+        "supplierName": "Supplier name",
+        "namePlaceholder": "Enter the supplier name",
+        "contact": "Contact",
+        "region": "Region",
+        "address": "Address",
+        "phone": "Phone number",
+        "province": "Province",
+        "city": "City/Regency",
+        "district": "District",
+        "village": "Village",
+        "addressDetail": "Detailed address",
+        "addressPlaceholder": "The supplier's full address",
+        "noRegion": "Region not set",
+        "selectProvince": "Select a province",
+        "selectCity": "Select a city/regency",
+        "selectDistrict": "Select a district",
+        "selectVillage": "Select a village",
+        "createSuccess": "Supplier added successfully",
+        "updateSuccess": "Supplier updated successfully",
+        "createFailed": "Failed to save the supplier",
+        "updateFailed": "Failed to update the supplier",
+        "registeredCount_one": "{{count}} supplier registered",
+        "registeredCount_other": "{{count}} suppliers registered",
+        "empty": {
+            "title": "No Suppliers Yet",
+            "description": "Add your first supplier."
+        },
+        "all": "All suppliers",
+        "searchPlaceholder": "Search suppliers..."
+    },
+    "permissions": {
+        "permissionList": "Permission list",
+        "searchPlaceholder": "Search permissions..."
+    },
+    "members": {
+        "listCard": "Member list",
+        "points": "Points",
+        "totalSpent": "Total spent",
+        "transactions": "Transactions",
+        "lastPurchase": "Last purchase",
+        "emptyFiltered": "No members match the filter."
+    },
+    "dineIn": {
+        "areaList": "Area list",
+        "areaName": "Area",
+        "tableList": "Table list",
+        "tableName": "Table",
+        "tableCount": "Table count",
+        "capacity": "Capacity",
+        "addArea": "Add Area",
+        "addTable": "Add Table"
     }
 }

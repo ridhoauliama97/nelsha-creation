@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import InputSelect from '@/Components/Dashboard/InputSelect';
 import Table from '@/Components/Dashboard/Table';
 import { Head, router } from '@inertiajs/react';
@@ -168,6 +169,7 @@ export default function Insights({
     loyaltyPerformance,
     crmOperations,
 }) {
+    const { t } = useTranslation();
     const [showFilters, setShowFilters] = useState(false);
     const [marginView, setMarginView] = useState('product');
     const [filterData, setFilterData] = useState({
@@ -527,15 +529,17 @@ export default function Insights({
                     />
                 </div>
 
-                <Table.Card title="Top Selling Products">
+                <Table.Card title={t('reports.topSelling')}>
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Produk</Table.Th>
-                                <Table.Th>Kategori</Table.Th>
-                                <Table.Th className="text-right">Qty</Table.Th>
-                                <Table.Th className="text-right">Omzet</Table.Th>
-                                <Table.Th className="text-right">Profit</Table.Th>
+                                <Table.Th>{t('products.title')}</Table.Th>
+                                <Table.Th>{t('products.category')}</Table.Th>
+                                <Table.Th className="text-right">
+                                    {t('common.labels.quantity')}
+                                </Table.Th>
+                                <Table.Th className="text-right">{t('reports.revenue')}</Table.Th>
+                                <Table.Th className="text-right">{t('reports.profit')}</Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -563,24 +567,21 @@ export default function Insights({
                                     </tr>
                                 ))
                             ) : (
-                                <Table.Empty
-                                    colSpan={5}
-                                    message="Belum ada data top selling pada periode ini."
-                                />
+                                <Table.Empty colSpan={5} message={t('reports.empty.topSelling')} />
                             )}
                         </Table.Tbody>
                     </Table>
                 </Table.Card>
 
-                <Table.Card title="Low Performing Products">
+                <Table.Card title={t('reports.lowPerforming')}>
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Produk</Table.Th>
-                                <Table.Th>Stok</Table.Th>
-                                <Table.Th className="text-right">Qty Sold</Table.Th>
-                                <Table.Th className="text-right">Omzet</Table.Th>
-                                <Table.Th>Last Sold</Table.Th>
+                                <Table.Th>{t('products.title')}</Table.Th>
+                                <Table.Th>{t('products.stock')}</Table.Th>
+                                <Table.Th className="text-right">{t('reports.qtySold')}</Table.Th>
+                                <Table.Th className="text-right">{t('reports.revenue')}</Table.Th>
+                                <Table.Th>{t('reports.lastSold')}</Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -608,7 +609,7 @@ export default function Insights({
                             ) : (
                                 <Table.Empty
                                     colSpan={5}
-                                    message="Belum ada data low performing pada periode ini."
+                                    message={t('reports.empty.lowPerforming')}
                                 />
                             )}
                         </Table.Tbody>
@@ -648,10 +649,14 @@ export default function Insights({
                                 <Table.Th>
                                     {marginView === 'product' ? 'Produk' : 'Kategori'}
                                 </Table.Th>
-                                <Table.Th className="text-right">Qty</Table.Th>
-                                <Table.Th className="text-right">Omzet</Table.Th>
-                                <Table.Th className="text-right">Profit</Table.Th>
-                                <Table.Th className="text-right">Margin %</Table.Th>
+                                <Table.Th className="text-right">
+                                    {t('common.labels.quantity')}
+                                </Table.Th>
+                                <Table.Th className="text-right">{t('reports.revenue')}</Table.Th>
+                                <Table.Th className="text-right">{t('reports.profit')}</Table.Th>
+                                <Table.Th className="text-right">
+                                    {t('reports.marginPercent')}
+                                </Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -676,25 +681,24 @@ export default function Insights({
                                     </tr>
                                 ))
                             ) : (
-                                <Table.Empty
-                                    colSpan={5}
-                                    message="Belum ada data margin pada periode ini."
-                                />
+                                <Table.Empty colSpan={5} message={t('reports.empty.margin')} />
                             )}
                         </Table.Tbody>
                     </Table>
                 </div>
 
-                <Table.Card title="Cashier Performance">
+                <Table.Card title={t('reports.cashierPerformance')}>
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Kasir</Table.Th>
-                                <Table.Th className="text-right">Transaksi</Table.Th>
-                                <Table.Th className="text-right">Items Sold</Table.Th>
-                                <Table.Th className="text-right">Omzet</Table.Th>
-                                <Table.Th className="text-right">Profit</Table.Th>
-                                <Table.Th className="text-right">Avg Basket</Table.Th>
+                                <Table.Th>{t('reports.cashier')}</Table.Th>
+                                <Table.Th className="text-right">
+                                    {t('reports.transactions')}
+                                </Table.Th>
+                                <Table.Th className="text-right">{t('reports.itemsSold')}</Table.Th>
+                                <Table.Th className="text-right">{t('reports.revenue')}</Table.Th>
+                                <Table.Th className="text-right">{t('reports.profit')}</Table.Th>
+                                <Table.Th className="text-right">{t('reports.avgBasket')}</Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -720,16 +724,13 @@ export default function Insights({
                                     </tr>
                                 ))
                             ) : (
-                                <Table.Empty
-                                    colSpan={6}
-                                    message="Belum ada data performa kasir pada periode ini."
-                                />
+                                <Table.Empty colSpan={6} message={t('reports.empty.cashier')} />
                             )}
                         </Table.Tbody>
                     </Table>
                 </Table.Card>
 
-                <Table.Card title="Repeat Customer Metrics">
+                <Table.Card title={t('reports.repeatCustomer')}>
                     <div className="mb-4 grid gap-3 md:grid-cols-3">
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -759,12 +760,14 @@ export default function Insights({
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Pelanggan</Table.Th>
-                                <Table.Th>Status</Table.Th>
-                                <Table.Th className="text-right">Transaksi</Table.Th>
-                                <Table.Th className="text-right">Omzet</Table.Th>
-                                <Table.Th className="text-right">Avg Basket</Table.Th>
-                                <Table.Th>Last Purchase</Table.Th>
+                                <Table.Th>{t('customers.title')}</Table.Th>
+                                <Table.Th>{t('common.labels.status')}</Table.Th>
+                                <Table.Th className="text-right">
+                                    {t('reports.transactions')}
+                                </Table.Th>
+                                <Table.Th className="text-right">{t('reports.revenue')}</Table.Th>
+                                <Table.Th className="text-right">{t('reports.avgBasket')}</Table.Th>
+                                <Table.Th>{t('reports.lastPurchase')}</Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -809,16 +812,13 @@ export default function Insights({
                                     </tr>
                                 ))
                             ) : (
-                                <Table.Empty
-                                    colSpan={6}
-                                    message="Belum ada pelanggan repeat pada periode ini."
-                                />
+                                <Table.Empty colSpan={6} message={t('reports.empty.repeat')} />
                             )}
                         </Table.Tbody>
                     </Table>
                 </Table.Card>
 
-                <Table.Card title="Stock Coverage Analysis">
+                <Table.Card title={t('reports.stockCoverage')}>
                     <div className="mb-4 grid gap-3 md:grid-cols-4">
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -854,13 +854,13 @@ export default function Insights({
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Produk</Table.Th>
-                                <Table.Th>Status</Table.Th>
-                                <Table.Th className="text-right">Stok</Table.Th>
-                                <Table.Th className="text-right">Qty Sold</Table.Th>
-                                <Table.Th className="text-right">Avg / Hari</Table.Th>
-                                <Table.Th className="text-right">Coverage</Table.Th>
-                                <Table.Th>Last Sold</Table.Th>
+                                <Table.Th>{t('products.title')}</Table.Th>
+                                <Table.Th>{t('common.labels.status')}</Table.Th>
+                                <Table.Th className="text-right">{t('products.stock')}</Table.Th>
+                                <Table.Th className="text-right">{t('reports.qtySold')}</Table.Th>
+                                <Table.Th className="text-right">{t('reports.avgPerDay')}</Table.Th>
+                                <Table.Th className="text-right">{t('reports.coverage')}</Table.Th>
+                                <Table.Th>{t('reports.lastSold')}</Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -912,7 +912,7 @@ export default function Insights({
                             ) : (
                                 <Table.Empty
                                     colSpan={7}
-                                    message="Belum ada data stock coverage pada periode ini."
+                                    message={t('reports.empty.stockCoverage')}
                                 />
                             )}
                         </Table.Tbody>
@@ -920,7 +920,7 @@ export default function Insights({
                 </Table.Card>
 
                 <div className="grid gap-6 xl:grid-cols-2">
-                    <Table.Card title="Promo Active Monitor">
+                    <Table.Card title={t('reports.promoMonitor')}>
                         <div className="mb-4 grid gap-3 md:grid-cols-2">
                             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -953,10 +953,10 @@ export default function Insights({
                         <Table>
                             <Table.Thead>
                                 <tr>
-                                    <Table.Th>Rule</Table.Th>
-                                    <Table.Th>Tipe</Table.Th>
-                                    <Table.Th>Status</Table.Th>
-                                    <Table.Th>Periode</Table.Th>
+                                    <Table.Th>{t('pricingRules.ruleName')}</Table.Th>
+                                    <Table.Th>{t('common.labels.type')}</Table.Th>
+                                    <Table.Th>{t('common.labels.status')}</Table.Th>
+                                    <Table.Th>{t('reports.period')}</Table.Th>
                                 </tr>
                             </Table.Thead>
                             <Table.Tbody>
@@ -1007,10 +1007,7 @@ export default function Insights({
                                             );
                                         })
                                 ) : (
-                                    <Table.Empty
-                                        colSpan={4}
-                                        message="Belum ada promo aktif atau terjadwal."
-                                    />
+                                    <Table.Empty colSpan={4} message={t('reports.empty.promo')} />
                                 )}
                             </Table.Tbody>
                         </Table>
@@ -1040,7 +1037,7 @@ export default function Insights({
                         </div>
                     </Table.Card>
 
-                    <Table.Card title="Loyalty Performance Summary">
+                    <Table.Card title={t('reports.loyaltySummary')}>
                         <div className="mb-4 grid gap-3 md:grid-cols-2">
                             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -1123,10 +1120,14 @@ export default function Insights({
                         <Table>
                             <Table.Thead>
                                 <tr>
-                                    <Table.Th>Member</Table.Th>
-                                    <Table.Th>Tier</Table.Th>
-                                    <Table.Th className="text-right">Poin</Table.Th>
-                                    <Table.Th className="text-right">Total Belanja</Table.Th>
+                                    <Table.Th>{t('members.title')}</Table.Th>
+                                    <Table.Th>{t('members.loyaltyTier')}</Table.Th>
+                                    <Table.Th className="text-right">
+                                        {t('members.points')}
+                                    </Table.Th>
+                                    <Table.Th className="text-right">
+                                        {t('members.totalSpent')}
+                                    </Table.Th>
                                 </tr>
                             </Table.Thead>
                             <Table.Tbody>
@@ -1148,14 +1149,14 @@ export default function Insights({
                                         </tr>
                                     ))
                                 ) : (
-                                    <Table.Empty colSpan={4} message="Belum ada member loyalty." />
+                                    <Table.Empty colSpan={4} message={t('reports.empty.loyalty')} />
                                 )}
                             </Table.Tbody>
                         </Table>
                     </Table.Card>
                 </div>
 
-                <Table.Card title="CRM Operational Snapshot">
+                <Table.Card title={t('reports.crmSnapshot')}>
                     <div className="mb-4 grid gap-3 md:grid-cols-4">
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -1212,11 +1213,11 @@ export default function Insights({
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Campaign</Table.Th>
-                                <Table.Th>Tipe</Table.Th>
-                                <Table.Th>Status</Table.Th>
-                                <Table.Th className="text-right">Target</Table.Th>
-                                <Table.Th>Diproses</Table.Th>
+                                <Table.Th>{t('campaigns.title')}</Table.Th>
+                                <Table.Th>{t('common.labels.type')}</Table.Th>
+                                <Table.Th>{t('common.labels.status')}</Table.Th>
+                                <Table.Th className="text-right">{t('campaigns.target')}</Table.Th>
+                                <Table.Th>{t('reports.processed')}</Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -1239,10 +1240,7 @@ export default function Insights({
                                     </tr>
                                 ))
                             ) : (
-                                <Table.Empty
-                                    colSpan={5}
-                                    message="Belum ada campaign CRM terbaru."
-                                />
+                                <Table.Empty colSpan={5} message={t('reports.empty.crm')} />
                             )}
                         </Table.Tbody>
                     </Table>

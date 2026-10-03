@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router } from '@inertiajs/react';
 import Table from '@/Components/Dashboard/Table';
 import {
@@ -18,6 +19,7 @@ const formatDateTime = (value) =>
         : '-';
 
 export default function Show({ campaign }) {
+    const { t } = useTranslation();
     const processCampaign = () => {
         router.post(
             route('crm-campaigns.process', campaign.id),
@@ -97,10 +99,12 @@ export default function Show({ campaign }) {
                         <Table>
                             <Table.Thead>
                                 <tr>
-                                    <Table.Th>Customer</Table.Th>
-                                    <Table.Th>Status</Table.Th>
-                                    <Table.Th>Payload</Table.Th>
-                                    <Table.Th className="w-36 text-center">Aksi</Table.Th>
+                                    <Table.Th>{t('customers.title')}</Table.Th>
+                                    <Table.Th>{t('common.labels.status')}</Table.Th>
+                                    <Table.Th>{t('campaigns.payload')}</Table.Th>
+                                    <Table.Th className="w-36 text-center">
+                                        {t('common.labels.action')}
+                                    </Table.Th>
                                 </tr>
                             </Table.Thead>
                             <Table.Tbody>
@@ -164,10 +168,7 @@ export default function Show({ campaign }) {
                                         </tr>
                                     ))
                                 ) : (
-                                    <Table.Empty
-                                        colSpan={4}
-                                        message="Belum ada delivery log untuk campaign ini."
-                                    />
+                                    <Table.Empty colSpan={4} message={t('campaigns.noLogs')} />
                                 )}
                             </Table.Tbody>
                         </Table>

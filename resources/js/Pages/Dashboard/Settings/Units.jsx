@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, router, useForm } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { IconRulerMeasure, IconPlus, IconPencil, IconTrash } from '@tabler/icons-react';
@@ -9,6 +10,7 @@ import Drawer from '@/Components/Dashboard/Drawer';
 import Input from '@/Components/Dashboard/Input';
 
 export default function Units({ units = [] }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canCreate = can('units-create');
     const canUpdate = can('units-update');
@@ -181,7 +183,7 @@ export default function Units({ units = [] }) {
                     <div className="flex justify-end gap-3 pt-2">
                         <Button
                             type={'button'}
-                            label={'Batal'}
+                            label={t('common.buttons.cancel')}
                             onClick={() => setModalOpen(false)}
                         />
                         <Button

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, router } from '@inertiajs/react';
 import { IconChevronRight, IconChevronLeft, IconDots } from '@tabler/icons-react';
+import { useTranslation } from 'react-i18next';
 import Select from '@/Components/Dashboard/Select';
 
 /**
@@ -9,6 +10,7 @@ import Select from '@/Components/Dashboard/Select';
  * disabled states, and wraps gracefully on mobile.
  */
 export default function Pagination({ links }) {
+    const { t } = useTranslation();
     // Hooks must run unconditionally, so perPage is initialised before the
     // short-circuit below. Reading it in useState is a one-time read of the URL.
     const [perPage, setPerPage] = useState(
@@ -55,23 +57,26 @@ export default function Pagination({ links }) {
         !isPrev(item, 0) &&
         !isNext(item, links.length - 1);
 
+    const previousLabel = t('common.pagination.previousPage');
+    const nextLabel = t('common.pagination.nextPage');
+
     return (
         <nav
-            aria-label="Pagination"
+            aria-label={t('common.pagination.label')}
             className="mt-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center lg:mt-5"
         >
             <div className="order-2 flex flex-wrap items-center gap-3 sm:order-1">
                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                    Halaman{' '}
+                    {t('common.pagination.page')}{' '}
                     <span className="font-medium text-slate-700 dark:text-slate-200">
                         {current}
                     </span>{' '}
-                    dari{' '}
+                    {t('common.pagination.of')}{' '}
                     <span className="font-medium text-slate-700 dark:text-slate-200">{total}</span>
                 </p>
 
                 <label className="flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
-                    <span className="hidden sm:inline">Tampilkan</span>
+                    <span className="hidden sm:inline">{t('common.pagination.show')}</span>
                     <Select
                         value={perPage}
                         onChange={changePerPage}
@@ -82,7 +87,7 @@ export default function Pagination({ links }) {
                         ]}
                         size="sm"
                     />
-                    <span className="hidden sm:inline">per halaman</span>
+                    <span className="hidden sm:inline">{t('common.pagination.perPage')}</span>
                 </label>
             </div>
 
@@ -94,7 +99,8 @@ export default function Pagination({ links }) {
                                 key={i}
                                 href={item.url}
                                 className={baseBtn}
-                                aria-label="Halaman sebelumnya"
+                                aria-label={previousLabel}
+                                title={previousLabel}
                             >
                                 <IconChevronLeft size={18} strokeWidth={1.5} />
                             </Link>
@@ -103,7 +109,8 @@ export default function Pagination({ links }) {
                                 key={i}
                                 className={`${baseBtn} ${disabledBtn}`}
                                 aria-disabled="true"
-                                aria-label="Halaman sebelumnya"
+                                aria-label={previousLabel}
+                                title={previousLabel}
                             >
                                 <IconChevronLeft size={18} strokeWidth={1.5} />
                             </span>
@@ -116,7 +123,8 @@ export default function Pagination({ links }) {
                                 key={i}
                                 href={item.url}
                                 className={baseBtn}
-                                aria-label="Halaman berikutnya"
+                                aria-label={nextLabel}
+                                title={nextLabel}
                             >
                                 <IconChevronRight size={18} strokeWidth={1.5} />
                             </Link>
@@ -125,7 +133,8 @@ export default function Pagination({ links }) {
                                 key={i}
                                 className={`${baseBtn} ${disabledBtn}`}
                                 aria-disabled="true"
-                                aria-label="Halaman berikutnya"
+                                aria-label={nextLabel}
+                                title={nextLabel}
                             >
                                 <IconChevronRight size={18} strokeWidth={1.5} />
                             </span>

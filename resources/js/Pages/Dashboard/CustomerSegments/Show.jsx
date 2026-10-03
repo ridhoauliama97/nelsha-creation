@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, useForm } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
 import Select from '@/Components/Dashboard/Select';
@@ -13,6 +14,7 @@ const formatDateTime = (value) =>
         : '-';
 
 export default function Show({ segment, customers = [] }) {
+    const { t } = useTranslation();
     const { data, setData, post, processing } = useForm({
         customer_id: '',
     });
@@ -81,10 +83,12 @@ export default function Show({ segment, customers = [] }) {
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Customer</Table.Th>
-                                <Table.Th>Source</Table.Th>
-                                <Table.Th>Matched</Table.Th>
-                                <Table.Th className="w-28 text-center">Aksi</Table.Th>
+                                <Table.Th>{t('customers.title')}</Table.Th>
+                                <Table.Th>{t('segments.source')}</Table.Th>
+                                <Table.Th>{t('segments.matched')}</Table.Th>
+                                <Table.Th className="w-28 text-center">
+                                    {t('common.labels.action')}
+                                </Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -125,7 +129,7 @@ export default function Show({ segment, customers = [] }) {
                                     </tr>
                                 ))
                             ) : (
-                                <Table.Empty colSpan={4} message="Belum ada anggota segment.">
+                                <Table.Empty colSpan={4} message={t('segments.noMembers')}>
                                     <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
                                         <IconDatabaseOff size={28} className="text-slate-400" />
                                     </div>

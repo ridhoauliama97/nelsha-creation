@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { Dialog, Transition } from '@headlessui/react';
 import { IconX } from '@tabler/icons-react';
+import { useTranslation } from 'react-i18next';
 
 /**
  * Right-hand slide-over. Same headlessui `Dialog` + `Transition` pairing as
@@ -17,6 +18,8 @@ export default function Drawer({
     closeable = true,
     onClose = () => {},
 }) {
+    const { t } = useTranslation();
+
     const close = () => {
         if (closeable) onClose();
     };
@@ -66,7 +69,8 @@ export default function Drawer({
                                             <button
                                                 type="button"
                                                 onClick={close}
-                                                aria-label="Tutup"
+                                                aria-label={t('components.drawer.close')}
+                                                title={t('components.drawer.close')}
                                                 className="rounded-lg p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-gray-800 dark:hover:text-gray-200"
                                             >
                                                 <IconX size={20} />

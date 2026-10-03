@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, router, useForm } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { IconBuildingWarehouse, IconPlus, IconPencil, IconTrash } from '@tabler/icons-react';
@@ -20,6 +21,7 @@ const blankWarehouse = {
 };
 
 export default function Warehouses({ warehouses = [] }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canCreate = can('warehouses-create');
     const canUpdate = can('warehouses-update');
@@ -269,7 +271,7 @@ export default function Warehouses({ warehouses = [] }) {
                     <div className="flex justify-end gap-3 pt-2">
                         <Button
                             type={'button'}
-                            label={'Batal'}
+                            label={t('common.buttons.cancel')}
                             onClick={() => setDrawerOpen(false)}
                         />
                         <Button

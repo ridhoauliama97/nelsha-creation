@@ -4,19 +4,19 @@ import axios from 'axios';
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 import {
-    dashboardTour,
-    posTour,
-    productsTour,
-    cashierShiftsTour,
-    reportsTour,
+    createDashboardTour,
+    createPosTour,
+    createProductsTour,
+    createCashierShiftsTour,
+    createReportsTour,
 } from '@/Utils/tours';
 
 const TOURS = {
-    dashboard: dashboardTour,
-    pos: posTour,
-    products: productsTour,
-    cashier_shifts: cashierShiftsTour,
-    reports: reportsTour,
+    dashboard: createDashboardTour,
+    pos: createPosTour,
+    products: createProductsTour,
+    cashier_shifts: createCashierShiftsTour,
+    reports: createReportsTour,
 };
 
 export function useTour(tourName) {
@@ -40,8 +40,10 @@ export function useTour(tourName) {
     const start = useCallback(() => {
         if (driverObj.current) return;
 
+        // Built here rather than at module load, so the popover text is resolved
+        // in the language that is active when the user opens the tour.
+        const base = TOURS[tourName]?.() ?? {};
         // Skip steps whose target is not rendered (conditional elements)
-        const base = TOURS[tourName] ?? {};
         const steps = (base.steps ?? []).filter(
             (s) => !s.element || document.querySelector(s.element)
         );

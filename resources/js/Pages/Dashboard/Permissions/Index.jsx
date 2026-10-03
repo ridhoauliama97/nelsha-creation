@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, usePage } from '@inertiajs/react';
 import {
@@ -14,6 +15,7 @@ import Pagination from '@/Components/Dashboard/Pagination';
 import { permissionModule, prettifyModule } from '@/Utils/permissionModules';
 
 export default function Index() {
+    const { t } = useTranslation();
     const { permissions } = usePage().props;
     const [viewMode, setViewMode] = useState('list');
     const rows = permissions.data ?? [];
@@ -40,7 +42,10 @@ export default function Index() {
             {/* Toolbar */}
             <div className="mb-4 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
                 <div className="w-full sm:w-80">
-                    <Search url={route('permissions.index')} placeholder="Cari hak akses..." />
+                    <Search
+                        url={route('permissions.index')}
+                        placeholder={t('permissions.searchPlaceholder')}
+                    />
                 </div>
                 <div className="flex items-center gap-2">
                     <button
@@ -92,13 +97,15 @@ export default function Index() {
                         ))}
                     </div>
                 ) : (
-                    <Table.Card title="Data Hak Akses">
+                    <Table.Card title={t('permissions.permissionList')}>
                         <Table>
                             <Table.Thead>
                                 <tr>
-                                    <Table.Th className="w-10">No</Table.Th>
-                                    <Table.Th>Hak Akses</Table.Th>
-                                    <Table.Th>Grup</Table.Th>
+                                    <Table.Th className={'w-10'}>
+                                        {t('common.labels.rowNumber')}
+                                    </Table.Th>
+                                    <Table.Th>{t('permissions.title')}</Table.Th>
+                                    <Table.Th>{t('roles.title')}</Table.Th>
                                 </tr>
                             </Table.Thead>
                             <Table.Tbody>
