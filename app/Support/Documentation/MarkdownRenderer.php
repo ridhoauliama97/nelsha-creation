@@ -11,6 +11,8 @@ use League\CommonMark\Extension\CommonMark\Node\Block\ListItem;
 use League\CommonMark\Extension\CommonMark\Node\Inline\Image;
 use League\CommonMark\Extension\CommonMark\Node\Inline\Link;
 use League\CommonMark\Extension\HeadingPermalink\HeadingPermalinkExtension;
+use League\CommonMark\Extension\Table\Table;
+use League\CommonMark\Extension\Table\TableExtension;
 use League\CommonMark\Extension\TableOfContents\Node\TableOfContents as TableOfContentsNode;
 use League\CommonMark\Extension\TableOfContents\TableOfContentsExtension;
 use League\CommonMark\MarkdownConverter;
@@ -56,6 +58,15 @@ class MarkdownRenderer
         $environment->addExtension(new TableOfContentsExtension);
         $environment->addExtension(new HeadingPermalinkExtension);
 
+        // GFM tables are not part of CommonMark core, and almost every doc leans on
+        // them — feature-index.md is nothing but tables. Without this extension they
+        // rendered as a <p> full of literal pipes.
+        $environment->addExtension(new TableExtension);
+
+        // A doc table is data, not prose: several of them are wider than a phone,
+        // so it gets a scroll box rather than being allowed to break the layout.
+        $environment->addRenderer(Table::class, new ScrollableTableRenderer);
+
         // DocumentPreRender rather than DocumentParsed: the table of contents is
         // inserted during parsing, so this runs once that tree is complete no
         // matter what order the extensions registered their own listeners in.
@@ -78,6 +89,14 @@ class MarkdownRenderer
                         $node->setUrl($this->linkFor($slug, $routeName, $node->getUrl()));
                     } elseif ($node instanceof Image) {
                         $node->setUrl($this->imageFor($slug, $node->getUrl()));
+
+                        // docs/screenshots.md alone puts 33 full-size PNGs on one
+                        // page. ImageRenderer reads whatever sits under
+                        // `attributes`, so setting them here is all it takes to
+                        // stop the browser fetching 33 images before the first one
+                        // is on screen.
+                        $node->data->set('attributes/loading', 'lazy');
+                        $node->data->set('attributes/decoding', 'async');
                     }
                 }
             }

@@ -37,11 +37,13 @@ function DocumentationShow({
                     labels={{
                         categories: t('documentation.categories', { returnObjects: true }),
                         languageLabel: t('documentation.languageLabel'),
+                        switchTo: t('documentation.switchTo'),
                         breadcrumb: t('documentation.breadcrumb'),
                         backToIndex: t('documentation.backToIndex'),
                         onThisPage: t('documentation.onThisPage'),
                         viewSource: t('documentation.viewSource'),
                         untranslatedFallback: t('documentation.untranslatedFallback'),
+                        pagination: t('documentation.pagination'),
                         previous: t('documentation.previous'),
                         next: t('documentation.next'),
                     }}

@@ -16,14 +16,16 @@ import { setLanguage } from '@/i18n';
  * So this one does the same three steps and then reloads the current route, which
  * makes the server re-render the markdown in the newly chosen locale.
  */
-export default function DocsLanguageSwitcher({ locales, label }) {
-    const { locale } = usePage().props;
+export default function DocsLanguageSwitcher({ locales, label, switchTo }) {
+    const page = usePage();
+    const current = page.props.locale?.current;
+    const names = page.props.locale?.names ?? {};
     const [busy, setBusy] = useState(false);
 
-    const current = locales.includes(locale) ? locale : locales[0];
+    const selected = locales.includes(current) ? current : locales[0];
 
     const handleChange = async (code) => {
-        if (busy || code === current) {
+        if (busy || code === selected) {
             return;
         }
 
@@ -45,15 +47,22 @@ export default function DocsLanguageSwitcher({ locales, label }) {
             // later hard reload.
         }
 
-        router.reload({ only: ['categories', 'document', 'html', 'toc', 'previous', 'next'] });
+        // A plain reload on purpose. Scoping it with `only` was wrong: the pages
+        // also carry `locale`, `availableLocales` and the index's `untranslated`
+        // count, and leaving those out froze them at the previous language — the
+        // "n documents not yet translated" banner would keep counting the old
+        // total after a switch.
+        router.reload();
+
         setBusy(false);
     };
 
     return (
-        <div className="flex items-center gap-1.5" role="group" aria-label={label} title={label}>
-            <IconLanguage size={16} aria-hidden="true" className="shrink-0 text-slate-400" />
+        <div className="flex items-center gap-1" role="group" aria-label={label}>
+            <IconLanguage size={16} aria-hidden="true" className="mr-0.5 shrink-0 text-slate-400" />
+
             {locales.map((code) => {
-                const selected = code === current;
+                const isSelected = code === selected;
 
                 return (
                     <button
@@ -61,9 +70,17 @@ export default function DocsLanguageSwitcher({ locales, label }) {
                         type="button"
                         onClick={() => handleChange(code)}
                         disabled={busy}
-                        aria-pressed={selected}
-                        className={`rounded-lg px-2.5 py-1 text-xs font-semibold uppercase transition-colors disabled:opacity-50 ${
-                            selected
+                        // aria-pressed, not aria-checked: these toggle a state, and
+                        // the accessible name has to say what turning it on does —
+                        // "EN" alone is not a label a screen reader user can act on.
+                        aria-pressed={isSelected}
+                        aria-label={switchTo.replace(
+                            '{{language}}',
+                            names[code] ?? code.toUpperCase()
+                        )}
+                        title={names[code] ?? code.toUpperCase()}
+                        className={`min-h-touch min-w-touch rounded-lg px-3 text-xs font-semibold uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 disabled:opacity-50 ${
+                            isSelected
                                 ? 'bg-primary-50 text-primary-700 dark:bg-primary-950/50 dark:text-primary-300'
                                 : 'text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200'
                         }`}

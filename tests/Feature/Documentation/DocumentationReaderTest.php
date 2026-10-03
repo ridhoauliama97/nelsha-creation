@@ -4,6 +4,7 @@ namespace Tests\Feature\Documentation;
 
 use App\Models\User;
 use App\Support\Documentation\DocsRepository;
+use App\Support\Documentation\MarkdownRenderer;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -238,13 +239,15 @@ class DocumentationReaderTest extends TestCase
         $this->write('screenshots.md', "# S\n\n![a](screenshots/01-dashboard.png)\n");
         $this->write('features/nested.md', "# N\n\n![b](../screenshots/02-pos-checkout.png)\n");
 
-        $this->assertSame(
-            '<p><img src="/screenshots/01-dashboard.png" alt="a" /></p>',
+        // Asserted on the src rather than the whole tag: the tag also carries the
+        // loading/decoding attributes, and this test is about path resolution.
+        $this->assertStringContainsString(
+            'src="/screenshots/01-dashboard.png"',
             trim($this->props($this->get(route('documentation.show', ['slug' => 'screenshots'])))['html'])
         );
 
-        $this->assertSame(
-            '<p><img src="/screenshots/02-pos-checkout.png" alt="b" /></p>',
+        $this->assertStringContainsString(
+            'src="/screenshots/02-pos-checkout.png"',
             trim($this->props($this->get(route('documentation.show', ['slug' => 'features/nested'])))['html'])
         );
     }
@@ -399,6 +402,92 @@ class DocumentationReaderTest extends TestCase
 
         $this->assertSame('Panduan setup dari nol.', $this->readIn('id', 'getting-started')['document']['summary']);
         $this->assertSame('A setup guide from scratch.', $this->readIn('en', 'getting-started')['document']['summary']);
+    }
+
+    public function test_tables_render_as_tables_not_as_pipe_text(): void
+    {
+        // GFM tables are not part of CommonMark core. Without the extension every
+        // table in the docs came out as a <p> full of literal pipes, and most of
+        // this repository's documentation *is* tables — feature-index.md is nothing
+        // but tables.
+        $this->useFixture();
+        $this->write('a.md', "# A\n\n| Field | Type |\n|---|---|\n| one | two |\n");
+
+        $html = trim($this->readIn('id', 'a')['html']);
+
+        $this->assertStringContainsString('<table>', $html);
+        $this->assertStringContainsString('<th>Field</th>', $html);
+        $this->assertStringNotContainsString('|---|', $html);
+    }
+
+    public function test_wide_tables_get_a_keyboard_scrollable_wrapper(): void
+    {
+        $this->useFixture();
+        $this->write('a.md', "# A\n\n| A | B | C |\n|---|---|---|\n| 1 | 2 | 3 |\n");
+
+        $html = trim($this->readIn('id', 'a')['html']);
+
+        // tabindex="0" is the part that is easy to leave off and impossible to
+        // recover from: a scroll box that cannot be focused cannot be scrolled
+        // without a mouse.
+        $this->assertStringContainsString('<div class="docs-table-scroll" tabindex="0"><table>', $html);
+    }
+
+    public function test_every_shipped_table_actually_renders(): void
+    {
+        $repository = app(DocsRepository::class);
+        $tables = 0;
+
+        foreach ($repository->all('documentation.show') as $category) {
+            foreach ($category['entries'] as $entry) {
+                $document = $repository->find($entry['slug']);
+                $html = app(MarkdownRenderer::class)->render(
+                    $document['markdown'],
+                    $entry['slug'],
+                    'documentation.show'
+                )['html'];
+
+                $this->assertStringNotContainsString(
+                    '|---',
+                    $html,
+                    "{$entry['slug']} still shows raw table pipes."
+                );
+
+                $tables += substr_count($html, '<table>');
+            }
+        }
+
+        // Guards against "tables render" passing vacuously because the
+        // extension went missing again and there is nothing to render.
+        $this->assertGreaterThan(0, $tables);
+    }
+
+    public function test_document_images_lazy_load(): void
+    {
+        $this->useFixture();
+        $this->write('a.md', "# A\n\n![shot](screenshots/01-dashboard.png)\n");
+
+        // docs/screenshots.md alone puts 33 full-size PNGs on one page.
+        $html = trim($this->readIn('id', 'a')['html']);
+
+        $this->assertStringContainsString('loading="lazy"', $html);
+        $this->assertStringContainsString('decoding="async"', $html);
+    }
+
+    public function test_the_reader_exposes_what_the_language_switcher_needs(): void
+    {
+        // The switcher reloads the page rather than patching props, but these are
+        // the props it reads to decide which button is pressed and what to call
+        // each one, so a rename here would silently break the control.
+        $props = $this->props($this->get(route('documentation.show', ['slug' => 'getting-started'])));
+
+        $this->assertSame('id', $props['locale']);
+        $this->assertSame(['id', 'en'], $props['availableLocales']);
+
+        $index = $this->props($this->get(route('documentation.index')));
+
+        $this->assertSame(0, $index['untranslated']);
+        $this->assertSame(['id', 'en'], $index['availableLocales']);
     }
 
     public function test_the_rendered_body_follows_the_locale_too(): void

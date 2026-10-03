@@ -1644,6 +1644,8 @@
         "untranslatedTitle": "Belum diterjemahkan",
         "untranslatedNotice": "Dokumen ini belum tersedia dalam {{language}}. Yang ditampilkan adalah versi Bahasa Indonesia.",
         "untranslatedIndexNotice": "{{count}} dari {{total}} dokumen belum diterjemahkan ke {{language}} dan ditampilkan dalam Bahasa Indonesia.",
-        "translatedFallback": "Dokumen ini belum diterjemahkan — versi Bahasa Indonesia yang ditampilkan."
+        "translatedFallback": "Dokumen ini belum diterjemahkan — versi Bahasa Indonesia yang ditampilkan.",
+        "switchTo": "Baca dalam {{language}}",
+        "pagination": "Navigasi dokumen"
     }
 }

@@ -20,6 +20,10 @@ import DocsLanguageSwitcher from '@/Components/Documentation/DocsLanguageSwitche
  */
 const PROSE = [
     'text-[15px] leading-relaxed text-slate-600 dark:text-slate-300',
+    // Routes, permission names and Windows paths are routine in these docs and
+    // would otherwise widen the whole article. Tailwind has no wrap-anywhere
+    // utility at v3 (it lands in v4), hence the arbitrary property.
+    '[overflow-wrap:anywhere]',
     '[&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:scroll-mt-24 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-slate-900 dark:[&_h2]:text-white',
     '[&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:scroll-mt-24 [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-slate-900 dark:[&_h3]:text-white',
     '[&_h4]:mt-5 [&_h4]:mb-2 [&_h4]:scroll-mt-24 [&_h4]:text-sm [&_h4]:font-semibold [&_h4]:text-slate-800 dark:[&_h4]:text-slate-100',
@@ -32,8 +36,14 @@ const PROSE = [
     '[&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[13px] [&_code]:text-slate-800 dark:[&_code]:bg-slate-800 dark:[&_code]:text-slate-100',
     '[&_pre]:my-4 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-slate-900 [&_pre]:p-4 [&_pre]:text-slate-100',
     '[&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-[13px]',
-    '[&_table]:my-4 [&_table]:w-full [&_table]:border-collapse [&_table]:text-left [&_table]:text-xs',
-    '[&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-50 [&_th]:px-2 [&_th]:py-2 [&_th]:font-semibold [&_th]:text-slate-700 dark:[&_th]:border-slate-700 dark:[&_th]:bg-slate-800/60 dark:[&_th]:text-slate-200',
+    // The wrapper comes from ScrollableTableRenderer, which keeps Tailwind classes
+    // out of PHP. Its tabindex="0" is what makes the horizontal scroll reachable
+    // by keyboard, so the focus ring here is required rather than decorative.
+    '[&_.docs-table-scroll]:my-4 [&_.docs-table-scroll]:overflow-x-auto [&_.docs-table-scroll]:rounded-xl [&_.docs-table-scroll]:border [&_.docs-table-scroll]:border-slate-200 [&_.docs-table-scroll]:focus-visible:outline-none [&_.docs-table-scroll]:focus-visible:ring-2 [&_.docs-table-scroll]:focus-visible:ring-primary-500/40 dark:[&_.docs-table-scroll]:border-slate-700',
+    // min-w-full rather than w-full: the table fills the box but is still allowed
+    // to exceed it, which is what gives the wrapper something to scroll.
+    '[&_table]:min-w-full [&_table]:border-collapse [&_table]:text-left [&_table]:text-xs',
+    '[&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-50 [&_th]:px-2 [&_th]:py-2 [&_th]:font-semibold [&_th]:text-slate-700 [&_th]:whitespace-nowrap dark:[&_th]:border-slate-700 dark:[&_th]:bg-slate-800/60 dark:[&_th]:text-slate-200',
     '[&_td]:border [&_td]:border-slate-200 [&_td]:px-2 [&_td]:py-2 [&_td]:align-top dark:[&_td]:border-slate-700',
     '[&_blockquote]:my-4 [&_blockquote]:rounded-r-lg [&_blockquote]:border-l-4 [&_blockquote]:border-primary-300 [&_blockquote]:bg-primary-50/50 [&_blockquote]:px-4 [&_blockquote]:py-2 dark:[&_blockquote]:border-primary-800 dark:[&_blockquote]:bg-primary-950/20',
     '[&_hr]:my-6 [&_hr]:border-slate-200 dark:[&_hr]:border-slate-700',
@@ -50,14 +60,17 @@ function flattenIds(items) {
 
 function TocList({ toc, activeId, onNavigate }) {
     return (
-        <ul className="space-y-1.5 border-l border-slate-200 dark:border-slate-700">
+        <ul className="space-y-0.5 border-l border-slate-200 dark:border-slate-700">
             {toc.map((item) => (
                 <li key={item.id}>
                     <a
                         href={`#${item.id}`}
                         onClick={onNavigate}
                         aria-current={activeId === item.id ? 'location' : undefined}
-                        className={`-ml-px block border-l-2 py-0.5 pl-3 text-sm transition-colors ${
+                        // 44px on touch, compact in the desktop rail. A bare
+                        // py-0.5 link is ~24px, which clears WCAG 2.2's minimum
+                        // by nothing and is a miss on a phone.
+                        className={`-ml-px flex min-h-touch items-center border-l-2 py-1.5 pl-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500/40 lg:min-h-0 ${
                             activeId === item.id
                                 ? 'border-primary-500 font-medium text-primary-600 dark:text-primary-400'
                                 : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100'
@@ -66,7 +79,7 @@ function TocList({ toc, activeId, onNavigate }) {
                         {item.title}
                     </a>
                     {item.children.length > 0 && (
-                        <div className="mt-1.5 pl-3">
+                        <div className="mt-0.5 pl-3">
                             <TocList
                                 toc={item.children}
                                 activeId={activeId}
@@ -145,14 +158,23 @@ export default function DocsArticle({
 
         const target = document.getElementById(event.currentTarget.getAttribute('href').slice(1));
 
-        if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            setActiveId(target.id);
+        if (!target) return;
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // Moving focus with the scroll is what makes the jump usable without a
+        // mouse: leaving it on the link leaves a screen reader announcing the link
+        // text while the viewport has already moved somewhere else entirely.
+        if (!target.hasAttribute('tabindex')) {
+            target.setAttribute('tabindex', '-1');
         }
+
+        target.focus({ preventScroll: true });
+        setActiveId(target.id);
     };
 
     return (
-        <div>
+        <article>
             {/* Breadcrumb + source */}
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                 <nav aria-label={labels.breadcrumb}>
@@ -160,7 +182,7 @@ export default function DocsArticle({
                         <li>
                             <Link
                                 href={indexUrl}
-                                className="inline-flex items-center gap-1.5 rounded transition-colors hover:text-primary-600 dark:hover:text-primary-400"
+                                className="inline-flex min-h-touch items-center gap-1.5 rounded transition-colors hover:text-primary-600 dark:hover:text-primary-400"
                             >
                                 <IconArrowLeft size={14} aria-hidden="true" />
                                 {labels.backToIndex}
@@ -169,7 +191,7 @@ export default function DocsArticle({
                         <li aria-hidden="true" className="text-slate-300 dark:text-slate-600">
                             /
                         </li>
-                        <li className="text-slate-500 dark:text-slate-400">
+                        <li className="self-center text-slate-500 dark:text-slate-400">
                             {labels.categories[doc.category] ?? doc.category}
                         </li>
                     </ol>
@@ -179,7 +201,7 @@ export default function DocsArticle({
                     href={doc.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-primary-300 hover:text-primary-600 dark:border-slate-700 dark:text-slate-300 dark:hover:border-primary-700"
+                    className="inline-flex min-h-touch items-center gap-1.5 rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-600 transition-colors hover:border-primary-300 hover:text-primary-600 dark:border-slate-700 dark:text-slate-300 dark:hover:border-primary-700"
                 >
                     <IconBrandGithub size={14} aria-hidden="true" />
                     {labels.viewSource}
@@ -199,7 +221,11 @@ export default function DocsArticle({
             {/* Title */}
             <header className="mb-8 border-b border-slate-200 pb-6 dark:border-slate-700">
                 <div className="mb-3">
-                    <DocsLanguageSwitcher locales={availableLocales} label={labels.languageLabel} />
+                    <DocsLanguageSwitcher
+                        locales={availableLocales}
+                        label={labels.languageLabel}
+                        switchTo={labels.switchTo}
+                    />
                 </div>
                 <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white md:text-3xl">
                     {doc.title}
@@ -214,17 +240,21 @@ export default function DocsArticle({
             {/* Table of contents — collapsed into a disclosure on small screens,
                 where a sticky rail would eat the article width. */}
             {toc.length > 0 && (
-                <details className="mb-6 rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-800/60 lg:hidden">
-                    <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-slate-700 dark:text-slate-200">
+                <details className="group mb-6 rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-800/60 lg:hidden">
+                    <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between text-sm font-medium text-slate-700 dark:text-slate-200 [&::-webkit-details-marker]:hidden">
                         <span className="inline-flex items-center gap-2">
                             <IconList size={16} aria-hidden="true" />
                             {labels.onThisPage}
                         </span>
-                        <IconChevronDown size={16} aria-hidden="true" />
+                        <IconChevronDown
+                            size={16}
+                            aria-hidden="true"
+                            className="shrink-0 transition-transform group-open:rotate-180"
+                        />
                     </summary>
-                    <div className="mt-3">
+                    <nav aria-label={labels.onThisPage} className="mt-3">
                         <TocList toc={toc} activeId={activeId} onNavigate={goTo} />
-                    </div>
+                    </nav>
                 </details>
             )}
 
@@ -240,7 +270,7 @@ export default function DocsArticle({
                 <div className={PROSE} dangerouslySetInnerHTML={{ __html: html }} />
 
                 {toc.length > 0 && (
-                    <aside className="hidden lg:block">
+                    <nav aria-label={labels.onThisPage} className="hidden lg:block">
                         <div className="sticky top-4">
                             <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                                 <IconList size={14} aria-hidden="true" />
@@ -248,13 +278,16 @@ export default function DocsArticle({
                             </p>
                             <TocList toc={toc} activeId={activeId} onNavigate={goTo} />
                         </div>
-                    </aside>
+                    </nav>
                 )}
             </div>
 
             {/* Previous / next */}
             {(previous || next) && (
-                <nav className="mt-12 grid gap-3 border-t border-slate-200 pt-6 dark:border-slate-700 sm:grid-cols-2">
+                <nav
+                    aria-label={labels.pagination}
+                    className="mt-12 grid gap-3 border-t border-slate-200 pt-6 dark:border-slate-700 sm:grid-cols-2"
+                >
                     {previous ? (
                         <Link
                             href={previous.url}
@@ -288,6 +321,6 @@ export default function DocsArticle({
                     )}
                 </nav>
             )}
-        </div>
+        </article>
     );
 }

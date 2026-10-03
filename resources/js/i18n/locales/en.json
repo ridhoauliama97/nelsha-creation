@@ -1655,6 +1655,8 @@
         "untranslatedTitle": "Not translated yet",
         "untranslatedNotice": "This document is not available in {{language}} yet. The Bahasa Indonesia version is shown instead.",
         "untranslatedIndexNotice": "{{count}} of {{total}} documents are not yet available in {{language}} and are shown in Bahasa Indonesia.",
-        "translatedFallback": "This document has not been translated — the Bahasa Indonesia version is shown."
+        "translatedFallback": "This document has not been translated — the Bahasa Indonesia version is shown.",
+        "switchTo": "Read in {{language}}",
+        "pagination": "Document navigation"
     }
 }

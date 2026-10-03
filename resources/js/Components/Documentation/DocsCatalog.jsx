@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { IconArrowRight, IconBook2, IconLanguage, IconSearch } from '@tabler/icons-react';
 import DocsLanguageSwitcher from '@/Components/Documentation/DocsLanguageSwitcher';
 
 /**
  * Strip diacritics and case so "retur" finds "Retur Penjualan" and "gudang"
- * finds "Gudung" spelled with a typo-free but accented title.
+ * finds a differently-cased title.
  *
  * i18next can do this server-side, but the catalogue arrives as plain strings from
  * the repository and doing it once here keeps the controller free of UI concerns.
@@ -33,24 +33,26 @@ export default function DocsCatalog({
 
     const total = categories.reduce((sum, category) => sum + category.entries.length, 0);
 
-    const visible = useMemo(() => {
-        const query = normalize(search).trim();
+    // Deliberately not memoised. It was, with `labels` in the dependency list —
+    // and `labels` is a fresh object literal on every render, so the memo never hit
+    // and only pretended to be an optimisation. Filtering ~40 already-rendered
+    // cards on each keystroke costs nothing.
+    const query = normalize(search).trim();
 
-        if (!query) return categories;
-
-        return categories
-            .map((category) => ({
-                ...category,
-                // Matched against the *translated* category name, so typing
-                // "inventory" still finds it while the interface is in Indonesian.
-                entries: category.entries.filter((entry) =>
-                    normalize(
-                        `${entry.title} ${entry.summary} ${labels.categories[category.key] ?? ''}`
-                    ).includes(query)
-                ),
-            }))
-            .filter((category) => category.entries.length > 0);
-    }, [categories, labels, search]);
+    const visible = query
+        ? categories
+              .map((category) => ({
+                  ...category,
+                  // Matched against the *translated* category name, so typing
+                  // "inventory" still finds it while the interface is Indonesian.
+                  entries: category.entries.filter((entry) =>
+                      normalize(
+                          `${entry.title} ${entry.summary} ${labels.categories[category.key] ?? ''}`
+                      ).includes(query)
+                  ),
+              }))
+              .filter((category) => category.entries.length > 0)
+        : categories;
 
     const shown = visible.reduce((sum, category) => sum + category.entries.length, 0);
 
@@ -60,10 +62,21 @@ export default function DocsCatalog({
                 because the summaries below are document content too — a reader who
                 cannot reach the right language from the index is stuck looking at
                 Indonesian cards with no explanation. */}
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-                <DocsLanguageSwitcher locales={availableLocales} label={labels.languageLabel} />
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <DocsLanguageSwitcher
+                    locales={availableLocales}
+                    label={labels.languageLabel}
+                    switchTo={labels.switchTo}
+                />
 
-                <p className="text-xs font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                {/* role="status" so the count is announced as it changes: the
+                    filtered list is a silent visual change otherwise, and a
+                    screen reader user has no other way to know the search landed. */}
+                <p
+                    role="status"
+                    aria-live="polite"
+                    className="text-xs font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500"
+                >
                     {labels.results.replace('{{count}}', String(shown))}
                 </p>
             </div>
@@ -80,7 +93,10 @@ export default function DocsCatalog({
                     onChange={(event) => setSearch(event.target.value)}
                     placeholder={labels.searchPlaceholder}
                     aria-label={labels.search}
-                    className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-800 shadow-sm transition-colors placeholder:text-slate-400 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
+                    enterKeyHint="search"
+                    autoComplete="off"
+                    spellCheck={false}
+                    className="min-h-touch w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-800 shadow-sm transition-colors placeholder:text-slate-400 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
                 />
             </div>
 
@@ -113,9 +129,20 @@ export default function DocsCatalog({
             ) : (
                 <div className="space-y-12">
                     {visible.map((category) => (
-                        <section key={category.title}>
-                            <h2 className="mb-4 flex items-center gap-3 text-lg font-bold text-slate-900 dark:text-white">
-                                <span className="h-1 w-8 rounded-full bg-gradient-to-r from-primary-500 to-primary-600" />
+                        <section
+                            key={category.key}
+                            // Names the heading so a screen reader announces
+                            // which group it has entered rather than just "section".
+                            aria-labelledby={`docs-category-${category.key}`}
+                        >
+                            <h2
+                                id={`docs-category-${category.key}`}
+                                className="mb-4 flex items-center gap-3 text-lg font-bold text-slate-900 dark:text-white"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    className="h-1 w-8 rounded-full bg-gradient-to-r from-primary-500 to-primary-600"
+                                />
                                 {labels.categories[category.key] ?? category.key}
                                 <span className="text-sm font-normal text-slate-400 dark:text-slate-500">
                                     {category.entries.length}
@@ -136,7 +163,7 @@ export default function DocsCatalog({
                                             <IconArrowRight
                                                 size={16}
                                                 aria-hidden="true"
-                                                className="mt-0.5 shrink-0 text-slate-400 transition-all group-hover:translate-x-0.5 group-hover:text-primary-500"
+                                                className="mt-1 shrink-0 text-slate-400 transition-all group-hover:translate-x-0.5 group-hover:text-primary-500"
                                             />
                                         </div>
                                         {entry.summary && (

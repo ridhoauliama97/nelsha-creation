@@ -47,6 +47,7 @@ export default function Documentation({
                         labels={{
                             categories: t('documentation.categories', { returnObjects: true }),
                             languageLabel: t('documentation.languageLabel'),
+                            switchTo: t('documentation.switchTo'),
                             search: t('documentation.search'),
                             searchPlaceholder: t('documentation.searchPlaceholder'),
                             results: t('documentation.results'),
