@@ -7,3 +7,20 @@
 @import 'tailwindcss/utilities';
 
 /* Google Fonts - loaded via HTML head for better performance */
+
+/*
+ * Anchor navigation.
+ *
+ * Gated on `no-preference` rather than switched off inside a
+ * `(prefers-reduced-motion: reduce)` block on purpose: this way a browser with no
+ * support for the query simply never animates, instead of inheriting a smooth
+ * scroll it cannot turn off.
+ *
+ * Only in-page fragment links are affected — /fitur is the only page that has
+ * any, so nothing else on the site changes behaviour.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}

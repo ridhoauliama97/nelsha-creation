@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Head } from "@inertiajs/react";
 import PublicLayout from "@/Layouts/PublicLayout";
 import {
@@ -16,6 +17,26 @@ import {
 } from "@tabler/icons-react";
 
 const GITHUB_URL = "https://github.com/ridhoauliama97/larapos";
+
+/**
+ * Anchor id for a module title.
+ *
+ * Derived once and used for both the pill's href and the section's id. They were
+ * built inline in two places before, which is the shape of a link that silently
+ * stops working when only one of them is edited.
+ */
+const slugFor = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/**
+ * Whether this reader asked for motion to be reduced.
+ *
+ * Read at click time rather than once on mount: the preference can change while
+ * the tab is open, and caching it would keep animating at someone who turned it
+ * on.
+ */
+const prefersReducedMotion = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
 
 const modules = [
     {
@@ -165,6 +186,74 @@ const modules = [
 ];
 
 export default function Features() {
+    const [activeSlug, setActiveSlug] = useState(null);
+    const visibleRef = useRef(new Set());
+
+    // Highlight the module currently being read. IntersectionObserver rather than
+    // a scroll listener: this is 10 sections on a public marketing page, and a
+    // scroll handler firing every frame to set React state is work the browser can
+    // do without us.
+    useEffect(() => {
+        const slugs = modules.map((m) => slugFor(m.title));
+        const sections = slugs
+            .map((slug) => document.getElementById(slug))
+            .filter((section) => section !== null);
+
+        if (sections.length === 0) return undefined;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        visibleRef.current.add(entry.target.id);
+                    } else {
+                        visibleRef.current.delete(entry.target.id);
+                    }
+                });
+
+                // Document order, not intersection order: when two sections are
+                // partly on screen the one higher up is the one being read.
+                const next = slugs.find((slug) => visibleRef.current.has(slug)) ?? null;
+
+                setActiveSlug((current) => (current === next ? current : next));
+            },
+            // Treat a section as current once its top clears the fixed navbar —
+            // 96px matches the scroll-mt-* below, minus the nav's own height.
+            { rootMargin: "-96px 0px -55% 0px" }
+        );
+
+        sections.forEach((section) => observer.observe(section));
+
+        return () => observer.disconnect();
+    }, []);
+
+    /**
+     * The pills are real anchors, so the link still works with JS disabled, on a
+     * middle-click, and for "copy link address". This only takes over to add the
+     * two things CSS cannot: focus, and a history entry for the back button.
+     */
+    const scrollToModule = (event, slug) => {
+        const target = document.getElementById(slug);
+
+        if (!target) return;
+
+        event.preventDefault();
+
+        target.scrollIntoView({
+            behavior: prefersReducedMotion() ? "auto" : "smooth",
+            block: "start",
+        });
+
+        // Without this the viewport moves but focus stays on the pill, so a screen
+        // reader announces the link text while the reader is looking at a
+        // different module entirely. preventScroll keeps the focus from cancelling
+        // the scroll that just started.
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+
+        history.pushState(null, "", `#${slug}`);
+    };
+
     return (
         <PublicLayout active="/fitur">
             <Head title="Fitur Lengkap — Larapos" />
@@ -180,17 +269,33 @@ export default function Features() {
                         lanjutan, gratis digunakan dan open source di bawah
                         lisensi MIT.
                     </p>
-                    <div className="mt-8 flex flex-wrap justify-center gap-3">
-                        {modules.map((m) => (
-                            <a
-                                key={m.title}
-                                href={`#${m.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                                className="px-4 py-2 text-sm font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-600 dark:text-slate-300 hover:border-primary-300 dark:hover:border-primary-700 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                            >
-                                {m.title}
-                            </a>
-                        ))}
-                    </div>
+                    <nav
+                        aria-label="Daftar fitur"
+                        className="mt-8 flex flex-wrap justify-center gap-3"
+                    >
+                        {modules.map((m) => {
+                            const slug = slugFor(m.title);
+                            const isActive = activeSlug === slug;
+
+                            return (
+                                <a
+                                    key={m.title}
+                                    href={`#${slug}`}
+                                    onClick={(event) =>
+                                        scrollToModule(event, slug)
+                                    }
+                                    aria-current={isActive ? "true" : undefined}
+                                    className={`inline-flex min-h-touch items-center rounded-xl border px-4 py-2 text-sm font-medium transition-colors ${
+                                        isActive
+                                            ? "border-primary-400 bg-primary-50 text-primary-700 dark:border-primary-700 dark:bg-primary-950/40 dark:text-primary-300"
+                                            : "bg-white text-slate-600 hover:border-primary-300 hover:text-primary-600 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:border-primary-700 dark:hover:text-primary-400"
+                                    }`}
+                                >
+                                    {m.title}
+                                </a>
+                            );
+                        })}
+                    </nav>
                 </div>
             </section>
 
@@ -200,10 +305,11 @@ export default function Features() {
                     {modules.map((mod, idx) => (
                         <div
                             key={mod.title}
-                            id={mod.title
-                                .toLowerCase()
-                                .replace(/[^a-z0-9]+/g, "-")}
-                            className={`flex flex-col ${idx % 2 === 1 ? "lg:flex-row-reverse" : "lg:flex-row"} gap-10 items-center`}
+                            id={slugFor(mod.title)}
+                            // The navbar is fixed, so a fragment jump would land the
+                            // heading underneath it. This offsets the scroll target
+                            // instead of padding every section.
+                            className={`flex scroll-mt-24 flex-col ${idx % 2 === 1 ? "lg:flex-row-reverse" : "lg:flex-row"} gap-10 items-center`}
                         >
                             {/* Text */}
                             <div className="flex-1">
