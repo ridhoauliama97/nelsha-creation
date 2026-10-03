@@ -15,6 +15,8 @@ import {
 import { usePage, router } from '@inertiajs/react';
 import axios from 'axios';
 import toast from 'react-hot-toast';
+import { useTranslation } from 'react-i18next';
+import { formatDateTime, formatNumber } from '@/Utils/format';
 
 const FEED_POLL_INTERVAL = 10000;
 const MAX_TOASTS_PER_POLL = 3;
@@ -101,6 +103,7 @@ const showSystemToast = (notification) => {
 };
 
 export default function Notification() {
+    const { t } = useTranslation();
     const {
         lowStockNotifications = [],
         expiringBatchNotifications = [],
@@ -134,8 +137,8 @@ export default function Notification() {
                 ...n,
                 id: `stock-${n.id}`,
                 originalId: n.id,
-                title: `Stok habis: ${n.title}`,
-                subtitle: `Stok: ${n.stock}`,
+                title: t('components.notification.stockOut', { title: n.title }),
+                subtitle: t('components.notification.stockLabel', { stock: n.stock }),
                 type: 'stock',
             }))
         ),
@@ -143,8 +146,10 @@ export default function Notification() {
             expiringBatchNotifications.map((n) => ({
                 ...n,
                 id: `batch-${n.id}`,
-                title: `Batch kedaluwarsa: ${n.title}`,
-                subtitle: `${n.batch_number} • Stok: ${n.stock}`,
+                title: t('components.notification.batchExpired', { title: n.title }),
+                subtitle: `${n.batch_number} • ${t('components.notification.stockLabel', {
+                    stock: n.stock,
+                })}`,
                 type: 'stock',
                 noAck: true,
             }))
@@ -290,9 +295,7 @@ export default function Notification() {
             unread: notification.read_at === null,
             icon: renderSystemIcon(notification.type),
             subtitle: notification.message,
-            time: notification.created_at
-                ? new Date(notification.created_at).toLocaleString('id-ID')
-                : '',
+            time: notification.created_at ? formatDateTime(notification.created_at) : '',
         }));
 
     const displayData = [...mapSystemItems(systemNotifications), ...data];
@@ -404,7 +407,9 @@ export default function Notification() {
     const NotificationList = () => (
         <div className="flex max-h-80 w-full flex-col items-start gap-3 overflow-y-auto pr-1">
             {displayData.length === 0 && (
-                <div className="text-sm text-gray-500 dark:text-gray-400">Tidak ada notifikasi</div>
+                <div className="text-sm text-gray-500 dark:text-gray-400">
+                    {t('components.notification.empty')}
+                </div>
             )}
             {displayData.map((item) => {
                 const unread = isUnread(item);
@@ -416,7 +421,11 @@ export default function Notification() {
                         // button, and nesting interactive elements is invalid HTML.
                         role={clickable ? 'button' : undefined}
                         tabIndex={clickable ? 0 : undefined}
-                        aria-label={clickable ? `Buka ${item.title}` : undefined}
+                        aria-label={
+                            clickable
+                                ? t('components.notification.openItem', { title: item.title })
+                                : undefined
+                        }
                         onClick={clickable ? () => handleOpenItem(item) : undefined}
                         onKeyDown={clickable ? (event) => handleRowKeyDown(event, item) : undefined}
                         className={`flex w-full items-center justify-between rounded-2xl border p-5 transition-all ${
@@ -473,15 +482,15 @@ export default function Notification() {
                                 className={`inline-flex items-center gap-1 rounded-lg border border-transparent px-2.5 py-1 text-xs font-semibold text-primary-600 hover:border-primary-200 hover:bg-primary-50 dark:text-primary-300 dark:hover:border-primary-800 dark:hover:bg-primary-900/30 ${item.noAck ? 'cursor-default opacity-50' : ''}`}
                             >
                                 <IconCircleCheck size={16} />
-                                Dibaca
+                                {t('components.notification.markRead')}
                             </button>
                         ) : (
                             <span
                                 className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-400 dark:text-slate-500"
-                                aria-label="Sudah dibaca"
+                                aria-label={t('components.notification.alreadyRead')}
                             >
                                 <IconCircleCheck size={16} />
-                                Dibaca
+                                {t('components.notification.alreadyRead')}
                             </span>
                         )}
                     </div>
@@ -523,7 +532,7 @@ export default function Notification() {
                         <Menu.Items className="absolute z-[100] w-[600px] max-w-[94vw] rounded-2xl border bg-white shadow-2xl dark:border-gray-900 dark:bg-gray-950 md:right-0">
                             <div className="flex items-center justify-between gap-2 border-b p-4 dark:border-gray-900">
                                 <div className="flex items-center gap-2 text-xl font-bold text-gray-700 dark:text-gray-200">
-                                    Notifikasi
+                                    {t('components.notification.title')}
                                 </div>
                                 <div className="flex items-center gap-2">
                                     {badgeCount > 0 && (
@@ -531,7 +540,7 @@ export default function Notification() {
                                             onClick={handleMarkAllRead}
                                             className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                                         >
-                                            Tandai dibaca
+                                            {t('components.notification.markAllRead')}
                                         </button>
                                     )}
                                     <IconDots
@@ -566,7 +575,7 @@ export default function Notification() {
                     >
                         <div className="mt-2 flex items-center justify-between gap-2 border-b p-4 dark:border-gray-900">
                             <div className="text-base font-bold text-gray-500 dark:text-gray-400">
-                                Notifikasi
+                                {t('components.notification.title')}
                             </div>
                             <IconDots className="text-gray-500 dark:text-gray-400" size={24} />
                         </div>

@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, useForm, usePage } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Input from '@/Components/Dashboard/Input';
 import Checkbox from '@/Components/Dashboard/Checkbox';
 import Select from '@/Components/Dashboard/Select';
+import Button from '@/Components/Dashboard/Button';
 import { useAuthorization } from '@/Utils/authorization';
 import { IconCreditCard, IconDeviceFloppy, IconBrandStripe, IconCash } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
@@ -15,6 +17,7 @@ export default function Payment({
     webhookUrls = {},
     webhookWarnings = [],
 }) {
+    const { t } = useTranslation();
     const { flash } = usePage().props;
     const { can } = useAuthorization();
     const canUpdatePaymentSettings = can('payment-settings-update');
@@ -78,15 +81,15 @@ export default function Payment({
 
     return (
         <>
-            <Head title="Pengaturan Payment" />
+            <Head title={t('settings.payment.headTitle')} />
 
             <div className="mb-6">
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                     <IconCreditCard size={28} className="text-primary-500" />
-                    Pengaturan Payment Gateway
+                    {t('settings.payment.pageTitle')}
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    Konfigurasi metode pembayaran dan gateway
+                    {t('settings.payment.subtitle')}
                 </p>
             </div>
 
@@ -95,21 +98,19 @@ export default function Payment({
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                     <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
                         <IconCash size={18} />
-                        Gateway Default
+                        {t('settings.payment.defaultGateway')}
                     </h3>
                     <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-                        Gateway pembayaran default yang digunakan kasir saat membuka halaman
-                        transaksi.
+                        {t('settings.payment.defaultGatewayHint')}
                     </p>
                     {!canUpdatePaymentSettings && (
                         <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300">
-                            Anda hanya memiliki akses lihat. Perubahan payment settings memerlukan
-                            permission update dan konfirmasi password ulang.
+                            {t('settings.payment.readOnlyWarning')}
                         </div>
                     )}
                     <div>
                         <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Pilih Gateway
+                            {t('settings.payment.pickGateway')}
                         </label>
                         <Select
                             value={data.default_gateway}
@@ -118,7 +119,9 @@ export default function Payment({
                                 value: gw.value,
                                 label: isGatewaySelectable(gw.value)
                                     ? gw.label
-                                    : `${gw.label} (nonaktif)`,
+                                    : t('settings.payment.gatewayDisabled', {
+                                          label: gw.label,
+                                      }),
                                 disabled: !isGatewaySelectable(gw.value),
                             }))}
                             disabled={!canUpdatePaymentSettings}
@@ -132,7 +135,7 @@ export default function Payment({
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                     <div className="mb-4 flex items-center justify-between">
                         <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
-                            🏦 Transfer Bank
+                            🏦 {t('settings.payment.bankTransfer')}
                         </h3>
                         <label
                             className={`flex cursor-pointer items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
@@ -146,18 +149,19 @@ export default function Payment({
                                 onChange={(e) => setData('bank_transfer_enabled', e.target.checked)}
                                 disabled={!canUpdatePaymentSettings}
                             />
-                            {data.bank_transfer_enabled ? 'Aktif' : 'Nonaktif'}
+                            {data.bank_transfer_enabled
+                                ? t('common.labels.active')
+                                : t('common.labels.inactive')}
                         </label>
                     </div>
                     <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-                        Pembayaran manual via transfer bank. Kasir akan memasukkan transaksi dengan
-                        status pending, kemudian admin mengkonfirmasi setelah dana diterima.
+                        {t('settings.payment.bankTransferHint')}
                     </p>
                     <a
                         href={route('settings.bank-accounts.index')}
                         className="inline-flex items-center gap-2 text-sm font-medium text-primary-500 hover:text-primary-600"
                     >
-                        Kelola Rekening Bank →
+                        {t('settings.payment.manageBankAccounts')} →
                     </a>
                 </div>
 
@@ -180,7 +184,9 @@ export default function Payment({
                                 onChange={(e) => setData('midtrans_enabled', e.target.checked)}
                                 disabled={!canUpdatePaymentSettings}
                             />
-                            {data.midtrans_enabled ? 'Aktif' : 'Nonaktif'}
+                            {data.midtrans_enabled
+                                ? t('common.labels.active')
+                                : t('common.labels.inactive')}
                         </label>
                     </div>
                     <div
@@ -190,14 +196,14 @@ export default function Payment({
                     >
                         <div className="grid gap-4 md:grid-cols-2">
                             <Input
-                                label="Server Key"
+                                label={t('settings.payment.midtrans.serverKey')}
                                 type="password"
                                 value={data.midtrans_server_key}
                                 onChange={(e) => setData('midtrans_server_key', e.target.value)}
                                 errors={errors?.midtrans_server_key}
                                 placeholder={
                                     paymentSettingSources?.midtrans_server_key?.configured
-                                        ? 'Kosongkan untuk mempertahankan nilai saat ini'
+                                        ? t('settings.payment.keepCurrentValue')
                                         : 'SB-Mid-server-xxx'
                                 }
                                 disabled={
@@ -207,7 +213,7 @@ export default function Payment({
                                 }
                             />
                             <Input
-                                label="Client Key"
+                                label={t('settings.payment.midtrans.clientKey')}
                                 type="text"
                                 value={data.midtrans_client_key}
                                 onChange={(e) => setData('midtrans_client_key', e.target.value)}
@@ -218,7 +224,7 @@ export default function Payment({
                         </div>
                         {renderSecretHint(
                             'midtrans_server_key',
-                            'Isi ulang hanya jika ingin mengganti secret.'
+                            t('settings.payment.refillSecretHint')
                         )}
                         <label className="flex cursor-pointer items-center gap-2">
                             <Checkbox
@@ -227,7 +233,7 @@ export default function Payment({
                                 disabled={!canUpdatePaymentSettings}
                             />
                             <span className="text-sm text-slate-600 dark:text-slate-400">
-                                Mode Produksi
+                                {t('settings.payment.productionMode')}
                             </span>
                         </label>
                     </div>
@@ -252,7 +258,9 @@ export default function Payment({
                                 onChange={(e) => setData('xendit_enabled', e.target.checked)}
                                 disabled={!canUpdatePaymentSettings}
                             />
-                            {data.xendit_enabled ? 'Aktif' : 'Nonaktif'}
+                            {data.xendit_enabled
+                                ? t('common.labels.active')
+                                : t('common.labels.inactive')}
                         </label>
                     </div>
                     <div
@@ -262,14 +270,14 @@ export default function Payment({
                     >
                         <div className="grid gap-4 md:grid-cols-2">
                             <Input
-                                label="Secret Key"
+                                label={t('settings.payment.xendit.secretKey')}
                                 type="password"
                                 value={data.xendit_secret_key}
                                 onChange={(e) => setData('xendit_secret_key', e.target.value)}
                                 errors={errors?.xendit_secret_key}
                                 placeholder={
                                     paymentSettingSources?.xendit_secret_key?.configured
-                                        ? 'Kosongkan untuk mempertahankan nilai saat ini'
+                                        ? t('settings.payment.keepCurrentValue')
                                         : 'xnd_development_xxx'
                                 }
                                 disabled={
@@ -278,7 +286,7 @@ export default function Payment({
                                 }
                             />
                             <Input
-                                label="Public Key"
+                                label={t('settings.payment.xendit.publicKey')}
                                 type="text"
                                 value={data.xendit_public_key}
                                 onChange={(e) => setData('xendit_public_key', e.target.value)}
@@ -289,17 +297,17 @@ export default function Payment({
                         </div>
                         {renderSecretHint(
                             'xendit_secret_key',
-                            'Isi ulang hanya jika ingin mengganti secret.'
+                            t('settings.payment.refillSecretHint')
                         )}
                         <Input
-                            label="Callback Token"
+                            label={t('settings.payment.xendit.callbackToken')}
                             type="password"
                             value={data.xendit_callback_token}
                             onChange={(e) => setData('xendit_callback_token', e.target.value)}
                             errors={errors?.xendit_callback_token}
                             placeholder={
                                 paymentSettingSources?.xendit_callback_token?.configured
-                                    ? 'Kosongkan untuk mempertahankan nilai saat ini'
+                                    ? t('settings.payment.keepCurrentValue')
                                     : 'xendit-callback-token'
                             }
                             disabled={
@@ -309,7 +317,7 @@ export default function Payment({
                         />
                         {renderSecretHint(
                             'xendit_callback_token',
-                            'Isi ulang hanya jika ingin mengganti token.'
+                            t('settings.payment.refillTokenHint')
                         )}
                         <label className="flex cursor-pointer items-center gap-2">
                             <Checkbox
@@ -318,7 +326,7 @@ export default function Payment({
                                 disabled={!canUpdatePaymentSettings}
                             />
                             <span className="text-sm text-slate-600 dark:text-slate-400">
-                                Mode Produksi
+                                {t('settings.payment.productionMode')}
                             </span>
                         </label>
                     </div>
@@ -327,11 +335,10 @@ export default function Payment({
                 {/* Webhook URLs Info */}
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-800/50">
                     <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
-                        🔗 Webhook URLs
+                        🔗 {t('settings.payment.webhookUrls')}
                     </h3>
                     <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-                        Salin URL berikut dan paste ke dashboard Midtrans/Xendit sebagai
-                        Notification/Callback URL.
+                        {t('settings.payment.webhookUrlsHint')}
                     </p>
                     {webhookWarnings.length > 0 && (
                         <div className="mb-4 space-y-2">
@@ -355,18 +362,17 @@ export default function Payment({
                                     type="text"
                                     readOnly
                                     value={webhookUrls.midtrans || ''}
-                                    className="h-10 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
+                                    className="h-11 min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
                                 />
-                                <button
+                                <Button
                                     type="button"
                                     onClick={() => {
                                         navigator.clipboard.writeText(webhookUrls.midtrans || '');
-                                        toast.success('URL disalin!');
+                                        toast.success(t('settings.payment.urlCopied'));
                                     }}
-                                    className="h-10 rounded-lg border border-slate-200 px-3 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
-                                >
-                                    Salin
-                                </button>
+                                    label={t('common.buttons.copy')}
+                                    className="border border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+                                />
                             </div>
                         </div>
                         <div>
@@ -378,18 +384,17 @@ export default function Payment({
                                     type="text"
                                     readOnly
                                     value={webhookUrls.xendit || ''}
-                                    className="h-10 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
+                                    className="h-11 min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
                                 />
-                                <button
+                                <Button
                                     type="button"
                                     onClick={() => {
                                         navigator.clipboard.writeText(webhookUrls.xendit || '');
-                                        toast.success('URL disalin!');
+                                        toast.success(t('settings.payment.urlCopied'));
                                     }}
-                                    className="h-10 rounded-lg border border-slate-200 px-3 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
-                                >
-                                    Salin
-                                </button>
+                                    label={t('common.buttons.copy')}
+                                    className="border border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+                                />
                             </div>
                         </div>
                     </div>
@@ -397,14 +402,14 @@ export default function Payment({
 
                 {/* Submit */}
                 <div className="flex justify-end">
-                    <button
+                    <Button
                         type="submit"
-                        disabled={processing || !canUpdatePaymentSettings}
-                        className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-6 py-2.5 font-medium text-white transition-colors hover:bg-primary-600 disabled:opacity-50"
-                    >
-                        <IconDeviceFloppy size={18} />
-                        {processing ? 'Menyimpan...' : 'Simpan Konfigurasi'}
-                    </button>
+                        processing={processing}
+                        disabled={!canUpdatePaymentSettings}
+                        icon={<IconDeviceFloppy size={18} />}
+                        label={t('settings.payment.save')}
+                        className="bg-primary-500 text-white hover:bg-primary-600"
+                    />
                 </div>
             </form>
         </>

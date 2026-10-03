@@ -2,7 +2,16 @@ import i18n from '@/i18n';
 
 const t = (key) => i18n.t(`tour.${key}`);
 
-export const dashboardTour = {
+/**
+ * Tour definitions are factories, not objects.
+ *
+ * They used to be plain objects built once at module load, which froze every
+ * string in whatever language happened to be active when the bundle was first
+ * evaluated — switching language mid-session left the tour in the old one.
+ * `useTour` now calls the factory inside `start()`, so the text is resolved at
+ * the moment the user opens the tour.
+ */
+export const createDashboardTour = () => ({
     showProgress: true,
     steps: [
         {
@@ -39,9 +48,9 @@ export const dashboardTour = {
             },
         },
     ],
-};
+});
 
-export const posTour = {
+export const createPosTour = () => ({
     showProgress: true,
     steps: [
         {
@@ -65,9 +74,9 @@ export const posTour = {
             popover: { title: t('pos.payment.title'), description: t('pos.payment.desc') },
         },
     ],
-};
+});
 
-export const productsTour = {
+export const createProductsTour = () => ({
     showProgress: true,
     steps: [
         {
@@ -94,9 +103,9 @@ export const productsTour = {
             popover: { title: t('products.list.title'), description: t('products.list.desc') },
         },
     ],
-};
+});
 
-export const cashierShiftsTour = {
+export const createCashierShiftsTour = () => ({
     showProgress: true,
     steps: [
         {
@@ -120,9 +129,9 @@ export const cashierShiftsTour = {
             popover: { title: t('shifts.history.title'), description: t('shifts.history.desc') },
         },
     ],
-};
+});
 
-export const reportsTour = {
+export const createReportsTour = () => ({
     showProgress: true,
     steps: [
         {
@@ -131,7 +140,10 @@ export const reportsTour = {
         },
         {
             element: "[data-tour='reports-summary']",
-            popover: { title: t('reports.summary.title'), description: t('reports.summary.desc') },
+            popover: {
+                title: t('reports.summary.title'),
+                description: t('reports.summary.desc'),
+            },
         },
         {
             element: "[data-tour='reports-filters']",
@@ -142,6 +154,4 @@ export const reportsTour = {
             popover: { title: t('reports.table.title'), description: t('reports.table.desc') },
         },
     ],
-};
-
-export const tourButtonTitle = t('button');
+});

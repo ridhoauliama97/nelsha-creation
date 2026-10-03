@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { usePage, router } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
 import { IconLanguage } from '@tabler/icons-react';
 import { Menu, Transition } from '@headlessui/react';
-import i18n from '@/i18n';
+import { useTranslation } from 'react-i18next';
+import axios from 'axios';
+import { setLanguage, supportedLocales } from '@/i18n';
 
 const FLAGS = {
     id: '🇮🇩',
@@ -10,44 +12,59 @@ const FLAGS = {
 };
 
 export default function LanguageSwitcher() {
+    const { t, i18n } = useTranslation();
     const { locale } = usePage().props;
     const [busy, setBusy] = useState(false);
 
-    const options = (locale?.available ?? ['id', 'en']).map((code) => ({
+    const options = (locale?.available ?? supportedLocales).map((code) => ({
         code,
         name: locale?.names?.[code] ?? code.toUpperCase(),
         flag: FLAGS[code] ?? '🏳️',
     }));
 
-    const current = locale?.current ?? 'id';
+    // The live client language, not the `locale.current` prop: after an instant
+    // switch the prop still holds whatever the server rendered, so it would show
+    // the wrong checkmark until the next visit.
+    const current = i18n.resolvedLanguage ?? i18n.language;
 
-    const handleChange = (code) => {
+    const handleChange = async (code) => {
         if (busy || code === current) {
             return;
         }
 
         setBusy(true);
 
-        router.post(
-            route('language.switch'),
-            { locale: code },
-            {
-                preserveScroll: true,
-                preserveState: true,
-                onSuccess: () => {
-                    i18n.changeLanguage(code);
-                    document.documentElement.lang = code;
-                },
-                onFinish: () => setBusy(false),
-            }
-        );
+        // Swap the language first so the interface re-renders immediately. This
+        // writes the `locale` cookie that SetLocale reads, so the *next* request
+        // is served in the new language too.
+        await setLanguage(code);
+
+        // The cookie alone is not enough to persist the choice: SetLocale checks
+        // the user column and the session ahead of the cookie, so without this
+        // background POST the old language would come back on the next
+        // navigation. Deliberately plain axios, not router.post — Inertia would
+        // swap the page props and remount everything, which is exactly the
+        // reload this switcher exists to avoid.
+        try {
+            await axios.post(
+                route('language.switch'),
+                { locale: code },
+                { headers: { Accept: 'application/json' } }
+            );
+        } catch {
+            // The interface is already in the new language; a failed persist only
+            // means the preference may not survive a hard reload.
+        } finally {
+            setBusy(false);
+        }
     };
 
     return (
         <Menu as="div" className="relative">
             <Menu.Button
                 className="flex items-center gap-2 rounded-xl p-2.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-                title="Change Language"
+                title={t('components.languageSwitcher.button')}
+                aria-label={t('components.languageSwitcher.button')}
             >
                 <IconLanguage size={20} strokeWidth={1.5} />
                 <span className="hidden text-sm font-medium lg:inline">
@@ -66,7 +83,7 @@ export default function LanguageSwitcher() {
                 <Menu.Items className="absolute right-0 mt-2 w-48 origin-top-right overflow-hidden rounded-xl bg-white shadow-lg ring-1 ring-slate-200 focus:outline-none dark:bg-slate-800 dark:ring-slate-700">
                     <div className="p-1">
                         <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                            Select Language
+                            {t('components.languageSwitcher.select')}
                         </div>
                         {options.map((lang) => (
                             <Menu.Item key={lang.code}>

@@ -26,10 +26,12 @@
             "deny": "Tolak",
             "retry": "Coba Lagi",
             "selectFile": "Pilih File",
-            "downloadTemplate": "Download Template"
+            "downloadTemplate": "Download Template",
+            "update": "Perbarui",
+            "copy": "Salin"
         },
         "labels": {
-            "no": "No",
+            "no": "Tidak",
             "action": "Aksi",
             "status": "Status",
             "date": "Tanggal",
@@ -43,7 +45,6 @@
             "inactive": "Tidak Aktif",
             "all": "Semua",
             "yes": "Ya",
-            "no": "Tidak",
             "required": "Wajib",
             "optional": "Opsional",
             "search": "Pencarian...",
@@ -69,7 +70,13 @@
             "dueDate": "Jatuh Tempo",
             "paidDate": "Tanggal Bayar",
             "overdue": "Terlambat",
-            "days": "hari"
+            "days": "hari",
+            "rowNumber": "No",
+            "optionalOnly": "Opsional",
+            "paymentMethod": "Metode Pembayaran",
+            "type": "Tipe",
+            "code": "Kode",
+            "symbol": "Simbol"
         },
         "messages": {
             "confirmDelete": "Yakin ingin menghapus data ini?",
@@ -87,7 +94,48 @@
             "of": "dari",
             "entries": "data",
             "previous": "Sebelumnya",
-            "next": "Selanjutnya"
+            "next": "Selanjutnya",
+            "label": "Navigasi halaman",
+            "page": "Halaman",
+            "show": "Tampilkan",
+            "perPage": "per halaman",
+            "previousPage": "Halaman sebelumnya",
+            "nextPage": "Halaman berikutnya"
+        },
+        "ui": {
+            "close": "Tutup",
+            "choose": "Pilih...",
+            "searchOptions": "Cari...",
+            "noOptions": "Tidak ada pilihan",
+            "noResults": "Tidak ada hasil",
+            "toggle": "Tampilkan / sembunyikan",
+            "gridView": "Tampilan Grid",
+            "listView": "Tampilan List",
+            "breadcrumb": "Remah roti"
+        },
+        "status": {
+            "paid": "Lunas",
+            "unpaid": "Belum Lunas",
+            "partial": "Parsial",
+            "overdue": "Jatuh Tempo",
+            "all": "Semua Status"
+        },
+        "agingBuckets": {
+            "current": "Belum Jatuh Tempo",
+            "days30": "1-30 Hari",
+            "days60": "31-60 Hari",
+            "days90": "61-90 Hari",
+            "days90Plus": "90+ Hari"
+        },
+        "tabs": {
+            "list": "Daftar",
+            "aging": "Aging"
+        },
+        "notesCount_other": "{{count}} nota",
+        "validation": {
+            "nameRequired": "Nama wajib diisi",
+            "phoneRequired": "No. telepon wajib diisi",
+            "addressRequired": "Alamat wajib diisi"
         }
     },
     "setup": {
@@ -192,7 +240,11 @@
             "registerLink": "Daftar Sekarang",
             "heroTitle": "Kelola Bisnis Anda dengan Mudah",
             "heroDescription": "Sistem Point of Sale modern yang membantu Anda mengelola transaksi, inventori, dan laporan keuangan dengan efisien.",
-            "features": ["Transaksi Cepat", "Laporan Real-time", "Multi User"]
+            "features": [
+                "Transaksi Cepat",
+                "Laporan Real-time",
+                "Multi User"
+            ]
         },
         "register": {
             "title": "Daftar",
@@ -238,7 +290,8 @@
             "dineIn": "Dine-In",
             "operations": "Operasional",
             "userManagement": "Manajemen User",
-            "settings": "Pengaturan"
+            "settings": "Pengaturan",
+            "help": "Bantuan"
         },
         "items": {
             "dashboard": "Dashboard",
@@ -286,78 +339,119 @@
             "priceLists": "Price List",
             "warehouses": "Gudang / Cabang",
             "units": "Satuan",
-            "whatsApp": "WhatsApp"
+            "whatsApp": "WhatsApp",
+            "documentation": "Dokumentasi"
+        }
+    },
+    "components": {
+        "navbar": {
+            "toggleSidebar": "Buka / tutup sidebar",
+            "lightMode": "Mode terang",
+            "darkMode": "Mode gelap",
+            "documentation": "Dokumentasi"
         },
-        "menu": {
-            "overview": "Overview",
-            "dashboard": "Dashboard",
-            "masterData": "Master Data",
-            "categories": "Kategori",
-            "products": "Produk",
-            "customers": "Pelanggan",
-            "suppliers": "Supplier",
-            "sales": "Penjualan",
-            "transactions": "Transaksi",
-            "transactionHistory": "Riwayat Transaksi",
-            "salesReturns": "Retur Penjualan",
-            "receivables": "Piutang",
-            "agingReminders": "Aging & Pengingat",
-            "approval": "Approval",
-            "discountApproval": "Approval Diskon",
-            "inventory": "Inventori",
-            "stockOpname": "Stock Opname",
-            "stockMutation": "Mutasi Stok",
-            "stockTransfer": "Transfer Stok",
-            "procurement": "Pengadaan",
-            "purchaseOrders": "Purchase Order",
-            "goodsReceiving": "Penerimaan Barang",
-            "supplierReturns": "Retur Supplier",
-            "payables": "Hutang Supplier",
-            "crmPricing": "CRM & Harga",
-            "members": "Member",
-            "priceRules": "Aturan Harga",
-            "priceLists": "Price List",
-            "vouchers": "Voucher",
-            "customerSegments": "Segment Customer",
-            "campaigns": "Campaign CRM",
-            "reminders": "Reminder CRM",
-            "reports": "Laporan",
-            "salesReport": "Laporan Penjualan",
-            "profitReport": "Laporan Keuntungan",
-            "operations": "Operasional",
-            "cashierShifts": "Shift Kasir",
-            "auditLogs": "Audit Log",
-            "userManagement": "Manajemen User",
-            "accessControl": "Hak Akses",
-            "accessGroups": "Akses Group",
-            "users": "Pengguna",
-            "userData": "Data Pengguna",
-            "addUser": "Tambah Data Pengguna",
-            "settings": "Pengaturan",
-            "paymentGateway": "Payment Gateway",
-            "storeProfile": "Profil Toko",
-            "bankAccounts": "Rekening Bank",
-            "loyalty": "Loyalty",
-            "salesTarget": "Target Penjualan",
-            "warehouses": "Gudang / Cabang",
-            "whatsapp": "WhatsApp",
-            "printers": "Printer",
-            "taxSettings": "Pajak"
+        "authDropdown": {
+            "profile": "Profil",
+            "logout": "Logout"
+        },
+        "languageSwitcher": {
+            "button": "Ganti bahasa",
+            "select": "Pilih bahasa",
+            "switching": "Mengganti..."
+        },
+        "notification": {
+            "title": "Notifikasi",
+            "markAllRead": "Tandai sudah dibaca",
+            "markRead": "Dibaca",
+            "alreadyRead": "Sudah dibaca",
+            "empty": "Tidak ada notifikasi",
+            "openItem": "Buka {{title}}",
+            "stockOut": "Stok habis: {{title}}",
+            "stockLabel": "Stok: {{stock}}",
+            "batchExpired": "Batch kedaluwarsa: {{title}}"
+        },
+        "drawer": {
+            "close": "Tutup panel"
+        },
+        "imageDropzone": {
+            "previewAlt": "Pratinjau gambar",
+            "dropHere": "Seret gambar ke sini",
+            "orClick": "atau klik untuk memilih dari perangkat",
+            "replace": "Ganti",
+            "cancel": "Batalkan",
+            "remove": "Hapus",
+            "hint": "JPG, PNG, atau WebP. Maksimal 2 MB."
+        },
+        "inputSelect": {
+            "search": "Cari..."
+        },
+        "button": {
+            "deleteTitle": "Hapus Data?",
+            "deleteText": "Data yang dihapus tidak dapat dikembalikan!",
+            "confirmDelete": "Ya, Hapus!",
+            "cancelDelete": "Batal",
+            "deletedTitle": "Berhasil!",
+            "deletedText": "Data berhasil dihapus!"
+        }
+    },
+    "layout": {
+        "dashboard": {
+            "securityWarning": "Peringatan baseline keamanan produksi"
+        },
+        "pos": {
+            "history": "Riwayat",
+            "fullscreen": "Layar penuh",
+            "exitFullscreen": "Keluar layar penuh",
+            "shiftActive": "Shift aktif • {{amount}}",
+            "offline": "Transaksi disimpan offline — akan dikirim saat online kembali",
+            "pendingSync_other": "{{count}} transaksi menunggu sinkronisasi"
         }
     },
     "dashboard": {
         "title": "Dashboard",
-        "welcome": "Selamat Datang",
-        "widgets": {
-            "categories": "Kategori",
-            "products": "Produk",
-            "transactions": "Transaksi",
-            "users": "Pengguna",
-            "totalCategories": "Total Kategori",
-            "totalProducts": "Total Produk",
-            "totalTransactions": "Total Transaksi",
-            "totalUsers": "Total Pengguna"
-        }
+        "subtitle": "Ringkasan aktivitas bisnis Anda",
+        "newTransaction": "Transaksi Baru",
+        "stats": {
+            "todaySales": "Penjualan Hari Ini",
+            "todaySalesSubtitle": "Total penjualan hari ini",
+            "todayProfit": "Profit Hari Ini",
+            "todayProfitSubtitle": "Profit bersih hari ini",
+            "monthlyTarget": "Target Bulan Ini",
+            "todayTransactions": "Transaksi Hari Ini",
+            "transactionsUnit": "Transaksi"
+        },
+        "totals": {
+            "categories": "Total Kategori",
+            "products": "Total Produk",
+            "transactions": "Total Transaksi",
+            "customers": "Total Pelanggan"
+        },
+        "revenueTrend": "Tren Pendapatan",
+        "lastTwelvePoints": "12 data terakhir",
+        "noRevenueData": "Belum ada data pendapatan",
+        "revenueLabel": "Pendapatan",
+        "activeShifts": "Shift Aktif",
+        "cashierMonitor": "Pemantauan kasir",
+        "noActiveShifts": "Tidak ada shift aktif",
+        "transactionCount_other": "{{count}} transaksi",
+        "bestSellers": "Produk Terlaris",
+        "bestSellerSubtitle": "Best seller",
+        "noDataYet": "Belum ada data",
+        "sold": "Terjual",
+        "slowMoving": "Slow Moving",
+        "notSoldIn30Days": "Tidak terjual 30 hari",
+        "allProductsSelling": "Semua produk laku",
+        "bestCustomers": "Pelanggan Terbaik",
+        "topSpender": "Top spender",
+        "topLocations": "Lokasi Terbanyak",
+        "bySubdistrict": "Berdasar kelurahan transaksi",
+        "recentTransactions": "Transaksi Terbaru",
+        "lastFiveTransactions": "5 transaksi terakhir",
+        "noTransactionsYet": "Belum ada transaksi",
+        "lowStock": "Stok Menipis",
+        "stockBelowTen": "Stok < 10",
+        "allStockSafe": "Semua stok aman",
+        "pieces_other": "{{count}} pcs"
     },
     "products": {
         "title": "Produk",
@@ -389,17 +483,64 @@
             "printBarcode": "Cetak Barcode",
             "printAllBarcode": "Cetak All Barcode",
             "exportProducts": "Export Produk",
-            "importProducts": "Import Produk"
+            "importProducts": "Import Produk",
+            "printSelected_other": "Cetak Terpilih ({{count}})"
         },
         "status": {
             "inStock": "Tersedia",
             "outOfStock": "Habis",
-            "lowStock": "Stok Rendah"
+            "lowStock": "Stok Rendah",
+            "composite": "Komposit"
         },
         "empty": {
             "title": "Belum Ada Produk",
             "description": "Mulai dengan menambahkan produk pertama Anda"
-        }
+        },
+        "capitalLabel": "Modal",
+        "registeredCount_other": "{{count}} produk terdaftar",
+        "searchPlaceholder": "Cari produk...",
+        "backToList": "Kembali ke Produk",
+        "createHeading": "Tambah Produk Baru",
+        "editHeading": "Edit Produk",
+        "createSuccess": "Produk berhasil ditambahkan",
+        "createFailed": "Gagal menyimpan produk",
+        "updateSuccess": "Produk berhasil diperbarui",
+        "updateFailed": "Gagal memperbarui produk",
+        "saveProduct": "Simpan Produk",
+        "basicInfo": "Informasi Dasar",
+        "pricingAndStock": "Harga & Stok",
+        "selectCategory": "Pilih kategori",
+        "titlePlaceholder": "Masukkan nama produk",
+        "descriptionPlaceholder": "Deskripsi produk (opsional)",
+        "skuAutoHint": "Dibuat otomatis dari nama produk.",
+        "barcodeAutoHint": "Dibuat otomatis setelah disimpan: PROD + ID produk (4 digit) + tanggal.",
+        "compositeLabel": "Produk Komposit (bundling / paket)",
+        "autoFromComponents": "Otomatis dari komponen",
+        "fromComponentStock": "Dari stok komponen",
+        "reorderPointHint": "Dipakai untuk reorder point: saat stok menyentuh minimum, draft purchase order otomatis dibuat oleh sistem (reorder:generate harian).",
+        "estimatedProfit": "Estimasi Profit per Item",
+        "margin": "Margin",
+        "addUnit": "+ Tambah Satuan",
+        "unitsHint": "Satuan dasar otomatis dibuat jika tidak ditambahkan. Tambahkan satuan (box, kg, dll) untuk penjualan multi-satuan.",
+        "selectUnit": "Pilih satuan",
+        "conversion": "Konversi",
+        "barcodeOptional": "Barcode (opsional)",
+        "baseUnit": "Dasar",
+        "addComponent": "+ Tambah Komponen",
+        "componentsHint": "Belum ada komponen. Stok dan harga jual dihitung otomatis dari komponen.",
+        "selectComponentProduct": "Pilih produk komponen",
+        "estimatedFromComponents": "Estimasi harga jual dari komponen:",
+        "units": "Satuan",
+        "skuUnique": "SKU unik",
+        "barcodeEditHint": "Dibuat otomatis: PROD01 + tanggal (DDMMYY).",
+        "descriptionPlain": "Deskripsi produk",
+        "productPricing": "Harga Produk",
+        "compositeStock": "Stok Komposit",
+        "currentStock": "Stok Saat Ini",
+        "computedFromComponents": "Dihitung dari stok komponen",
+        "stockChangeHint": "Perubahan stok dilakukan melalui transaksi atau stock opname.",
+        "saveChanges": "Simpan Perubahan",
+        "allCategories": "Semua"
     },
     "categories": {
         "title": "Kategori",
@@ -409,7 +550,21 @@
         "parentCategory": "Kategori Induk",
         "noParent": "Tanpa Induk",
         "icon": "Ikon",
-        "image": "Gambar"
+        "image": "Gambar",
+        "categoryList": "Data Kategori",
+        "createSuccess": "Kategori berhasil ditambahkan",
+        "updateSuccess": "Kategori berhasil diperbarui",
+        "createFailed": "Gagal menyimpan kategori",
+        "updateFailed": "Gagal memperbarui kategori",
+        "registeredCount_other": "{{count}} kategori terdaftar",
+        "imageHint": "Rasio 4:3 disarankan.",
+        "namePlaceholder": "Masukkan nama",
+        "descriptionPlaceholder": "Deskripsi kategori",
+        "empty": {
+            "title": "Belum Ada Kategori",
+            "description": "Tambahkan kategori pertama Anda."
+        },
+        "searchPlaceholder": "Cari kategori..."
     },
     "customers": {
         "title": "Pelanggan",
@@ -433,7 +588,42 @@
             "platinum": "Platinum"
         },
         "history": "Riwayat Transaksi",
-        "segments": "Segment"
+        "segments": "Segment",
+        "customerList": "Data Pelanggan",
+        "createSuccess": "Pelanggan berhasil ditambahkan",
+        "updateSuccess": "Pelanggan berhasil diperbarui",
+        "createFailed": "Gagal menambahkan pelanggan",
+        "updateFailed": "Gagal memperbarui pelanggan",
+        "registeredCount_other": "{{count}} pelanggan terdaftar",
+        "searchPlaceholder": "Cari nama/telepon/nomor anggota...",
+        "nonMember": "non-member",
+        "loyalty": "Loyalty",
+        "phoneNumber": "No. Handphone",
+        "namePlaceholder": "Masukkan nama lengkap",
+        "loyaltyActivate": "Aktivasi Loyalty Member",
+        "loyaltyActivateHint": "Member mendapat poin, voucher, dan harga khusus.",
+        "initialTier": "Tier Awal",
+        "phonePlaceholder": "08xxxxxxxxxx",
+        "selectCity": "Pilih Kota/Kabupaten",
+        "addressDetail": "Alamat Detail",
+        "addressPlaceholder": "Masukkan alamat lengkap",
+        "pointsCount_other": "{{count}} poin",
+        "empty": {
+            "title": "Belum Ada Pelanggan",
+            "description": "Tambahkan pelanggan pertama Anda."
+        },
+        "notFound": "Pelanggan tidak ditemukan",
+        "upgradeMember": "Upgrade member",
+        "upgradeToMember": "Upgrade pelanggan menjadi member",
+        "addModalSubtitle": "Daftarkan pelanggan baru atau aktifkan sebagai member",
+        "loyaltyRegister": "Registrasi Member",
+        "loyaltyRegisterHint": "Aktifkan jika pelanggan perlu langsung menerima benefit harga dan poin member.",
+        "lastVisit": "Kunjungan Terakhir",
+        "favouriteProducts": "Produk Favorit",
+        "recentTransactions": "Transaksi Terakhir",
+        "loyaltyActivity": "Aktivitas Loyalty",
+        "historyLoadFailed": "Gagal memuat data pelanggan",
+        "tierPoints": "{{tier}} • {{points}} poin"
     },
     "transactions": {
         "title": "Transaksi",
@@ -448,7 +638,7 @@
         "cart": "Keranjang",
         "cartEmpty": "Keranjang kosong",
         "selectProduct": "Pilih produk untuk menambahkan",
-        "selectCustomer": "Pilih Pelanggan",
+        "selectCustomer": "Pilih pelanggan...",
         "generalCustomer": "Umum (Tanpa Nama)",
         "paymentMethod": "Metode Pembayaran",
         "paymentMethods": {
@@ -458,14 +648,15 @@
             "qris": "QRIS",
             "creditCard": "Kartu Kredit",
             "debitCard": "Kartu Debit",
-            "payLater": "Bayar Nanti"
+            "payLater": "Bayar Nanti",
+            "cashHint": "Pembayaran tunai langsung di kasir."
         },
         "cashInput": "Jumlah Tunai",
         "change": "Kembalian",
         "discount": "Diskon",
         "shippingCost": "Ongkos Kirim",
         "subtotal": "Subtotal",
-        "tax": "Pajak",
+        "tax": "PPN",
         "total": "Total",
         "pay": "Bayar",
         "printReceipt": "Cetak Struk",
@@ -476,7 +667,84 @@
         "noHeldCarts": "Tidak ada transaksi ditahan",
         "searchProduct": "Cari produk (barcode/nama)...",
         "productNotFound": "Produk tidak ditemukan",
-        "stockInsufficient": "Stok tidak mencukupi"
+        "stockInsufficient": "Stok tidak mencukupi",
+        "invoice": "Invoice",
+        "posNumber": "POS #{{id}}",
+        "promoAvailable": "Promo tersedia",
+        "searchProductHint": "Cari produk atau scan barcode... (tekan / untuk fokus)",
+        "cartEmptyHint": "Klik produk untuk menambahkan",
+        "itemCount_other": "{{count}} item",
+        "resumeBlocked": "Selesaikan atau tahan transaksi aktif terlebih dahulu",
+        "resumed": "Transaksi dilanjutkan",
+        "resumeFailed": "Gagal melanjutkan transaksi",
+        "holdDeleteConfirm": "Hapus transaksi yang ditahan ini?",
+        "holdDeleted": "Transaksi dihapus",
+        "holdDeleteFailed": "Gagal menghapus transaksi",
+        "heldLabel": "Transaksi Ditahan",
+        "clearCartFirst": "Kosongkan keranjang dulu",
+        "holdLabelOptional": "Label (opsional)",
+        "remaining": "Sisa",
+        "payLater": "Bayar Belakangan (Nota Barang)",
+        "payLaterHint": "Tidak perlu bayar sekarang, catat sebagai piutang.",
+        "orderDetails": "Detail Pesanan",
+        "orderType": "Tipe Pesanan",
+        "orderTypes": {
+            "inStore": "Di Tempat",
+            "takeaway": "Bawa Pulang",
+            "delivery": "Diantar"
+        },
+        "shipping": "Ongkir",
+        "discountPercent": "Diskon (%)",
+        "discountHint": "Potongan dihitung dari subtotal setelah promo & voucher",
+        "discountComputed": "= {{amount}} dari subtotal",
+        "destinationAccount": "Rekening Tujuan",
+        "selected": "Dipilih",
+        "cashPayment": "Pembayaran Tunai",
+        "billTotal": "Total tagihan {{amount}}",
+        "shortBy": "Kurang {{amount}}",
+        "cashAmount": "Jumlah Bayar",
+        "quickAmounts": "Nominal Cepat",
+        "exactAmount": "Uang pas",
+        "promoAutoActive": "Promo otomatis aktif",
+        "promoAutoHint": "Harga item sudah disesuaikan berdasarkan rule promo yang berlaku.",
+        "promoAuto": "Promo Otomatis",
+        "activePromoGroups": "Grup Promo Aktif",
+        "loyaltyMember": "Loyalty Member",
+        "loyaltySummary": "Tier {{tier}} | saldo {{points}} poin",
+        "baseSubtotal": "Subtotal Dasar",
+        "manualDiscount": "Diskon Manual",
+        "orderNotePlaceholder": "Catatan pesanan (opsional)",
+        "keyboardShortcuts": "Keyboard Shortcuts",
+        "shortcuts": {
+            "numpad": "Buka Numpad",
+            "checkout": "Selesaikan Transaksi",
+            "toggleView": "Toggle Produk/Keranjang",
+            "help": "Tampilkan Bantuan",
+            "close": "Tutup Modal"
+        },
+        "promoLoadFailed": "Gagal memuat promo aktif",
+        "addProductFailed": "Gagal menambahkan produk",
+        "updateQtyFailed": "Gagal update quantity",
+        "heldSuccess": "Transaksi ditahan",
+        "holdFailed": "Gagal menahan transaksi",
+        "syncRejected": "Sinkronisasi ditolak. Sesi mungkin kedaluwarsa — silakan muat ulang halaman.",
+        "syncFailed": "Sinkronisasi gagal ({{status}}). {{count}} transaksi masih tersimpan dan akan dicoba lagi.",
+        "syncNetwork": "jaringan",
+        "syncRowFailed": "Sync gagal: {{reason}}",
+        "unknownError": "kesalahan tidak diketahui",
+        "itemRemoved": "Item dihapus dari keranjang",
+        "itemRemoveFailed": "Gagal menghapus item",
+        "cartStillEmpty": "Keranjang masih kosong",
+        "payLaterNeedsCustomer": "Nota barang memerlukan pelanggan",
+        "payLaterNeedsDueDate": "Isi tanggal jatuh tempo untuk nota barang",
+        "amountBelowTotal": "Jumlah pembayaran kurang dari total",
+        "pickBankAccount": "Pilih rekening bank tujuan",
+        "offlineSaved": "Transaksi disimpan offline. Keranjang akan kosong setelah tersinkronisasi.",
+        "offlineSaveFailed": "Gagal menyimpan transaksi offline. Coba lagi.",
+        "checkoutSuccess": "Transaksi berhasil!",
+        "checkoutFailed": "Gagal menyimpan transaksi",
+        "redeemPoints": "Redeem Poin",
+        "maxPoints": "Maks {{points}} poin"
     },
     "receivables": {
         "title": "Piutang",
@@ -494,18 +762,34 @@
             "days31to60": "31-60 Hari",
             "days61to90": "61-90 Hari",
             "over90": ">90 Hari"
-        }
+        },
+        "heading": "Nota Barang (Piutang)",
+        "subtitle": "Pantau piutang pelanggan dan pembayaran parsialnya.",
+        "totalReceivable": "Total Piutang",
+        "totalPaid": "Sudah Dibayar",
+        "collectionRate": "Collection Rate",
+        "paidOverTotal": "Lunas / Total",
+        "aging": "Aging Piutang",
+        "topCustomers": "Pelanggan Terbesar",
+        "receivable": "Piutang",
+        "noData": "Belum ada data piutang.",
+        "noInvoices": "Belum ada data nota barang.",
+        "agingLoadFailed": "Gagal memuat data aging",
+        "searchPlaceholder": "Cari invoice / nomor nota"
     },
     "salesReturns": {
         "title": "Retur Penjualan",
         "createReturn": "Buat Retur",
-        "returnReason": "Alasan Retur",
-        "returnQty": "Jumlah Retur",
+        "returnReason": "Alasan",
+        "returnQty": "Qty Retur",
         "refundMethod": "Metode Refund",
         "refundAmount": "Jumlah Refund",
         "exchangeItem": "Tukar Barang",
         "cashRefund": "Refund Tunai",
-        "storeCredit": "Saldo Toko"
+        "storeCredit": "Saldo Toko",
+        "purchasedQty": "Qty Beli",
+        "alreadyReturned": "Sudah Retur",
+        "restock": "Restock"
     },
     "cashierShifts": {
         "title": "Shift Kasir",
@@ -521,7 +805,17 @@
         "totalCash": "Total Tunai",
         "totalNonCash": "Total Non-Tunai",
         "totalRefund": "Total Refund",
-        "selectWarehouse": "Pilih Gudang"
+        "selectWarehouse": "Pilih Gudang",
+        "historyCard": "Histori Shift Kasir",
+        "historyEmpty": "Belum ada histori shift kasir.",
+        "table": {
+            "openedAt": "Buka",
+            "closedAt": "Tutup"
+        },
+        "notOpenTitle": "Shift kasir belum dibuka",
+        "notOpenDescription": "Buka shift terlebih dulu untuk mengaktifkan transaksi, keranjang, dan cash closing.",
+        "openNow": "Buka Shift Sekarang",
+        "viewHistory": "Lihat Histori Shift"
     },
     "stock": {
         "opname": {
@@ -531,7 +825,14 @@
             "systemStock": "Stok Sistem",
             "actualStock": "Stok Aktual",
             "difference": "Selisih",
-            "adjustmentReason": "Alasan Penyesuaian"
+            "adjustmentReason": "Alasan Penyesuaian",
+            "sessionList": "Daftar Sesi Stock Opname",
+            "code": "Kode",
+            "itemCount": "Jumlah Item",
+            "finalizedAt": "Difinalisasi",
+            "empty": "Belum ada sesi stock opname.",
+            "physicalStock": "Stok Fisik",
+            "saveColumn": "Simpan"
         },
         "mutation": {
             "title": "Mutasi Stok",
@@ -540,7 +841,10 @@
             "out": "Keluar",
             "adjustment": "Penyesuaian",
             "source": "Sumber",
-            "reference": "Referensi"
+            "reference": "Referensi",
+            "historyCard": "Histori Mutasi Stok",
+            "type": "Tipe",
+            "beforeAfter": "Sebelum / Sesudah"
         },
         "transfer": {
             "title": "Transfer Stok",
@@ -555,8 +859,12 @@
                 "sent": "Dikirim",
                 "received": "Diterima",
                 "cancelled": "Dibatalkan"
-            }
-        }
+            },
+            "listCard": "Daftar Transfer Stok",
+            "from": "Asal",
+            "to": "Tujuan"
+        },
+        "createdBy": "Dibuat Oleh"
     },
     "purchaseOrders": {
         "title": "Purchase Order",
@@ -575,7 +883,12 @@
             "partial": "Sebagian",
             "completed": "Selesai",
             "cancelled": "Dibatalkan"
-        }
+        },
+        "listCard": "Daftar Purchase Order",
+        "document": "Dokumen",
+        "orderedQty": "Qty Dipesan",
+        "receivedQty": "Qty Diterima",
+        "remaining": "Sisa"
     },
     "goodsReceivings": {
         "title": "Penerimaan Barang",
@@ -583,18 +896,30 @@
         "purchaseOrder": "Purchase Order",
         "receiveItems": "Terima Barang",
         "batchNumber": "No. Batch",
-        "expiredDate": "Tanggal Expired"
+        "expiredDate": "Tanggal Expired",
+        "listCard": "Daftar Penerimaan Barang",
+        "referencePO": "PO Referensi",
+        "receivedDate": "Tanggal Terima",
+        "receivedBy": "Diterima Oleh"
     },
     "supplierReturns": {
         "title": "Retur Supplier",
         "createReturn": "Buat Retur",
         "complete": "Selesaikan",
-        "reason": "Alasan Retur"
+        "reason": "Alasan",
+        "listCard": "Daftar Retur Supplier",
+        "returnQty": "Qty Retur"
     },
     "payables": {
         "title": "Hutang Supplier",
         "supplierStatement": "Statement Supplier",
-        "recordPayment": "Catat Pembayaran"
+        "recordPayment": "Catat Pembayaran",
+        "subtitle": "Catat dan lacak pembayaran hutang ke supplier.",
+        "documentNumber": "Nomor Dokumen",
+        "document": "Dokumen",
+        "notePlaceholder": "Catatan tambahan (opsional)",
+        "searchPlaceholder": "Cari nomor dokumen",
+        "noData": "Belum ada data hutang."
     },
     "pricingRules": {
         "title": "Aturan Harga",
@@ -622,7 +947,10 @@
             "bundlePrice": "Harga Bundle",
             "buyXGetY": "Buy X Get Y"
         },
-        "preview": "Preview"
+        "preview": "Preview",
+        "listCard": "Daftar Rule Pricing",
+        "targetLabel": "Target",
+        "empty": "Belum ada rule promo harga."
     },
     "priceLists": {
         "title": "Price List",
@@ -631,7 +959,37 @@
         "customerScope": "Scope Pelanggan",
         "products": "Produk",
         "addProducts": "Tambah Produk",
-        "specialPrice": "Harga Khusus"
+        "specialPrice": "Harga Khusus",
+        "subtitle": "Harga khusus per kelompok pelanggan",
+        "slug": "Slug",
+        "priority": "Prioritas",
+        "priorityLabel": "Prioritas {{priority}}",
+        "edit": "Edit Price List",
+        "itemCount": "{{count}} produk",
+        "empty": "Belum ada price list.",
+        "scopes": {
+            "all": "Semua Pelanggan",
+            "walkIn": "Walk-in",
+            "registered": "Terdaftar",
+            "member": "Member",
+            "segment": "Segmen"
+        },
+        "createSuccess": "Price list berhasil ditambahkan.",
+        "updateSuccess": "Price list berhasil diperbarui.",
+        "saveFailed": "Gagal menyimpan price list.",
+        "deleteConfirm": "Hapus price list {{name}}?",
+        "deleteSuccess": "Price list berhasil dihapus.",
+        "deleteFailed": "Gagal menghapus price list.",
+        "items": {
+            "headTitle": "Price List: {{name}}",
+            "productCount": "{{count}} produk",
+            "addPrice": "Tambah Harga",
+            "searchPlaceholder": "Cari produk...",
+            "pricePrompt": "Harga untuk {{title}}:",
+            "removeConfirm": "Hapus {{title}} dari price list?",
+            "normalPrice": "Harga normal: {{amount}}",
+            "empty": "Belum ada item. Cari produk di atas untuk menambah."
+        }
     },
     "vouchers": {
         "title": "Voucher",
@@ -650,7 +1008,15 @@
             "active": "Aktif",
             "expired": "Kadaluarsa",
             "usedUp": "Habis Terpakai"
-        }
+        },
+        "searchPlaceholder": "Cari kode, voucher, pelanggan...",
+        "listCard": "Daftar Voucher",
+        "benefit": "Benefit",
+        "expiresAt": "Kedaluwarsa",
+        "empty": "Belum ada voucher customer.",
+        "activeVouchers": "Voucher Aktif",
+        "customerVoucher": "Voucher Customer",
+        "none": "Tanpa voucher"
     },
     "segments": {
         "title": "Segment Pelanggan",
@@ -661,7 +1027,12 @@
         "typeAuto": "Otomatis",
         "members": "Anggota",
         "addMembers": "Tambah Anggota",
-        "criteria": "Kriteria"
+        "criteria": "Kriteria",
+        "listCard": "Daftar Segment",
+        "source": "Source",
+        "matched": "Matched",
+        "noMembers": "Belum ada anggota segment.",
+        "empty": "Belum ada segment customer."
     },
     "campaigns": {
         "title": "Campaign CRM",
@@ -684,7 +1055,16 @@
             "processing": "Diproses",
             "completed": "Selesai",
             "cancelled": "Batal"
-        }
+        },
+        "listCard": "Daftar CRM Campaign",
+        "log": "Log",
+        "payload": "Payload",
+        "noLogs": "Belum ada delivery log untuk campaign ini.",
+        "empty": "Belum ada campaign CRM.",
+        "queueCard": "Reminder & Campaign Queue",
+        "target": "Target",
+        "quickActions": "Aksi Cepat",
+        "emptyQueue": "Belum ada reminder atau campaign queue."
     },
     "discountApprovals": {
         "title": "Approval Diskon",
@@ -709,7 +1089,20 @@
             "storeCity": "Kota",
             "storeLogo": "Logo Toko",
             "npwp": "NPWP",
-            "nib": "NIB"
+            "nib": "NIB",
+            "pageTitle": "Pengaturan Toko",
+            "subtitle": "Atur identitas toko yang muncul di struk dan laporan.",
+            "fullAddress": "Alamat Lengkap",
+            "cityLabel": "Kota/Kabupaten",
+            "cityPlaceholder": "contoh: Surabaya",
+            "websiteLabel": "Website / Sosial Media",
+            "taxLegal": "Informasi Pajak & Legal",
+            "defaultTaxRate": "Tarif PPN Default (%)",
+            "defaultTaxRateHint": "Tarif default untuk produk baru. Dapat diubah per produk.",
+            "nibPlaceholder": "Nomor Induk Berusaha",
+            "save": "Simpan Profil",
+            "saveSuccess": "Profil toko disimpan",
+            "saveFailed": "Gagal menyimpan profil toko"
         },
         "payment": {
             "title": "Pengaturan Pembayaran",
@@ -726,7 +1119,25 @@
                 "publicKey": "Public Key",
                 "callbackToken": "Callback Token",
                 "mode": "Mode"
-            }
+            },
+            "headTitle": "Pengaturan Payment",
+            "pageTitle": "Pengaturan Payment Gateway",
+            "subtitle": "Konfigurasi metode pembayaran dan gateway",
+            "defaultGatewayHint": "Gateway pembayaran default yang digunakan kasir saat membuka halaman transaksi.",
+            "readOnlyWarning": "Anda hanya memiliki akses lihat. Perubahan payment settings memerlukan permission update dan konfirmasi password ulang.",
+            "pickGateway": "Pilih Gateway",
+            "gatewayDisabled": "{{label}} (nonaktif)",
+            "bankTransfer": "Transfer Bank",
+            "bankTransferHint": "Pembayaran manual via transfer bank. Kasir akan memasukkan transaksi dengan status pending, kemudian admin mengkonfirmasi setelah dana diterima.",
+            "manageBankAccounts": "Kelola Rekening Bank",
+            "productionMode": "Mode Produksi",
+            "webhookUrls": "Webhook URLs",
+            "webhookUrlsHint": "Salin URL berikut dan paste ke dashboard Midtrans/Xendit sebagai Notification/Callback URL.",
+            "urlCopied": "URL disalin!",
+            "keepCurrentValue": "Kosongkan untuk mempertahankan nilai saat ini",
+            "refillSecretHint": "Isi ulang hanya jika ingin mengganti secret.",
+            "refillTokenHint": "Isi ulang hanya jika ingin mengganti token.",
+            "save": "Simpan Konfigurasi"
         },
         "bankAccounts": {
             "title": "Rekening Bank",
@@ -734,7 +1145,25 @@
             "bankName": "Nama Bank",
             "accountNumber": "Nomor Rekening",
             "accountName": "Nama Pemilik",
-            "isActive": "Aktif"
+            "isActive": "Aktif",
+            "headTitle": "Pengaturan Rekening Bank",
+            "subtitle": "Kelola rekening bank untuk pembayaran transfer",
+            "listTitle": "Daftar Rekening ({{count}})",
+            "add": "Tambah Rekening Bank",
+            "edit": "Edit Rekening Bank",
+            "empty": "Belum ada rekening bank",
+            "accountNamePlaceholder": "Nama pemilik rekening",
+            "logo": "Logo Bank (opsional)",
+            "logoHint": "PNG atau JPG. Maksimal 1 MB.",
+            "createSuccess": "Rekening bank berhasil ditambahkan.",
+            "updateSuccess": "Rekening bank berhasil diperbarui.",
+            "saveFailed": "Gagal menyimpan rekening bank.",
+            "deleteConfirm": "Hapus rekening {{name}}?",
+            "deleteSuccess": "Rekening bank berhasil dihapus.",
+            "deleteFailed": "Gagal menghapus rekening bank.",
+            "activated": "Rekening bank diaktifkan.",
+            "deactivated": "Rekening bank dinonaktifkan.",
+            "toggleFailed": "Gagal mengubah status rekening bank."
         },
         "printer": {
             "title": "Pengaturan Printer",
@@ -744,7 +1173,25 @@
                 "58mm": "58mm"
             },
             "autoPrint": "Auto Cetak",
-            "charset": "Karakter Set"
+            "charset": "Karakter Set",
+            "subtitle": "Atur printer thermal untuk cetak struk otomatis",
+            "autoPrintHint": "Cetak otomatis setelah transaksi",
+            "webusbHint": "Printer thermal terhubung via WebUSB (Chrome/Edge)",
+            "connect": "Hubungkan Printer",
+            "testPrint": "Test Print",
+            "testPrintName": "TEST PRINT",
+            "testPrintItem": "Produk Uji Cetak",
+            "testPrintSent": "Test print terkirim",
+            "testPrintFailed": "Gagal test print",
+            "openDrawer": "Buka Laci (Kick)",
+            "drawerOpened": "Drawer dikick",
+            "drawerFailed": "Gagal kick drawer",
+            "connected": "Printer terhubung",
+            "connectFailed": "Gagal menghubungkan printer",
+            "save": "Simpan Pengaturan",
+            "saveSuccess": "Pengaturan printer disimpan",
+            "saveFailed": "Gagal menyimpan",
+            "disconnect": "Putuskan"
         },
         "loyalty": {
             "title": "Pengaturan Loyalty",
@@ -757,15 +1204,27 @@
                 "silver": "Silver",
                 "gold": "Gold",
                 "platinum": "Platinum"
-            }
+            },
+            "subtitle": "Atur earn rate, redeem value, dan threshold tier member.",
+            "save": "Simpan Pengaturan",
+            "saveSuccess": "Pengaturan loyalty disimpan",
+            "saveFailed": "Gagal menyimpan pengaturan loyalty"
         },
         "target": {
             "title": "Target Penjualan",
             "monthlyTarget": "Target Bulanan",
-            "currentProgress": "Progress Saat Ini"
+            "currentProgress": "Progress Saat Ini",
+            "subtitle": "Atur target penjualan bulanan untuk bisnis Anda",
+            "examplePlaceholder": "Contoh: 50000000",
+            "summary": "Target: {{amount}}",
+            "save": "Simpan Target",
+            "saveSuccess": "Target berhasil disimpan",
+            "saveFailed": "Gagal menyimpan target",
+            "tipLabel": "Tip:",
+            "tipBody": "Target penjualan akan ditampilkan di Dashboard sebagai progress bar untuk memantau pencapaian bulanan Anda."
         },
         "warehouse": {
-            "title": "Gudang / Cabang",
+            "title": "Gudang",
             "warehouseCode": "Kode Gudang",
             "warehouseName": "Nama Gudang",
             "isMain": "Gudang Utama",
@@ -774,7 +1233,25 @@
                 "main": "Gudang Utama",
                 "branch": "Cabang",
                 "stock": "Gudang Stok"
-            }
+            },
+            "headTitle": "Pengaturan Gudang",
+            "subtitle": "Kelola gudang dan cabang untuk pemisahan stok per lokasi",
+            "listTitle": "Daftar Gudang ({{count}})",
+            "add": "Tambah Gudang",
+            "edit": "Edit Gudang",
+            "empty": "Belum ada gudang",
+            "namePlaceholder": "Gudang Cabang A",
+            "sortLabel": "Urutan: {{order}}",
+            "sortOrder": "Urutan",
+            "isActive": "Aktif",
+            "createSuccess": "Gudang berhasil ditambahkan.",
+            "updateSuccess": "Gudang berhasil diperbarui.",
+            "saveFailed": "Gagal menyimpan gudang.",
+            "deleteConfirm": "Hapus gudang {{name}}?",
+            "deleteSuccess": "Gudang berhasil dihapus.",
+            "deleteFailed": "Gagal menghapus gudang.",
+            "editAria": "Edit {{name}}",
+            "deleteAria": "Hapus {{name}}"
         },
         "whatsapp": {
             "title": "WhatsApp",
@@ -787,8 +1264,51 @@
             "status": {
                 "connected": "Terhubung",
                 "disconnected": "Terputus",
-                "connecting": "Menghubungkan..."
-            }
+                "connecting": "Menghubungkan...",
+                "connectedWithPhone": "Terhubung ({{phone}})"
+            },
+            "pageTitle": "WhatsApp Gateway",
+            "subtitle": "Hubungkan WhatsApp untuk kirim pesan otomatis via campaign CRM",
+            "serviceUnreachable": "Gagal menghubungi WhatsApp service. Pastikan service berjalan di port 3001.",
+            "connectFailed": "Gagal menghubungkan",
+            "disconnectedToast": "Koneksi diputuskan",
+            "disconnectFailed": "Gagal memutuskan koneksi",
+            "disconnectConnection": "Putuskan Koneksi",
+            "saveSuccess": "Pengaturan WhatsApp disimpan",
+            "saveFailed": "Gagal menyimpan",
+            "targetRequired": "Masukkan nomor tujuan",
+            "testSent": "Pesan test terkirim!",
+            "sendFailed": "Gagal mengirim",
+            "qrAlt": "QR code WhatsApp",
+            "scanHint": "Scan dengan WhatsApp > Perangkat Tertaut > Perangkat Baru",
+            "serviceUrlHint": "Alamat Node.js service whatsapp-web.js",
+            "enable": "Aktifkan WhatsApp Gateway",
+            "autoSendSection": "Kirim Otomatis",
+            "autoReminder": "Kirim reminder piutang otomatis",
+            "autoInvoice": "Kirim invoice setelah transaksi",
+            "save": "Simpan Pengaturan",
+            "testSendTitle": "Test Kirim Pesan",
+            "targetNumber": "Nomor telepon tujuan",
+            "send": "Kirim"
+        },
+        "units": {
+            "headTitle": "Pengaturan Satuan",
+            "title": "Satuan",
+            "subtitle": "Master satuan produk (pcs, box, karton, dll) untuk penjualan multi-satuan",
+            "listTitle": "Daftar Satuan ({{count}})",
+            "add": "Tambah Satuan",
+            "edit": "Edit Satuan",
+            "empty": "Belum ada satuan",
+            "nameLabel": "Nama Satuan",
+            "usedBy": "dipakai {{count}} produk",
+            "createSuccess": "Satuan berhasil ditambahkan.",
+            "updateSuccess": "Satuan berhasil diperbarui.",
+            "saveFailed": "Gagal menyimpan satuan.",
+            "deleteConfirm": "Hapus satuan {{name}}?",
+            "deleteSuccess": "Satuan berhasil dihapus.",
+            "deleteFailed": "Gagal menghapus satuan.",
+            "editAria": "Edit {{name}}",
+            "deleteAria": "Hapus {{name}}"
         }
     },
     "reports": {
@@ -810,15 +1330,7 @@
             "salesByCategory": "Penjualan per Kategori",
             "salesByPayment": "Penjualan per Metode Bayar"
         },
-        "profit": {
-            "title": "Laporan Keuntungan",
-            "totalRevenue": "Total Pendapatan",
-            "totalCost": "Total Biaya",
-            "totalProfit": "Total Keuntungan",
-            "profitMargin": "Margin Keuntungan",
-            "profitByProduct": "Keuntungan per Produk",
-            "profitByCategory": "Keuntungan per Kategori"
-        },
+        "profit": "Profit",
         "insights": {
             "title": "Analisis Penjualan Lanjutan",
             "hourlySales": "Penjualan per Jam",
@@ -826,6 +1338,38 @@
             "repeatCustomers": "Pelanggan Berulang",
             "productTrends": "Tren Produk",
             "lowPerformers": "Produk Kurang Laris"
+        },
+        "topSelling": "Top Selling Products",
+        "lowPerforming": "Low Performing Products",
+        "cashierPerformance": "Cashier Performance",
+        "repeatCustomer": "Repeat Customer Metrics",
+        "stockCoverage": "Stock Coverage Analysis",
+        "promoMonitor": "Promo Active Monitor",
+        "loyaltySummary": "Loyalty Performance Summary",
+        "crmSnapshot": "CRM Operational Snapshot",
+        "qtySold": "Qty Sold",
+        "lastSold": "Last Sold",
+        "marginPercent": "Margin %",
+        "itemsSold": "Items Sold",
+        "avgBasket": "Avg Basket",
+        "lastPurchase": "Last Purchase",
+        "avgPerDay": "Avg / Hari",
+        "coverage": "Coverage",
+        "period": "Periode",
+        "processed": "Diproses",
+        "revenue": "Omzet",
+        "cashier": "Kasir",
+        "transactions": "Transaksi",
+        "empty": {
+            "topSelling": "Belum ada data top selling pada periode ini.",
+            "lowPerforming": "Belum ada data low performing pada periode ini.",
+            "margin": "Belum ada data margin pada periode ini.",
+            "cashier": "Belum ada data performa kasir pada periode ini.",
+            "repeat": "Belum ada pelanggan repeat pada periode ini.",
+            "stockCoverage": "Belum ada data stock coverage pada periode ini.",
+            "promo": "Belum ada promo aktif atau terjadwal.",
+            "loyalty": "Belum ada member loyalty.",
+            "crm": "Belum ada campaign CRM terbaru."
         }
     },
     "auditLogs": {
@@ -837,7 +1381,12 @@
         "before": "Sebelum",
         "after": "Sesudah",
         "ipAddress": "IP Address",
-        "userAgent": "User Agent"
+        "userAgent": "User Agent",
+        "historyCard": "Histori Audit",
+        "time": "Waktu",
+        "actor": "Aktor",
+        "target": "Target",
+        "empty": "Belum ada data audit log."
     },
     "users": {
         "title": "Pengguna",
@@ -849,14 +1398,19 @@
         "userStatus": "Status",
         "changePassword": "Ubah Password",
         "newPassword": "Password Baru",
-        "confirmPassword": "Konfirmasi Password"
+        "confirmPassword": "Konfirmasi Password",
+        "userList": "Data Pengguna",
+        "searchPlaceholder": "Cari pengguna..."
     },
     "roles": {
         "title": "Role",
         "addRole": "Tambah Role",
         "editRole": "Edit Role",
-        "roleName": "Nama Role",
-        "permissions": "Permissions"
+        "roleName": "Nama group",
+        "permissions": "Permissions",
+        "roleList": "Data Akses Group",
+        "searchPlaceholder": "Cari akses group...",
+        "namePlaceholder": "Masukan nama group"
     },
     "pdf": {
         "invoice": "Invoice",
@@ -996,6 +1550,537 @@
             "product": "Tambahkan produk pertama",
             "customer": "Daftarkan pelanggan pertama",
             "transaction": "Selesaikan transaksi pertama"
+        }
+    },
+    "suppliers": {
+        "title": "Supplier",
+        "supplierList": "Data Supplier",
+        "addSupplier": "Tambah Supplier",
+        "editSupplier": "Edit Supplier",
+        "supplierName": "Nama Supplier",
+        "namePlaceholder": "Masukkan nama supplier",
+        "contact": "Kontak",
+        "region": "Wilayah",
+        "address": "Alamat",
+        "phone": "No. Telepon",
+        "province": "Provinsi",
+        "city": "Kota/Kabupaten",
+        "district": "Kecamatan",
+        "village": "Kelurahan",
+        "addressDetail": "Alamat Detail",
+        "addressPlaceholder": "Alamat lengkap supplier",
+        "noRegion": "Wilayah belum diisi",
+        "selectProvince": "Pilih Provinsi",
+        "selectCity": "Pilih Kota/Kabupaten",
+        "selectDistrict": "Pilih Kecamatan",
+        "selectVillage": "Pilih Kelurahan",
+        "createSuccess": "Supplier berhasil ditambahkan",
+        "updateSuccess": "Supplier berhasil diperbarui",
+        "createFailed": "Gagal menyimpan supplier",
+        "updateFailed": "Gagal memperbarui supplier",
+        "registeredCount_other": "{{count}} supplier terdaftar",
+        "empty": {
+            "title": "Belum Ada Supplier",
+            "description": "Tambahkan supplier pertama Anda."
+        },
+        "all": "Semua Supplier",
+        "searchPlaceholder": "Cari supplier..."
+    },
+    "permissions": {
+        "permissionList": "Data Hak Akses",
+        "searchPlaceholder": "Cari hak akses..."
+    },
+    "members": {
+        "listCard": "Daftar Member",
+        "points": "Poin",
+        "totalSpent": "Total Belanja",
+        "transactions": "Transaksi",
+        "lastPurchase": "Terakhir Belanja",
+        "emptyFiltered": "Belum ada member yang sesuai dengan filter.",
+        "loyaltyTier": "Tier"
+    },
+    "dineIn": {
+        "areaList": "Data Area",
+        "areaName": "Area",
+        "tableList": "Daftar Meja",
+        "tableName": "Meja",
+        "tableCount": "Jumlah Meja",
+        "capacity": "Kapasitas",
+        "addArea": "Tambah Area",
+        "addTable": "Tambah Meja"
+    },
+    "documentation": {
+        "badge": "Dokumentasi",
+        "heading": "Dokumentasi Lengkap",
+        "intro": "Semua panduan aplikasi tersedia di dalam aplikasi ini — selalu ikut versi yang sedang kamu jalankan.",
+        "search": "Cari dokumentasi",
+        "searchPlaceholder": "Cari judul, modul, atau topik...",
+        "results": "{{count}} dokumen",
+        "empty": "Tidak ada dokumentasi yang cocok.",
+        "emptyHint": "Coba kata kunci lain, atau telusuri daftar lengkap.",
+        "breadcrumb": "Breadcrumb dokumentasi",
+        "backToIndex": "Semua dokumentasi",
+        "onThisPage": "Di halaman ini",
+        "viewSource": "Lihat di GitHub",
+        "previous": "Sebelumnya",
+        "next": "Berikutnya",
+        "ctaHeading": "Dokumentasi kurang jelas?",
+        "ctaBody": "Dokumentasi ini open source — perbaiki dan kirim PR, atau tanya di GitHub Discussions.",
+        "ctaGithub": "Lihat semua docs di GitHub",
+        "ctaDiscussions": "Tanya di Discussions",
+        "dashboardHeading": "Dokumentasi",
+        "dashboardIntro": "Panduan penggunaan dan referensi teknis Larapos, tersedia di dalam dashboard.",
+        "categories": {
+            "gettingStarted": "Mulai Cepat",
+            "pos": "POS & Transaksi",
+            "inventory": "Inventory & Warehouse",
+            "purchasing": "Purchasing & Finance",
+            "crm": "CRM & Loyalty",
+            "admin": "Admin & Tools",
+            "contributing": "Kontribusi & Proses",
+            "unlisted": "Lainnya"
+        },
+        "languageLabel": "Bahasa",
+        "untranslatedTitle": "Belum diterjemahkan",
+        "untranslatedNotice": "Dokumen ini belum tersedia dalam {{language}}. Yang ditampilkan adalah versi Bahasa Indonesia.",
+        "untranslatedIndexNotice": "{{count}} dari {{total}} dokumen belum diterjemahkan ke {{language}} dan ditampilkan dalam Bahasa Indonesia.",
+        "translatedFallback": "Dokumen ini belum diterjemahkan — versi Bahasa Indonesia yang ditampilkan.",
+        "switchTo": "Baca dalam {{language}}",
+        "pagination": "Navigasi dokumen"
+    },
+    "public": {
+        "nav": {
+            "features": "Fitur",
+            "documentation": "Dokumentasi",
+            "roadmap": "Roadmap",
+            "contributing": "Kontribusi",
+            "star": "Star",
+            "signIn": "Masuk",
+            "getSource": "Get Source"
+        },
+        "footer": {
+            "tagline": "Sistem kasir open source untuk UMKM",
+            "github": "GitHub",
+            "license": "Lisensi MIT",
+            "madeBy": "Dibuat oleh",
+            "updatedBy": "Updated & Maintained by"
+        },
+        "welcome": {
+            "meta": "Larapos — Sistem Kasir Open Source untuk UMKM",
+            "hero": {
+                "badge": "Open Source · Lisensi MIT",
+                "title": "Sistem Kasir Modern",
+                "titleAccent": "Gratis & Open Source",
+                "lead": "Larapos adalah aplikasi point of sale lengkap untuk warung, toko, dan UMKM Indonesia — multi-warehouse, PPN, loyalty & CRM, WhatsApp gateway, hingga offline mode. Self-hosted, data 100% milik Anda.",
+                "starCta": "Star di GitHub",
+                "tryDemo": "Coba Demo",
+                "previewAlt": "Pratinjau POS Larapos"
+            },
+            "stats": {
+                "stars": "GitHub Stars",
+                "features": "Fitur Lengkap",
+                "openSource": "Open Source",
+                "modules": "Modul Terintegrasi"
+            },
+            "screenshots": {
+                "title": "Tampilan Aplikasi",
+                "lead": "Dari kasir harian hingga laporan manajemen — semua dalam satu aplikasi yang rapi dan cepat.",
+                "viewAll": "Lihat galeri lengkap (33 screenshot)",
+                "item": {
+                    "dashboard": "Dasbor",
+                    "pos": "Kasir",
+                    "opname": "Stock Opname",
+                    "receivables": "Piutang",
+                    "salesReport": "Laporan Penjualan"
+                }
+            },
+            "features": {
+                "title": "Fitur Lengkap untuk Bisnis Nyata",
+                "lead": "44+ modul terintegrasi — dari transaksi harian sampai analitik lanjutan, dirancang untuk kebutuhan UMKM Indonesia.",
+                "exploreAll": "Jelajahi semua fitur"
+            },
+            "feature": {
+                "pos": {
+                    "title": "POS Cepat & Mudah",
+                    "desc": "Cari produk via barcode atau keyboard, scan pakai kamera (PWA), cart hold/resume, dan checkout dalam hitungan detik."
+                },
+                "payments": {
+                    "title": "Multi-Pembayaran",
+                    "desc": "Tunai, transfer bank, QRIS (Midtrans), Xendit, hingga pay later (piutang) — semua dalam satu kasir."
+                },
+                "warehouse": {
+                    "title": "Multi-Gudang",
+                    "desc": "Stok terpisah per gudang/cabang, transfer antar gudang, stock opname, dan tracking batch/expiry (FEFO)."
+                },
+                "tax": {
+                    "title": "PPN & Pajak",
+                    "desc": "Dukungan PPN 11% (exclusive/inclusive), data NPWP pelanggan, dan laporan pajak yang rapi."
+                },
+                "reports": {
+                    "title": "Laporan & Insight",
+                    "desc": "Laporan penjualan, profit & margin, performa per kasir, jam sibuk, dan repeat customer."
+                },
+                "finance": {
+                    "title": "Piutang & Hutang",
+                    "desc": "Kelola piutang pelanggan & hutang supplier dengan aging analysis dan partial payment."
+                },
+                "crm": {
+                    "title": "CRM & Loyalitas",
+                    "desc": "Member tiers, poin loyalitas, voucher, segmentasi pelanggan otomatis, dan campaign pemasaran."
+                },
+                "whatsapp": {
+                    "title": "WhatsApp Gateway",
+                    "desc": "Kirim struk, pengingat piutang, dan promo via WhatsApp jika service Node dan perangkat sudah terhubung."
+                },
+                "rbac": {
+                    "title": "RBAC & Audit Log",
+                    "desc": "Kontrol akses per role (admin/kasir), persetujuan diskon, dan jejak audit before/after setiap perubahan."
+                },
+                "offline": {
+                    "title": "Mode Offline",
+                    "desc": "Checkout yang sudah disiapkan dapat masuk antrean offline dan tersinkron saat koneksi kembali."
+                },
+                "dineIn": {
+                    "title": "Menu QR Dine-in",
+                    "desc": "Pelanggan memindai QR meja, melihat menu, membuat pesanan, dan memantau statusnya sampai diproses staf."
+                },
+                "api": {
+                    "title": "API & Integrasi",
+                    "desc": "API terautentikasi untuk master data, POS, checkout, shift, transaksi, dan sinkronisasi offline."
+                }
+            },
+            "techStack": {
+                "title": "Teknologi Modern",
+                "lead": "Dibangun dengan teknologi yang teruji, cepat, dan mudah dikembangkan"
+            },
+            "install": {
+                "title": "Instalasi dalam Hitungan Menit",
+                "lead": "Clone, install, lalu buka wizard setup untuk membuat akun admin, profil toko, kategori, dan gudang utama.",
+                "commentRun": "Jalankan server, queue, logs, dan Vite",
+                "commentOpen": "Buka http://localhost:8000 dan selesaikan wizard /setup",
+                "readDocs": "Baca dokumentasi lengkap"
+            },
+            "demo": {
+                "title": "Ingin Coba Langsung?",
+                "lead": "Untuk mencoba aplikasi, jalankan instalasi lokal dan selesaikan wizard setup. Seeder utama tidak membuat akun demo atau sample data.",
+                "cta": "Mulai Setup"
+            },
+            "faq": {
+                "title": "Pertanyaan Umum",
+                "free": {
+                    "q": "Apakah Larapos benar-benar gratis?",
+                    "a": "Ya. Larapos dirilis di bawah lisensi MIT, sehingga bebas digunakan, dimodifikasi, dan didistribusikan. Hosting, hardware, biaya payment gateway, dan layanan pihak ketiga tetap menjadi tanggung jawab pengguna."
+                },
+                "multiBranch": {
+                    "q": "Bisakah dipakai untuk bisnis multi-cabang?",
+                    "a": "Bisa. Larapos mendukung multi-warehouse dengan stok terpisah per gudang/cabang, transfer stok antar gudang, dan laporan per gudang."
+                },
+                "offline": {
+                    "q": "Bagaimana kalau internet di toko mati?",
+                    "a": "Checkout yang sudah disiapkan dapat masuk antrean lokal dan tersinkron otomatis saat koneksi kembali. Menambahkan produk baru ke cart saat offline masih memiliki keterbatasan karena cart berbasis server."
+                },
+                "install": {
+                    "q": "Apa saja yang dibutuhkan untuk instalasi?",
+                    "a": "PHP 8.3+, MySQL/MariaDB, Composer, Node.js 18+, dan npm. Untuk WhatsApp Gateway, siapkan Chrome/Chromium dan service Node terpisah. Semua panduan ada di dokumentasi getting-started."
+                },
+                "contribute": {
+                    "q": "Bagaimana cara berkontribusi?",
+                    "a": "Fork repository, buat branch dari development (feature/nama-fitur), lalu buat Pull Request ke development. Pastikan php artisan test lulus sebelum submit."
+                }
+            },
+            "cta": {
+                "title": "Siap Kelola Bisnis dengan Larapos?",
+                "lead": "Gratis digunakan dan dimodifikasi di bawah lisensi MIT, dengan data tetap berada di infrastruktur Anda."
+            }
+        },
+        "features": {
+            "meta": "Fitur Lengkap — Larapos",
+            "title": "Fitur Lengkap untuk Bisnis Nyata",
+            "lead": "Fitur terintegrasi dari kasir harian sampai analitik lanjutan, gratis digunakan dan open source di bawah lisensi MIT.",
+            "pillNavLabel": "Daftar fitur",
+            "screenshotAlt": "Screenshot {{module}}",
+            "cta": {
+                "title": "Ada fitur yang kamu butuhkan?",
+                "lead": "Karena open source, fitur baru bisa datang dari siapa saja — termasuk kamu.",
+                "button": "Ajukan ide fitur di GitHub"
+            },
+            "module": {
+                "pos": {
+                    "title": "POS & Transaksi",
+                    "desc": "Inti dari Larapos — kasir yang cepat, fleksibel, dan bisa diandalkan setiap hari.",
+                    "item1": "Pencarian produk via barcode / keyword",
+                    "item2": "Scan barcode dengan kamera (PWA)",
+                    "item3": "Cart multi-item dengan hold & resume",
+                    "item4": "Checkout multi-metode: tunai, transfer, Midtrans, Xendit, pay later",
+                    "item5": "Multi-satuan produk (pcs, box, kg, karton) dengan konversi stok",
+                    "item6": "Promo engine: diskon, qty break, bundle, buy-x-get-y",
+                    "item7": "Persetujuan diskon (approval workflow)",
+                    "item8": "Cetak struk thermal 58/80mm (WebUSB)",
+                    "item9": "Offline checkout — transaksi yang sudah disiapkan diantrikan dan disinkronkan saat online"
+                },
+                "inventory": {
+                    "title": "Inventory & Multi-Warehouse",
+                    "desc": "Kontrol penuh atas stok di semua gudang dan cabang.",
+                    "item1": "Produk, kategori, dan barcode",
+                    "item2": "Stok terpisah per gudang/cabang",
+                    "item3": "Transfer stok antar warehouse (draft → send → receive)",
+                    "item4": "Stock opname per warehouse",
+                    "item5": "Riwayat mutasi stok lengkap",
+                    "item6": "Tracking batch & expiry date (FEFO)",
+                    "item7": "Composite products / kits",
+                    "item8": "Reorder point + rekomendasi PO otomatis",
+                    "item9": "Notifikasi stok menipis"
+                },
+                "purchasing": {
+                    "title": "Purchasing & Supplier",
+                    "desc": "Rantai pengadaan yang rapi dari PO sampai hutang supplier.",
+                    "item1": "Purchase Order (draft → ordered → partial → completed)",
+                    "item2": "Goods Receiving dengan input batch",
+                    "item3": "Supplier Returns",
+                    "item4": "Kelola data supplier",
+                    "item5": "Hutang supplier (payables) dengan aging analysis"
+                },
+                "finance": {
+                    "title": "Finance & Piutang",
+                    "desc": "Arus uang terkontrol — piutang, hutang, dan pajak dalam satu tempat.",
+                    "item1": "Piutang pelanggan dengan partial payment",
+                    "item2": "Aging analysis + catatan penagihan",
+                    "item3": "Hutang supplier & pembayaran",
+                    "item4": "PPN 11% (exclusive/inclusive) & data NPWP",
+                    "item5": "Customer portal: pelanggan lihat invoice & bayar online"
+                },
+                "crm": {
+                    "title": "CRM & Loyalty",
+                    "desc": "Tumbuhkan bisnis dengan pelanggan yang kembali lagi.",
+                    "item1": "Manajemen customer + wilayah Indonesia",
+                    "item2": "Member tiers (regular, silver, gold, platinum)",
+                    "item3": "Poin loyalty (earn & redeem)",
+                    "item4": "Voucher pelanggan",
+                    "item5": "Segmentasi otomatis (manual & rule-based)",
+                    "item6": "Campaign automation: reminder & promo",
+                    "item7": "WhatsApp Gateway: struk, reminder, dan promo otomatis"
+                },
+                "reports": {
+                    "title": "Laporan & Insight",
+                    "desc": "Keputusan bisnis berbasis data, bukan perasaan.",
+                    "item1": "Laporan penjualan dengan filter & ringkasan",
+                    "item2": "Laporan profit & margin analysis",
+                    "item3": "Advanced insights: jam sibuk, performa kasir, repeat customer",
+                    "item4": "PDF invoice, receipt (80/58mm), shipping label",
+                    "item5": "PDF piutang & hutang",
+                    "item6": "Export ke Excel (produk, customer, transaksi)"
+                },
+                "admin": {
+                    "title": "Admin & Keamanan",
+                    "desc": "Siapa punya akses apa, dan siapa mengubah apa — selalu jelas.",
+                    "item1": "RBAC penuh: users, roles, permissions",
+                    "item2": "Audit log with before/after snapshot",
+                    "item3": "Step-up authentication untuk aksi sensitif",
+                    "item4": "Import produk & customer dari Excel",
+                    "item5": "App versioning terpusat (APP_VERSION)",
+                    "item6": "Manajemen shift kasir"
+                },
+                "payments": {
+                    "title": "Payment & Pengaturan",
+                    "desc": "Terima pembayaran apa pun yang pelanggan Anda pakai.",
+                    "item1": "Payment gateway: Midtrans & Xendit",
+                    "item2": "Bank accounts untuk transfer manual",
+                    "item3": "Multi price list per kelompok pelanggan",
+                    "item4": "Sales target & store profile",
+                    "item5": "Pengaturan printer & pajak",
+                    "item6": "Multi-bahasa: Indonesia & English"
+                },
+                "dineIn": {
+                    "title": "Dine-in QR & Self-Order",
+                    "desc": "Pelanggan dapat membuka menu dari QR meja, membuat pesanan, dan memantau statusnya.",
+                    "item1": "Area dan floor plan meja",
+                    "item2": "QR code unik per meja",
+                    "item3": "Menu publik dan keranjang pelanggan",
+                    "item4": "Status order dengan polling",
+                    "item5": "Staff dapat menerima atau menolak pesanan",
+                    "item6": "Pembayaran saat ini melalui kasir"
+                },
+                "api": {
+                    "title": "API & Integrasi",
+                    "desc": "Endpoint terautentikasi untuk integrasi aplikasi, perangkat, dan sinkronisasi POS.",
+                    "item1": "Auth token berbasis Sanctum",
+                    "item2": "Master data produk, customer, kategori, gudang, dan supplier",
+                    "item3": "Cart, shift, checkout, transaksi, dan offline sync",
+                    "item4": "Proteksi ability sesuai permission pengguna",
+                    "item5": "Dokumentasi API tersedia melalui Scramble"
+                }
+            }
+        },
+        "roadmap": {
+            "meta": "Roadmap — Larapos",
+            "badge": "Roadmap",
+            "title": "Perjalanan Larapos",
+            "lead": "Dari kasir sederhana menjadi ekosistem POS lengkap — dan masih terus berkembang bersama komunitas.",
+            "directionsTitle": "Arah ke Depan",
+            "directionsLead": "Prioritas dibentuk bersama komunitas — dari feedback pengguna dan kontributor.",
+            "cta": {
+                "title": "Roadmap dibentuk oleh komunitas",
+                "lead": "Punya ide fitur? Laporkan bug? Atau ingin mengerjakan salah satu arah di atas? Semua dimulai dari GitHub.",
+                "issue": "Buat Issue / Ide",
+                "contribute": "Mulai berkontribusi"
+            },
+            "release": {
+                "v2_0": {
+                    "date": "2025",
+                    "tag": "Revamp besar",
+                    "item1": "Redesign UI modern & responsive",
+                    "item2": "33 screenshot dokumentasi semua modul",
+                    "item3": "Fondasi arsitektur service layer"
+                },
+                "v2_1": {
+                    "date": "2025",
+                    "tag": "Komunikasi",
+                    "item1": "WhatsApp Gateway via whatsapp-web.js",
+                    "item2": "App versioning terpusat (APP_VERSION)",
+                    "item3": "Notifikasi low stock & aging"
+                },
+                "v2_2": {
+                    "date": "2026",
+                    "tag": "Upgrade Stack",
+                    "item1": "Upgrade Laravel 12 → 13",
+                    "item2": "Inertia v3 + React 19",
+                    "item3": "Multi-language (Indonesia & English)"
+                },
+                "v2_3": {
+                    "date": "2026",
+                    "tag": "Penguatan POS",
+                    "item1": "Perbaikan cart & penanganan shift",
+                    "item2": "Fallback stok per warehouse",
+                    "item3": "Dokumentasi lengkap per modul"
+                },
+                "v2_3_1": {
+                    "date": "Agu 2026",
+                    "tag": "Maintenance",
+                    "item1": "Rilis pemeliharaan & penyempurnaan",
+                    "item2": "CI/CD pipeline (build + auto-deploy)",
+                    "item3": "Landing page & situs publik baru",
+                    "item4": "Perbaikan portal customer & invoice PDF"
+                },
+                "v2_4_0": {
+                    "date": "Sep 2026",
+                    "tag": "Dine-in QR",
+                    "item1": "QR menu dan self-order pelanggan",
+                    "item2": "Floor plan area dan meja",
+                    "item3": "Status pesanan publik dan alur accept/reject staff"
+                },
+                "v2_5_0": {
+                    "date": "Sep 2026",
+                    "tag": "Onboarding",
+                    "item1": "First-install setup wizard",
+                    "item2": "Unified local development command"
+                },
+                "v2_6_0": {
+                    "date": "Sep 2026",
+                    "tag": "Guided Tour",
+                    "item1": "Guided tour untuk onboarding pengguna baru"
+                },
+                "v2_7_0": {
+                    "date": "Sep 2026",
+                    "tag": "Setup Checklist",
+                    "item1": "Tour replay dan checklist setup aplikasi"
+                },
+                "v2_8_0": {
+                    "date": "Sep 2026",
+                    "tag": "Offline & QRIS",
+                    "item1": "Offline transaction sync dan dynamic QRIS"
+                },
+                "v2_9_0": {
+                    "date": "Sep 2026",
+                    "tag": "Cashier Operations",
+                    "item1": "Cash movement shift, laporan X/Z, dan order types"
+                },
+                "v2_10_0": {
+                    "date": "Sep 2026",
+                    "tag": "Printing",
+                    "item1": "Auto-print dan ESC/POS WebUSB"
+                },
+                "v2_10_1": {
+                    "date": "Sep 2026",
+                    "tag": "Maintenance",
+                    "item1": "Perbaikan walk-in checkout dan dokumentasi"
+                },
+                "v2_10_2": {
+                    "date": "Sep 2026",
+                    "tag": "Maintenance",
+                    "item1": "Perbaikan tour dan replay behavior"
+                },
+                "v2_10_3": {
+                    "date": "Sep 2026",
+                    "tag": "Maintenance",
+                    "item1": "Stabilisasi setup wizard dan first-run flow"
+                },
+                "v2_10_4": {
+                    "date": "Sep 2026",
+                    "tag": "Rilis saat ini",
+                    "item1": "Reuse warehouse seeded pada setup wizard",
+                    "item2": "Perbaikan submission form setup wizard"
+                }
+            },
+            "direction": {
+                "mobile": {
+                    "title": "Pengalaman mobile yang lebih dalam",
+                    "desc": "Penyempurnaan offline: conflict handling, retry queue, observability, dan dukungan master data yang lebih luas."
+                },
+                "ecosystem": {
+                    "title": "Integrasi ekosistem",
+                    "desc": "Ekspansi payment gateway & kurir pengiriman, konektor akuntansi, dan integrasi e-commerce."
+                },
+                "developer": {
+                    "title": "Ekosistem pengembang",
+                    "desc": "Memperluas dokumentasi API yang sudah tersedia, tema/plugin, dan tooling yang memudahkan kontribusi."
+                }
+            }
+        },
+        "contributing": {
+            "meta": "Kontribusi — Larapos",
+            "badge": "Kontribusi",
+            "title": "Bantu Larapos Tumbuh",
+            "lead": "Open source hidup dari kontributor — laporan bug, perbaikan kode, dokumentasi, atau sekadar ide. Semua disambut!",
+            "gitWorkflow": {
+                "title": "Git Workflow",
+                "branchHeader": "Branch",
+                "purposeHeader": "Fungsi",
+                "branches": {
+                    "main": "Production. Hanya dari merge release",
+                    "development": "Integrasi. Semua feature branch merge ke sini",
+                    "feature/*": "Kerja fitur baru. Branch dari development, PR ke development",
+                    "fix/*": "Hotfix. Branch dari main, PR ke main + development",
+                    "release/*": "Release candidate. Dari development, merge ke main + tag"
+                },
+                "flow": "feature/nama-fitur → development → release/x.y.z → main (tag vX.Y.Z)"
+            },
+            "setup": {
+                "title": "Setup Lingkungan Dev",
+                "twoTerminals": "Jalankan di 2 terminal",
+                "seedNote": "Data contoh (produk, transaksi, user) sudah termasuk via {{command}}. Akun default: {{admin}} (admin) dan {{cashier}} (kasir), password: {{password}}."
+            },
+            "testing": {
+                "title": "Testing",
+                "tools": {
+                    "test": "Test otomatis berjalan di SQLite in-memory — tidak butuh MySQL untuk mengetes.",
+                    "pint": "Format kode PHP otomatis sesuai standar Laravel."
+                },
+                "tip": "Saat menulis test produk, set tax_rate=0 agar grand_total tidak berubah oleh PPN."
+            },
+            "checklist": {
+                "title": "Checklist Pull Request",
+                "item1": "Jalankan php artisan test — pastikan semua lulus",
+                "item2": "Jalankan vendor/bin/pint untuk formatting kode",
+                "item3": "Tulis deskripsi PR yang jelas (apa & mengapa)",
+                "item4": "Referensikan issue yang dikerjakan (fixes #123)",
+                "item5": "Sertakan screenshot sebelum/after untuk perubahan UI"
+            },
+            "cta": {
+                "title": "Siap Berkontribusi?",
+                "lead": "Mulai dari issue berlabel \"good first issue\" — atau baca panduan lengkap di CONTRIBUTING.md.",
+                "findIssue": "Cari Good First Issue",
+                "readContributing": "Baca CONTRIBUTING.md"
+            }
         }
     }
 }

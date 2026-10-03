@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from 'react';
 import { IconPhoto, IconReplace, IconX } from '@tabler/icons-react';
+import { useTranslation } from 'react-i18next';
 
 const DEFAULT_ACCEPT = 'image/jpeg,image/png,image/webp';
 
@@ -8,17 +9,19 @@ export default function ImageDropzone({
     original = null,
     onSelect,
     onReset = null,
-    hint = 'JPG, PNG, atau WebP. Maksimal 2 MB.',
+    hint,
     error,
     aspect = 'aspect-[4/3]',
     accept = DEFAULT_ACCEPT,
     shape = 'rounded',
     disabled = false,
 }) {
+    const { t } = useTranslation();
     const inputId = useId();
     const inputRef = useRef(null);
     const [dragging, setDragging] = useState(false);
 
+    const resolvedHint = hint ?? t('components.imageDropzone.hint');
     const hasPreview = Boolean(preview);
     const isReplaced = hasPreview && preview !== original;
 
@@ -74,7 +77,7 @@ export default function ImageDropzone({
                 {hasPreview ? (
                     <img
                         src={preview}
-                        alt="Pratinjau gambar"
+                        alt={t('components.imageDropzone.previewAlt')}
                         className="h-full w-full object-cover"
                     />
                 ) : (
@@ -83,10 +86,10 @@ export default function ImageDropzone({
                             <IconPhoto size={22} />
                         </span>
                         <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
-                            Seret gambar ke sini
+                            {t('components.imageDropzone.dropHere')}
                         </span>
                         <span className="text-xs text-slate-400 dark:text-slate-500">
-                            atau klik untuk memilih dari perangkat
+                            {t('components.imageDropzone.orClick')}
                         </span>
                     </span>
                 )}
@@ -94,7 +97,7 @@ export default function ImageDropzone({
 
             <div className="flex items-start justify-between gap-3">
                 <p id={`${inputId}-hint`} className="sr-only">
-                    {hint}
+                    {resolvedHint}
                 </p>
 
                 <div className="flex shrink-0 items-center gap-1">
@@ -106,7 +109,7 @@ export default function ImageDropzone({
                             className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 disabled:cursor-not-allowed disabled:opacity-60 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                         >
                             <IconReplace size={14} />
-                            Ganti
+                            {t('components.imageDropzone.replace')}
                         </button>
                     )}
 
@@ -118,7 +121,9 @@ export default function ImageDropzone({
                             className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:bg-danger-50 hover:text-danger-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger-500/40 disabled:cursor-not-allowed disabled:opacity-60 dark:text-slate-400 dark:hover:bg-danger-500/10 dark:hover:text-danger-400"
                         >
                             <IconX size={14} />
-                            {original ? 'Batalkan' : 'Hapus'}
+                            {original
+                                ? t('components.imageDropzone.cancel')
+                                : t('components.imageDropzone.remove')}
                         </button>
                     )}
                 </div>

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { IconBackspace, IconX, IconCheck } from '@tabler/icons-react';
 
 /**
@@ -7,7 +8,7 @@ import { IconBackspace, IconX, IconCheck } from '@tabler/icons-react';
  * @param {boolean} isOpen - Controls modal visibility
  * @param {function} onClose - Called when modal should close
  * @param {function} onConfirm - Called with the final value when confirmed
- * @param {string} title - Modal title (e.g., "Jumlah Bayar", "Quantity")
+ * @param {string} title - Modal title, already translated by the caller
  * @param {number} initialValue - Starting value
  * @param {number} minValue - Minimum allowed value
  * @param {number} maxValue - Maximum allowed value
@@ -23,6 +24,7 @@ export default function NumpadModal({
     maxValue = 999999999,
     isCurrency = false,
 }) {
+    const { t } = useTranslation();
     const [value, setValue] = useState(String(initialValue || ''));
 
     // Latest handlers, readable from a listener that is attached only once.
@@ -228,7 +230,7 @@ export default function NumpadModal({
                         }`}
                     >
                         <IconCheck size={22} />
-                        Konfirmasi
+                        {t('common.buttons.confirm')}
                     </button>
                 </div>
             </div>

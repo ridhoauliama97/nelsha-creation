@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Table from '@/Components/Dashboard/Table';
@@ -15,6 +16,7 @@ const formatDateTime = (value) =>
         : '-';
 
 export default function Index({ auditLogs, filters, users = [], modules = [], events = [] }) {
+    const { t } = useTranslation();
     const currentFilters = useMemo(
         () => ({
             user_id: filters?.user_id || '',
@@ -141,17 +143,19 @@ export default function Index({ auditLogs, filters, users = [], modules = [], ev
                 />
             </div>
 
-            <Table.Card title="Histori Audit">
+            <Table.Card title={t('auditLogs.historyCard')}>
                 <Table>
                     <Table.Thead>
                         <tr>
-                            <Table.Th>Waktu</Table.Th>
-                            <Table.Th>Aktor</Table.Th>
-                            <Table.Th>Modul</Table.Th>
-                            <Table.Th>Event</Table.Th>
-                            <Table.Th>Target</Table.Th>
-                            <Table.Th>Deskripsi</Table.Th>
-                            <Table.Th className="w-20 text-center">Aksi</Table.Th>
+                            <Table.Th>{t('auditLogs.time')}</Table.Th>
+                            <Table.Th>{t('auditLogs.actor')}</Table.Th>
+                            <Table.Th>{t('auditLogs.module')}</Table.Th>
+                            <Table.Th>{t('auditLogs.event')}</Table.Th>
+                            <Table.Th>{t('auditLogs.target')}</Table.Th>
+                            <Table.Th>{t('common.labels.description')}</Table.Th>
+                            <Table.Th className="w-20 text-center">
+                                {t('common.labels.action')}
+                            </Table.Th>
                         </tr>
                     </Table.Thead>
                     <Table.Tbody>
@@ -192,7 +196,7 @@ export default function Index({ auditLogs, filters, users = [], modules = [], ev
                                 </tr>
                             ))
                         ) : (
-                            <Table.Empty colSpan={7} message="Belum ada data audit log." />
+                            <Table.Empty colSpan={7} message={t('auditLogs.empty')} />
                         )}
                     </Table.Tbody>
                 </Table>

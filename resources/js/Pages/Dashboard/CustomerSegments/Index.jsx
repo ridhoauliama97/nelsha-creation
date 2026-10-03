@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
 import Pagination from '@/Components/Dashboard/Pagination';
@@ -14,6 +15,7 @@ import {
 import { useAuthorization } from '@/Utils/authorization';
 
 export default function Index({ segments, filters }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const handleFilterChange = (key, value) => {
         router.get(
@@ -77,15 +79,17 @@ export default function Index({ segments, filters }) {
                     </div>
                 </div>
 
-                <Table.Card title="Daftar Segment">
+                <Table.Card title={t('segments.listCard')}>
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Segment</Table.Th>
-                                <Table.Th>Tipe</Table.Th>
-                                <Table.Th>Anggota</Table.Th>
-                                <Table.Th>Status</Table.Th>
-                                <Table.Th className="w-36 text-center">Aksi</Table.Th>
+                                <Table.Th>{t('segments.title')}</Table.Th>
+                                <Table.Th>{t('common.labels.type')}</Table.Th>
+                                <Table.Th>{t('segments.members')}</Table.Th>
+                                <Table.Th>{t('common.labels.status')}</Table.Th>
+                                <Table.Th className="w-36 text-center">
+                                    {t('common.labels.action')}
+                                </Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -145,7 +149,7 @@ export default function Index({ segments, filters }) {
                                     </tr>
                                 ))
                             ) : (
-                                <Table.Empty colSpan={5} message="Belum ada segment customer.">
+                                <Table.Empty colSpan={5} message={t('segments.empty')}>
                                     <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
                                         <IconUsersGroup size={28} className="text-slate-400" />
                                     </div>

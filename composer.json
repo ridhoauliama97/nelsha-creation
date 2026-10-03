@@ -15,6 +15,7 @@
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^3.0",
         "laravolt/indonesia": "^0.41",
+        "league/commonmark": "^2.10",
         "maatwebsite/excel": "^3.1.69",
         "picqer/php-barcode-generator": "^3.2",
         "simplesoftwareio/simple-qrcode": "^4.2",

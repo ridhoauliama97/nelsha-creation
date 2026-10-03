@@ -8,12 +8,15 @@
         "lint:fix": "eslint resources/js --fix",
         "lint:strict": "eslint resources/js --max-warnings=0",
         "format": "prettier --write \"resources/**/*.{js,jsx,css}\"",
-        "format:check": "prettier --check \"resources/**/*.{js,jsx,css}\""
+        "format:check": "prettier --check \"resources/**/*.{js,jsx,css}\"",
+        "test:e2e": "playwright test",
+        "test:e2e:ui": "playwright test --ui"
     },
     "devDependencies": {
         "@eslint/js": "^9.39.5",
         "@headlessui/react": "^2.0.0",
         "@inertiajs/react": "^3.0",
+        "@playwright/test": "^1.63.0",
         "@tailwindcss/forms": "^0.5.3",
         "@vitejs/plugin-react": "^4.3.0",
         "autoprefixer": "^10.4.12",

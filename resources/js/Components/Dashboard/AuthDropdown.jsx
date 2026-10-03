@@ -1,8 +1,10 @@
 import { Menu, Transition } from '@headlessui/react';
 import { router, useForm } from '@inertiajs/react';
 import { IconLogout, IconUserCircle } from '@tabler/icons-react';
+import { useTranslation } from 'react-i18next';
 
 export default function AuthDropdown({ auth, isMobile }) {
+    const { t } = useTranslation();
     const { post } = useForm();
 
     const logout = async (e) => {
@@ -50,7 +52,7 @@ export default function AuthDropdown({ auth, isMobile }) {
                                         className="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
                                     >
                                         <IconUserCircle strokeWidth={'1.5'} size={'20'} />
-                                        Profil
+                                        {t('components.authDropdown.profile')}
                                     </button>
                                 </Menu.Item>
                                 <Menu.Item>
@@ -59,7 +61,7 @@ export default function AuthDropdown({ auth, isMobile }) {
                                         className="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
                                     >
                                         <IconLogout strokeWidth={'1.5'} size={'20'} />
-                                        Logout
+                                        {t('components.authDropdown.logout')}
                                     </button>
                                 </Menu.Item>
                             </div>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, router, useForm } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { IconRulerMeasure, IconPlus, IconPencil, IconTrash } from '@tabler/icons-react';
@@ -9,6 +10,7 @@ import Drawer from '@/Components/Dashboard/Drawer';
 import Input from '@/Components/Dashboard/Input';
 
 export default function Units({ units = [] }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canCreate = can('units-create');
     const canUpdate = can('units-update');
@@ -44,10 +46,12 @@ export default function Units({ units = [] }) {
     const handleSubmit = (e) => {
         e.preventDefault();
         const onSuccess = () => {
-            toast.success(editing ? 'Satuan berhasil diperbarui.' : 'Satuan berhasil ditambahkan.');
+            toast.success(
+                editing ? t('settings.units.updateSuccess') : t('settings.units.createSuccess')
+            );
             setModalOpen(false);
         };
-        const onError = () => toast.error('Gagal menyimpan satuan.');
+        const onError = () => toast.error(t('settings.units.saveFailed'));
 
         if (editing) {
             patch(route('settings.units.update', editing.id), { onSuccess, onError });
@@ -57,24 +61,24 @@ export default function Units({ units = [] }) {
     };
 
     const handleDelete = (u) => {
-        if (!confirm(`Hapus satuan ${u.name}?`)) return;
+        if (!confirm(t('settings.units.deleteConfirm', { name: u.name }))) return;
         router.delete(route('settings.units.destroy', u.id), {
-            onSuccess: () => toast.success('Satuan berhasil dihapus.'),
-            onError: () => toast.error('Gagal menghapus satuan.'),
+            onSuccess: () => toast.success(t('settings.units.deleteSuccess')),
+            onError: () => toast.error(t('settings.units.deleteFailed')),
         });
     };
 
     return (
         <>
-            <Head title="Pengaturan Satuan" />
+            <Head title={t('settings.units.headTitle')} />
 
             <div className="mb-6">
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                     <IconRulerMeasure size={28} className="text-primary-500" />
-                    Satuan
+                    {t('settings.units.title')}
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    Master satuan produk (pcs, box, karton, dll) untuk penjualan multi-satuan
+                    {t('settings.units.subtitle')}
                 </p>
             </div>
 
@@ -82,16 +86,16 @@ export default function Units({ units = [] }) {
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
                     <div className="flex items-center justify-between border-b border-slate-200 p-4 dark:border-slate-800">
                         <h3 className="font-semibold text-slate-800 dark:text-white">
-                            Daftar Satuan ({units.length})
+                            {t('settings.units.listTitle', { count: units.length })}
                         </h3>
                         {canCreate && (
-                            <button
+                            <Button
+                                type="button"
+
                                 onClick={openCreate}
-                                className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-600"
-                            >
-                                <IconPlus size={18} />
-                                Tambah Satuan
-                            </button>
+                                icon={<IconPlus size={18} />}
+                                label={t('settings.units.add')}
+                            />
                         )}
                     </div>
 
@@ -113,15 +117,27 @@ export default function Units({ units = [] }) {
                                         </div>
                                         <p className="text-sm text-slate-500 dark:text-slate-400">
                                             {u.code}
-                                            {u.products_count > 0
-                                                ? ` • dipakai ${u.products_count} produk`
-                                                : ''}
+                                            {u.products_count > 0 && (
+                                                <>
+                                                    {' • '}
+                                                    {t('settings.units.usedBy', {
+                                                        count: u.products_count,
+                                                    })}
+                                                </>
+                                            )}
                                         </p>
                                     </div>
                                     <div className="flex shrink-0 items-center gap-2">
                                         {canUpdate && (
                                             <button
+                                                type="button"
                                                 onClick={() => openEdit(u)}
+                                                title={t('settings.units.editAria', {
+                                                    name: u.name,
+                                                })}
+                                                aria-label={t('settings.units.editAria', {
+                                                    name: u.name,
+                                                })}
                                                 className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800"
                                             >
                                                 <IconPencil size={18} />
@@ -129,7 +145,14 @@ export default function Units({ units = [] }) {
                                         )}
                                         {canDelete && u.products_count === 0 && (
                                             <button
+                                                type="button"
                                                 onClick={() => handleDelete(u)}
+                                                title={t('settings.units.deleteAria', {
+                                                    name: u.name,
+                                                })}
+                                                aria-label={t('settings.units.deleteAria', {
+                                                    name: u.name,
+                                                })}
                                                 className="rounded-lg p-2 text-danger-500 transition-colors hover:bg-danger-50 dark:hover:bg-danger-900/20"
                                             >
                                                 <IconTrash size={18} />
@@ -145,7 +168,9 @@ export default function Units({ units = [] }) {
                                 size={48}
                                 className="mx-auto mb-3 text-slate-300 dark:text-slate-600"
                             />
-                            <p className="text-slate-500 dark:text-slate-400">Belum ada satuan</p>
+                            <p className="text-slate-500 dark:text-slate-400">
+                                {t('settings.units.empty')}
+                            </p>
                         </div>
                     )}
                 </div>
@@ -154,25 +179,25 @@ export default function Units({ units = [] }) {
             <Drawer
                 show={modalOpen}
                 onClose={() => setModalOpen(false)}
-                title={editing ? 'Edit Satuan' : 'Tambah Satuan'}
+                title={editing ? t('settings.units.edit') : t('settings.units.add')}
             >
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <Input
-                        label="Kode"
+                        label={t('common.labels.code')}
                         placeholder="PCS"
                         value={data.code}
                         onChange={(e) => setData('code', e.target.value)}
                         errors={errors.code}
                     />
                     <Input
-                        label="Nama Satuan"
+                        label={t('settings.units.nameLabel')}
                         placeholder="Pieces"
                         value={data.name}
                         onChange={(e) => setData('name', e.target.value)}
                         errors={errors.name}
                     />
                     <Input
-                        label="Simbol"
+                        label={t('common.labels.symbol')}
                         placeholder="pcs"
                         value={data.symbol}
                         onChange={(e) => setData('symbol', e.target.value)}
@@ -181,12 +206,12 @@ export default function Units({ units = [] }) {
                     <div className="flex justify-end gap-3 pt-2">
                         <Button
                             type={'button'}
-                            label={'Batal'}
+                            label={t('common.buttons.cancel')}
                             onClick={() => setModalOpen(false)}
                         />
                         <Button
                             type={'submit'}
-                            label={editing ? 'Perbarui' : 'Simpan'}
+                            label={editing ? t('common.buttons.update') : t('common.buttons.save')}
                             processing={processing}
                             className={'bg-primary-500 text-white hover:bg-primary-600'}
                         />

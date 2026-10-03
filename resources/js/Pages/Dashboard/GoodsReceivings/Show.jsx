@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, Link } from '@inertiajs/react';
 import Table from '@/Components/Dashboard/Table';
 import { IconArrowLeft, IconPackage } from '@tabler/icons-react';
@@ -19,6 +20,7 @@ const formatDateTime = (value) =>
         : '-';
 
 export default function Show({ receiving }) {
+    const { t } = useTranslation();
     return (
         <>
             <Head title={receiving.document_number} />
@@ -56,11 +58,11 @@ export default function Show({ receiving }) {
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Produk</Table.Th>
-                                <Table.Th>Qty Diterima</Table.Th>
-                                <Table.Th>Harga Satuan</Table.Th>
-                                <Table.Th>Subtotal</Table.Th>
-                                <Table.Th>Catatan</Table.Th>
+                                <Table.Th>{t('products.title')}</Table.Th>
+                                <Table.Th>{t('purchaseOrders.receivedQty')}</Table.Th>
+                                <Table.Th>{t('purchaseOrders.unitPrice')}</Table.Th>
+                                <Table.Th>{t('common.labels.subtotal')}</Table.Th>
+                                <Table.Th>{t('common.labels.note')}</Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>

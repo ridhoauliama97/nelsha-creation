@@ -1,4 +1,5 @@
 import { Head, Link, router } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Button from '@/Components/Dashboard/Button';
 import Select from '@/Components/Dashboard/Select';
@@ -85,6 +86,7 @@ const kindOptions = [
 ];
 
 export default function Index({ rules, filters, summary = {}, recentAudits = [] }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const hasData = rules.data.length > 0;
 
@@ -179,18 +181,20 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                     </div>
                 </div>
 
-                <Table.Card title="Daftar Rule Pricing">
+                <Table.Card title={t('pricingRules.listCard')}>
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Rule</Table.Th>
-                                <Table.Th>Target</Table.Th>
-                                <Table.Th>Scope</Table.Th>
-                                <Table.Th>Jenis</Table.Th>
-                                <Table.Th>Diskon</Table.Th>
-                                <Table.Th>Priority</Table.Th>
-                                <Table.Th>Status</Table.Th>
-                                <Table.Th className="w-28 text-center">Aksi</Table.Th>
+                                <Table.Th>{t('pricingRules.ruleName')}</Table.Th>
+                                <Table.Th>{t('pricingRules.targetLabel')}</Table.Th>
+                                <Table.Th>{t('pricingRules.customerScope')}</Table.Th>
+                                <Table.Th>{t('pricingRules.ruleType')}</Table.Th>
+                                <Table.Th>{t('common.labels.discount')}</Table.Th>
+                                <Table.Th>{t('pricingRules.priority')}</Table.Th>
+                                <Table.Th>{t('common.labels.status')}</Table.Th>
+                                <Table.Th className="w-28 text-center">
+                                    {t('common.labels.action')}
+                                </Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -269,7 +273,7 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                                     </tr>
                                 ))
                             ) : (
-                                <Table.Empty colSpan={8} message="Belum ada rule promo harga.">
+                                <Table.Empty colSpan={8} message={t('pricingRules.empty')}>
                                     <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
                                         <IconChartInfographic
                                             size={28}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, useForm } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
@@ -88,6 +89,7 @@ function CategoryCard({ category, canUpdate, canDelete, onEdit }) {
 }
 
 export default function Index({ categories }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const [viewMode, setViewMode] = useState('grid');
     const canCreateCategories = can('categories-create');
@@ -170,13 +172,11 @@ export default function Index({ categories }) {
         });
 
         const onSuccess = () => {
-            toast.success(
-                editing ? 'Kategori berhasil diperbarui' : 'Kategori berhasil ditambahkan'
-            );
+            toast.success(editing ? t('categories.updateSuccess') : t('categories.createSuccess'));
             setDrawerOpen(false);
         };
         const onError = () =>
-            toast.error(editing ? 'Gagal memperbarui kategori' : 'Gagal menyimpan kategori');
+            toast.error(editing ? t('categories.updateFailed') : t('categories.createFailed'));
 
         // `categories.update` only answers PUT|PATCH, and the form payload may hold a
         // File, so the update keeps the existing POST + `_method` spoofing rather than
@@ -190,17 +190,19 @@ export default function Index({ categories }) {
 
     return (
         <>
-            <Head title="Kategori" />
+            <Head title={t('categories.title')} />
 
             {/* Header */}
             <div className="mb-6">
                 <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                            Kategori
+                            {t('categories.title')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            {categories.total || categories.data?.length || 0} kategori terdaftar
+                            {t('categories.registeredCount', {
+                                count: categories.total || categories.data?.length || 0,
+                            })}
                         </p>
                     </div>
                     {canCreateCategories && (
@@ -210,7 +212,7 @@ export default function Index({ categories }) {
                             className={
                                 'bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600'
                             }
-                            label={'Tambah Kategori'}
+                            label={t('categories.addCategory')}
                             onClick={openCreate}
                         />
                     )}
@@ -220,7 +222,10 @@ export default function Index({ categories }) {
             {/* Toolbar */}
             <div className="mb-4 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
                 <div className="w-full sm:w-80">
-                    <Search url={route('categories.index')} placeholder="Cari kategori..." />
+                    <Search
+                        url={route('categories.index')}
+                        placeholder={t('categories.searchPlaceholder')}
+                    />
                 </div>
                 <div className="flex items-center gap-2">
                     <button
@@ -265,13 +270,15 @@ export default function Index({ categories }) {
                     </div>
                 ) : (
                     /* List View */
-                    <Table.Card title={'Data Kategori'}>
+                    <Table.Card title={t('categories.categoryList')}>
                         <Table>
                             <Table.Thead>
                                 <tr>
-                                    <Table.Th className="w-10">No</Table.Th>
-                                    <Table.Th>Kategori</Table.Th>
-                                    <Table.Th>Deskripsi</Table.Th>
+                                    <Table.Th className="w-10">
+                                        {t('common.labels.rowNumber')}
+                                    </Table.Th>
+                                    <Table.Th>{t('categories.title')}</Table.Th>
+                                    <Table.Th>{t('products.description')}</Table.Th>
                                     <Table.Th></Table.Th>
                                 </tr>
                             </Table.Thead>
@@ -363,16 +370,16 @@ export default function Index({ categories }) {
                         <IconDatabaseOff size={32} className="text-slate-400" strokeWidth={1.5} />
                     </div>
                     <h3 className="mb-1 text-lg font-medium text-slate-800 dark:text-slate-200">
-                        Belum Ada Kategori
+                        {t('categories.empty.title')}
                     </h3>
                     <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-                        Tambahkan kategori pertama Anda.
+                        {t('categories.empty.description')}
                     </p>
                     <Button
                         type={'link'}
                         icon={<IconCirclePlus size={18} />}
                         className={'bg-primary-500 text-white hover:bg-primary-600'}
-                        label={'Tambah Kategori'}
+                        label={t('categories.addCategory')}
                         onClick={openCreate}
                     />
                 </div>
@@ -383,12 +390,12 @@ export default function Index({ categories }) {
             <Drawer
                 show={drawerOpen}
                 onClose={() => setDrawerOpen(false)}
-                title={editing ? 'Edit Kategori' : 'Tambah Kategori'}
+                title={editing ? t('categories.editCategory') : t('categories.addCategory')}
             >
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
                         <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Gambar
+                            {t('products.image')}
                         </label>
                         <ImageDropzone
                             preview={imagePreview}
@@ -396,20 +403,20 @@ export default function Index({ categories }) {
                             onSelect={handleSelect}
                             onReset={handleReset}
                             error={errors.image}
-                            hint="Rasio 4:3 disarankan."
+                            hint={t('categories.imageHint')}
                         />
                     </div>
                     <Input
                         type="text"
-                        label="Nama Kategori"
-                        placeholder="Masukkan nama"
+                        label={t('categories.categoryName')}
+                        placeholder={t('categories.namePlaceholder')}
                         errors={errors.name}
                         onChange={(e) => setData('name', e.target.value)}
                         value={data.name}
                     />
                     <Textarea
-                        label="Deskripsi"
-                        placeholder="Deskripsi kategori"
+                        label={t('products.description')}
+                        placeholder={t('categories.descriptionPlaceholder')}
                         errors={errors.description}
                         onChange={(e) => setData('description', e.target.value)}
                         value={data.description}
@@ -421,7 +428,7 @@ export default function Index({ categories }) {
                             onClick={() => setDrawerOpen(false)}
                             className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                         >
-                            Batal
+                            {t('common.buttons.cancel')}
                         </button>
                         <button
                             type="submit"
@@ -429,7 +436,7 @@ export default function Index({ categories }) {
                             className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-600 disabled:opacity-50"
                         >
                             <IconDeviceFloppy size={18} />
-                            {processing ? 'Menyimpan...' : 'Simpan'}
+                            {processing ? t('common.labels.processing') : t('common.buttons.save')}
                         </button>
                     </div>
                 </form>

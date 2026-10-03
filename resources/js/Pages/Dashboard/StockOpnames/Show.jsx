@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
@@ -43,6 +44,7 @@ function SummaryCard({ label, value, tone = 'default' }) {
 }
 
 export default function Show({ stockOpname, availableProducts, productFilters }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canEditStockOpname = can('stock-opnames-create');
     const canFinalizeStockOpname = can('stock-opnames-finalize');
@@ -311,12 +313,14 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                         <Table>
                             <Table.Thead>
                                 <tr>
-                                    <Table.Th>Produk</Table.Th>
-                                    <Table.Th>Stok Sistem</Table.Th>
-                                    <Table.Th>Stok Fisik</Table.Th>
-                                    <Table.Th>Selisih</Table.Th>
-                                    <Table.Th>Alasan</Table.Th>
-                                    <Table.Th className="w-24 text-center">Simpan</Table.Th>
+                                    <Table.Th>{t('products.title')}</Table.Th>
+                                    <Table.Th>{t('stock.opname.systemStock')}</Table.Th>
+                                    <Table.Th>{t('stock.opname.physicalStock')}</Table.Th>
+                                    <Table.Th>{t('cashierShifts.difference')}</Table.Th>
+                                    <Table.Th>{t('supplierReturns.reason')}</Table.Th>
+                                    <Table.Th className="w-24 text-center">
+                                        {t('stock.opname.saveColumn')}
+                                    </Table.Th>
                                 </tr>
                             </Table.Thead>
                             <Table.Tbody>

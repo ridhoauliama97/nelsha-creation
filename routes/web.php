@@ -36,6 +36,7 @@ use App\Http\Controllers\Apps\WarehouseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DineMenuController;
 use App\Http\Controllers\DineOrderController;
+use App\Http\Controllers\DocumentationController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\NotificationController;
@@ -76,9 +77,18 @@ Route::middleware('setup.notinstalled')->group(function () {
 
 // Public marketing pages (open source)
 Route::get('/fitur', fn () => Inertia::render('Public/Features'))->name('features.index');
-Route::get('/dokumentasi', fn () => Inertia::render('Public/Documentation'))->name('documentation.index');
 Route::get('/roadmap', fn () => Inertia::render('Public/Roadmap'))->name('roadmap.index');
 Route::get('/kontribusi', fn () => Inertia::render('Public/Contributing'))->name('contributing.index');
+
+// Documentation reader — open to guests, and mirrored inside the dashboard as
+// `docs.*` so an authenticated reader stays inside the dashboard chrome.
+// Slugs keep their folder (`features/dine-in`), hence the slash in the pattern.
+$docSlugPattern = '[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*';
+
+Route::get('/dokumentasi', [DocumentationController::class, 'publicIndex'])->name('documentation.index');
+Route::get('/dokumentasi/{slug}', [DocumentationController::class, 'publicShow'])
+    ->where('slug', $docSlugPattern)
+    ->name('documentation.show');
 
 Route::get('/dashboard/access', function () {
     return Inertia::render('Dashboard/Access');
@@ -96,10 +106,17 @@ Route::post('/portal/receivables/{receivable}/pay', [PublicPortalController::cla
 // Language switch
 Route::post('/language/switch', [LanguageController::class, 'switch'])->name('language.switch');
 
-Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'verified']], function () {
+Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'verified']], function () use ($docSlugPattern) {
     Route::post('/tours/{tour}/complete', [TourController::class, 'complete'])->name('tours.complete');
     Route::post('/tours/reset', [TourController::class, 'reset'])->name('tours.reset');
     Route::get('/', [DashboardController::class, 'index'])->middleware(['auth', 'verified', 'permission:dashboard-access'])->name('dashboard');
+    // Documentation, reachable from the sidebar and the navbar. Deliberately no
+    // permission middleware: documentation is not data, and a cashier who cannot
+    // read how the till works cannot do their job.
+    Route::get('/documentation', [DocumentationController::class, 'index'])->name('docs.index');
+    Route::get('/documentation/{slug}', [DocumentationController::class, 'show'])
+        ->where('slug', $docSlugPattern)
+        ->name('docs.show');
     Route::get('/permissions', [PermissionController::class, 'index'])->middleware('permission:permissions-access')->name('permissions.index');
     // roles route
     Route::resource('/roles', RoleController::class)

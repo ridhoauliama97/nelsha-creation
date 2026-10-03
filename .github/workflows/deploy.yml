@@ -6,10 +6,18 @@ on:
   pull_request:
     branches: [main]
 
+# Read-only token: this workflow checks out code and pushes nothing back.
+permissions:
+  contents: read
+
 jobs:
   ci:
     name: CI (Build)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Mirrors the gate in .github/workflows/build.yml. The two files must stay
+    # identical — a green deploy.yml used to mean nothing at all, because this
+    # job only ran `composer validate` while the PR gate ran everything.
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -18,7 +26,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.4"
-          extensions: mbstring, pdo, pdo_mysql, sqlite3, zip, gd, exif
+          extensions: mbstring, pdo, pdo_sqlite, sqlite3, zip, gd, exif
           coverage: none
 
       - name: Setup Node
@@ -33,16 +41,39 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Install JS dependencies
-        run: PUPPETEER_SKIP_DOWNLOAD=true npm ci --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
+
+      - name: Prepare environment
+        run: cp .env.example .env && php artisan key:generate
+
+      - name: Code style (Pint)
+        run: vendor/bin/pint --test
+
+      - name: Code style (Prettier)
+        run: npm run format:check
 
       - name: Build frontend
         run: npm run build
+
+      - name: Lint frontend (ESLint)
+        run: npm run lint
+
+      - name: Run tests
+        run: php artisan test
 
   deploy:
     name: Deploy to VPS
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     needs: ci
+    timeout-minutes: 30
+    # Job-level, not workflow-level: a workflow-level group would also serialise
+    # pull-request CI behind a production deploy. Two pushes arriving while a
+    # deploy is in flight now queue instead of interleaving two checkouts on the
+    # same web root.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
     steps:
       - name: Skip when VPS secrets are not configured
         id: guard
@@ -58,16 +89,59 @@ jobs:
 
       - name: Deploy via SSH
         if: steps.guard.outputs.deployable == 'true'
-        uses: appleboy/ssh-action@v1.0.3
+        uses: appleboy/ssh-action@v1.2.5
+        # Step-level, not an input: `envs` below names variables to forward out
+        # of this environment. Passing TARGET_SHA this way keeps the commit
+        # under test a value the script reads rather than text interpolated
+        # into its body.
+        env:
+          TARGET_SHA: ${{ github.sha }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: 22
+          envs: TARGET_SHA
+          script_stop: true
           script: |
             set -e
             cd /var/www/Larapos.web.id
             export GIT_SSH_COMMAND="ssh -o ConnectTimeout=20 -o BatchMode=yes"
+
+            # What is live right now, kept so a failure below can name the
+            # previous commit instead of saying "revert it" and leaving the
+            # operator to go and find it.
+            PREV_SHA="$(sudo -u deploy git rev-parse HEAD 2>/dev/null || true)"
+
+            rollback_hint() {
+              echo ""
+              echo "⚠️  The deploy did not finish. The site may be serving a partial release."
+              if [ -n "$PREV_SHA" ]; then
+                echo "   Last known-good commit: $PREV_SHA"
+                echo "   To roll back:"
+                echo "     cd /var/www/Larapos.web.id"
+                echo "     sudo -u deploy git checkout -f $PREV_SHA"
+                echo "     sudo -u deploy /usr/local/bin/composer install --no-dev --optimize-autoloader --no-interaction"
+                echo "     sudo -u deploy bash -lc 'cd /var/www/Larapos.web.id && npm ci && npm run build'"
+                echo "     sudo -u deploy php8.4 artisan config:clear && sudo -u deploy php8.4 artisan config:cache"
+                echo "     sudo systemctl reload php8.4-fpm"
+              else
+                echo "   No previous commit could be read from this checkout; roll forward instead."
+              fi
+            }
+
+            # Every deliberate exit goes through here. `exit 1` does NOT fire the
+            # ERR trap, so a trap alone would have stayed silent on every path
+            # below that fails on purpose — which was all of them.
+            fail() {
+              echo "❌ $1"
+              rollback_hint
+              exit 1
+            }
+
+            # Safety net for the failures nobody scripted, such as `cd` or
+            # `systemctl reload` failing outright.
+            trap rollback_hint ERR
 
             # Ensure deploy user can modify the web root (fix root-owned dirs from manual ops)
             sudo chown -R deploy:deploy public
@@ -79,9 +153,18 @@ jobs:
               echo "git fetch failed (attempt $i/5), retrying in 8s..."
               sleep 8
             done
-            [ "$FETCH_OK" = "1" ] || { echo "❌ git fetch failed after 5 attempts"; exit 1; }
+            [ "$FETCH_OK" = "1" ] || fail "git fetch failed after 5 attempts"
             sudo -u deploy git checkout -f -B main origin/main
+            # No -x on purpose. .env, storage/ and public/build are gitignored and
+            # must survive; `git clean -fx` would delete the deployed .env.
             sudo -u deploy git clean -fd
+
+            # The checkout is what everything below assumes. A stale or shallow
+            # clone that cannot produce the exact SHA means the rest of the
+            # deploy would build assets for code that was never checked out.
+            CHECKED_OUT="$(sudo -u deploy git rev-parse HEAD)"
+            [ "$CHECKED_OUT" = "$TARGET_SHA" ] || fail "checked out $CHECKED_OUT, but the workflow pushed $TARGET_SHA"
+            echo "    checked out $CHECKED_OUT"
 
             echo "==> Backend dependencies"
             COMPOSER_OK=0
@@ -90,23 +173,44 @@ jobs:
               echo "composer install failed (attempt $i/3), retrying in 8s..."
               sleep 8
             done
-            [ "$COMPOSER_OK" = "1" ] || { echo "❌ composer install failed after 3 attempts"; exit 1; }
+            [ "$COMPOSER_OK" = "1" ] || fail "composer install failed after 3 attempts"
 
+            # Assets are built BEFORE the migration, on purpose. Vite fingerprints
+            # every bundle, so the freshly checked-out code requests a file name
+            # that does not exist until this finishes. Building after `migrate`
+            # left a window of roughly two minutes where a normal page load
+            # returned a blank screen on a missing asset.
             echo "==> Frontend dependencies + build"
             NPM_OK=0
             for i in 1 2 3; do
-              if sudo -u deploy bash -lc 'export PATH=/home/deploy/.nvm/versions/node/v24.15.0/bin:$PATH; cd /var/www/Larapos.web.id && PUPPETEER_SKIP_DOWNLOAD=true npm ci --no-audit --no-fund && npm run build'; then NPM_OK=1; break; fi
+              if sudo -u deploy bash -lc 'export PATH=/home/deploy/.nvm/versions/node/v24.15.0/bin:$PATH; cd /var/www/Larapos.web.id && npm ci --no-audit --no-fund && npm run build'; then NPM_OK=1; break; fi
               echo "npm ci/build failed (attempt $i/3), retrying in 8s..."
               sleep 8
             done
-            [ "$NPM_OK" = "1" ] || { echo "❌ npm ci/build failed after 3 attempts"; exit 1; }
+            [ "$NPM_OK" = "1" ] || fail "npm ci/build failed after 3 attempts"
+
+            echo "==> Database migrations"
+            sudo -u deploy php8.4 artisan migrate --force
 
             echo "==> Laravel housekeeping"
-            sudo -u deploy php8.4 artisan migrate --force
+            # config:cache + view:cache are new: production previously ran with no
+            # cached config and no compiled views, so every request re-read every
+            # config file and recompiled every blade template it touched.
+            #
+            # route:cache stays off even though it happens to succeed on this app
+            # (routes/web.php registers closures, which Laravel serialises).
+            # Turning it on is a behaviour change, and `php artisan optimize`
+            # pulls in route:cache and event:cache besides, so it is off too.
             sudo -u deploy php8.4 artisan config:clear
+            sudo -u deploy php8.4 artisan config:cache
             sudo -u deploy php8.4 artisan view:clear
+            sudo -u deploy php8.4 artisan view:cache
             sudo -u deploy php8.4 artisan route:clear
             sudo -u deploy php8.4 artisan storage:link || true
+
+            # Long-lived queue workers keep serving the previous release's code
+            # until they are told to respawn. A no-op when no worker is running.
+            sudo -u deploy php8.4 artisan queue:restart
 
             echo "==> Permissions"
             # deploy owns, www-data (php-fpm) needs group write
@@ -118,11 +222,16 @@ jobs:
             sudo systemctl reload php8.4-fpm
 
             echo "==> Verify"
-            sleep 3
-            HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" https://Larapos.web.id/)
-            if [ "$HTTP_CODE" = "200" ]; then
-              echo "✅ Deploy OK (HTTP $HTTP_CODE)"
-            else
-              echo "❌ Deploy check failed (HTTP $HTTP_CODE)"
-              exit 1
-            fi
+            # Reload plus an opcache reset is not instant, and a single curl right
+            # after it was a coin flip. Retry before calling the deploy failed.
+            HTTP_CODE=""
+            for i in 1 2 3 4 5 6 7 8 9 10; do
+              HTTP_CODE="$(curl -s -o /dev/null -w "%{http_code}" https://Larapos.web.id/ || true)"
+              [ "$HTTP_CODE" = "200" ] && break
+              echo "    attempt $i/10 returned '${HTTP_CODE:-no response}', retrying in 3s..."
+              sleep 3
+            done
+            [ "$HTTP_CODE" = "200" ] || fail "deploy check returned '${HTTP_CODE:-no response}' after 10 attempts"
+
+            trap - ERR
+            echo "✅ Deploy OK — $CHECKED_OUT (HTTP $HTTP_CODE)"

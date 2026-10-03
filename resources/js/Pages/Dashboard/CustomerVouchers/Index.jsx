@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
 import Search from '@/Components/Dashboard/Search';
@@ -61,6 +62,7 @@ const statusBadge = (voucher) => {
 };
 
 export default function Index({ vouchers, filters = {} }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const hasData = vouchers.data.length > 0;
 
@@ -101,7 +103,7 @@ export default function Index({ vouchers, filters = {} }) {
                     <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_220px]">
                         <Search
                             url={route('customer-vouchers.index')}
-                            placeholder="Cari kode, voucher, pelanggan..."
+                            placeholder={t('vouchers.searchPlaceholder')}
                             query={filters.search || ''}
                         />
                         <Select
@@ -120,16 +122,18 @@ export default function Index({ vouchers, filters = {} }) {
                     </div>
                 </div>
 
-                <Table.Card title="Daftar Voucher">
+                <Table.Card title={t('vouchers.listCard')}>
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Kode</Table.Th>
-                                <Table.Th>Pelanggan</Table.Th>
-                                <Table.Th>Benefit</Table.Th>
-                                <Table.Th>Status</Table.Th>
-                                <Table.Th>Kedaluwarsa</Table.Th>
-                                <Table.Th className="w-28 text-center">Aksi</Table.Th>
+                                <Table.Th>{t('vouchers.voucherCode')}</Table.Th>
+                                <Table.Th>{t('customers.title')}</Table.Th>
+                                <Table.Th>{t('vouchers.benefit')}</Table.Th>
+                                <Table.Th>{t('common.labels.status')}</Table.Th>
+                                <Table.Th>{t('vouchers.expiresAt')}</Table.Th>
+                                <Table.Th className="w-28 text-center">
+                                    {t('common.labels.action')}
+                                </Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -225,7 +229,7 @@ export default function Index({ vouchers, filters = {} }) {
                                     </tr>
                                 ))
                             ) : (
-                                <Table.Empty colSpan={6} message="Belum ada voucher customer.">
+                                <Table.Empty colSpan={6} message={t('vouchers.empty')}>
                                     <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
                                         <IconDatabaseOff size={28} className="text-slate-400" />
                                     </div>

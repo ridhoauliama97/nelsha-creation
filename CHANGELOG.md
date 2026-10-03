@@ -3,6 +3,30 @@
 All notable application releases are listed here. Git tags using the same
 `vMAJOR.MINOR.PATCH` version are the authoritative release identifiers.
 
+## [Unreleased]
+
+### Fixed
+
+- Fixed the production deploy pipeline shipping code that had never passed Pint, Prettier, ESLint or the test suite. The `ci` job in `deploy.yml` only ran `composer validate` and a frontend build, so a green run of that workflow proved nothing about the release it was about to put on the server.
+- Fixed the deploy running `artisan migrate` before `npm run build`. Vite fingerprints every bundle, so the freshly checked-out code requests an asset filename that does not exist until the build finishes, leaving roughly two minutes of blank screen on every deploy. The build now runs first and the migration second.
+- Fixed the deploy health check curling the site a single time, three seconds after reloading PHP-FPM. An opcache reset is not that fast, so a healthy release could be reported as failed. It now retries ten times, and a failure prints a rollback command naming the previous commit.
+- Fixed `API_RATE_LIMIT_PER_MINUTE` being ignored in production. It was read with `env()` inside `AppServiceProvider`, which returns null once `config:cache` is warm, so the limit was silently pinned to 120 no matter what the operator configured. It now lives in `config/app.php`.
+- Fixed `APP_VERSION` in `.env.production.example` reporting `v2.10.5` while the shipped tag was `v2.11.0`, which made a Docker deployment display a version two releases behind in the sidebar and the POS navbar.
+- Fixed two concurrent pushes interleaving their checkouts, migrations and builds on the same web root. Deploys are now serialised by a concurrency group that queues rather than cancels.
+
+### Added
+
+- Added cached configuration and compiled views to the production deploy. Production previously ran with no cached config and no compiled views, so every request re-read every config file and recompiled every blade template it touched.
+- Added a check that the deploy actually deployed the commit the workflow pushed, rather than trusting the checkout to have landed on the right SHA.
+- Added `queue:restart` to the deploy so long-lived workers stop serving the previous release's code.
+- Added `ConfigCacheSafetyTest`, which fails on any `env()` call outside `config/` and reports it as a `file:line`.
+
+### Improved
+
+- Hardened the deployment script against a partial release: the previous commit is captured before checkout and an `ERR` trap prints a ready-to-run rollback command if any step fails.
+- Bumped `appleboy/ssh-action` from `v1.0.3` to `v1.2.5`, and pinned the workflow to a read-only token.
+- Dropped the vestigial `PUPPETEER_SKIP_DOWNLOAD=true` prefix from both CI workflows, now that `puppeteer` is no longer a dependency.
+
 ## [v2.11.0] - 2026-09-27
 
 ### Added

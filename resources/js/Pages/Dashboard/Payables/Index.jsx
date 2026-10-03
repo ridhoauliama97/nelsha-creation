@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router, usePage, useForm } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Select from '@/Components/Dashboard/Select';
@@ -10,34 +11,18 @@ import {
     IconPlus,
 } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
+import { formatCurrency, formatDate } from '@/Utils/format';
 
-const formatCurrency = (value = 0) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(value);
-
-const formatDate = (value) => {
-    if (!value) return '-';
-    const d = new Date(value);
-    if (Number.isNaN(d.getTime())) return value;
-    return d.toLocaleDateString('id-ID', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-    });
-};
-
-const statusOptions = [
-    { value: '', label: 'Semua Status' },
-    { value: 'unpaid', label: 'Belum Lunas' },
-    { value: 'partial', label: 'Parsial' },
-    { value: 'paid', label: 'Lunas' },
-    { value: 'overdue', label: 'Jatuh Tempo' },
+const statusOptions = (t) => [
+    { value: '', label: t('common.status.all') },
+    { value: 'unpaid', label: t('common.status.unpaid') },
+    { value: 'partial', label: t('common.status.partial') },
+    { value: 'paid', label: t('common.status.paid') },
+    { value: 'overdue', label: t('common.status.overdue') },
 ];
 
 export default function PayablesIndex({ payables, filters = {}, suppliers = [] }) {
+    const { t } = useTranslation();
     const { flash } = usePage().props;
     const [search, setSearch] = useState(filters.invoice || '');
     const [status, setStatus] = useState(filters.status || '');
@@ -68,13 +53,29 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
         const base = 'px-2 py-1 text-xs font-semibold rounded-full';
         switch (value) {
             case 'paid':
-                return <span className={`${base} bg-success-100 text-success-700`}>Lunas</span>;
+                return (
+                    <span className={`${base} bg-success-100 text-success-700`}>
+                        {t('common.status.paid')}
+                    </span>
+                );
             case 'partial':
-                return <span className={`${base} bg-primary-100 text-primary-700`}>Parsial</span>;
+                return (
+                    <span className={`${base} bg-primary-100 text-primary-700`}>
+                        {t('common.status.partial')}
+                    </span>
+                );
             case 'overdue':
-                return <span className={`${base} bg-rose-100 text-rose-700`}>Jatuh Tempo</span>;
+                return (
+                    <span className={`${base} bg-rose-100 text-rose-700`}>
+                        {t('common.status.overdue')}
+                    </span>
+                );
             default:
-                return <span className={`${base} bg-amber-100 text-amber-700`}>Belum Lunas</span>;
+                return (
+                    <span className={`${base} bg-amber-100 text-amber-700`}>
+                        {t('common.status.unpaid')}
+                    </span>
+                );
         }
     };
 
@@ -89,17 +90,15 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
 
     return (
         <>
-            <Head title="Hutang Supplier" />
+            <Head title={t('payables.title')} />
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                             <IconClockHour6 size={26} className="text-primary-500" />
-                            Hutang Supplier
+                            {t('payables.title')}
                         </h1>
-                        <p className="text-sm text-slate-500">
-                            Catat dan lacak pembayaran hutang ke supplier.
-                        </p>
+                        <p className="text-sm text-slate-500">{t('payables.subtitle')}</p>
                     </div>
                 </div>
 
@@ -110,13 +109,13 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                 >
                     <div>
                         <label className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                            Supplier
+                            {t('suppliers.title')}
                         </label>
                         <Select
                             value={data.supplier_id}
                             onChange={(value) => setData('supplier_id', value)}
                             options={[
-                                { value: '', label: 'Umum' },
+                                { value: '', label: t('transactions.generalCustomer') },
                                 ...suppliers.map((s) => ({
                                     value: s.id,
                                     label: s.name,
@@ -127,18 +126,18 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                     </div>
                     <div>
                         <label className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                            Nomor Dokumen
+                            {t('payables.documentNumber')}
                         </label>
                         <input
                             value={data.document_number}
                             onChange={(e) => setData('document_number', e.target.value)}
                             className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
-                            placeholder="Opsional"
+                            placeholder={t('common.labels.optionalOnly')}
                         />
                     </div>
                     <div>
                         <label className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                            Total
+                            {t('common.labels.total')}
                         </label>
                         <input
                             type="number"
@@ -152,7 +151,7 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                     </div>
                     <div>
                         <label className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                            Jatuh Tempo
+                            {t('common.labels.dueDate')}
                         </label>
                         <input
                             type="date"
@@ -168,19 +167,19 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                             className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary-500 text-sm font-semibold text-white"
                         >
                             <IconPlus size={16} />
-                            Simpan
+                            {t('common.buttons.save')}
                         </button>
                     </div>
                     <div className="md:col-span-5">
                         <label className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                            Catatan
+                            {t('common.labels.note')}
                         </label>
                         <textarea
                             rows={2}
                             value={data.note}
                             onChange={(e) => setData('note', e.target.value)}
                             className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
-                            placeholder="Catatan tambahan (opsional)"
+                            placeholder={t('payables.notePlaceholder')}
                         />
                     </div>
                 </form>
@@ -198,7 +197,7 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                         <input
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            placeholder="Cari nomor dokumen"
+                            placeholder={t('payables.searchPlaceholder')}
                             className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm dark:border-slate-700 dark:bg-slate-800"
                         />
                     </div>
@@ -206,7 +205,7 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                         value={supplierId}
                         onChange={(value) => setSupplierId(value)}
                         options={[
-                            { value: '', label: 'Semua Supplier' },
+                            { value: '', label: t('suppliers.all') },
                             ...suppliers.map((s) => ({
                                 value: s.id,
                                 label: s.name,
@@ -218,7 +217,7 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                     <Select
                         value={status}
                         onChange={(value) => setStatus(value)}
-                        options={statusOptions}
+                        options={statusOptions(t)}
                         size="sm"
                         icon={<IconCalendar size={18} />}
                         className="w-full"
@@ -227,7 +226,7 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                         type="submit"
                         className="w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white sm:w-auto"
                     >
-                        Terapkan
+                        {t('common.buttons.apply')}
                     </button>
                 </form>
 
@@ -236,12 +235,20 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                     <div className="hidden w-full overflow-x-auto sm:block">
                         <div className="min-w-[720px]">
                             <div className="grid grid-cols-12 border-b border-slate-100 px-3 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800 sm:px-4">
-                                <div className="col-span-2">Dokumen</div>
-                                <div className="col-span-2">Supplier</div>
-                                <div className="col-span-2 text-right">Total</div>
-                                <div className="col-span-2 text-right">Sisa</div>
-                                <div className="col-span-2 text-right">Jatuh Tempo</div>
-                                <div className="col-span-2 min-w-[140px] text-center">Status</div>
+                                <div className="col-span-2">{t('payables.document')}</div>
+                                <div className="col-span-2">{t('suppliers.title')}</div>
+                                <div className="col-span-2 text-right">
+                                    {t('common.labels.total')}
+                                </div>
+                                <div className="col-span-2 text-right">
+                                    {t('common.labels.remaining')}
+                                </div>
+                                <div className="col-span-2 text-right">
+                                    {t('common.labels.dueDate')}
+                                </div>
+                                <div className="col-span-2 min-w-[140px] text-center">
+                                    {t('common.labels.status')}
+                                </div>
                             </div>
                             {rows.length ? (
                                 rows.map((item) => (
@@ -280,7 +287,7 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                                         size={28}
                                         className="mx-auto mb-2 text-slate-400"
                                     />
-                                    Belum ada data hutang.
+                                    {t('payables.noData')}
                                 </div>
                             )}
                         </div>
@@ -298,13 +305,14 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                                     <div className="flex items-start justify-between">
                                         <div className="space-y-1">
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                Dokumen
+                                                {t('payables.document')}
                                             </p>
                                             <p className="text-base font-semibold text-slate-900 dark:text-white">
                                                 {item.document_number || '-'}
                                             </p>
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                Jatuh tempo: {formatDate(item.due_date)}
+                                                {t('common.labels.dueDate')}:{' '}
+                                                {formatDate(item.due_date)}
                                             </p>
                                         </div>
                                         <div className="space-y-2 text-right">
@@ -313,14 +321,15 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                                                 {formatCurrency(item.total)}
                                             </p>
                                             <p className="text-xs text-primary-600 dark:text-primary-400">
-                                                Sisa {formatCurrency(item.remaining)}
+                                                {t('common.labels.remaining')}{' '}
+                                                {formatCurrency(item.remaining)}
                                             </p>
                                         </div>
                                     </div>
                                     <div className="grid grid-cols-2 gap-2 text-sm text-slate-600 dark:text-slate-300">
                                         <div>
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                Supplier
+                                                {t('suppliers.title')}
                                             </p>
                                             <p className="font-medium">
                                                 {item.supplier?.name || '-'}
@@ -328,7 +337,7 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                                         </div>
                                         <div className="text-center">
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                Status
+                                                {t('common.labels.status')}
                                             </p>
                                             <p className="font-medium capitalize">{item.status}</p>
                                         </div>
@@ -341,7 +350,7 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                                     size={28}
                                     className="mx-auto mb-2 text-slate-400"
                                 />
-                                Belum ada data hutang.
+                                {t('payables.noData')}
                             </div>
                         )}
                     </div>

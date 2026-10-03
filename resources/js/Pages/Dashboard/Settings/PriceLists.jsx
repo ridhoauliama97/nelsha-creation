@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Input from '@/Components/Dashboard/Input';
 import Textarea from '@/Components/Dashboard/TextArea';
 import Select from '@/Components/Dashboard/Select';
 import Drawer from '@/Components/Dashboard/Drawer';
+import Button from '@/Components/Dashboard/Button';
 import { IconListDetails, IconPlus, IconPencil, IconTrash, IconEye } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
 
@@ -16,6 +18,7 @@ const slugify = (value) =>
         .replace(/[\s-]+/g, '-');
 
 export default function PriceLists({ priceLists }) {
+    const { t } = useTranslation();
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [editing, setEditing] = useState(null);
     // Function initializer, not a plain object: Inertia reassigns `defaults` to the
@@ -58,12 +61,10 @@ export default function PriceLists({ priceLists }) {
     const handleSubmit = (e) => {
         e.preventDefault();
         const onSuccess = () => {
-            toast.success(
-                editing ? 'Price list berhasil diperbarui.' : 'Price list berhasil ditambahkan.'
-            );
+            toast.success(editing ? t('priceLists.updateSuccess') : t('priceLists.createSuccess'));
             setDrawerOpen(false);
         };
-        const onError = () => toast.error('Gagal menyimpan price list.');
+        const onError = () => toast.error(t('priceLists.saveFailed'));
 
         if (editing) {
             put(route('price-lists.update', editing.id), {
@@ -81,42 +82,45 @@ export default function PriceLists({ priceLists }) {
     };
 
     const handleDelete = (pl) => {
-        if (!confirm(`Hapus price list ${pl.name}?`)) return;
+        if (!confirm(t('priceLists.deleteConfirm', { name: pl.name }))) return;
         router.delete(route('price-lists.destroy', pl.id), {
-            onSuccess: () => toast.success('Price list berhasil dihapus.'),
-            onError: () => toast.error('Gagal menghapus price list.'),
+            onSuccess: () => toast.success(t('priceLists.deleteSuccess')),
+            onError: () => toast.error(t('priceLists.deleteFailed')),
         });
     };
 
+    // `segment` is reachable from the database even though the picker below does not
+    // offer it, so the fallback map has to cover it too.
     const scopeLabel = {
-        all: 'Semua',
-        walk_in: 'Walk-in',
-        registered: 'Terdaftar',
-        member: 'Member',
-        segment: 'Segmen',
+        all: t('priceLists.scopes.all'),
+        walk_in: t('priceLists.scopes.walkIn'),
+        registered: t('priceLists.scopes.registered'),
+        member: t('priceLists.scopes.member'),
+        segment: t('priceLists.scopes.segment'),
     };
 
     return (
         <>
-            <Head title="Price List" />
+            <Head title={t('priceLists.title')} />
             <div className="space-y-6">
                 <div className="flex items-center justify-between">
                     <div>
                         <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                             <IconListDetails size={28} className="text-primary-500" />
-                            Price List
+                            {t('priceLists.title')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Harga khusus per kelompok pelanggan
+                            {t('priceLists.subtitle')}
                         </p>
                     </div>
-                    <button
+                    <Button
+                        type="button"
                         onClick={openCreate}
-                        className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-600 disabled:opacity-50"
                         disabled={processing}
-                    >
-                        <IconPlus size={18} /> Baru
-                    </button>
+                        icon={<IconPlus size={18} />}
+                        label={t('common.buttons.add')}
+                        className="bg-primary-500 text-white hover:bg-primary-600"
+                    />
                 </div>
 
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
@@ -133,23 +137,37 @@ export default function PriceLists({ priceLists }) {
                                         </p>
                                         <p className="text-sm text-slate-500 dark:text-slate-400">
                                             {scopeLabel[pl.customer_scope] || pl.customer_scope} •{' '}
-                                            {pl.items_count} produk • Prioritas {pl.priority}
+                                            {t('priceLists.itemCount', {
+                                                count: pl.items_count,
+                                            })}{' '}
+                                            •{' '}
+                                            {t('priceLists.priorityLabel', {
+                                                priority: pl.priority,
+                                            })}
                                         </p>
                                     </div>
                                     <Link
                                         href={route('price-lists.show', pl.id)}
+                                        title={t('common.buttons.view')}
+                                        aria-label={t('common.buttons.view')}
                                         className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
                                     >
                                         <IconEye size={18} />
                                     </Link>
                                     <button
+                                        type="button"
                                         onClick={() => openEdit(pl)}
+                                        title={t('common.buttons.edit')}
+                                        aria-label={t('common.buttons.edit')}
                                         className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
                                     >
                                         <IconPencil size={18} />
                                     </button>
                                     <button
+                                        type="button"
                                         onClick={() => handleDelete(pl)}
+                                        title={t('common.buttons.delete')}
+                                        aria-label={t('common.buttons.delete')}
                                         className="rounded-lg p-2 text-danger-500 hover:bg-danger-50 dark:hover:bg-danger-500/10"
                                     >
                                         <IconTrash size={18} />
@@ -159,7 +177,7 @@ export default function PriceLists({ priceLists }) {
                         </div>
                     ) : (
                         <div className="p-8 text-center text-slate-400 dark:text-slate-500">
-                            Belum ada price list.
+                            {t('priceLists.empty')}
                         </div>
                     )}
                 </div>
@@ -168,18 +186,18 @@ export default function PriceLists({ priceLists }) {
             <Drawer
                 show={drawerOpen}
                 onClose={() => setDrawerOpen(false)}
-                title={editing ? 'Edit Price List' : 'Price List Baru'}
+                title={editing ? t('priceLists.edit') : t('priceLists.createList')}
             >
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <Input
-                        label="Nama"
+                        label={t('priceLists.listName')}
                         value={data.name}
                         onChange={(e) => handleNameChange(e.target.value)}
                         errors={errors.name}
                         maxLength={100}
                     />
                     <Input
-                        label="Slug"
+                        label={t('priceLists.slug')}
                         value={data.slug}
                         onChange={(e) => setData('slug', e.target.value)}
                         errors={errors.slug}
@@ -187,22 +205,22 @@ export default function PriceLists({ priceLists }) {
                     />
                     <div>
                         <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Kelompok
+                            {t('priceLists.customerScope')}
                         </label>
                         <Select
                             value={data.customer_scope}
                             onChange={(value) => setData('customer_scope', value)}
                             options={[
-                                { value: 'all', label: 'Semua Pelanggan' },
-                                { value: 'walk_in', label: 'Walk-in' },
-                                { value: 'registered', label: 'Terdaftar' },
-                                { value: 'member', label: 'Member' },
+                                { value: 'all', label: t('priceLists.scopes.all') },
+                                { value: 'walk_in', label: t('priceLists.scopes.walkIn') },
+                                { value: 'registered', label: t('priceLists.scopes.registered') },
+                                { value: 'member', label: t('priceLists.scopes.member') },
                             ]}
                             error={errors.customer_scope}
                         />
                     </div>
                     <Input
-                        label="Prioritas"
+                        label={t('priceLists.priority')}
                         type="number"
                         min="0"
                         value={data.priority}
@@ -210,7 +228,7 @@ export default function PriceLists({ priceLists }) {
                         errors={errors.priority}
                     />
                     <Textarea
-                        label="Catatan"
+                        label={t('common.labels.note')}
                         value={data.notes}
                         onChange={(e) => setData('notes', e.target.value)}
                         errors={errors.notes}
@@ -218,20 +236,17 @@ export default function PriceLists({ priceLists }) {
                         maxLength={500}
                     />
                     <div className="flex justify-end gap-3 pt-2">
-                        <button
+                        <Button
                             type="button"
                             onClick={() => setDrawerOpen(false)}
-                            className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-                        >
-                            Batal
-                        </button>
-                        <button
+                            label={t('common.buttons.cancel')}
+                        />
+                        <Button
                             type="submit"
-                            disabled={processing}
-                            className="rounded-xl bg-primary-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-600 disabled:opacity-50"
-                        >
-                            {processing ? 'Menyimpan...' : editing ? 'Update' : 'Simpan'}
-                        </button>
+                            processing={processing}
+                            label={editing ? t('common.buttons.update') : t('common.buttons.save')}
+                            className="bg-primary-500 text-white hover:bg-primary-600"
+                        />
                     </div>
                 </form>
             </Drawer>

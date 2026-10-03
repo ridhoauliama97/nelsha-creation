@@ -3,11 +3,13 @@ import axios from 'axios';
 import Select from '@/Components/Dashboard/Select';
 import { IconCrown, IconUserPlus, IconX, IconLoader2, IconCheck } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
+import { useTranslation } from 'react-i18next';
 
 /**
  * AddCustomerModal - Modal to add new customer from transaction page
  */
 export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptions = [] }) {
+    const { t } = useTranslation();
     const defaultTier = tierOptions[0]?.value || 'regular';
     const [form, setForm] = useState({
         name: '',
@@ -33,9 +35,9 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
 
         // Basic validation
         const newErrors = {};
-        if (!form.name.trim()) newErrors.name = 'Nama wajib diisi';
-        if (!form.no_telp.trim()) newErrors.no_telp = 'No. telepon wajib diisi';
-        if (!form.address.trim()) newErrors.address = 'Alamat wajib diisi';
+        if (!form.name.trim()) newErrors.name = t('common.validation.nameRequired');
+        if (!form.no_telp.trim()) newErrors.no_telp = t('common.validation.phoneRequired');
+        if (!form.address.trim()) newErrors.address = t('common.validation.addressRequired');
 
         if (Object.keys(newErrors).length > 0) {
             setErrors(newErrors);
@@ -61,7 +63,7 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
                 onClose();
             } else {
                 setErrors(response.data.errors || {});
-                toast.error(response.data.message || 'Gagal menambahkan pelanggan');
+                toast.error(response.data.message || t('customers.createFailed'));
                 setIsSubmitting(false);
             }
         } catch (err) {
@@ -69,7 +71,7 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
             if (err.response?.data?.errors) {
                 setErrors(err.response.data.errors);
             }
-            toast.error(err.response?.data?.message || 'Gagal menambahkan pelanggan');
+            toast.error(err.response?.data?.message || t('customers.createFailed'));
             setIsSubmitting(false);
         }
     };
@@ -124,7 +126,7 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
                             name="name"
                             value={form.name}
                             onChange={handleChange}
-                            placeholder="Masukkan nama lengkap"
+                            placeholder={t('customers.namePlaceholder')}
                             className={`h-11 w-full rounded-xl border px-4 ${
                                 errors.name
                                     ? 'border-danger-500 focus:ring-danger-500/20'
@@ -147,7 +149,7 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
                             name="no_telp"
                             value={form.no_telp}
                             onChange={handleChange}
-                            placeholder="Contoh: 08123456789"
+                            placeholder={t('customers.phonePlaceholder')}
                             className={`h-11 w-full rounded-xl border px-4 ${
                                 errors.no_telp
                                     ? 'border-danger-500 focus:ring-danger-500/20'
@@ -162,13 +164,13 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
                     {/* Address */}
                     <div>
                         <label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Alamat <span className="text-danger-500">*</span>
+                            {t('customers.address')} <span className="text-danger-500">*</span>
                         </label>
                         <textarea
                             name="address"
                             value={form.address}
                             onChange={handleChange}
-                            placeholder="Masukkan alamat lengkap"
+                            placeholder={t('customers.addressPlaceholder')}
                             rows={3}
                             className={`w-full rounded-xl border px-4 py-3 ${
                                 errors.address
@@ -273,6 +275,8 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
  * AddCustomerButton - Compact button to trigger modal
  */
 export function AddCustomerButton({ onClick, className = '' }) {
+    const { t } = useTranslation();
+
     return (
         <button
             type="button"

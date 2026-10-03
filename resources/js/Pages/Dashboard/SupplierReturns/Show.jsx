@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
 import Table from '@/Components/Dashboard/Table';
@@ -39,6 +40,7 @@ const statusBadge = (status) => {
 };
 
 export default function Show({ return: ret }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canEdit = can('supplier-returns-update');
 
@@ -131,11 +133,11 @@ export default function Show({ return: ret }) {
                         <Table>
                             <Table.Thead>
                                 <tr>
-                                    <Table.Th>Produk</Table.Th>
-                                    <Table.Th>Qty Retur</Table.Th>
-                                    <Table.Th>Harga</Table.Th>
-                                    <Table.Th>Subtotal</Table.Th>
-                                    <Table.Th>Alasan</Table.Th>
+                                    <Table.Th>{t('products.title')}</Table.Th>
+                                    <Table.Th>{t('supplierReturns.returnQty')}</Table.Th>
+                                    <Table.Th>{t('common.labels.price')}</Table.Th>
+                                    <Table.Th>{t('common.labels.subtotal')}</Table.Th>
+                                    <Table.Th>{t('supplierReturns.reason')}</Table.Th>
                                 </tr>
                             </Table.Thead>
                             <Table.Tbody>

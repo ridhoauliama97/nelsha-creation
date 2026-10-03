@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, router, usePage } from '@inertiajs/react';
 import axios from 'axios';
 import toast from 'react-hot-toast';
@@ -49,6 +50,7 @@ export default function Index({
     bankAccounts = [],
     loyaltyTierOptions = [],
 }) {
+    const { t } = useTranslation();
     const { errors, flash, activeCashierShift } = usePage().props;
     const { can } = useAuthorization();
     const canOpenShift = can('cashier-shifts-open');
@@ -259,7 +261,7 @@ export default function Index({
             })
             .catch(() => {
                 if (!cancelled) {
-                    toast.error('Gagal memuat promo aktif');
+                    toast.error(t('transactions.promoLoadFailed'));
                 }
             })
             .finally(() => {
@@ -308,12 +310,12 @@ export default function Index({
         return [
             {
                 value: 'cash',
-                label: 'Tunai',
-                description: 'Pembayaran tunai langsung di kasir.',
+                label: t('transactions.paymentMethods.cash'),
+                description: t('transactions.paymentMethods.cashHint'),
             },
             ...options,
         ];
-    }, [paymentGateways]);
+    }, [paymentGateways, t]);
 
     // Auto-set cash input for non-cash payment
     useEffect(() => {
@@ -351,7 +353,7 @@ export default function Index({
                     setAddingProductId(null);
                 },
                 onError: () => {
-                    toast.error('Gagal menambahkan produk');
+                    toast.error(t('transactions.addProductFailed'));
                     setAddingProductId(null);
                 },
             }
@@ -368,7 +370,7 @@ export default function Index({
             {
                 preserveScroll: true,
                 onError: (errors) => {
-                    toast.error(errors?.message || 'Gagal update quantity');
+                    toast.error(errors?.message || t('transactions.updateQtyFailed'));
                 },
             }
         );
@@ -392,7 +394,7 @@ export default function Index({
 
     const handleHoldCart = async (label = null) => {
         if (carts.length === 0) {
-            toast.error('Keranjang kosong');
+            toast.error(t('transactions.cartEmpty'));
             return;
         }
 
@@ -404,11 +406,11 @@ export default function Index({
             {
                 preserveScroll: true,
                 onSuccess: () => {
-                    toast.success('Transaksi ditahan');
+                    toast.success(t('transactions.heldSuccess'));
                     setIsHolding(false);
                 },
                 onError: (errors) => {
-                    toast.error(errors?.message || 'Gagal menahan transaksi');
+                    toast.error(errors?.message || t('transactions.holdFailed'));
                     setIsHolding(false);
                 },
             }
@@ -442,8 +444,11 @@ export default function Index({
             const status = e.response?.status;
             toast.error(
                 status === 401 || status === 403
-                    ? 'Sinkronisasi ditolak. Sesi mungkin kedaluwarsa — silakan muat ulang halaman.'
-                    : `Sinkronisasi gagal (${status ?? 'jaringan'}). ${pending.length} transaksi masih tersimpan dan akan dicoba lagi.`,
+                    ? t('transactions.syncRejected')
+                    : t('transactions.syncFailed', {
+                          status: status ?? t('transactions.syncNetwork'),
+                          count: pending.length,
+                      }),
                 { duration: 8000 }
             );
             return;
@@ -460,7 +465,11 @@ export default function Index({
                 await removePendingTransaction(row.id);
                 synced++;
             } else {
-                toast.error(`Sync gagal: ${result.reason || 'kesalahan tidak diketahui'}`);
+                toast.error(
+                    t('transactions.syncRowFailed', {
+                        reason: result.reason || t('transactions.unknownError'),
+                    })
+                );
             }
         }
 
@@ -537,10 +546,10 @@ export default function Index({
         router.delete(route('transactions.destroyCart', cartId), {
             preserveScroll: true,
             onSuccess: () => {
-                toast.success('Item dihapus dari keranjang');
+                toast.success(t('transactions.itemRemoved'));
             },
             onError: () => {
-                toast.error('Gagal menghapus item');
+                toast.error(t('transactions.itemRemoveFailed'));
             },
         });
     };
@@ -548,30 +557,30 @@ export default function Index({
     // Handle submit transaction
     const handleSubmitTransaction = () => {
         if (carts.length === 0) {
-            toast.error('Keranjang masih kosong');
+            toast.error(t('transactions.cartStillEmpty'));
             return;
         }
 
         // ponytail: walk-in tanpa pelanggan boleh; nota piutang wajib pelanggan (piutang butuh customer)
         if (payLater && !selectedCustomer?.id) {
-            toast.error('Nota barang memerlukan pelanggan');
+            toast.error(t('transactions.payLaterNeedsCustomer'));
             return;
         }
 
         if (payLater && !dueDate) {
-            toast.error('Isi tanggal jatuh tempo untuk nota barang');
+            toast.error(t('transactions.payLaterNeedsDueDate'));
             return;
         }
 
         if (!payLater && isCashPayment && cash < payable) {
-            toast.error('Jumlah pembayaran kurang dari total');
+            toast.error(t('transactions.amountBelowTotal'));
             return;
         }
 
         // Validate bank transfer requires bank selection
         const isBankTransfer = paymentMethod === 'bank_transfer';
         if (isBankTransfer && !selectedBankAccount) {
-            toast.error('Pilih rekening bank tujuan');
+            toast.error(t('transactions.pickBankAccount'));
             return;
         }
 
@@ -605,12 +614,10 @@ export default function Index({
             queueTransaction(payload)
                 .then(() => {
                     setPricingPreview(initialPricingPreview);
-                    toast.success(
-                        'Transaksi disimpan offline. Keranjang akan kosong setelah tersinkronisasi.'
-                    );
+                    toast.success(t('transactions.offlineSaved'));
                 })
                 .catch(() => {
-                    toast.error('Gagal menyimpan transaksi offline. Coba lagi.');
+                    toast.error(t('transactions.offlineSaveFailed'));
                 })
                 .finally(() => setIsSubmitting(false));
             return;
@@ -649,11 +656,11 @@ export default function Index({
                     setOrderType('in_store');
                     setOrderNote('');
                     setIsSubmitting(false);
-                    toast.success('Transaksi berhasil!');
+                    toast.success(t('transactions.checkoutSuccess'));
                 },
                 onError: () => {
                     setIsSubmitting(false);
-                    toast.error('Gagal menyimpan transaksi');
+                    toast.error(t('transactions.checkoutFailed'));
                 },
             }
         );
@@ -684,17 +691,16 @@ export default function Index({
                             <IconWallet size={28} />
                         </div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                            Shift kasir belum dibuka
+                            {t('cashierShifts.notOpenTitle')}
                         </h1>
                         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                            Buka shift terlebih dulu untuk mengaktifkan transaksi, keranjang, dan
-                            cash closing.
+                            {t('cashierShifts.notOpenDescription')}
                         </p>
 
                         <div className="mt-6 grid gap-4 md:grid-cols-2">
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Modal Awal
+                                    {t('cashierShifts.openingBalance')}
                                 </label>
                                 <input
                                     type="number"
@@ -712,7 +718,7 @@ export default function Index({
                             </div>
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Catatan
+                                    {t('common.labels.note')}
                                 </label>
                                 <input
                                     type="text"
@@ -732,7 +738,7 @@ export default function Index({
                                     className="inline-flex items-center justify-center gap-2 rounded-2xl bg-primary-500 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-primary-600"
                                 >
                                     <IconWallet size={18} />
-                                    <span>Buka Shift Sekarang</span>
+                                    <span>{t('cashierShifts.openNow')}</span>
                                 </button>
                             )}
                             <button
@@ -740,7 +746,7 @@ export default function Index({
                                 onClick={() => router.visit(route('cashier-shifts.index'))}
                                 className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 px-5 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                             >
-                                <span>Lihat Histori Shift</span>
+                                <span>{t('cashierShifts.viewHistory')}</span>
                             </button>
                         </div>
                     </div>
@@ -765,7 +771,7 @@ export default function Index({
                         }`}
                     >
                         <IconShoppingCart size={18} />
-                        <span>Produk</span>
+                        <span>{t('products.title')}</span>
                     </button>
                     <button
                         onClick={() => setMobileView('cart')}
@@ -777,7 +783,7 @@ export default function Index({
                     >
                         <IconReceipt size={18} />
                         <span className="relative inline-flex items-center gap-1">
-                            Keranjang
+                            {t('transactions.cart')}
                             {cartCount > 0 && (
                                 <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-500 px-1.5 text-[11px] font-bold text-white">
                                     {cartCount}
@@ -825,9 +831,9 @@ export default function Index({
                             customers={sortedCustomers}
                             selected={selectedCustomer}
                             onSelect={setSelectedCustomer}
-                            placeholder="Pilih pelanggan..."
+                            placeholder={t('transactions.selectCustomer')}
                             error={errors?.customer_id}
-                            label="Pelanggan"
+                            label={t('customers.title')}
                             tierOptions={loyaltyTierOptions}
                         />
                     </div>
@@ -859,11 +865,11 @@ export default function Index({
                             <div className="mb-3 flex items-center justify-between">
                                 <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
                                     <IconShoppingCart size={16} />
-                                    Keranjang
+                                    {t('transactions.cart')}
                                 </h3>
                                 {carts.length > 0 && (
                                     <span className="whitespace-nowrap rounded-full bg-primary-100 px-2.5 py-0.5 text-xs font-bold text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
-                                        {cartCount} item
+                                        {t('transactions.itemCount', { count: cartCount })}
                                     </span>
                                 )}
                             </div>
@@ -985,7 +991,9 @@ export default function Index({
                                         size={32}
                                         className="mx-auto mb-2 text-slate-300 dark:text-slate-600"
                                     />
-                                    <p className="text-sm text-slate-400">Keranjang kosong</p>
+                                    <p className="text-sm text-slate-400">
+                                        {t('transactions.cartEmpty')}
+                                    </p>
                                 </div>
                             )}
                         </div>
@@ -996,10 +1004,10 @@ export default function Index({
                             <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800">
                                 <div>
                                     <p className="text-sm font-semibold text-slate-800 dark:text-white">
-                                        Bayar Belakangan (Nota Barang)
+                                        {t('transactions.payLater')}
                                     </p>
                                     <p className="text-xs text-slate-500">
-                                        Tidak perlu bayar sekarang, catat sebagai piutang.
+                                        {t('transactions.payLaterHint')}
                                     </p>
                                 </div>
                                 <label className="inline-flex cursor-pointer items-center">
@@ -1032,7 +1040,7 @@ export default function Index({
                             {payLater && (
                                 <div>
                                     <label className="mb-2 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                                        Tanggal Jatuh Tempo
+                                        {t('common.labels.dueDate')}
                                     </label>
                                     <input
                                         type="date"
@@ -1046,18 +1054,27 @@ export default function Index({
                             {/* Order details */}
                             <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-700 dark:bg-slate-800/40">
                                 <p className="text-sm font-semibold text-slate-800 dark:text-white">
-                                    Detail Pesanan
+                                    {t('transactions.orderDetails')}
                                 </p>
 
                                 <div>
                                     <label className="mb-2 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                                        Tipe Pesanan
+                                        {t('transactions.orderType')}
                                     </label>
                                     <div className="grid grid-cols-3 gap-2">
                                         {[
-                                            { value: 'in_store', label: 'Di Tempat' },
-                                            { value: 'takeaway', label: 'Bawa Pulang' },
-                                            { value: 'delivery', label: 'Diantar' },
+                                            {
+                                                value: 'in_store',
+                                                label: t('transactions.orderTypes.inStore'),
+                                            },
+                                            {
+                                                value: 'takeaway',
+                                                label: t('transactions.orderTypes.takeaway'),
+                                            },
+                                            {
+                                                value: 'delivery',
+                                                label: t('transactions.orderTypes.delivery'),
+                                            },
                                         ].map((type) => (
                                             <button
                                                 key={type.value}
@@ -1078,7 +1095,7 @@ export default function Index({
                                 {isDelivery && (
                                     <div>
                                         <label className="mb-2 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                                            Ongkos Kirim
+                                            {t('transactions.shippingCost')}
                                         </label>
                                         <div className="relative">
                                             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">
@@ -1118,7 +1135,7 @@ export default function Index({
 
                                 <div>
                                     <label className="mb-2 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                                        Diskon (%)
+                                        {t('transactions.discountPercent')}
                                     </label>
                                     <div className="relative">
                                         <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">
@@ -1141,21 +1158,23 @@ export default function Index({
                                     </div>
                                     <p className="mt-1.5 text-xs text-slate-400 dark:text-slate-500">
                                         {discountPercent > 0
-                                            ? `= ${formatPrice(discount)} dari subtotal`
-                                            : 'Potongan dihitung dari subtotal setelah promo & voucher'}
+                                            ? t('transactions.discountComputed', {
+                                                  amount: formatPrice(discount),
+                                              })
+                                            : t('transactions.discountHint')}
                                     </p>
                                 </div>
 
                                 <div>
                                     <label className="mb-2 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                                        Catatan
+                                        {t('common.labels.note')}
                                     </label>
                                     <textarea
                                         value={orderNote}
                                         onChange={(e) => setOrderNote(e.target.value)}
                                         rows={2}
                                         maxLength={1000}
-                                        placeholder="Catatan pesanan (opsional)"
+                                        placeholder={t('transactions.orderNotePlaceholder')}
                                         className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                                     />
                                 </div>
@@ -1164,7 +1183,7 @@ export default function Index({
                             {/* Payment Method Selection */}
                             <div>
                                 <label className="mb-2 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                                    Metode Pembayaran
+                                    {t('common.labels.paymentMethod')}
                                 </label>
                                 <div className="grid grid-cols-2 gap-2">
                                     {paymentOptions.map((method) => (
@@ -1217,7 +1236,7 @@ export default function Index({
                                 !payLater && (
                                     <div>
                                         <label className="mb-2 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                                            Rekening Tujuan
+                                            {t('transactions.destinationAccount')}
                                         </label>
                                         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                                             {bankAccounts.map((bank) => {
@@ -1260,7 +1279,7 @@ export default function Index({
                                                         </div>
                                                         {isActive && (
                                                             <span className="text-[11px] font-semibold text-primary-600">
-                                                                Dipilih
+                                                                {t('transactions.selected')}
                                                             </span>
                                                         )}
                                                     </button>
@@ -1276,22 +1295,26 @@ export default function Index({
                                     <div className="flex items-center justify-between gap-3">
                                         <div>
                                             <p className="text-sm font-semibold text-slate-800 dark:text-white">
-                                                Pembayaran Tunai
+                                                {t('transactions.cashPayment')}
                                             </p>
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                Total tagihan {formatPrice(payable)}
+                                                {t('transactions.billTotal', {
+                                                    amount: formatPrice(payable),
+                                                })}
                                             </p>
                                         </div>
                                         {cash < payable && payable > 0 && (
                                             <span className="text-right text-xs font-semibold text-amber-600 dark:text-amber-400">
-                                                Kurang {formatPrice(payable - cash)}
+                                                {t('transactions.shortBy', {
+                                                    amount: formatPrice(payable - cash),
+                                                })}
                                             </span>
                                         )}
                                     </div>
 
                                     <div>
                                         <label className="mb-2 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                                            Jumlah Bayar
+                                            {t('transactions.cashAmount')}
                                         </label>
                                         <div className="relative">
                                             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">
@@ -1315,14 +1338,14 @@ export default function Index({
                                     <div>
                                         <div className="mb-2 flex items-center justify-between">
                                             <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                                                Nominal Cepat
+                                                {t('transactions.quickAmounts')}
                                             </label>
                                             <button
                                                 type="button"
                                                 onClick={() => setCashInput(String(payable))}
                                                 className="text-xs font-semibold text-primary-600 hover:text-primary-700 dark:text-primary-400"
                                             >
-                                                Uang pas
+                                                {t('transactions.exactAmount')}
                                             </button>
                                         </div>
                                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -1351,7 +1374,7 @@ export default function Index({
                                         }`}
                                     >
                                         <span className="text-sm text-slate-600 dark:text-slate-400">
-                                            Kembalian
+                                            {t('transactions.change')}
                                         </span>
                                         <span
                                             className={`text-lg font-bold ${
@@ -1372,11 +1395,10 @@ export default function Index({
                                     <div className="flex items-start justify-between gap-3">
                                         <div>
                                             <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
-                                                Promo otomatis aktif
+                                                {t('transactions.promoAutoActive')}
                                             </p>
                                             <p className="text-xs text-emerald-600/80 dark:text-emerald-400/80">
-                                                Harga item sudah disesuaikan berdasarkan rule promo
-                                                yang berlaku.
+                                                {t('transactions.promoAutoHint')}
                                             </p>
                                         </div>
                                         <span className="text-sm font-bold text-emerald-700 dark:text-emerald-300">
@@ -1391,13 +1413,15 @@ export default function Index({
                                     <div className="flex items-start justify-between gap-3">
                                         <div>
                                             <p className="text-sm font-semibold text-primary-700 dark:text-primary-300">
-                                                Loyalty Member
+                                                {t('transactions.loyaltyMember')}
                                             </p>
                                             <p className="text-xs text-primary-600/80 dark:text-primary-400/80">
-                                                Tier {selectedCustomer.loyalty_tier} | saldo{' '}
-                                                {pricingPreview?.summary
-                                                    ?.available_loyalty_points ?? 0}{' '}
-                                                poin
+                                                {t('transactions.loyaltySummary', {
+                                                    tier: selectedCustomer.loyalty_tier,
+                                                    points:
+                                                        pricingPreview?.summary
+                                                            ?.available_loyalty_points ?? 0,
+                                                })}
                                             </p>
                                         </div>
                                     </div>
@@ -1407,7 +1431,7 @@ export default function Index({
                             {selectedCustomer?.is_loyalty_member && (
                                 <div>
                                     <label className="mb-2 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                                        Redeem Poin
+                                        {t('transactions.redeemPoints')}
                                     </label>
                                     <input
                                         type="text"
@@ -1418,9 +1442,11 @@ export default function Index({
                                                 e.target.value.replace(/[^\d]/g, '')
                                             )
                                         }
-                                        placeholder={`Maks ${
-                                            pricingPreview?.summary?.available_loyalty_points ?? 0
-                                        } poin`}
+                                        placeholder={t('transactions.maxPoints', {
+                                            points:
+                                                pricingPreview?.summary?.available_loyalty_points ??
+                                                0,
+                                        })}
                                         className="h-10 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-900"
                                     />
                                 </div>
@@ -1430,7 +1456,7 @@ export default function Index({
                                 (pricingPreview?.eligible_vouchers || []).length > 0 && (
                                     <div>
                                         <label className="mb-2 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                                            Voucher Customer
+                                            {t('vouchers.customerVoucher')}
                                         </label>
                                         <Select
                                             value={selectedVoucherId}
@@ -1438,7 +1464,7 @@ export default function Index({
                                             options={[
                                                 {
                                                     value: '',
-                                                    label: 'Tanpa voucher',
+                                                    label: t('vouchers.none'),
                                                 },
                                                 ...(pricingPreview?.eligible_vouchers || []).map(
                                                     (voucher) => ({
@@ -1458,12 +1484,14 @@ export default function Index({
                     <div className="flex-shrink-0 border-t border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-900/80">
                         {/* Summary Row */}
                         <div className="mb-2 flex items-center justify-between text-sm">
-                            <span className="text-slate-500">Subtotal Dasar</span>
+                            <span className="text-slate-500">{t('transactions.baseSubtotal')}</span>
                             <span className="font-medium">{formatPrice(baseSubtotal)}</span>
                         </div>
                         {promoDiscount > 0 && (
                             <div className="mb-2 flex items-center justify-between text-sm">
-                                <span className="text-slate-500">Promo Otomatis</span>
+                                <span className="text-slate-500">
+                                    {t('transactions.promoAuto')}
+                                </span>
                                 <span className="text-emerald-600">
                                     -{formatPrice(promoDiscount)}
                                 </span>
@@ -1472,7 +1500,7 @@ export default function Index({
                         {(pricingPreview?.applied_groups || []).length > 0 && (
                             <div className="mb-3 rounded-xl border border-slate-200 bg-white/70 p-2 dark:border-slate-700 dark:bg-slate-900/60">
                                 <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                    Grup Promo Aktif
+                                    {t('transactions.activePromoGroups')}
                                 </div>
                                 <div className="space-y-1.5">
                                     {(pricingPreview?.applied_groups || []).map((group) => (
@@ -1493,7 +1521,7 @@ export default function Index({
                         )}
                         {voucherDiscount > 0 && (
                             <div className="mb-2 flex items-center justify-between text-sm">
-                                <span className="text-slate-500">Voucher</span>
+                                <span className="text-slate-500">{t('vouchers.title')}</span>
                                 <span className="text-primary-600">
                                     -{formatPrice(voucherDiscount)}
                                 </span>
@@ -1501,7 +1529,9 @@ export default function Index({
                         )}
                         {loyaltyDiscount > 0 && (
                             <div className="mb-2 flex items-center justify-between text-sm">
-                                <span className="text-slate-500">Redeem Poin</span>
+                                <span className="text-slate-500">
+                                    {t('transactions.redeemPoints')}
+                                </span>
                                 <span className="text-primary-600">
                                     -{formatPrice(loyaltyDiscount)}
                                 </span>
@@ -1509,25 +1539,27 @@ export default function Index({
                         )}
                         {discount > 0 && (
                             <div className="mb-2 flex items-center justify-between text-sm">
-                                <span className="text-slate-500">Diskon Manual</span>
+                                <span className="text-slate-500">
+                                    {t('transactions.manualDiscount')}
+                                </span>
                                 <span className="text-danger-500">-{formatPrice(discount)}</span>
                             </div>
                         )}
                         {shipping > 0 && (
                             <div className="mb-2 flex items-center justify-between text-sm">
-                                <span className="text-slate-500">Ongkir</span>
+                                <span className="text-slate-500">{t('transactions.shipping')}</span>
                                 <span className="font-medium">+{formatPrice(shipping)}</span>
                             </div>
                         )}
                         {taxTotal > 0 && (
                             <div className="mb-2 flex items-center justify-between text-sm">
-                                <span className="text-slate-500">PPN</span>
+                                <span className="text-slate-500">{t('transactions.tax')}</span>
                                 <span className="font-medium">+{formatPrice(taxTotal)}</span>
                             </div>
                         )}
                         <div className="mb-3 flex items-center justify-between">
                             <span className="font-semibold text-slate-800 dark:text-white">
-                                Total
+                                {t('transactions.total')}
                             </span>
                             <span className="text-xl font-bold text-primary-600 dark:text-primary-400">
                                 {formatPrice(payable)}
@@ -1540,7 +1572,7 @@ export default function Index({
                             payable > 0 && (
                                 <div className="mb-3 flex items-center justify-between rounded-lg bg-success-50 p-2 dark:bg-success-950/30">
                                     <span className="text-sm text-success-700 dark:text-success-400">
-                                        Kembalian
+                                        {t('transactions.change')}
                                     </span>
                                     <span className="font-bold text-success-600">
                                         {formatPrice(cash - payable)}
@@ -1574,9 +1606,9 @@ export default function Index({
                                     <IconReceipt size={18} />
                                     <span>
                                         {!carts.length
-                                            ? 'Keranjang Kosong'
+                                            ? t('transactions.cartEmpty')
                                             : !selectedCustomer
-                                              ? 'Pilih Pelanggan'
+                                              ? t('transactions.selectCustomer')
                                               : paymentMethod === 'cash' && cash < payable
                                                 ? `Kurang ${formatPrice(payable - cash)}`
                                                 : isLoadingPricing
@@ -1610,15 +1642,15 @@ export default function Index({
                     <div className="relative w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl dark:bg-slate-900">
                         <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-800 dark:text-white">
                             <IconKeyboard size={24} />
-                            Keyboard Shortcuts
+                            {t('transactions.keyboardShortcuts')}
                         </h3>
                         <div className="space-y-3">
                             {[
-                                ['F1', 'Buka Numpad'],
-                                ['F2', 'Selesaikan Transaksi'],
-                                ['F3', 'Toggle Produk/Keranjang'],
-                                ['F4', 'Tampilkan Bantuan'],
-                                ['Esc', 'Tutup Modal'],
+                                ['F1', t('transactions.shortcuts.numpad')],
+                                ['F2', t('transactions.shortcuts.checkout')],
+                                ['F3', t('transactions.shortcuts.toggleView')],
+                                ['F4', t('transactions.shortcuts.help')],
+                                ['Esc', t('transactions.shortcuts.close')],
                             ].map(([key, desc]) => (
                                 <div key={key} className="flex items-center justify-between">
                                     <span className="text-slate-600 dark:text-slate-400">
@@ -1634,7 +1666,7 @@ export default function Index({
                             onClick={() => setShowShortcuts(false)}
                             className="mt-6 w-full rounded-xl bg-primary-500 py-2.5 font-medium text-white hover:bg-primary-600"
                         >
-                            Tutup
+                            {t('common.ui.close')}
                         </button>
                     </div>
                 </div>

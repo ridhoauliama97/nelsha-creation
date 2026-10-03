@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, router, useForm } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { IconBuildingWarehouse, IconPlus, IconPencil, IconTrash } from '@tabler/icons-react';
@@ -20,6 +21,7 @@ const blankWarehouse = {
 };
 
 export default function Warehouses({ warehouses = [] }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canCreate = can('warehouses-create');
     const canUpdate = can('warehouses-update');
@@ -61,10 +63,14 @@ export default function Warehouses({ warehouses = [] }) {
     const handleSubmit = (e) => {
         e.preventDefault();
         const onSuccess = () => {
-            toast.success(editing ? 'Gudang berhasil diperbarui.' : 'Gudang berhasil ditambahkan.');
+            toast.success(
+                editing
+                    ? t('settings.warehouse.updateSuccess')
+                    : t('settings.warehouse.createSuccess')
+            );
             setDrawerOpen(false);
         };
-        const onError = () => toast.error('Gagal menyimpan gudang.');
+        const onError = () => toast.error(t('settings.warehouse.saveFailed'));
 
         if (editing) {
             put(route('settings.warehouses.update', editing.id), { onSuccess, onError });
@@ -74,15 +80,19 @@ export default function Warehouses({ warehouses = [] }) {
     };
 
     const handleDelete = (w) => {
-        if (!confirm(`Hapus gudang ${w.name}?`)) return;
+        if (!confirm(t('settings.warehouse.deleteConfirm', { name: w.name }))) return;
         router.delete(route('settings.warehouses.destroy', w.id), {
-            onSuccess: () => toast.success('Gudang berhasil dihapus.'),
-            onError: () => toast.error('Gagal menghapus gudang.'),
+            onSuccess: () => toast.success(t('settings.warehouse.deleteSuccess')),
+            onError: () => toast.error(t('settings.warehouse.deleteFailed')),
         });
     };
 
     const typeLabel = (type) => {
-        const labels = { main: 'Utama', branch: 'Cabang', warehouse: 'Gudang' };
+        const labels = {
+            main: t('settings.warehouse.types.main'),
+            branch: t('settings.warehouse.types.branch'),
+            warehouse: t('settings.warehouse.types.stock'),
+        };
         return labels[type] || type;
     };
 
@@ -97,15 +107,15 @@ export default function Warehouses({ warehouses = [] }) {
 
     return (
         <>
-            <Head title="Pengaturan Gudang" />
+            <Head title={t('settings.warehouse.headTitle')} />
 
             <div className="mb-6">
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                     <IconBuildingWarehouse size={28} className="text-primary-500" />
-                    Gudang / Cabang
+                    {t('settings.warehouse.title')}
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    Kelola gudang dan cabang untuk pemisahan stok per lokasi
+                    {t('settings.warehouse.subtitle')}
                 </p>
             </div>
 
@@ -113,16 +123,18 @@ export default function Warehouses({ warehouses = [] }) {
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
                     <div className="flex items-center justify-between border-b border-slate-200 p-4 dark:border-slate-800">
                         <h3 className="font-semibold text-slate-800 dark:text-white">
-                            Daftar Gudang ({warehouses.length})
+                            {t('settings.warehouse.listTitle', {
+                                count: warehouses.length,
+                            })}
                         </h3>
                         {canCreate && (
-                            <button
+                            <Button
+                                type="button"
                                 onClick={openCreate}
-                                className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-600"
-                            >
-                                <IconPlus size={18} />
-                                Tambah Gudang
-                            </button>
+                                icon={<IconPlus size={18} />}
+                                label={t('settings.warehouse.add')}
+                                className="bg-primary-500 text-white hover:bg-primary-600"
+                            />
                         )}
                     </div>
 
@@ -152,19 +164,40 @@ export default function Warehouses({ warehouses = [] }) {
                                         </div>
                                         <p className="text-sm text-slate-500 dark:text-slate-400">
                                             {w.code}
-                                            {w.address ? ` • ${w.address}` : ''}
-                                            {w.phone ? ` • ${w.phone}` : ''}
+                                            {w.address && (
+                                                <>
+                                                    {' '}
+                                                    {'• '}
+                                                    {w.address}
+                                                </>
+                                            )}
+                                            {w.phone && (
+                                                <>
+                                                    {' '}
+                                                    {'• '}
+                                                    {w.phone}
+                                                </>
+                                            )}
                                         </p>
                                     </div>
                                     <div className="flex shrink-0 items-center gap-2">
                                         {w.type !== 'main' && (
                                             <span className="text-xs text-slate-400 dark:text-slate-500">
-                                                Sort: {w.sort_order}
+                                                {t('settings.warehouse.sortLabel', {
+                                                    order: w.sort_order,
+                                                })}
                                             </span>
                                         )}
                                         {canUpdate && (
                                             <button
+                                                type="button"
                                                 onClick={() => openEdit(w)}
+                                                title={t('settings.warehouse.editAria', {
+                                                    name: w.name,
+                                                })}
+                                                aria-label={t('settings.warehouse.editAria', {
+                                                    name: w.name,
+                                                })}
                                                 className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800"
                                             >
                                                 <IconPencil size={18} />
@@ -172,7 +205,14 @@ export default function Warehouses({ warehouses = [] }) {
                                         )}
                                         {canDelete && w.type !== 'main' && (
                                             <button
+                                                type="button"
                                                 onClick={() => handleDelete(w)}
+                                                title={t('settings.warehouse.deleteAria', {
+                                                    name: w.name,
+                                                })}
+                                                aria-label={t('settings.warehouse.deleteAria', {
+                                                    name: w.name,
+                                                })}
                                                 className="rounded-lg p-2 text-danger-500 transition-colors hover:bg-danger-50 dark:hover:bg-danger-900/20"
                                             >
                                                 <IconTrash size={18} />
@@ -188,7 +228,9 @@ export default function Warehouses({ warehouses = [] }) {
                                 size={48}
                                 className="mx-auto mb-3 text-slate-300 dark:text-slate-600"
                             />
-                            <p className="text-slate-500 dark:text-slate-400">Belum ada gudang</p>
+                            <p className="text-slate-500 dark:text-slate-400">
+                                {t('settings.warehouse.empty')}
+                            </p>
                         </div>
                     )}
                 </div>
@@ -197,11 +239,11 @@ export default function Warehouses({ warehouses = [] }) {
             <Drawer
                 show={drawerOpen}
                 onClose={() => setDrawerOpen(false)}
-                title={editing ? 'Edit Gudang' : 'Tambah Gudang'}
+                title={editing ? t('settings.warehouse.edit') : t('settings.warehouse.add')}
             >
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <Input
-                        label="Kode"
+                        label={t('common.labels.code')}
                         placeholder="WH-002"
                         value={data.code}
                         onChange={(e) => setData('code', e.target.value)}
@@ -209,22 +251,28 @@ export default function Warehouses({ warehouses = [] }) {
                         disabled={!!editing}
                     />
                     <Input
-                        label="Nama Gudang"
-                        placeholder="Gudang Cabang A"
+                        label={t('settings.warehouse.warehouseName')}
+                        placeholder={t('settings.warehouse.namePlaceholder')}
                         value={data.name}
                         onChange={(e) => setData('name', e.target.value)}
                         errors={errors.name}
                     />
                     <div>
                         <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Tipe
+                            {t('settings.warehouse.warehouseType')}
                         </label>
                         <Select
                             value={data.type}
                             onChange={(value) => setData('type', value)}
                             options={[
-                                { value: 'branch', label: 'Cabang' },
-                                { value: 'warehouse', label: 'Gudang' },
+                                {
+                                    value: 'branch',
+                                    label: t('settings.warehouse.types.branch'),
+                                },
+                                {
+                                    value: 'warehouse',
+                                    label: t('settings.warehouse.types.stock'),
+                                },
                             ]}
                             error={errors.type}
                             className="w-full"
@@ -232,7 +280,7 @@ export default function Warehouses({ warehouses = [] }) {
                     </div>
                     <div>
                         <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Alamat
+                            {t('settings.storeProfile.storeAddress')}
                         </label>
                         <textarea
                             value={data.address}
@@ -244,14 +292,14 @@ export default function Warehouses({ warehouses = [] }) {
                         )}
                     </div>
                     <Input
-                        label="Telepon"
+                        label={t('settings.storeProfile.storePhone')}
                         placeholder="021-12345678"
                         value={data.phone}
                         onChange={(e) => setData('phone', e.target.value)}
                         errors={errors.phone}
                     />
                     <Input
-                        label="Urutan"
+                        label={t('settings.warehouse.sortOrder')}
                         type="number"
                         value={data.sort_order}
                         onChange={(e) => setData('sort_order', parseInt(e.target.value) || 0)}
@@ -264,17 +312,17 @@ export default function Warehouses({ warehouses = [] }) {
                             onChange={(e) => setData('is_active', e.target.checked)}
                             className="rounded border-slate-300 text-primary-600 focus:ring-primary-500 dark:border-slate-600"
                         />
-                        Aktif
+                        {t('settings.warehouse.isActive')}
                     </label>
                     <div className="flex justify-end gap-3 pt-2">
                         <Button
                             type={'button'}
-                            label={'Batal'}
+                            label={t('common.buttons.cancel')}
                             onClick={() => setDrawerOpen(false)}
                         />
                         <Button
                             type={'submit'}
-                            label={editing ? 'Perbarui' : 'Simpan'}
+                            label={editing ? t('common.buttons.update') : t('common.buttons.save')}
                             processing={processing}
                             className={'bg-primary-500 text-white hover:bg-primary-600'}
                         />

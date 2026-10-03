@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
 import Table from '@/Components/Dashboard/Table';
@@ -15,6 +16,7 @@ const formatDateTime = (value) =>
         : '-';
 
 export default function Index({ receivings, filters }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
 
     const handleFilterChange = (key, value) => {
@@ -63,16 +65,18 @@ export default function Index({ receivings, filters }) {
                 </div>
             </div>
 
-            <Table.Card title="Daftar Penerimaan Barang">
+            <Table.Card title={t('goodsReceivings.listCard')}>
                 <Table>
                     <Table.Thead>
                         <tr>
-                            <Table.Th>Dokumen</Table.Th>
-                            <Table.Th>PO Referensi</Table.Th>
-                            <Table.Th>Supplier</Table.Th>
-                            <Table.Th>Tanggal Terima</Table.Th>
-                            <Table.Th>Diterima Oleh</Table.Th>
-                            <Table.Th className="w-24 text-center">Aksi</Table.Th>
+                            <Table.Th>{t('purchaseOrders.document')}</Table.Th>
+                            <Table.Th>{t('goodsReceivings.referencePO')}</Table.Th>
+                            <Table.Th>{t('suppliers.title')}</Table.Th>
+                            <Table.Th>{t('goodsReceivings.receivedDate')}</Table.Th>
+                            <Table.Th>{t('goodsReceivings.receivedBy')}</Table.Th>
+                            <Table.Th className="w-24 text-center">
+                                {t('common.labels.action')}
+                            </Table.Th>
                         </tr>
                     </Table.Thead>
                     <Table.Tbody>

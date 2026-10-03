@@ -1,16 +1,17 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { IconCheck, IconChevronDown, IconSearch } from '@tabler/icons-react';
+import { useTranslation } from 'react-i18next';
 
 const SIZES = {
     md: 'min-h-11 px-4 py-2',
-    sm: 'h-10 px-3',
+    sm: 'h-11 px-3',
 };
 
 export default function Select({
     value,
     onChange,
     options = [],
-    placeholder = 'Pilih...',
+    placeholder,
     label,
     error,
     disabled = false,
@@ -19,11 +20,17 @@ export default function Select({
     icon = null,
     className = '',
     menuClassName = '',
-    emptyText = 'Tidak ada pilihan',
+    emptyText,
     id,
 }) {
+    const { t } = useTranslation();
     const generatedId = useId();
     const inputId = id ?? generatedId;
+
+    // Resolved after the hook so the fallbacks follow the active language. A
+    // caller can still override either one by passing its own string.
+    const resolvedPlaceholder = placeholder ?? t('common.ui.choose');
+    const resolvedEmptyText = emptyText ?? t('common.ui.noOptions');
 
     const [isOpen, setIsOpen] = useState(false);
     const [search, setSearch] = useState('');
@@ -176,13 +183,13 @@ export default function Select({
                     aria-expanded={isOpen}
                     aria-controls={`${inputId}-listbox`}
                     aria-invalid={error ? true : undefined}
-                    className={`w-full min-w-0 ${SIZES[size]} flex items-center gap-3 rounded-xl border-2 text-left transition-all duration-200 ${
+                    className={`flex w-full min-w-0 items-center gap-3 ${SIZES[size]} rounded-xl border text-left transition-all duration-200 ${
                         isOpen
-                            ? 'border-primary-500 ring-4 ring-primary-500/20'
+                            ? 'border-primary-500 bg-white ring-2 ring-primary-500/20 dark:bg-slate-900'
                             : error
-                              ? 'border-danger-500'
-                              : 'border-slate-200 dark:border-slate-700'
-                    } bg-white disabled:cursor-not-allowed disabled:opacity-60 dark:bg-slate-900`}
+                              ? 'border-danger-500 bg-white dark:bg-slate-900'
+                              : 'border-slate-200 bg-slate-50 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-slate-600'
+                    } text-slate-800 disabled:cursor-not-allowed disabled:opacity-60 dark:text-slate-200`}
                 >
                     {icon && (
                         <span
@@ -210,7 +217,7 @@ export default function Select({
                             </>
                         ) : (
                             <span className="block truncate text-sm text-slate-400 dark:text-slate-500">
-                                {placeholder}
+                                {resolvedPlaceholder}
                             </span>
                         )}
                     </span>
@@ -243,7 +250,7 @@ export default function Select({
                                         type="text"
                                         value={search}
                                         onChange={(event) => setSearch(event.target.value)}
-                                        placeholder="Cari..."
+                                        placeholder={t('common.ui.searchOptions')}
                                         className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 pl-10 pr-4 text-sm text-slate-800 placeholder-slate-400 transition-all focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                                     />
                                 </div>
@@ -305,7 +312,7 @@ export default function Select({
                                 </ul>
                             ) : (
                                 <div className="px-4 py-8 text-center text-sm text-slate-400 dark:text-slate-500">
-                                    {emptyText}
+                                    {resolvedEmptyText}
                                 </div>
                             )}
                         </div>

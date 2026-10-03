@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Head, useForm, usePage } from '@inertiajs/react';
 import { useTranslation } from 'react-i18next';
+import { setLanguage } from '@/i18n';
 import {
     IconShoppingCart,
     IconBuildingStore,
@@ -29,9 +30,9 @@ export default function Wizard({ businessTypes, primaryWarehouse }) {
     }, [i18n, props.locale?.current]);
 
     const changeLanguage = (locale) => {
-        i18n.changeLanguage(locale);
-        document.cookie = `locale=${locale}; path=/; max-age=${60 * 60 * 24 * 365}`;
-        window.localStorage.setItem('i18nextLng', locale);
+        // Same helper the dashboard LanguageSwitcher uses, so the cookie is
+        // written identically from both entry points.
+        setLanguage(locale);
     };
 
     const { data, setData, post, transform, processing, errors, setError, clearErrors } = useForm({

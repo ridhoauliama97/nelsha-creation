@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Head, Link } from '@inertiajs/react';
 import PublicLayout from '@/Layouts/PublicLayout';
 import {
@@ -11,89 +12,22 @@ import {
     IconBrandWhatsapp,
     IconShieldLock,
     IconCloudOff,
+    IconQrcode,
+    IconApi,
     IconBrandGithub,
     IconStar,
     IconArrowRight,
-    IconDeviceMobile,
     IconTerminal2,
-    IconQrcode,
-    IconApi,
+    IconDeviceMobile,
 } from '@tabler/icons-react';
 
 const GITHUB_URL = 'https://github.com/ridhoauliama97/larapos';
-const DOCS_URL = `${GITHUB_URL}/blob/main/docs/getting-started.md`;
-const GALLERY_URL = `${GITHUB_URL}/blob/main/docs/screenshots.md`;
+// Both point at the in-app reader rather than raw markdown on GitHub: a guest who
+// lands here should be able to read the docs without leaving the site.
+const DOCS_URL = '/dokumentasi';
+const GALLERY_URL = '/dokumentasi/screenshots';
 
-const stats = [
-    { value: '200+', label: 'GitHub Stars' },
-    { value: '44+', label: 'Fitur Lengkap' },
-    { value: 'MIT', label: 'Open Source' },
-    { value: '8', label: 'Modul Terintegrasi' },
-];
-
-const features = [
-    {
-        icon: IconShoppingCart,
-        title: 'POS Cepat & Mudah',
-        desc: 'Cari produk via barcode atau keyboard, scan pakai kamera (PWA), cart hold/resume, dan checkout dalam hitungan detik.',
-    },
-    {
-        icon: IconWallet,
-        title: 'Multi-Payment',
-        desc: 'Tunai, transfer bank, QRIS (Midtrans), Xendit, hingga pay later (piutang) — semua dalam satu kasir.',
-    },
-    {
-        icon: IconBuildingWarehouse,
-        title: 'Multi-Warehouse',
-        desc: 'Stok terpisah per gudang/cabang, transfer antar gudang, stock opname, dan tracking batch/expiry (FEFO).',
-    },
-    {
-        icon: IconReceiptTax,
-        title: 'PPN & Pajak',
-        desc: 'Dukungan PPN 11% (exclusive/inclusive), data NPWP pelanggan, dan laporan pajak yang rapi.',
-    },
-    {
-        icon: IconChartBar,
-        title: 'Laporan & Insight',
-        desc: 'Laporan penjualan, profit & margin, performa per kasir, jam sibuk, dan repeat customer.',
-    },
-    {
-        icon: IconReportMoney,
-        title: 'Piutang & Hutang',
-        desc: 'Kelola piutang pelanggan & hutang supplier dengan aging analysis dan partial payment.',
-    },
-    {
-        icon: IconUsers,
-        title: 'CRM & Loyalty',
-        desc: 'Member tiers, poin loyalty, voucher, segmentasi pelanggan otomatis, dan campaign marketing.',
-    },
-    {
-        icon: IconBrandWhatsapp,
-        title: 'WhatsApp Gateway',
-        desc: 'Kirim struk, reminder piutang, dan promo via WhatsApp jika service Node dan perangkat sudah terhubung.',
-    },
-    {
-        icon: IconShieldLock,
-        title: 'RBAC & Audit Log',
-        desc: 'Kontrol akses per role (admin/kasir), persetujuan diskon, dan jejak audit before/after setiap perubahan.',
-    },
-    {
-        icon: IconCloudOff,
-        title: 'Offline Mode',
-        desc: 'Checkout yang sudah disiapkan dapat masuk antrean offline dan tersinkron saat koneksi kembali.',
-    },
-    {
-        icon: IconQrcode,
-        title: 'Dine-in QR Menu',
-        desc: 'Pelanggan scan QR meja, melihat menu, membuat pesanan, dan memantau status sampai diproses staff.',
-    },
-    {
-        icon: IconApi,
-        title: 'API & Integrasi',
-        desc: 'API terautentikasi untuk master data, POS, checkout, shift, transaksi, dan sinkronisasi offline.',
-    },
-];
-
+// Proper nouns and version numbers — deliberately not translated.
 const techStack = [
     { name: 'Laravel 13', color: 'bg-red-500' },
     { name: 'Inertia.js 3', color: 'bg-purple-500' },
@@ -104,58 +38,101 @@ const techStack = [
 ];
 
 const screenshots = [
-    {
-        src: '/screenshots/01-dashboard.png',
-        title: 'Dashboard',
-        span: 'col-span-2 row-span-2',
-    },
-    { src: '/screenshots/02-pos-checkout.png', title: 'POS Checkout' },
-    { src: '/screenshots/06-stock-opnames.png', title: 'Stock Opname' },
-    { src: '/screenshots/12-receivables.png', title: 'Receivables' },
-    { src: '/screenshots/15-sales-report.png', title: 'Sales Report' },
+    { src: '/screenshots/01-dashboard.png', titleKey: 'dashboard', span: 'col-span-2 row-span-2' },
+    { src: '/screenshots/02-pos-checkout.png', titleKey: 'pos' },
+    { src: '/screenshots/06-stock-opnames.png', titleKey: 'opname' },
+    { src: '/screenshots/12-receivables.png', titleKey: 'receivables' },
+    { src: '/screenshots/15-sales-report.png', titleKey: 'salesReport' },
 ];
 
-const faqs = [
-    {
-        q: 'Apakah Larapos benar-benar gratis?',
-        a: 'Ya. Larapos dirilis di bawah lisensi MIT, sehingga bebas digunakan, dimodifikasi, dan didistribusikan. Hosting, hardware, biaya payment gateway, dan layanan pihak ketiga tetap menjadi tanggung jawab pengguna.',
-    },
-    {
-        q: 'Bisakah dipakai untuk bisnis multi-cabang?',
-        a: 'Bisa. Larapos mendukung multi-warehouse dengan stok terpisah per gudang/cabang, transfer stok antar gudang, dan laporan per gudang.',
-    },
-    {
-        q: 'Bagaimana kalau internet di toko mati?',
-        a: 'Checkout yang sudah disiapkan dapat masuk antrean lokal dan tersinkron otomatis saat koneksi kembali. Menambahkan produk baru ke cart saat offline masih memiliki keterbatasan karena cart berbasis server.',
-    },
-    {
-        q: 'Apa saja yang dibutuhkan untuk instalasi?',
-        a: 'PHP 8.3+, MySQL/MariaDB, Composer, Node.js 18+, dan npm. Untuk WhatsApp Gateway, siapkan Chrome/Chromium dan service Node terpisah. Semua panduan ada di dokumentasi getting-started.',
-    },
-    {
-        q: 'Bagaimana cara berkontribusi?',
-        a: 'Fork repository, buat branch dari development (feature/nama-fitur), lalu buat Pull Request ke development. Pastikan php artisan test lulus sebelum submit.',
-    },
-];
-
-const quickStart = `git clone https://github.com/ridhoauliama97/larapos
-cd point-of-sales
-composer install
-PUPPETEER_SKIP_DOWNLOAD=true npm install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate --seed
-php artisan storage:link
-
-# Jalankan server, queue, logs, dan Vite
-composer run dev
-
-# Buka http://localhost:8000 dan selesaikan wizard /setup`;
-
+// `t` is a hook, so everything with copy in it is built inside the component
+// rather than at module scope. The arrays are tiny and this page is rendered
+// once per visit, so rebuilding them costs nothing and keeps the JSX reading
+// `{feature.title}` instead of a key lookup on every line.
 export default function Welcome() {
+    const { t } = useTranslation();
+
+    const stats = [
+        { value: '200+', label: t('public.welcome.stats.stars') },
+        { value: '44+', label: t('public.welcome.stats.features') },
+        { value: 'MIT', label: t('public.welcome.stats.openSource') },
+        { value: '8', label: t('public.welcome.stats.modules') },
+    ];
+
+    const features = [
+        {
+            icon: IconShoppingCart,
+            title: t('public.welcome.feature.pos.title'),
+            desc: t('public.welcome.feature.pos.desc'),
+        },
+        {
+            icon: IconWallet,
+            title: t('public.welcome.feature.payments.title'),
+            desc: t('public.welcome.feature.payments.desc'),
+        },
+        {
+            icon: IconBuildingWarehouse,
+            title: t('public.welcome.feature.warehouse.title'),
+            desc: t('public.welcome.feature.warehouse.desc'),
+        },
+        {
+            icon: IconReceiptTax,
+            title: t('public.welcome.feature.tax.title'),
+            desc: t('public.welcome.feature.tax.desc'),
+        },
+        {
+            icon: IconChartBar,
+            title: t('public.welcome.feature.reports.title'),
+            desc: t('public.welcome.feature.reports.desc'),
+        },
+        {
+            icon: IconReportMoney,
+            title: t('public.welcome.feature.finance.title'),
+            desc: t('public.welcome.feature.finance.desc'),
+        },
+        {
+            icon: IconUsers,
+            title: t('public.welcome.feature.crm.title'),
+            desc: t('public.welcome.feature.crm.desc'),
+        },
+        {
+            icon: IconBrandWhatsapp,
+            title: t('public.welcome.feature.whatsapp.title'),
+            desc: t('public.welcome.feature.whatsapp.desc'),
+        },
+        {
+            icon: IconShieldLock,
+            title: t('public.welcome.feature.rbac.title'),
+            desc: t('public.welcome.feature.rbac.desc'),
+        },
+        {
+            icon: IconCloudOff,
+            title: t('public.welcome.feature.offline.title'),
+            desc: t('public.welcome.feature.offline.desc'),
+        },
+        {
+            icon: IconQrcode,
+            title: t('public.welcome.feature.dineIn.title'),
+            desc: t('public.welcome.feature.dineIn.desc'),
+        },
+        {
+            icon: IconApi,
+            title: t('public.welcome.feature.api.title'),
+            desc: t('public.welcome.feature.api.desc'),
+        },
+    ];
+
+    const faqs = [
+        { q: t('public.welcome.faq.free.q'), a: t('public.welcome.faq.free.a') },
+        { q: t('public.welcome.faq.multiBranch.q'), a: t('public.welcome.faq.multiBranch.a') },
+        { q: t('public.welcome.faq.offline.q'), a: t('public.welcome.faq.offline.a') },
+        { q: t('public.welcome.faq.install.q'), a: t('public.welcome.faq.install.a') },
+        { q: t('public.welcome.faq.contribute.q'), a: t('public.welcome.faq.contribute.a') },
+    ];
+
     return (
         <PublicLayout>
-            <Head title="Larapos — Sistem Kasir Open Source untuk UMKM" />
+            <Head title={t('public.welcome.meta')} />
 
             {/* ============ HERO ============ */}
             <section className="px-6 pb-16 pt-28">
@@ -163,20 +140,18 @@ export default function Welcome() {
                     <div className="mx-auto max-w-4xl text-center">
                         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary-100 bg-primary-50 px-4 py-2 text-sm font-medium text-primary-600 dark:border-primary-900 dark:bg-primary-950/50 dark:text-primary-400">
                             <IconBrandGithub size={16} />
-                            Open Source · MIT License
+                            {t('public.welcome.hero.badge')}
                         </div>
 
                         <h1 className="text-5xl font-extrabold leading-tight text-slate-900 dark:text-white md:text-6xl">
-                            Sistem Kasir Modern
+                            {t('public.welcome.hero.title')}
                             <span className="mt-2 block bg-gradient-to-r from-primary-500 to-primary-600 bg-clip-text text-transparent">
-                                Gratis &amp; Open Source
+                                {t('public.welcome.hero.titleAccent')}
                             </span>
                         </h1>
 
                         <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
-                            Larapos adalah aplikasi point of sale lengkap untuk warung, toko, dan
-                            UMKM Indonesia — multi-warehouse, PPN, loyalty &amp; CRM, WhatsApp
-                            gateway, hingga offline mode. Self-hosted, data 100% milik Anda.
+                            {t('public.welcome.hero.lead')}
                         </p>
 
                         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -187,7 +162,7 @@ export default function Welcome() {
                                 className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary-500 to-primary-600 px-8 py-4 text-base font-semibold text-white shadow-xl shadow-primary-500/30 transition-all hover:from-primary-600 hover:to-primary-700 sm:w-auto"
                             >
                                 <IconStar size={20} />
-                                Star di GitHub
+                                {t('public.welcome.hero.starCta')}
                                 <IconArrowRight size={18} />
                             </a>
                             <Link
@@ -195,7 +170,7 @@ export default function Welcome() {
                                 className="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-8 py-4 text-base font-semibold text-slate-700 transition-all hover:border-primary-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-primary-700 sm:w-auto"
                             >
                                 <IconDeviceMobile size={20} />
-                                Coba Demo
+                                {t('public.welcome.hero.tryDemo')}
                             </Link>
                         </div>
                     </div>
@@ -216,7 +191,7 @@ export default function Welcome() {
                             </div>
                             <img
                                 src="/media/revamp-pos.png"
-                                alt="Preview POS Larapos"
+                                alt={t('public.welcome.hero.previewAlt')}
                                 className="w-full"
                                 loading="lazy"
                             />
@@ -246,45 +221,46 @@ export default function Welcome() {
                 <div className="mx-auto max-w-7xl">
                     <div className="mb-14 text-center">
                         <h2 className="text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">
-                            Tampilan Aplikasi
+                            {t('public.welcome.screenshots.title')}
                         </h2>
                         <p className="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-slate-400">
-                            Dari kasir harian hingga laporan manajemen — semua dalam satu aplikasi
-                            yang rapi dan cepat.
+                            {t('public.welcome.screenshots.lead')}
                         </p>
                     </div>
 
                     <div className="grid auto-rows-[140px] grid-cols-2 gap-4 md:auto-rows-[180px] md:grid-cols-3">
-                        {screenshots.map((shot) => (
-                            <div
-                                key={shot.title}
-                                className={`${shot.span || ''} group relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800`}
-                            >
-                                <img
-                                    src={shot.src}
-                                    alt={shot.title}
-                                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                                    loading="lazy"
-                                />
-                                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-3 py-2">
-                                    <span className="text-xs font-medium text-white">
-                                        {shot.title}
-                                    </span>
+                        {screenshots.map((shot) => {
+                            const title = t(`public.welcome.screenshots.item.${shot.titleKey}`);
+
+                            return (
+                                <div
+                                    key={shot.src}
+                                    className={`${shot.span || ''} group relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800`}
+                                >
+                                    <img
+                                        src={shot.src}
+                                        alt={title}
+                                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                                        loading="lazy"
+                                    />
+                                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-3 py-2">
+                                        <span className="text-xs font-medium text-white">
+                                            {title}
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
-                        ))}
+                            );
+                        })}
                     </div>
 
                     <div className="mt-8 text-center">
-                        <a
+                        <Link
                             href={GALLERY_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 text-sm font-medium text-primary-600 transition-colors hover:text-primary-700 dark:text-primary-400"
                         >
-                            Lihat galeri lengkap (33 screenshot)
+                            {t('public.welcome.screenshots.viewAll')}
                             <IconArrowRight size={16} />
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -297,11 +273,10 @@ export default function Welcome() {
                 <div className="mx-auto max-w-7xl">
                     <div className="mb-16 text-center">
                         <h2 className="text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">
-                            Fitur Lengkap untuk Bisnis Nyata
+                            {t('public.welcome.features.title')}
                         </h2>
                         <p className="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-slate-400">
-                            44+ modul terintegrasi — dari transaksi harian sampai analitik lanjutan,
-                            dirancang untuk kebutuhan UMKM Indonesia.
+                            {t('public.welcome.features.lead')}
                         </p>
                     </div>
 
@@ -329,7 +304,7 @@ export default function Welcome() {
                             href="/fitur"
                             className="inline-flex items-center gap-2 rounded-xl border border-primary-200 px-6 py-3 text-sm font-semibold text-primary-600 transition-colors hover:bg-primary-50 dark:border-primary-800 dark:text-primary-400 dark:hover:bg-primary-950/40"
                         >
-                            Jelajahi semua fitur
+                            {t('public.welcome.features.exploreAll')}
                             <IconArrowRight size={16} />
                         </Link>
                     </div>
@@ -340,10 +315,10 @@ export default function Welcome() {
             <section className="px-6 py-16">
                 <div className="mx-auto max-w-4xl text-center">
                     <h2 className="mb-4 text-3xl font-bold text-slate-900 dark:text-white">
-                        Tech Stack Modern
+                        {t('public.welcome.techStack.title')}
                     </h2>
                     <p className="mb-10 text-slate-600 dark:text-slate-400">
-                        Dibangun dengan teknologi yang teruji, cepat, dan mudah dikembangkan
+                        {t('public.welcome.techStack.lead')}
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
                         {techStack.map((tech) => (
@@ -369,11 +344,10 @@ export default function Welcome() {
                 <div className="mx-auto max-w-4xl">
                     <div className="mb-12 text-center">
                         <h2 className="text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">
-                            Instalasi dalam Hitungan Menit
+                            {t('public.welcome.install.title')}
                         </h2>
                         <p className="mt-4 text-slate-600 dark:text-slate-400">
-                            Clone, install, lalu buka wizard setup untuk membuat akun admin, profil
-                            toko, kategori, dan gudang utama.
+                            {t('public.welcome.install.lead')}
                         </p>
                     </div>
 
@@ -382,21 +356,33 @@ export default function Welcome() {
                             <IconTerminal2 size={16} className="text-slate-500" />
                             <span className="font-mono text-xs text-slate-500">bash</span>
                         </div>
+                        {/* The commands are identical in both languages; only the two
+                            comments inside the block are copy, so they interpolate. */}
                         <pre className="overflow-x-auto font-mono text-sm leading-relaxed text-slate-300">
-                            {quickStart}
+                            {`git clone https://github.com/ridhoauliama97/larapos
+cd point-of-sales
+composer install
+PUPPETEER_SKIP_DOWNLOAD=true npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
+
+# ${t('public.welcome.install.commentRun')}
+composer run dev
+
+# ${t('public.welcome.install.commentOpen')}`}
                         </pre>
                     </div>
 
                     <div className="mt-6 text-center">
-                        <a
+                        <Link
                             href={DOCS_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 text-sm font-medium text-primary-600 transition-colors hover:text-primary-700 dark:text-primary-400"
                         >
-                            Baca dokumentasi lengkap
+                            {t('public.welcome.install.readDocs')}
                             <IconArrowRight size={16} />
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -406,17 +392,16 @@ export default function Welcome() {
                 <div className="mx-auto max-w-3xl">
                     <div className="rounded-2xl border border-primary-200 bg-primary-50/50 p-8 text-center dark:border-primary-900 dark:bg-primary-950/30">
                         <h2 className="mb-2 text-2xl font-bold text-slate-900 dark:text-white md:text-3xl">
-                            Ingin Coba Langsung?
+                            {t('public.welcome.demo.title')}
                         </h2>
                         <p className="mb-6 text-slate-600 dark:text-slate-400">
-                            Untuk mencoba aplikasi, jalankan instalasi lokal dan selesaikan wizard
-                            setup. Seeder utama tidak membuat akun demo atau sample data.
+                            {t('public.welcome.demo.lead')}
                         </p>
                         <Link
                             href="/setup"
                             className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-primary-500 to-primary-600 px-8 py-4 font-semibold text-white shadow-lg shadow-primary-500/25 transition-all hover:from-primary-600 hover:to-primary-700"
                         >
-                            Mulai Setup
+                            {t('public.welcome.demo.cta')}
                             <IconArrowRight size={18} />
                         </Link>
                     </div>
@@ -431,7 +416,7 @@ export default function Welcome() {
                 <div className="mx-auto max-w-3xl">
                     <div className="mb-12 text-center">
                         <h2 className="text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">
-                            Pertanyaan Umum
+                            {t('public.welcome.faq.title')}
                         </h2>
                     </div>
                     <div className="space-y-4">
@@ -440,7 +425,7 @@ export default function Welcome() {
                                 key={faq.q}
                                 className="group rounded-xl border border-slate-200 bg-slate-50 transition-all open:shadow-md dark:border-slate-700 dark:bg-slate-800/50"
                             >
-                                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4">
+                                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
                                     <span className="font-medium text-slate-900 dark:text-white">
                                         {faq.q}
                                     </span>
@@ -462,11 +447,10 @@ export default function Welcome() {
                 <div className="mx-auto max-w-4xl">
                     <div className="rounded-3xl bg-gradient-to-r from-primary-500 to-primary-600 p-12 text-center text-white">
                         <h2 className="mb-4 text-3xl font-bold md:text-4xl">
-                            Siap Kelola Bisnis dengan Larapos?
+                            {t('public.welcome.cta.title')}
                         </h2>
                         <p className="mx-auto mb-8 max-w-xl text-lg opacity-90">
-                            Gratis digunakan dan dimodifikasi di bawah lisensi MIT, dengan data
-                            tetap berada di infrastruktur Anda.
+                            {t('public.welcome.cta.lead')}
                         </p>
                         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
                             <a
@@ -476,13 +460,13 @@ export default function Welcome() {
                                 className="inline-flex items-center gap-2 rounded-2xl bg-white px-8 py-4 font-semibold text-primary-600 transition-colors hover:bg-slate-50"
                             >
                                 <IconBrandGithub size={20} />
-                                Star di GitHub
+                                {t('public.welcome.hero.starCta')}
                             </a>
                             <Link
                                 href="/login"
                                 className="inline-flex items-center gap-2 rounded-2xl border border-white/40 px-8 py-4 font-semibold text-white transition-colors hover:bg-white/10"
                             >
-                                Coba Demo
+                                {t('public.welcome.hero.tryDemo')}
                                 <IconArrowRight size={18} />
                             </Link>
                         </div>

@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Table from '@/Components/Dashboard/Table';
 import Pagination from '@/Components/Dashboard/Pagination';
@@ -35,6 +36,7 @@ const statusBadge = (status) => {
 };
 
 export default function Index({ transfers }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
 
     return (
@@ -63,17 +65,19 @@ export default function Index({ transfers }) {
                     )}
                 </div>
 
-                <Table.Card title="Daftar Transfer Stok">
+                <Table.Card title={t('stock.transfer.listCard')}>
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Dokumen</Table.Th>
-                                <Table.Th>Asal</Table.Th>
-                                <Table.Th>Tujuan</Table.Th>
-                                <Table.Th>Status</Table.Th>
-                                <Table.Th>Item</Table.Th>
-                                <Table.Th>Dibuat</Table.Th>
-                                <Table.Th className="w-24 text-center">Aksi</Table.Th>
+                                <Table.Th>{t('purchaseOrders.document')}</Table.Th>
+                                <Table.Th>{t('stock.transfer.from')}</Table.Th>
+                                <Table.Th>{t('stock.transfer.to')}</Table.Th>
+                                <Table.Th>{t('common.labels.status')}</Table.Th>
+                                <Table.Th>{t('purchaseOrders.items')}</Table.Th>
+                                <Table.Th>{t('common.labels.date')}</Table.Th>
+                                <Table.Th className="w-24 text-center">
+                                    {t('common.labels.action')}
+                                </Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Table from '@/Components/Dashboard/Table';
@@ -37,6 +38,7 @@ export default function Index({
     activeShift = null,
     warehouses = [],
 }) {
+    const { t } = useTranslation();
     const { auth, errors } = usePage().props;
     const { can } = useAuthorization();
     const [openingCash, setOpeningCash] = useState('');
@@ -405,17 +407,19 @@ export default function Index({
                 </div>
 
                 <div data-tour="shifts-history">
-                    <Table.Card title="Histori Shift Kasir">
+                    <Table.Card title={t('cashierShifts.historyCard')}>
                         <Table>
                             <Table.Thead>
                                 <tr>
-                                    <Table.Th>Kasir</Table.Th>
-                                    <Table.Th>Status</Table.Th>
-                                    <Table.Th>Buka</Table.Th>
-                                    <Table.Th>Tutup</Table.Th>
-                                    <Table.Th>Expected Cash</Table.Th>
-                                    <Table.Th>Selisih</Table.Th>
-                                    <Table.Th className="w-24 text-center">Aksi</Table.Th>
+                                    <Table.Th>{t('users.title')}</Table.Th>
+                                    <Table.Th>{t('common.labels.status')}</Table.Th>
+                                    <Table.Th>{t('cashierShifts.table.openedAt')}</Table.Th>
+                                    <Table.Th>{t('cashierShifts.table.closedAt')}</Table.Th>
+                                    <Table.Th>{t('cashierShifts.expectedCash')}</Table.Th>
+                                    <Table.Th>{t('cashierShifts.difference')}</Table.Th>
+                                    <Table.Th className="w-24 text-center">
+                                        {t('common.labels.action')}
+                                    </Table.Th>
                                 </tr>
                             </Table.Thead>
                             <Table.Tbody>
@@ -477,7 +481,7 @@ export default function Index({
                                         colSpan={7}
                                         message={
                                             <div className="text-slate-500 dark:text-slate-400">
-                                                Belum ada histori shift kasir.
+                                                {t('cashierShifts.historyEmpty')}
                                             </div>
                                         }
                                     >

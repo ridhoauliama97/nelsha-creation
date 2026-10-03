@@ -66,3 +66,17 @@ Dokumentasi ini ditujukan untuk developer yang ingin setup, memahami alur modul,
 - Dokumentasi mencakup fitur yang sudah ada di repo dan menyebutkan batasan operasionalnya
 - Release identity mengikuti Git tag dan `APP_VERSION`
 - Setiap dokumen fitur mencakup tujuan, route, permission, alur user
+
+## Struktur Bahasa
+
+Dokumen ini adalah sumber (**Bahasa Indonesia**). Terjemahan Inggris memakai pohon sejajar di
+`docs/en/`, satu file per dokumen dengan slug yang sama:
+
+```
+docs/features/dine-in.md          ← sumber (id)
+docs/en/features/dine-in.md       ← terjemahan (en)
+```
+
+Kalau sebuah dokumen belum punya padanan di `docs/en/`, reader akan menampilkannya dalam
+Bahasa Indonesia beserta pemberitahuan "belum diterjemahkan". Menambah dokumen baru berarti
+menambah dua file: sumber dan terjemahan.

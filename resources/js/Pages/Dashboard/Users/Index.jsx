@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { Head, useForm, usePage, Link } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
@@ -131,6 +132,7 @@ function UserCard({ user, isSelected, onSelect, onDelete, canUpdate, canDelete }
 }
 
 export default function Index() {
+    const { t } = useTranslation();
     const { users } = usePage().props;
     const { can } = useAuthorization();
     const [viewMode, setViewMode] = useState('grid');
@@ -220,7 +222,7 @@ export default function Index() {
                                 className={
                                     'bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600'
                                 }
-                                label={'Tambah Pengguna'}
+                                label={t('users.addUser')}
                             />
                         )}
                     </div>
@@ -230,7 +232,7 @@ export default function Index() {
             {/* Toolbar */}
             <div className="mb-4 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
                 <div className="w-full sm:w-80">
-                    <Search url={route('users.index')} placeholder="Cari pengguna..." />
+                    <Search url={route('users.index')} placeholder={t('users.searchPlaceholder')} />
                 </div>
                 <div className="flex items-center gap-2">
                     <button
@@ -273,7 +275,7 @@ export default function Index() {
                         ))}
                     </div>
                 ) : (
-                    <Table.Card title={'Data Pengguna'}>
+                    <Table.Card title={t('users.userList')}>
                         <Table>
                             <Table.Thead>
                                 <tr>
@@ -295,9 +297,11 @@ export default function Index() {
                                             />
                                         )}
                                     </Table.Th>
-                                    <Table.Th className={'w-10'}>No</Table.Th>
-                                    <Table.Th>Pengguna</Table.Th>
-                                    <Table.Th>Group Akses</Table.Th>
+                                    <Table.Th className={'w-10'}>
+                                        {t('common.labels.rowNumber')}
+                                    </Table.Th>
+                                    <Table.Th>{t('users.title')}</Table.Th>
+                                    <Table.Th>{t('roles.title')}</Table.Th>
                                     <Table.Th></Table.Th>
                                 </tr>
                             </Table.Thead>
@@ -412,7 +416,7 @@ export default function Index() {
                             type={'link'}
                             icon={<IconCirclePlus size={18} />}
                             className={'bg-primary-500 text-white hover:bg-primary-600'}
-                            label={'Tambah Pengguna'}
+                            label={t('users.addUser')}
                             href={route('users.create')}
                         />
                     )}

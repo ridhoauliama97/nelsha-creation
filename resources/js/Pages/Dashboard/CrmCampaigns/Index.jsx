@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
 import Pagination from '@/Components/Dashboard/Pagination';
@@ -25,6 +26,7 @@ const statusBadge = (status) => {
 };
 
 export default function Index({ campaigns, filters }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const handleFilterChange = (key, value) => {
         router.get(
@@ -100,15 +102,17 @@ export default function Index({ campaigns, filters }) {
                     </div>
                 </div>
 
-                <Table.Card title="Daftar CRM Campaign">
+                <Table.Card title={t('campaigns.listCard')}>
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Campaign</Table.Th>
-                                <Table.Th>Tipe</Table.Th>
-                                <Table.Th>Status</Table.Th>
-                                <Table.Th>Log</Table.Th>
-                                <Table.Th className="w-36 text-center">Aksi</Table.Th>
+                                <Table.Th>{t('campaigns.title')}</Table.Th>
+                                <Table.Th>{t('common.labels.type')}</Table.Th>
+                                <Table.Th>{t('common.labels.status')}</Table.Th>
+                                <Table.Th>{t('campaigns.log')}</Table.Th>
+                                <Table.Th className="w-36 text-center">
+                                    {t('common.labels.action')}
+                                </Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -158,7 +162,7 @@ export default function Index({ campaigns, filters }) {
                                     </tr>
                                 ))
                             ) : (
-                                <Table.Empty colSpan={5} message="Belum ada campaign CRM.">
+                                <Table.Empty colSpan={5} message={t('campaigns.empty')}>
                                     <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
                                         <IconBroadcast size={28} className="text-slate-400" />
                                     </div>

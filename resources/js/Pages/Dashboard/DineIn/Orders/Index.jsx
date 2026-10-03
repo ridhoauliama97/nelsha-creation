@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, router } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
 import { IconClock, IconCheck, IconX, IconDatabaseOff } from '@tabler/icons-react';
@@ -39,6 +40,7 @@ const PAY_CONFIG = {
 };
 
 export default function Index({ orders }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canProcess = can('dine-orders-process');
 
@@ -133,7 +135,7 @@ export default function Index({ orders }) {
                                                 <>
                                                     <Button
                                                         type={'button'}
-                                                        label={'Terima'}
+                                                        label={t('common.buttons.approve')}
                                                         icon={
                                                             <IconCheck
                                                                 size={16}
@@ -147,7 +149,7 @@ export default function Index({ orders }) {
                                                     />
                                                     <Button
                                                         type={'button'}
-                                                        label={'Tolak'}
+                                                        label={t('common.buttons.deny')}
                                                         icon={<IconX size={16} strokeWidth={1.5} />}
                                                         className={
                                                             'border border-danger-200 text-danger-600 hover:bg-danger-50 dark:border-danger-800 dark:text-danger-400'

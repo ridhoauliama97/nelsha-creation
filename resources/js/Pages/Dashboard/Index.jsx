@@ -1,8 +1,10 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, Link } from '@inertiajs/react';
 import { useEffect, useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import Chart from 'chart.js/auto';
 import SetupChecklist from '@/Components/Dashboard/SetupChecklist';
+import { formatCurrency } from '@/Utils/format';
 import {
     IconBox,
     IconCategory,
@@ -22,13 +24,6 @@ import {
     IconMapPin,
     IconWallet,
 } from '@tabler/icons-react';
-
-const formatCurrency = (value = 0) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(value);
 
 // Stat Card Component
 function StatCard({ title, value, subtitle, icon: Icon, gradient, trend }) {
@@ -193,6 +188,7 @@ export default function Dashboard({
     activeShifts = [],
     setupChecklist = {},
 }) {
+    const { t } = useTranslation();
     const chartRef = useRef(null);
     const chartInstance = useRef(null);
 
@@ -223,7 +219,7 @@ export default function Dashboard({
                 labels,
                 datasets: [
                     {
-                        label: 'Pendapatan',
+                        label: t('dashboard.revenueLabel'),
                         data: totals,
                         borderColor: '#6366f1',
                         backgroundColor: gradient,
@@ -286,11 +282,11 @@ export default function Dashboard({
         });
 
         return () => chartInstance.current?.destroy();
-    }, [chartData]);
+    }, [chartData, t]);
 
     return (
         <>
-            <Head title="Dashboard" />
+            <Head title={t('dashboard.title')} />
 
             <div className="space-y-6">
                 {/* Header */}
@@ -300,10 +296,10 @@ export default function Dashboard({
                 >
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                            Dashboard
+                            {t('dashboard.title')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Ringkasan aktivitas bisnis Anda
+                            {t('dashboard.subtitle')}
                         </p>
                     </div>
                     <Link
@@ -311,7 +307,7 @@ export default function Dashboard({
                         className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-primary-500/30 transition-colors hover:bg-primary-600"
                     >
                         <IconShoppingCart size={18} />
-                        <span>Transaksi Baru</span>
+                        <span>{t('dashboard.newTransaction')}</span>
                     </Link>
                 </div>
 
@@ -324,30 +320,30 @@ export default function Dashboard({
                     className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
                 >
                     <StatCard
-                        title="Penjualan Hari Ini"
+                        title={t('dashboard.stats.todaySales')}
                         value={formatCurrency(todaySales)}
-                        subtitle="Total penjualan hari ini"
+                        subtitle={t('dashboard.stats.todaySalesSubtitle')}
                         icon={IconCoin}
                         gradient="from-primary-500 to-primary-700"
                     />
                     <StatCard
-                        title="Profit Hari Ini"
+                        title={t('dashboard.stats.todayProfit')}
                         value={formatCurrency(todayProfit)}
-                        subtitle="Profit bersih hari ini"
+                        subtitle={t('dashboard.stats.todayProfitSubtitle')}
                         icon={IconTrendingUp}
                         gradient="from-success-500 to-success-700"
                         trend="up"
                     />
                     <TargetCard
-                        title="Target Bulan Ini"
+                        title={t('dashboard.stats.monthlyTarget')}
                         current={currentMonthSales}
                         target={monthlyTarget}
                         icon={IconTarget}
                     />
                     <StatCard
-                        title="Transaksi Hari Ini"
+                        title={t('dashboard.stats.todayTransactions')}
                         value={todayTransactions}
-                        subtitle="Transaksi"
+                        subtitle={t('dashboard.stats.transactionsUnit')}
                         icon={IconClock}
                         gradient="from-warning-500 to-warning-600"
                     />
@@ -355,23 +351,35 @@ export default function Dashboard({
 
                 {/* Secondary Stats */}
                 <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                    <InfoCard title="Total Kategori" value={totalCategories} icon={IconCategory} />
-                    <InfoCard title="Total Produk" value={totalProducts} icon={IconBox} />
                     <InfoCard
-                        title="Total Transaksi"
+                        title={t('dashboard.totals.categories')}
+                        value={totalCategories}
+                        icon={IconCategory}
+                    />
+                    <InfoCard
+                        title={t('dashboard.totals.products')}
+                        value={totalProducts}
+                        icon={IconBox}
+                    />
+                    <InfoCard
+                        title={t('dashboard.totals.transactions')}
                         value={totalTransactions}
                         icon={IconMoneybag}
                     />
-                    <InfoCard title="Total Pelanggan" value={totalCustomers} icon={IconUsers} />
+                    <InfoCard
+                        title={t('dashboard.totals.customers')}
+                        value={totalCustomers}
+                        icon={IconUsers}
+                    />
                 </div>
 
                 {/* Revenue Chart - Full Width */}
                 <ListCard
                     data-tour="dashboard-chart"
-                    title="Tren Pendapatan"
-                    subtitle="12 data terakhir"
+                    title={t('dashboard.revenueTrend')}
+                    subtitle={t('dashboard.lastTwelvePoints')}
                     icon={IconChartBar}
-                    emptyMessage="Belum ada data pendapatan"
+                    emptyMessage={t('dashboard.noRevenueData')}
                 >
                     {chartData.length > 0 && (
                         <div className="h-72">
@@ -386,10 +394,10 @@ export default function Dashboard({
                     className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4"
                 >
                     <ListCard
-                        title="Shift Aktif"
-                        subtitle="Pemantauan kasir"
+                        title={t('dashboard.activeShifts')}
+                        subtitle={t('dashboard.cashierMonitor')}
                         icon={IconWallet}
-                        emptyMessage="Tidak ada shift aktif"
+                        emptyMessage={t('dashboard.noActiveShifts')}
                     >
                         {activeShifts.length > 0 && (
                             <div className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -401,7 +409,9 @@ export default function Dashboard({
                                                     {shift.user?.name || '-'}
                                                 </p>
                                                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                    {shift.transactions_count} transaksi
+                                                    {t('dashboard.transactionCount', {
+                                                        count: shift.transactions_count,
+                                                    })}
                                                 </p>
                                             </div>
                                             <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
@@ -416,10 +426,10 @@ export default function Dashboard({
 
                     {/* Top Products */}
                     <ListCard
-                        title="Produk Terlaris"
-                        subtitle="Best seller"
+                        title={t('dashboard.bestSellers')}
+                        subtitle={t('dashboard.bestSellerSubtitle')}
                         icon={IconBox}
-                        emptyMessage="Belum ada data"
+                        emptyMessage={t('dashboard.noDataYet')}
                     >
                         {topProducts.length > 0 && (
                             <div className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -446,7 +456,7 @@ export default function Dashboard({
                                                 {product.qty}x
                                             </p>
                                             <p className="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                                Terjual
+                                                {t('dashboard.sold')}
                                             </p>
                                         </div>
                                     </div>
@@ -457,10 +467,10 @@ export default function Dashboard({
 
                     {/* Slow Moving Products */}
                     <ListCard
-                        title="Slow Moving"
-                        subtitle="Tidak terjual 30 hari"
+                        title={t('dashboard.slowMoving')}
+                        subtitle={t('dashboard.notSoldIn30Days')}
                         icon={IconPackageOff}
-                        emptyMessage="Semua produk laku"
+                        emptyMessage={t('dashboard.allProductsSelling')}
                     >
                         {slowMovingProducts.length > 0 && (
                             <ul className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -478,7 +488,7 @@ export default function Dashboard({
                                             </span>
                                         </div>
                                         <span className="text-xs font-semibold text-warning-500">
-                                            {product.stock} pcs
+                                            {t('dashboard.pieces', { count: product.stock })}
                                         </span>
                                     </li>
                                 ))}
@@ -488,10 +498,10 @@ export default function Dashboard({
 
                     {/* Top Customers */}
                     <ListCard
-                        title="Pelanggan Terbaik"
-                        subtitle="Top spender"
+                        title={t('dashboard.bestCustomers')}
+                        subtitle={t('dashboard.topSpender')}
                         icon={IconUsers}
-                        emptyMessage="Belum ada data"
+                        emptyMessage={t('dashboard.noDataYet')}
                     >
                         {topCustomers.length > 0 && (
                             <ul className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -519,10 +529,10 @@ export default function Dashboard({
 
                     {/* Top Locations */}
                     <ListCard
-                        title="Lokasi Terbanyak"
-                        subtitle="Berdasar kelurahan transaksi"
+                        title={t('dashboard.topLocations')}
+                        subtitle={t('dashboard.bySubdistrict')}
                         icon={IconMapPin}
-                        emptyMessage="Belum ada data"
+                        emptyMessage={t('dashboard.noDataYet')}
                     >
                         {topLocations.length > 0 && (
                             <ul className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -552,10 +562,10 @@ export default function Dashboard({
                 {/* Recent Transactions */}
                 <ListCard
                     data-tour="dashboard-recent"
-                    title="Transaksi Terbaru"
-                    subtitle="5 transaksi terakhir"
+                    title={t('dashboard.recentTransactions')}
+                    subtitle={t('dashboard.lastFiveTransactions')}
                     icon={IconReceipt}
-                    emptyMessage="Belum ada transaksi"
+                    emptyMessage={t('dashboard.noTransactionsYet')}
                 >
                     {recentTransactions.length > 0 && (
                         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -584,10 +594,10 @@ export default function Dashboard({
                 {/* Low Stock Highlight */}
                 <ListCard
                     data-tour="dashboard-lowstock"
-                    title="Stok Menipis"
-                    subtitle="Stok < 10"
+                    title={t('dashboard.lowStock')}
+                    subtitle={t('dashboard.stockBelowTen')}
                     icon={IconAlertTriangle}
-                    emptyMessage="Semua stok aman"
+                    emptyMessage={t('dashboard.allStockSafe')}
                 >
                     {lowStockProducts.length > 0 && (
                         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -605,7 +615,7 @@ export default function Dashboard({
                                         </span>
                                     </div>
                                     <span className="text-xs font-semibold text-rose-700 dark:text-rose-200">
-                                        {product.stock} pcs
+                                        {t('dashboard.pieces', { count: product.stock })}
                                     </span>
                                 </div>
                             ))}

@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import Pagination from '@/Components/Dashboard/Pagination';
 import Select from '@/Components/Dashboard/Select';
 import Table from '@/Components/Dashboard/Table';
@@ -27,6 +28,7 @@ const formatDate = (value) =>
         : '-';
 
 export default function Index({ members, filters, tierOptions, summary }) {
+    const { t } = useTranslation();
     const handleFilterChange = (key, value) => {
         router.get(
             route('members.index'),
@@ -146,17 +148,19 @@ export default function Index({ members, filters, tierOptions, summary }) {
                     </div>
                 </div>
 
-                <Table.Card title="Daftar Member">
+                <Table.Card title={t('members.listCard')}>
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th>Member</Table.Th>
-                                <Table.Th>Tier</Table.Th>
-                                <Table.Th>Poin</Table.Th>
-                                <Table.Th>Total Belanja</Table.Th>
-                                <Table.Th>Transaksi</Table.Th>
-                                <Table.Th>Terakhir Belanja</Table.Th>
-                                <Table.Th className="w-28 text-center">Aksi</Table.Th>
+                                <Table.Th>{t('members.title')}</Table.Th>
+                                <Table.Th>{t('members.loyaltyTier')}</Table.Th>
+                                <Table.Th>{t('members.points')}</Table.Th>
+                                <Table.Th>{t('members.totalSpent')}</Table.Th>
+                                <Table.Th>{t('members.transactions')}</Table.Th>
+                                <Table.Th>{t('members.lastPurchase')}</Table.Th>
+                                <Table.Th className="w-28 text-center">
+                                    {t('common.labels.action')}
+                                </Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>
@@ -202,10 +206,7 @@ export default function Index({ members, filters, tierOptions, summary }) {
                                     </tr>
                                 ))
                             ) : (
-                                <Table.Empty
-                                    colSpan={7}
-                                    message="Belum ada member yang sesuai dengan filter."
-                                >
+                                <Table.Empty colSpan={7} message={t('members.emptyFiltered')}>
                                     <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
                                         <IconUsers size={28} className="text-slate-400" />
                                     </div>

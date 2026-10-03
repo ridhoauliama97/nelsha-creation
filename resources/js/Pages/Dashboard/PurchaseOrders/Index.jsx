@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
 import Table from '@/Components/Dashboard/Table';
@@ -39,6 +40,7 @@ const statusOptions = [
 ];
 
 export default function Index({ orders, filters, suppliers }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
 
     const handleFilterChange = (key, value) => {
@@ -102,16 +104,18 @@ export default function Index({ orders, filters, suppliers }) {
                 />
             </div>
 
-            <Table.Card title="Daftar Purchase Order">
+            <Table.Card title={t('purchaseOrders.listCard')}>
                 <Table>
                     <Table.Thead>
                         <tr>
-                            <Table.Th>Dokumen</Table.Th>
-                            <Table.Th>Supplier</Table.Th>
-                            <Table.Th>Status</Table.Th>
-                            <Table.Th>Item</Table.Th>
-                            <Table.Th>Dibuat Oleh</Table.Th>
-                            <Table.Th className="w-24 text-center">Aksi</Table.Th>
+                            <Table.Th>{t('purchaseOrders.document')}</Table.Th>
+                            <Table.Th>{t('suppliers.title')}</Table.Th>
+                            <Table.Th>{t('common.labels.status')}</Table.Th>
+                            <Table.Th>{t('purchaseOrders.items')}</Table.Th>
+                            <Table.Th>{t('stock.createdBy')}</Table.Th>
+                            <Table.Th className="w-24 text-center">
+                                {t('common.labels.action')}
+                            </Table.Th>
                         </tr>
                     </Table.Thead>
                     <Table.Tbody>

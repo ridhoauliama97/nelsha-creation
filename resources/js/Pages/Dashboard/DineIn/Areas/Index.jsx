@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, router, useForm } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
@@ -10,6 +11,7 @@ import { useAuthorization } from '@/Utils/authorization';
 import toast from 'react-hot-toast';
 
 export default function Index({ areas }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canCreate = can('dine-tables-create');
     const canUpdate = can('dine-tables-access');
@@ -92,7 +94,7 @@ export default function Index({ areas }) {
                             className={
                                 'bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600'
                             }
-                            label={'Tambah Area'}
+                            label={t('dineIn.addArea')}
                             onClick={openCreate}
                         />
                     )}
@@ -100,14 +102,14 @@ export default function Index({ areas }) {
             </div>
 
             {areas.length > 0 ? (
-                <Table.Card title={'Data Area'}>
+                <Table.Card title={t('dineIn.areaList')}>
                     <Table>
                         <Table.Thead>
                             <tr>
-                                <Table.Th className="w-10">No</Table.Th>
-                                <Table.Th>Nama Area</Table.Th>
-                                <Table.Th>Jumlah Meja</Table.Th>
-                                <Table.Th>Status</Table.Th>
+                                <Table.Th className="w-10">{t('common.labels.rowNumber')}</Table.Th>
+                                <Table.Th>{t('dineIn.areaName')}</Table.Th>
+                                <Table.Th>{t('dineIn.tableCount')}</Table.Th>
+                                <Table.Th>{t('common.labels.status')}</Table.Th>
                                 <Table.Th></Table.Th>
                             </tr>
                         </Table.Thead>
@@ -189,7 +191,7 @@ export default function Index({ areas }) {
                             type={'link'}
                             icon={<IconCirclePlus size={18} />}
                             className={'bg-primary-500 text-white hover:bg-primary-600'}
-                            label={'Tambah Area'}
+                            label={t('dineIn.addArea')}
                             onClick={openCreate}
                         />
                     )}
@@ -232,7 +234,7 @@ export default function Index({ areas }) {
                     <div className="flex justify-end gap-3 pt-2">
                         <Button
                             type={'button'}
-                            label={'Batal'}
+                            label={t('common.buttons.cancel')}
                             onClick={() => setModalOpen(false)}
                         />
                         <Button
