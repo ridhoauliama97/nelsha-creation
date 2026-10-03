@@ -2,11 +2,17 @@
 # deploy.sh — build & run the dockerized Point of Sales stack
 # Usage:
 #   ./deploy.sh               full deploy: validate env, build, up, wait healthy
-#   ./deploy.sh --seed        same, plus db:seed --force (first install only)
+#   ./deploy.sh --seed        same, plus db:seed --force. Runs the SEEDERS (permissions,
+#                             roles, settings, PUSAT warehouse) — it does NOT copy your
+#                             local data across. For that, see migrate-sqlite below.
 #   ./deploy.sh --no-build    start stack without rebuilding images
-#   ./deploy.sh migrate-sqlite  copy local SQLite data into the PostgreSQL volume (one-off)
+#   ./deploy.sh migrate-sqlite  copy database/database.sqlite INTO the Docker database.
+#                             This is the one that carries your local data across. It
+#                             TRUNCATES every table it imports first, so the Docker copy
+#                             is replaced wholesale, not merged.
 #   ./deploy.sh pdf-check     verify the bundled Gotenberg PDF engine (health + conversion)
 #   ./deploy.sh gotenberg     start/ensure a local Gotenberg engine for the dev server (:8000)
+#   ./deploy.sh --help       print this usage
 #   ./deploy.sh logs|status|down|shell|tinker
 set -euo pipefail
 
@@ -19,6 +25,15 @@ info() { printf '\033[36m==>\033[0m %s\n' "$*"; }
 ok()   { printf '\033[32m ✓ \033[0m %s\n' "$*"; }
 warn() { printf '\033[33m ! \033[0m %s\n' "$*"; }
 die()  { printf '\033[31m ✗ \033[0m %s\n' "$*" >&2; exit 1; }
+
+# The block comment at the top of this file documents usage, which helps nobody
+# who has to open the file to go looking for it — and "--seed runs the seeders
+# while migrate-sqlite carries your data across" is precisely the distinction
+# people get wrong. Print it on demand instead.
+usage() {
+  sed -n '2,/^set -euo/p' "${BASH_SOURCE[0]}" | sed 's/^#\{0,1\} \{0,1\}//; $d'
+  exit 0
+}
 
 # Read one key out of .env.production.
 #
@@ -42,6 +57,7 @@ for arg in "$@"; do
   case "$arg" in
     --seed) SEED=1 ;;
     --no-build) BUILD=0 ;;
+    -h|--help|help) usage ;;
     *) CMD="$arg" ;;
   esac
 done
@@ -55,7 +71,7 @@ case "$CMD" in
   migrate-sqlite) ;;
   pdf-check) ;;
   gotenberg) ;;
-  *) die "Unknown command '$CMD'. Try: deploy.sh [logs|status|down|shell|tinker|migrate-sqlite|pdf-check|gotenberg] [--seed] [--no-build]" ;;
+  *) die "Unknown command '$CMD'. Try: ./deploy.sh --help" ;;
 esac
 
 # ---------- local Gotenberg engine for dev (localhost:8000 has no bundled engine) ----------
@@ -188,7 +204,12 @@ USER_COUNT="$(count_users)"
 
 # ---------- first-install seeding ----------
 if [ "$SEED" = "1" ]; then
-  info "Seeding database (permissions, roles, settings, PUSAT warehouse)..."
+  # Spelled out because this is the single most common misunderstanding here: --seed
+  # runs the seeders, which build schema-adjacent fixtures (permissions, roles,
+  # settings, the PUSAT warehouse). It never looks at database/database.sqlite, so
+  # running it repeatedly will never move local data into the Docker database.
+  info "Running seeders (permissions, roles, settings, PUSAT warehouse) — this creates no product, customer or transaction data."
+  info "To copy your local database across instead, run: ./deploy.sh migrate-sqlite"
   "${COMPOSE[@]}" exec app php artisan db:seed --force
   USER_COUNT="$(count_users)"
 fi
@@ -200,6 +221,7 @@ if [ "${USER_COUNT:-0}" = "0" ]; then
   warn "No accounts exist yet — UserSeeder does not create the default admin/cashier accounts in production, by design."
   warn "Open ${APP_URL}/setup and complete the wizard. It creates the first super-admin, already verified."
   warn "That verification is not cosmetic: every dashboard route requires 'verified', /setup closes itself once completed, and MAIL_MAILER=log means no verification email can rescue an unverified account."
+  warn "Seeding does not import your local products, customers or transactions — that is ./deploy.sh migrate-sqlite."
 fi
 
 # ---------- one-off SQLite → PostgreSQL data migration ----------
