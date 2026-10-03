@@ -128,7 +128,12 @@
             "aging": "Aging"
         },
         "notesCount_one": "{{count}} note",
-        "notesCount_other": "{{count}} notes"
+        "notesCount_other": "{{count}} notes",
+        "validation": {
+            "nameRequired": "Name is required",
+            "phoneRequired": "Phone number is required",
+            "addressRequired": "Address is required"
+        }
     },
     "setup": {
         "title": "Initial Setup",
@@ -533,7 +538,8 @@
         "currentStock": "Current stock",
         "computedFromComponents": "Calculated from component stock",
         "stockChangeHint": "Stock is changed through a transaction or a stock opname.",
-        "saveChanges": "Save Changes"
+        "saveChanges": "Save Changes",
+        "allCategories": "All"
     },
     "categories": {
         "title": "Categories",
@@ -586,11 +592,11 @@
         "customerList": "Customer list",
         "createSuccess": "Customer added successfully",
         "updateSuccess": "Customer updated successfully",
-        "createFailed": "Failed to save the customer",
+        "createFailed": "Failed to add the customer",
         "updateFailed": "Failed to update the customer",
         "registeredCount_one": "{{count}} customer registered",
         "registeredCount_other": "{{count}} customers registered",
-        "searchPlaceholder": "Search customers...",
+        "searchPlaceholder": "Search name / phone / member number...",
         "nonMember": "non-member",
         "loyalty": "Loyalty",
         "phoneNumber": "Mobile number",
@@ -601,13 +607,25 @@
         "phonePlaceholder": "08xxxxxxxxxx",
         "selectCity": "Select a city/regency",
         "addressDetail": "Detailed address",
-        "addressPlaceholder": "The customer's full address",
+        "addressPlaceholder": "Enter the full address",
         "pointsCount_one": "{{count}} point",
         "pointsCount_other": "{{count}} points",
         "empty": {
             "title": "No Customers Yet",
             "description": "Add your first customer."
-        }
+        },
+        "notFound": "Customer not found",
+        "upgradeMember": "Upgrade member",
+        "upgradeToMember": "Upgrade the customer to a member",
+        "addModalSubtitle": "Register a new customer or activate them as a member",
+        "loyaltyRegister": "Member registration",
+        "loyaltyRegisterHint": "Enable when the customer should immediately get member price benefits and points.",
+        "lastVisit": "Last visit",
+        "favouriteProducts": "Favourite products",
+        "recentTransactions": "Recent transactions",
+        "loyaltyActivity": "Loyalty activity",
+        "historyLoadFailed": "Failed to load the customer history",
+        "tierPoints": "{{tier}} • {{points}} points"
     },
     "transactions": {
         "title": "Transactions",
@@ -622,7 +640,7 @@
         "cart": "Cart",
         "cartEmpty": "Cart is empty",
         "selectProduct": "Select product to add",
-        "selectCustomer": "Select Customer",
+        "selectCustomer": "Select a customer...",
         "generalCustomer": "General (No Name)",
         "paymentMethod": "Payment Method",
         "paymentMethods": {
@@ -632,14 +650,15 @@
             "qris": "QRIS",
             "creditCard": "Credit Card",
             "debitCard": "Debit Card",
-            "payLater": "Pay Later"
+            "payLater": "Pay Later",
+            "cashHint": "Cash payment taken directly at the counter."
         },
         "cashInput": "Cash Amount",
         "change": "Change",
         "discount": "Discount",
-        "shippingCost": "Shipping Cost",
+        "shippingCost": "Shipping cost",
         "subtotal": "Subtotal",
-        "tax": "Tax",
+        "tax": "VAT",
         "total": "Total",
         "pay": "Pay",
         "printReceipt": "Print Receipt",
@@ -652,7 +671,83 @@
         "productNotFound": "Product not found",
         "stockInsufficient": "Insufficient stock",
         "invoice": "Invoice",
-        "posNumber": "POS #{{id}}"
+        "posNumber": "POS #{{id}}",
+        "promoAvailable": "Promo available",
+        "searchProductHint": "Search products or scan a barcode... (press / to focus)",
+        "cartEmptyHint": "Click a product to add it",
+        "itemCount_one": "{{count}} item",
+        "itemCount_other": "{{count}} items",
+        "resumeBlocked": "Finish or hold the active transaction first",
+        "resumed": "Transaction resumed",
+        "resumeFailed": "Failed to resume the transaction",
+        "holdDeleteConfirm": "Delete this held transaction?",
+        "holdDeleted": "Transaction deleted",
+        "holdDeleteFailed": "Failed to delete the transaction",
+        "heldLabel": "Held transactions",
+        "clearCartFirst": "Empty the cart first",
+        "holdLabelOptional": "Label (optional)",
+        "remaining": "Left",
+        "payLater": "Pay Later (Sales Note)",
+        "payLaterHint": "No payment needed now; record it as a receivable.",
+        "orderDetails": "Order details",
+        "orderType": "Order type",
+        "orderTypes": {
+            "inStore": "In store",
+            "takeaway": "Takeaway",
+            "delivery": "Delivery"
+        },
+        "shipping": "Shipping",
+        "discountPercent": "Discount (%)",
+        "discountHint": "The discount is calculated from the subtotal after promo and voucher",
+        "discountComputed": "= {{amount}} off the subtotal",
+        "destinationAccount": "Destination account",
+        "selected": "Selected",
+        "cashPayment": "Cash payment",
+        "billTotal": "Bill total {{amount}}",
+        "shortBy": "Short by {{amount}}",
+        "cashAmount": "Amount tendered",
+        "quickAmounts": "Quick amounts",
+        "exactAmount": "Exact amount",
+        "promoAutoActive": "Automatic promo applied",
+        "promoAutoHint": "Item prices were adjusted according to the promo rules in effect.",
+        "promoAuto": "Automatic promo",
+        "activePromoGroups": "Active promo groups",
+        "loyaltyMember": "Loyalty member",
+        "loyaltySummary": "Tier {{tier}} · {{points}} points balance",
+        "baseSubtotal": "Base subtotal",
+        "manualDiscount": "Manual discount",
+        "orderNotePlaceholder": "Order note (optional)",
+        "keyboardShortcuts": "Keyboard shortcuts",
+        "shortcuts": {
+            "numpad": "Open the numpad",
+            "checkout": "Complete the transaction",
+            "toggleView": "Toggle products / cart",
+            "help": "Show this help",
+            "close": "Close the modal"
+        },
+        "promoLoadFailed": "Failed to load active promos",
+        "addProductFailed": "Failed to add the product",
+        "updateQtyFailed": "Failed to update the quantity",
+        "heldSuccess": "Transaction held",
+        "holdFailed": "Failed to hold the transaction",
+        "syncRejected": "Sync rejected. The session may have expired — please reload the page.",
+        "syncFailed": "Sync failed ({{status}}). {{count}} transactions are still stored and will be retried.",
+        "syncNetwork": "network",
+        "syncRowFailed": "Sync failed: {{reason}}",
+        "unknownError": "unknown error",
+        "itemRemoved": "Item removed from the cart",
+        "itemRemoveFailed": "Failed to remove the item",
+        "cartStillEmpty": "The cart is still empty",
+        "payLaterNeedsCustomer": "A sales note requires a customer",
+        "payLaterNeedsDueDate": "Fill in the due date for the sales note",
+        "amountBelowTotal": "The amount tendered is less than the total",
+        "pickBankAccount": "Pick a destination bank account",
+        "offlineSaved": "Transaction saved offline. The cart will be emptied once it syncs.",
+        "offlineSaveFailed": "Failed to save the transaction offline. Try again.",
+        "checkoutSuccess": "Transaction completed!",
+        "checkoutFailed": "Failed to save the transaction",
+        "redeemPoints": "Redeem points",
+        "maxPoints": "Max {{points}} points"
     },
     "receivables": {
         "title": "Receivables",
@@ -719,7 +814,11 @@
         "table": {
             "openedAt": "Opened",
             "closedAt": "Closed"
-        }
+        },
+        "notOpenTitle": "The cashier shift has not been opened",
+        "notOpenDescription": "Open a shift first to enable transactions, the cart and cash closing.",
+        "openNow": "Open Shift Now",
+        "viewHistory": "View Shift History"
     },
     "stock": {
         "opname": {
@@ -887,7 +986,10 @@
         "listCard": "Voucher list",
         "benefit": "Benefit",
         "expiresAt": "Expires",
-        "empty": "No customer vouchers yet."
+        "empty": "No customer vouchers yet.",
+        "activeVouchers": "Active vouchers",
+        "customerVoucher": "Customer voucher",
+        "none": "No voucher"
     },
     "segments": {
         "title": "Customer Segments",
@@ -1328,7 +1430,8 @@
         "totalSpent": "Total spent",
         "transactions": "Transactions",
         "lastPurchase": "Last purchase",
-        "emptyFiltered": "No members match the filter."
+        "emptyFiltered": "No members match the filter.",
+        "loyaltyTier": "Tier"
     },
     "dineIn": {
         "areaList": "Area list",

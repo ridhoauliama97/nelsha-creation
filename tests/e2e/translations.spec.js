@@ -126,6 +126,49 @@ async function controlHeights(page, selectors) {
     }, selectors);
 }
 
+/**
+ * Assert that a set of patterns is absent from the page, retrying briefly.
+ *
+ * Patterns are regexes, not substrings, and that matters: the Indonesian needle
+ * " poin" is a literal substring of the English " points", so a substring check
+ * reported a false leak for ten seconds before that was spotted.
+ *
+ * Polling also covers the transient case — right after a language switch the POS
+ * re-renders in pieces as its pricing preview resolves, and `innerText` can catch
+ * a subtree that has not caught up yet.
+ */
+async function expectAbsent(page, patterns, message) {
+    await expect
+        .poll(
+            async () => {
+                const body = await page.locator('body').innerText();
+                return patterns.filter((p) => p.test(body)).map(String);
+            },
+            { timeout: 10_000, message }
+        )
+        .toEqual([]);
+}
+
+/**
+ * Assert a placeholder attribute is translated.
+ *
+ * Kept separate because `innerText` does not include placeholder values, and a
+ * bare-word needle like "poin" also matches CSS class names ("cursor-pointer").
+ */
+async function expectPlaceholders(page, pattern, message) {
+    await expect
+        .poll(
+            async () => {
+                const values = await page
+                    .locator('[placeholder]')
+                    .evaluateAll((els) => els.map((e) => e.getAttribute('placeholder') || ''));
+                return values.filter((v) => pattern.test(v));
+            },
+            { timeout: 10_000, message }
+        )
+        .toEqual([]);
+}
+
 test.describe('translation + component consistency', () => {
     test.beforeEach(async ({ page }) => {
         await login(page);
@@ -243,7 +286,6 @@ test.describe('translation + component consistency', () => {
         // And the badge really did translate rather than merely disappear.
         await expect(page.getByText(/^Stock:\s*\d+$/).first()).toBeVisible();
     });
-
     test('table headers and empty states are translated', async ({ page }) => {
         await useLocale(page, 'id');
         await gotoRendered(page, '/dashboard/cashier-shifts', 'table');
@@ -265,5 +307,73 @@ test.describe('translation + component consistency', () => {
         test.skip((await pager.count()) === 0, 'only one page of products in this database');
 
         await expect(pager).toContainText('Halaman');
+    });
+
+    test('POS cart chrome is translated', async ({ page }) => {
+        // The POS is a different layout (POSLayout), so it gets its own check. Its
+        // search field is a bare <input> inside ProductGrid, not a <form>.
+        //
+        // The leak assertions run in the opposite direction to the language: the
+        // English UI must not contain Indonesian, and the Indonesian UI must not
+        // contain English. Checking "Keranjang kosong" against the Indonesian UI
+        // would be backwards — that is the correct translation there.
+        await useLocale(page, 'en');
+        await gotoRendered(page, '/dashboard/transactions', 'main');
+
+        await expectAbsent(
+            page,
+            [
+                /Keranjang kosong/i,
+                /Klik produk untuk menambahkan/i,
+                /Nominal Cepat/i,
+                /Tambah pelanggan/i,
+                /Pilih pelanggan/i,
+                /\bSemua\b/,
+                /\bpoin\b/i,
+            ],
+            'Indonesian copy still visible in the English POS'
+        );
+
+        await switchTo(page, 'Indonesia');
+        await expectAbsent(
+            page,
+            [/Click a product to add it/i, /Quick amounts/i, /Add customer/i, /\bpoints\b/i],
+            'English copy still visible in the Indonesian POS'
+        );
+    });
+
+    test('POS placeholders are translated in both directions', async ({ page }) => {
+        await useLocale(page, 'en');
+        await gotoRendered(page, '/dashboard/transactions', 'main');
+
+        // "Maks 0 poin" was a half-translated placeholder: the points word was
+        // swapped for the table-header form ("Points", capitalised) while "Maks"
+        // stayed Indonesian. Placeholders are invisible to innerText, so they need
+        // their own assertion.
+        await expectPlaceholders(
+            page,
+            /Maks|\bpoin\b/,
+            'Indonesian placeholder in the English POS'
+        );
+
+        await switchTo(page, 'Indonesia');
+        await expectPlaceholders(
+            page,
+            /Max\b|\bpoints\b/i,
+            'English placeholder in the Indonesian POS'
+        );
+    });
+
+    test('POS shift gate blocks checkout until a shift is open', async ({ page }) => {
+        await useLocale(page, 'id');
+        await gotoRendered(page, '/dashboard/transactions', 'body');
+
+        const gate = page.getByText('Shift kasir belum dibuka');
+        test.skip((await gate.count()) === 0, 'a cashier shift is currently open in this database');
+
+        await expect(gate).toBeVisible();
+        await expect(
+            page.getByRole('button', { name: /buka shift sekarang|open shift now/i })
+        ).toBeVisible();
     });
 });

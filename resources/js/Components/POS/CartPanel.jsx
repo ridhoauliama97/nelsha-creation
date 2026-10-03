@@ -1,12 +1,7 @@
+import { useTranslation } from 'react-i18next';
 import { IconTrash, IconMinus, IconPlus, IconShoppingCart } from '@tabler/icons-react';
 import { getProductImageUrl } from '@/Utils/imageUrl';
-
-const formatPrice = (value = 0) =>
-    Number(value || 0).toLocaleString('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    });
+import { formatCurrency } from '@/Utils/format';
 
 // Single Cart Item
 function CartItem({ item, onUpdateQty, onRemove, isRemoving }) {
@@ -41,10 +36,10 @@ function CartItem({ item, onUpdateQty, onRemove, isRemoving }) {
                     {item.product?.title || 'Produk'}
                 </h4>
                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                    {formatPrice(unitPrice)} × {item.qty}
+                    {formatCurrency(unitPrice)} × {item.qty}
                 </p>
                 <p className="mt-1 text-sm font-semibold text-primary-600 dark:text-primary-400">
-                    {formatPrice(subtotal)}
+                    {formatCurrency(subtotal)}
                 </p>
             </div>
 
@@ -85,16 +80,17 @@ function CartItem({ item, onUpdateQty, onRemove, isRemoving }) {
 
 // Empty Cart State
 function EmptyCart() {
+    const { t } = useTranslation();
     return (
         <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
             <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
                 <IconShoppingCart size={32} className="text-slate-400 dark:text-slate-600" />
             </div>
             <h3 className="text-base font-medium text-slate-600 dark:text-slate-400">
-                Keranjang Kosong
+                {t('transactions.cartEmpty')}
             </h3>
             <p className="mt-1 text-sm text-slate-400 dark:text-slate-500">
-                Klik produk untuk menambahkan
+                {t('transactions.cartEmptyHint')}
             </p>
         </div>
     );
@@ -108,6 +104,7 @@ export default function CartPanel({
     removingItemId,
     className = '',
 }) {
+    const { t } = useTranslation();
     const totalItems = items.reduce((sum, item) => sum + Number(item.qty || 0), 0);
     // Note: item.price from backend is already sell_price * qty
     const subtotal = items.reduce((sum, item) => sum + Number(item.price || 0), 0);
@@ -119,12 +116,12 @@ export default function CartPanel({
                 <div className="flex items-center gap-2">
                     <IconShoppingCart size={20} className="text-slate-600 dark:text-slate-400" />
                     <h2 className="text-base font-semibold text-slate-800 dark:text-white">
-                        Keranjang
+                        {t('transactions.cart')}
                     </h2>
                 </div>
                 {totalItems > 0 && (
                     <span className="rounded-full bg-primary-100 px-2.5 py-0.5 text-xs font-bold text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
-                        {totalItems} item
+                        {t('transactions.itemCount', { count: totalItems })}
                     </span>
                 )}
             </div>
@@ -153,9 +150,11 @@ export default function CartPanel({
             {items.length > 0 && (
                 <div className="border-t border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/50">
                     <div className="flex items-center justify-between">
-                        <span className="text-sm text-slate-600 dark:text-slate-400">Subtotal</span>
+                        <span className="text-sm text-slate-600 dark:text-slate-400">
+                            {t('common.labels.subtotal')}
+                        </span>
                         <span className="text-lg font-bold text-slate-900 dark:text-white">
-                            {formatPrice(subtotal)}
+                            {formatCurrency(subtotal)}
                         </span>
                     </div>
                 </div>

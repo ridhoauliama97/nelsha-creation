@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { formatCurrency } from '@/Utils/format';
 import {
     IconHistory,
     IconCoin,
@@ -11,18 +13,12 @@ import {
     IconCrown,
 } from '@tabler/icons-react';
 
-const formatPrice = (value = 0) =>
-    Number(value || 0).toLocaleString('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    });
-
 /**
  * CustomerHistoryPanel - Shows customer purchase history
  * Can be used as a modal or inline panel
  */
 export default function CustomerHistoryPanel({ customerId, customerName, onClose }) {
+    const { t } = useTranslation();
     const [loading, setLoading] = useState(true);
     const [data, setData] = useState(null);
     const [error, setError] = useState(null);
@@ -55,7 +51,7 @@ export default function CustomerHistoryPanel({ customerId, customerName, onClose
                 }
             } catch (err) {
                 console.error('Customer history error:', err);
-                setError('Gagal memuat data pelanggan');
+                setError(t('customers.historyLoadFailed'));
             } finally {
                 setLoading(false);
             }
@@ -97,7 +93,7 @@ export default function CustomerHistoryPanel({ customerId, customerName, onClose
             <div className="flex items-center justify-between bg-gradient-to-r from-primary-500 to-primary-600 px-4 py-3">
                 <div className="flex items-center gap-2 text-white">
                     <IconHistory size={18} />
-                    <span className="text-sm font-semibold">Riwayat Pelanggan</span>
+                    <span className="text-sm font-semibold">{t('customers.history')}</span>
                 </div>
                 {onClose && (
                     <button onClick={onClose} className="text-white/80 hover:text-white">
@@ -122,16 +118,16 @@ export default function CustomerHistoryPanel({ customerId, customerName, onClose
                     <p className="text-lg font-bold text-slate-900 dark:text-white">
                         {stats.total_transactions}
                     </p>
-                    <p className="text-xs text-slate-500">Transaksi</p>
+                    <p className="text-xs text-slate-500">{t('reports.transactions')}</p>
                 </div>
                 <div className="bg-white p-3 text-center dark:bg-slate-900">
                     <div className="mb-1 flex items-center justify-center">
                         <IconCoin size={16} className="text-success-500" />
                     </div>
                     <p className="text-sm font-bold text-success-600 dark:text-success-400">
-                        {formatPrice(stats.total_spent)}
+                        {formatCurrency(stats.total_spent)}
                     </p>
-                    <p className="text-xs text-slate-500">Total Belanja</p>
+                    <p className="text-xs text-slate-500">{t('members.totalSpent')}</p>
                 </div>
                 <div className="bg-white p-3 text-center dark:bg-slate-900">
                     <div className="mb-1 flex items-center justify-center">
@@ -140,16 +136,16 @@ export default function CustomerHistoryPanel({ customerId, customerName, onClose
                     <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
                         {stats.last_visit || '-'}
                     </p>
-                    <p className="text-xs text-slate-500">Kunjungan Terakhir</p>
+                    <p className="text-xs text-slate-500">{t('customers.lastVisit')}</p>
                 </div>
                 <div className="bg-white p-3 text-center dark:bg-slate-900">
                     <div className="mb-1 flex items-center justify-center">
                         <IconCrown size={16} className="text-warning-500" />
                     </div>
                     <p className="text-sm font-medium uppercase text-slate-700 dark:text-slate-300">
-                        {loyalty?.is_member ? loyalty.tier : 'non-member'}
+                        {loyalty?.is_member ? loyalty.tier : t('customers.nonMember')}
                     </p>
-                    <p className="text-xs text-slate-500">Tier</p>
+                    <p className="text-xs text-slate-500">{t('members.loyaltyTier')}</p>
                 </div>
                 <div className="bg-white p-3 text-center dark:bg-slate-900">
                     <div className="mb-1 flex items-center justify-center">
@@ -158,7 +154,7 @@ export default function CustomerHistoryPanel({ customerId, customerName, onClose
                     <p className="text-sm font-bold text-primary-600 dark:text-primary-300">
                         {loyalty?.points || 0}
                     </p>
-                    <p className="text-xs text-slate-500">Poin</p>
+                    <p className="text-xs text-slate-500">{t('members.points')}</p>
                 </div>
             </div>
 
@@ -166,7 +162,7 @@ export default function CustomerHistoryPanel({ customerId, customerName, onClose
                 <div className="border-t border-slate-100 px-4 py-3 dark:border-slate-800">
                     <p className="mb-2 flex items-center gap-1 text-xs font-semibold uppercase text-slate-500">
                         <IconGift size={12} />
-                        Voucher Aktif
+                        {t('vouchers.activeVouchers')}
                     </p>
                     <div className="space-y-2">
                         {eligible_vouchers.map((voucher) => (
@@ -178,7 +174,7 @@ export default function CustomerHistoryPanel({ customerId, customerName, onClose
                                     {voucher.code} - {voucher.name}
                                 </p>
                                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                                    Min belanja {formatPrice(voucher.minimum_order)}
+                                    Min belanja {formatCurrency(voucher.minimum_order)}
                                 </p>
                             </div>
                         ))}
@@ -191,7 +187,7 @@ export default function CustomerHistoryPanel({ customerId, customerName, onClose
                 <div className="border-t border-slate-100 px-4 py-3 dark:border-slate-800">
                     <p className="mb-2 flex items-center gap-1 text-xs font-semibold uppercase text-slate-500">
                         <IconShoppingBag size={12} />
-                        Produk Favorit
+                        {t('customers.favouriteProducts')}
                     </p>
                     <div className="flex flex-wrap gap-2">
                         {frequent_products.map((product) => (
@@ -211,7 +207,7 @@ export default function CustomerHistoryPanel({ customerId, customerName, onClose
             {recent_transactions && recent_transactions.length > 0 && (
                 <div className="border-t border-slate-100 px-4 py-3 dark:border-slate-800">
                     <p className="mb-2 text-xs font-semibold uppercase text-slate-500">
-                        Transaksi Terakhir
+                        {t('customers.recentTransactions')}
                     </p>
                     <div className="max-h-[150px] space-y-2 overflow-y-auto">
                         {recent_transactions.map((tx) => (
@@ -226,7 +222,7 @@ export default function CustomerHistoryPanel({ customerId, customerName, onClose
                                     <p className="text-xs text-slate-400">{tx.date}</p>
                                 </div>
                                 <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                                    {formatPrice(tx.total)}
+                                    {formatCurrency(tx.total)}
                                 </p>
                             </div>
                         ))}
@@ -237,7 +233,7 @@ export default function CustomerHistoryPanel({ customerId, customerName, onClose
             {loyalty_history && loyalty_history.length > 0 && (
                 <div className="border-t border-slate-100 px-4 py-3 dark:border-slate-800">
                     <p className="mb-2 text-xs font-semibold uppercase text-slate-500">
-                        Aktivitas Loyalty
+                        {t('customers.loyaltyActivity')}
                     </p>
                     <div className="max-h-[150px] space-y-2 overflow-y-auto">
                         {loyalty_history.map((entry) => (

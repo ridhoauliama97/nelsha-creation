@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { router } from '@inertiajs/react';
 import axios from 'axios';
 import {
@@ -16,12 +17,13 @@ export default function CustomerSelect({
     customers = [],
     selected,
     onSelect,
-    placeholder = 'Pilih pelanggan...',
+    placeholder,
     error,
     label,
     onCustomerAdded,
     tierOptions = [],
 }) {
+    const { t } = useTranslation();
     const [isOpen, setIsOpen] = useState(false);
     const [search, setSearch] = useState('');
     const [showAddModal, setShowAddModal] = useState(false);
@@ -150,13 +152,16 @@ export default function CustomerSelect({
                                     ) : null}
                                     <p className="truncate text-[11px] text-primary-500 dark:text-primary-300">
                                         {selected.is_loyalty_member
-                                            ? `${selected.loyalty_tier} • ${selected.loyalty_points || 0} poin`
+                                            ? t('customers.tierPoints', {
+                                                  tier: selected.loyalty_tier,
+                                                  points: selected.loyalty_points || 0,
+                                              })
                                             : 'Non-member'}
                                     </p>
                                 </>
                             ) : (
                                 <p className="text-sm text-slate-400 dark:text-slate-500">
-                                    {placeholder}
+                                    {placeholder ?? t('transactions.selectCustomer')}
                                 </p>
                             )}
                         </div>
@@ -183,11 +188,11 @@ export default function CustomerSelect({
                                 type="button"
                                 onClick={handleUpgradeMember}
                                 className="inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border border-primary-200 bg-primary-50 px-3 text-primary-600 hover:bg-primary-100 dark:border-primary-800 dark:bg-primary-950/30 dark:text-primary-300"
-                                title="Upgrade pelanggan menjadi member"
+                                title={t('customers.upgradeToMember')}
                             >
                                 <IconCrown size={16} className="shrink-0" />
                                 <span className="truncate text-sm font-semibold">
-                                    Upgrade member
+                                    {t('customers.upgradeMember')}
                                 </span>
                             </button>
                         ) : null}
@@ -197,10 +202,12 @@ export default function CustomerSelect({
                             type="button"
                             onClick={() => setShowAddModal(true)}
                             className="inline-flex h-10 min-w-10 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-dashed border-primary-300 px-3 text-primary-500 transition-colors hover:bg-primary-50 dark:border-primary-700 dark:hover:bg-primary-950/30"
-                            title="Tambah pelanggan baru"
+                            title={t('customers.addCustomer')}
                         >
                             <IconUserPlus size={18} className="shrink-0" />
-                            <span className="truncate text-sm font-semibold">Tambah pelanggan</span>
+                            <span className="truncate text-sm font-semibold">
+                                {t('customers.addCustomer')}
+                            </span>
                         </button>
                     </div>
                 </div>
@@ -223,7 +230,7 @@ export default function CustomerSelect({
                                     type="text"
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
-                                    placeholder="Cari nama/telepon/nomor anggota..."
+                                    placeholder={t('customers.searchPlaceholder')}
                                     className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 pl-10 pr-4 text-sm text-slate-800 placeholder-slate-400 transition-all focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                                 />
                             </div>
@@ -273,7 +280,11 @@ export default function CustomerSelect({
                                                     ) : null}
                                                     <p className="truncate text-[11px] text-primary-500 dark:text-primary-300">
                                                         {customer.is_loyalty_member
-                                                            ? `${customer.loyalty_tier} • ${customer.loyalty_points || 0} poin`
+                                                            ? t('customers.tierPoints', {
+                                                                  tier: customer.loyalty_tier,
+                                                                  points:
+                                                                      customer.loyalty_points || 0,
+                                                              })
                                                             : 'Non-member'}
                                                     </p>
                                                 </div>
@@ -284,7 +295,7 @@ export default function CustomerSelect({
                             ) : (
                                 <div className="py-8 text-center text-slate-400 dark:text-slate-500">
                                     <IconUser size={24} className="mx-auto mb-2 opacity-50" />
-                                    <p className="text-sm">Pelanggan tidak ditemukan</p>
+                                    <p className="text-sm">{t('customers.notFound')}</p>
                                     <button
                                         type="button"
                                         onClick={() => {
@@ -293,7 +304,7 @@ export default function CustomerSelect({
                                         }}
                                         className="mt-2 text-sm font-medium text-primary-500 hover:text-primary-600"
                                     >
-                                        + Tambah pelanggan baru
+                                        + {t('customers.addCustomer')}
                                     </button>
                                 </div>
                             )}

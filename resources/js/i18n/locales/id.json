@@ -127,7 +127,12 @@
             "list": "Daftar",
             "aging": "Aging"
         },
-        "notesCount_other": "{{count}} nota"
+        "notesCount_other": "{{count}} nota",
+        "validation": {
+            "nameRequired": "Nama wajib diisi",
+            "phoneRequired": "No. telepon wajib diisi",
+            "addressRequired": "Alamat wajib diisi"
+        }
     },
     "setup": {
         "title": "Pengaturan Awal",
@@ -527,7 +532,8 @@
         "currentStock": "Stok Saat Ini",
         "computedFromComponents": "Dihitung dari stok komponen",
         "stockChangeHint": "Perubahan stok dilakukan melalui transaksi atau stock opname.",
-        "saveChanges": "Simpan Perubahan"
+        "saveChanges": "Simpan Perubahan",
+        "allCategories": "Semua"
     },
     "categories": {
         "title": "Kategori",
@@ -579,10 +585,10 @@
         "customerList": "Data Pelanggan",
         "createSuccess": "Pelanggan berhasil ditambahkan",
         "updateSuccess": "Pelanggan berhasil diperbarui",
-        "createFailed": "Gagal menyimpan pelanggan",
+        "createFailed": "Gagal menambahkan pelanggan",
         "updateFailed": "Gagal memperbarui pelanggan",
         "registeredCount_other": "{{count}} pelanggan terdaftar",
-        "searchPlaceholder": "Cari pelanggan...",
+        "searchPlaceholder": "Cari nama/telepon/nomor anggota...",
         "nonMember": "non-member",
         "loyalty": "Loyalty",
         "phoneNumber": "No. Handphone",
@@ -593,12 +599,24 @@
         "phonePlaceholder": "08xxxxxxxxxx",
         "selectCity": "Pilih Kota/Kabupaten",
         "addressDetail": "Alamat Detail",
-        "addressPlaceholder": "Alamat lengkap pelanggan",
+        "addressPlaceholder": "Masukkan alamat lengkap",
         "pointsCount_other": "{{count}} poin",
         "empty": {
             "title": "Belum Ada Pelanggan",
             "description": "Tambahkan pelanggan pertama Anda."
-        }
+        },
+        "notFound": "Pelanggan tidak ditemukan",
+        "upgradeMember": "Upgrade member",
+        "upgradeToMember": "Upgrade pelanggan menjadi member",
+        "addModalSubtitle": "Daftarkan pelanggan baru atau aktifkan sebagai member",
+        "loyaltyRegister": "Registrasi Member",
+        "loyaltyRegisterHint": "Aktifkan jika pelanggan perlu langsung menerima benefit harga dan poin member.",
+        "lastVisit": "Kunjungan Terakhir",
+        "favouriteProducts": "Produk Favorit",
+        "recentTransactions": "Transaksi Terakhir",
+        "loyaltyActivity": "Aktivitas Loyalty",
+        "historyLoadFailed": "Gagal memuat data pelanggan",
+        "tierPoints": "{{tier}} • {{points}} poin"
     },
     "transactions": {
         "title": "Transaksi",
@@ -613,7 +631,7 @@
         "cart": "Keranjang",
         "cartEmpty": "Keranjang kosong",
         "selectProduct": "Pilih produk untuk menambahkan",
-        "selectCustomer": "Pilih Pelanggan",
+        "selectCustomer": "Pilih pelanggan...",
         "generalCustomer": "Umum (Tanpa Nama)",
         "paymentMethod": "Metode Pembayaran",
         "paymentMethods": {
@@ -623,14 +641,15 @@
             "qris": "QRIS",
             "creditCard": "Kartu Kredit",
             "debitCard": "Kartu Debit",
-            "payLater": "Bayar Nanti"
+            "payLater": "Bayar Nanti",
+            "cashHint": "Pembayaran tunai langsung di kasir."
         },
         "cashInput": "Jumlah Tunai",
         "change": "Kembalian",
         "discount": "Diskon",
         "shippingCost": "Ongkos Kirim",
         "subtotal": "Subtotal",
-        "tax": "Pajak",
+        "tax": "PPN",
         "total": "Total",
         "pay": "Bayar",
         "printReceipt": "Cetak Struk",
@@ -643,7 +662,82 @@
         "productNotFound": "Produk tidak ditemukan",
         "stockInsufficient": "Stok tidak mencukupi",
         "invoice": "Invoice",
-        "posNumber": "POS #{{id}}"
+        "posNumber": "POS #{{id}}",
+        "promoAvailable": "Promo tersedia",
+        "searchProductHint": "Cari produk atau scan barcode... (tekan / untuk fokus)",
+        "cartEmptyHint": "Klik produk untuk menambahkan",
+        "itemCount_other": "{{count}} item",
+        "resumeBlocked": "Selesaikan atau tahan transaksi aktif terlebih dahulu",
+        "resumed": "Transaksi dilanjutkan",
+        "resumeFailed": "Gagal melanjutkan transaksi",
+        "holdDeleteConfirm": "Hapus transaksi yang ditahan ini?",
+        "holdDeleted": "Transaksi dihapus",
+        "holdDeleteFailed": "Gagal menghapus transaksi",
+        "heldLabel": "Transaksi Ditahan",
+        "clearCartFirst": "Kosongkan keranjang dulu",
+        "holdLabelOptional": "Label (opsional)",
+        "remaining": "Sisa",
+        "payLater": "Bayar Belakangan (Nota Barang)",
+        "payLaterHint": "Tidak perlu bayar sekarang, catat sebagai piutang.",
+        "orderDetails": "Detail Pesanan",
+        "orderType": "Tipe Pesanan",
+        "orderTypes": {
+            "inStore": "Di Tempat",
+            "takeaway": "Bawa Pulang",
+            "delivery": "Diantar"
+        },
+        "shipping": "Ongkir",
+        "discountPercent": "Diskon (%)",
+        "discountHint": "Potongan dihitung dari subtotal setelah promo & voucher",
+        "discountComputed": "= {{amount}} dari subtotal",
+        "destinationAccount": "Rekening Tujuan",
+        "selected": "Dipilih",
+        "cashPayment": "Pembayaran Tunai",
+        "billTotal": "Total tagihan {{amount}}",
+        "shortBy": "Kurang {{amount}}",
+        "cashAmount": "Jumlah Bayar",
+        "quickAmounts": "Nominal Cepat",
+        "exactAmount": "Uang pas",
+        "promoAutoActive": "Promo otomatis aktif",
+        "promoAutoHint": "Harga item sudah disesuaikan berdasarkan rule promo yang berlaku.",
+        "promoAuto": "Promo Otomatis",
+        "activePromoGroups": "Grup Promo Aktif",
+        "loyaltyMember": "Loyalty Member",
+        "loyaltySummary": "Tier {{tier}} | saldo {{points}} poin",
+        "baseSubtotal": "Subtotal Dasar",
+        "manualDiscount": "Diskon Manual",
+        "orderNotePlaceholder": "Catatan pesanan (opsional)",
+        "keyboardShortcuts": "Keyboard Shortcuts",
+        "shortcuts": {
+            "numpad": "Buka Numpad",
+            "checkout": "Selesaikan Transaksi",
+            "toggleView": "Toggle Produk/Keranjang",
+            "help": "Tampilkan Bantuan",
+            "close": "Tutup Modal"
+        },
+        "promoLoadFailed": "Gagal memuat promo aktif",
+        "addProductFailed": "Gagal menambahkan produk",
+        "updateQtyFailed": "Gagal update quantity",
+        "heldSuccess": "Transaksi ditahan",
+        "holdFailed": "Gagal menahan transaksi",
+        "syncRejected": "Sinkronisasi ditolak. Sesi mungkin kedaluwarsa — silakan muat ulang halaman.",
+        "syncFailed": "Sinkronisasi gagal ({{status}}). {{count}} transaksi masih tersimpan dan akan dicoba lagi.",
+        "syncNetwork": "jaringan",
+        "syncRowFailed": "Sync gagal: {{reason}}",
+        "unknownError": "kesalahan tidak diketahui",
+        "itemRemoved": "Item dihapus dari keranjang",
+        "itemRemoveFailed": "Gagal menghapus item",
+        "cartStillEmpty": "Keranjang masih kosong",
+        "payLaterNeedsCustomer": "Nota barang memerlukan pelanggan",
+        "payLaterNeedsDueDate": "Isi tanggal jatuh tempo untuk nota barang",
+        "amountBelowTotal": "Jumlah pembayaran kurang dari total",
+        "pickBankAccount": "Pilih rekening bank tujuan",
+        "offlineSaved": "Transaksi disimpan offline. Keranjang akan kosong setelah tersinkronisasi.",
+        "offlineSaveFailed": "Gagal menyimpan transaksi offline. Coba lagi.",
+        "checkoutSuccess": "Transaksi berhasil!",
+        "checkoutFailed": "Gagal menyimpan transaksi",
+        "redeemPoints": "Redeem Poin",
+        "maxPoints": "Maks {{points}} poin"
     },
     "receivables": {
         "title": "Piutang",
@@ -710,7 +804,11 @@
         "table": {
             "openedAt": "Buka",
             "closedAt": "Tutup"
-        }
+        },
+        "notOpenTitle": "Shift kasir belum dibuka",
+        "notOpenDescription": "Buka shift terlebih dulu untuk mengaktifkan transaksi, keranjang, dan cash closing.",
+        "openNow": "Buka Shift Sekarang",
+        "viewHistory": "Lihat Histori Shift"
     },
     "stock": {
         "opname": {
@@ -878,7 +976,10 @@
         "listCard": "Daftar Voucher",
         "benefit": "Benefit",
         "expiresAt": "Kedaluwarsa",
-        "empty": "Belum ada voucher customer."
+        "empty": "Belum ada voucher customer.",
+        "activeVouchers": "Voucher Aktif",
+        "customerVoucher": "Voucher Customer",
+        "none": "Tanpa voucher"
     },
     "segments": {
         "title": "Segment Pelanggan",
@@ -1318,7 +1419,8 @@
         "totalSpent": "Total Belanja",
         "transactions": "Transaksi",
         "lastPurchase": "Terakhir Belanja",
-        "emptyFiltered": "Belum ada member yang sesuai dengan filter."
+        "emptyFiltered": "Belum ada member yang sesuai dengan filter.",
+        "loyaltyTier": "Tier"
     },
     "dineIn": {
         "areaList": "Data Area",

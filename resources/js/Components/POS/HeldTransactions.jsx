@@ -9,19 +9,15 @@ import {
     IconX,
 } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
-
-const formatPrice = (value = 0) =>
-    Number(value || 0).toLocaleString('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    });
+import { useTranslation } from 'react-i18next';
+import { formatCurrency } from '@/Utils/format';
 
 /**
  * HeldTransactions - Compact badge with expandable panel
  * Takes minimal space when collapsed, expands to show list with max height
  */
 export default function HeldTransactions({ heldCarts = [], hasActiveCart = false }) {
+    const { t } = useTranslation();
     const [isExpanded, setIsExpanded] = useState(false);
     const [resumingId, setResumingId] = useState(null);
     const [deletingId, setDeletingId] = useState(null);
@@ -32,7 +28,7 @@ export default function HeldTransactions({ heldCarts = [], hasActiveCart = false
 
     const handleResume = (holdId) => {
         if (hasActiveCart) {
-            toast.error('Selesaikan atau tahan transaksi aktif terlebih dahulu');
+            toast.error(t('transactions.resumeBlocked'));
             return;
         }
 
@@ -44,12 +40,12 @@ export default function HeldTransactions({ heldCarts = [], hasActiveCart = false
             {
                 preserveScroll: true,
                 onSuccess: () => {
-                    toast.success('Transaksi dilanjutkan');
+                    toast.success(t('transactions.resumed'));
                     setResumingId(null);
                     setIsExpanded(false);
                 },
                 onError: (errors) => {
-                    toast.error(errors.message || 'Gagal melanjutkan transaksi');
+                    toast.error(errors.message || t('transactions.resumeFailed'));
                     setResumingId(null);
                 },
             }
@@ -57,18 +53,18 @@ export default function HeldTransactions({ heldCarts = [], hasActiveCart = false
     };
 
     const handleDelete = (holdId) => {
-        if (!confirm('Hapus transaksi yang ditahan ini?')) return;
+        if (!confirm(t('transactions.holdDeleteConfirm'))) return;
 
         setDeletingId(holdId);
 
         router.delete(route('transactions.clearHold', holdId), {
             preserveScroll: true,
             onSuccess: () => {
-                toast.success('Transaksi dihapus');
+                toast.success(t('transactions.holdDeleted'));
                 setDeletingId(null);
             },
             onError: () => {
-                toast.error('Gagal menghapus transaksi');
+                toast.error(t('transactions.holdDeleteFailed'));
                 setDeletingId(null);
             },
         });
@@ -88,10 +84,10 @@ export default function HeldTransactions({ heldCarts = [], hasActiveCart = false
                         {heldCarts.length}
                     </div>
                     <span className="text-sm font-medium text-amber-700 dark:text-amber-300">
-                        Transaksi Ditahan
+                        {t('transactions.heldLabel')}
                     </span>
                     <span className="text-xs text-amber-600 dark:text-amber-400">
-                        • {formatPrice(totalHeldAmount)}
+                        • {formatCurrency(totalHeldAmount)}
                     </span>
                 </div>
                 <IconChevronDown size={16} className="text-amber-600" />
@@ -109,7 +105,7 @@ export default function HeldTransactions({ heldCarts = [], hasActiveCart = false
                         {heldCarts.length}
                     </div>
                     <span className="text-sm font-medium text-amber-700 dark:text-amber-300">
-                        Transaksi Ditahan
+                        {t('transactions.heldLabel')}
                     </span>
                 </div>
                 <button
@@ -132,7 +128,8 @@ export default function HeldTransactions({ heldCarts = [], hasActiveCart = false
                                 {hold.label}
                             </p>
                             <p className="text-xs text-amber-600 dark:text-amber-400">
-                                {hold.items_count} item • {formatPrice(hold.total)}
+                                {t('transactions.itemCount', { count: hold.items_count })} •{' '}
+                                {formatCurrency(hold.total)}
                             </p>
                         </div>
                         <div className="flex items-center gap-1">
@@ -140,7 +137,11 @@ export default function HeldTransactions({ heldCarts = [], hasActiveCart = false
                                 onClick={() => handleResume(hold.hold_id)}
                                 disabled={resumingId === hold.hold_id || hasActiveCart}
                                 className="flex items-center gap-1 rounded bg-amber-500 px-2 py-1 text-xs font-medium text-white hover:bg-amber-600 disabled:opacity-50"
-                                title={hasActiveCart ? 'Kosongkan keranjang dulu' : 'Lanjutkan'}
+                                title={
+                                    hasActiveCart
+                                        ? t('transactions.clearCartFirst')
+                                        : t('transactions.resume')
+                                }
                             >
                                 {resumingId === hold.hold_id ? (
                                     <div className="h-3 w-3 animate-spin rounded-full border-2 border-white/30 border-t-white" />
@@ -167,6 +168,7 @@ export default function HeldTransactions({ heldCarts = [], hasActiveCart = false
  * HoldButton - Compact button to hold current transaction
  */
 export function HoldButton({ hasItems = false, onHold, isHolding = false }) {
+    const { t } = useTranslation();
     const [showLabelInput, setShowLabelInput] = useState(false);
     const [label, setLabel] = useState('');
 
@@ -185,7 +187,7 @@ export function HoldButton({ hasItems = false, onHold, isHolding = false }) {
                     type="text"
                     value={label}
                     onChange={(e) => setLabel(e.target.value)}
-                    placeholder="Label (opsional)"
+                    placeholder={t('transactions.holdLabelOptional')}
                     className="h-8 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-900"
                     autoFocus
                     onKeyDown={(e) => {
@@ -216,7 +218,7 @@ export function HoldButton({ hasItems = false, onHold, isHolding = false }) {
             className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-amber-400 px-3 py-2 text-xs font-medium text-amber-600 transition-colors hover:bg-amber-50 dark:border-amber-700 dark:text-amber-400 dark:hover:bg-amber-950/30"
         >
             <IconClock size={14} />
-            Tahan
+            {t('transactions.hold')}
         </button>
     );
 }

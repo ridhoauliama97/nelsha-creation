@@ -19,6 +19,7 @@ import {
     IconBook,
 } from '@tabler/icons-react';
 import Notification from '@/Components/Dashboard/Notification';
+import LanguageSwitcher from '@/Components/Dashboard/LanguageSwitcher';
 import { useTour } from '@/Hooks/useTour';
 import { formatCurrency, formatDate, formatTime } from '@/Utils/format';
 import { getPendingCount } from '@/Utils/offlineDb';
@@ -173,6 +174,10 @@ export default function POSLayout({ children }) {
                     >
                         <IconBook size={20} className="text-slate-500" />
                     </button>
+
+                    {/* Language Switcher — the POS is often a cashier's only screen,
+                        so it has to carry the switcher too. */}
+                    <LanguageSwitcher />
 
                     {/* Fullscreen Toggle */}
                     <button
