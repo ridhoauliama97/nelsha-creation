@@ -25,3 +25,18 @@ graphify-out
 .scratch
 docs
 *.md
+
+# ...except the documentation tree. DocsRepository scans docs/ at *runtime* for
+# both the public /dokumentasi page and the dashboard reader, so excluding it
+# makes the catalogue come back empty rather than erroring: DocsRepository
+# returns [] when the directory is missing, the page renders 200, and nothing in
+# the logs says a word. Both readers were blank in production until this.
+#
+# Both negations are listed on purpose. Checked against Docker itself, either one
+# on its own already reincludes the tree — `!docs` alone and `!docs/**/*.md` alone
+# each ship the markdown. Keeping both means the intent survives someone tidying
+# one of them away, and they must come after the rules they undo. Every other
+# README in the repo stays excluded, which is what `*.md` was for; there is a
+# test asserting exactly that, so dropping `*.md` as a "fix" fails CI.
+!docs
+!docs/**/*.md

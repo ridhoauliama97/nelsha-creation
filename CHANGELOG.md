@@ -7,6 +7,7 @@ All notable application releases are listed here. Git tags using the same
 
 ### Fixed
 
+- Fixed both documentation readers rendering an empty catalogue in production. `.dockerignore` excluded the `docs/` tree twice over — once as a bare `docs`, once through `*.md` — so the image shipped without a single markdown file, and `DocsRepository` returns `[]` for a missing directory rather than throwing. `/dokumentasi` and `/dashboard/documentation` both answered 200 with no documents and nothing in the logs to explain it.
 - Fixed the WhatsApp gateway being unusable under Docker. `wa_service_url` pointed at `http://localhost:3001`, which inside the app container is the app container itself, so every `/status` call was a connection refusal. It now points at the compose service name.
 - Fixed the WhatsApp session volume pointing at `.wwebjs_auth`, a directory `server.js` never writes to (`LocalAuth({ dataPath: './session' })`), inside the app container rather than the gateway. The WhatsApp login was therefore lost on every restart.
 - Fixed `WA_SERVICE_URL` sitting in `.env.production*` as if it configured anything. `WhatsAppService` reads the `wa_service_url` settings row; the env var was never read, and its `host.docker.internal:3001` value was not reachable from the app container either.
