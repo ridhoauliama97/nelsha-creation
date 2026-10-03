@@ -164,6 +164,35 @@ if [ -n "$GOTENBERG_URL" ] && [ "$GOTENBERG_URL" != "http://localhost:3000" ]; t
   warn "GOTENBERG_URL is '$GOTENBERG_URL'. The engine is bundled in the app container and only reachable at http://localhost:3000 from inside it — any other value breaks PDF rendering at runtime, not at boot."
 fi
 
+# ---------- outgoing mail ----------
+# The password-reset and email-verification routes both exist and both hand
+# their link to the mailer, so a mailer that sends nothing means a forgotten
+# password cannot be recovered at all.
+MAIL_MAILER="$(env_value MAIL_MAILER)"
+case "$MAIL_MAILER" in
+  resend)
+    # Selecting a provider with no credential is unambiguously broken, not a
+    # default worth shipping: the first send throws.
+    [ -n "$(env_value RESEND_KEY)" ] || die "MAIL_MAILER=resend but RESEND_KEY is empty in $ENV_FILE. Every send would throw. Get a key at resend.com/api-keys, or set MAIL_MAILER back to log."
+    ;;
+  smtp)
+    [ -n "$(env_value MAIL_HOST)" ] || warn "MAIL_MAILER=smtp but MAIL_HOST is empty — sends will fail."
+    [ -n "$(env_value MAIL_USERNAME)" ] || warn "MAIL_MAILER=smtp but MAIL_USERNAME is empty — sends will fail unless the server allows anonymous relay."
+    ;;
+  log|"")
+    # Warned, not refused, and that is a deliberate line. `.env.production.example`
+    # ships MAIL_MAILER=log because it is the honest default when no provider has
+    # been chosen yet, so dying here would make a first `./deploy.sh` on a fresh
+    # clone impossible — you could never reach the point of configuring anything.
+    # The warning carries the consequence so it cannot be skimmed past.
+    warn "MAIL_MAILER=log: nothing is sent. Password reset and email verification links land in the container log and nowhere else, so a forgotten password is unrecoverable by email."
+    warn "Configure resend (RESEND_KEY) or smtp (MAIL_HOST/MAIL_USERNAME/MAIL_PASSWORD) in $ENV_FILE when you are ready."
+    ;;
+  *)
+    warn "MAIL_MAILER='$MAIL_MAILER' — not a mailer Laravel ships with (smtp, ses, postmark, resend, sendmail, log)."
+    ;;
+esac
+
 # ---------- build & run ----------
 info "Building and starting containers (postgres 17, redis 7, app + bundled Gotenberg PDF engine)..."
 if [ "$BUILD" = "1" ]; then
@@ -260,4 +289,33 @@ if [ "$CMD" = "pdf-check" ]; then
 fi
 
 ok "Deploy complete — $APP_URL"
+
+# ---------- what this deployment actually is ----------
+# A green deploy that tells you nothing about how the stack is configured is
+# how a POS ends up running with mail pointed at a log file. Everything here is
+# already known by this point in the script, so printing it costs one exec.
+MAIL_NOTE=""
+case "$MAIL_MAILER" in
+  log|"") MAIL_NOTE=" (sends nothing)" ;;
+  resend) MAIL_NOTE=" (RESEND_KEY set)" ;;
+  smtp)   MAIL_NOTE=" (${MAIL_MAILER} via $(env_value MAIL_HOST):$(env_value MAIL_PORT))" ;;
+esac
+
+printf '\n  Production configuration\n'
+printf '    app url       : %s\n' "$APP_URL"
+printf '    database      : %s (postgres:17)\n' "${DB_CONNECTION:-pgsql}"
+printf '    mail          : %s%s\n' "${MAIL_MAILER:-log}" "$MAIL_NOTE"
+printf '    from address  : %s\n' "$(env_value MAIL_FROM_ADDRESS)"
+printf '    pdf engine    : gotenberg (bundled, in-container :3000)\n'
+printf '    accounts      : %s\n' "${USER_COUNT:-unknown}"
+case "$APP_URL" in
+  *localhost*)
+    printf '    note          : APP_URL is localhost, so links in password-reset and verification\n'
+    printf '                    emails only open on the machine running this stack.\n'
+    ;;
+  *)
+    printf '    note          : emailed links point at %s.\n' "$APP_URL"
+    ;;
+esac
+printf '\n'
 printf '  status:   ./deploy.sh status\n  logs:     ./deploy.sh logs\n  pdf:      ./deploy.sh pdf-check\n  shell:    ./deploy.sh shell\n'

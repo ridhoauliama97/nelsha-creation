@@ -27,6 +27,9 @@ All notable application releases are listed here. Git tags using the same
 
 ### Added
 
+- Added mail validation to `deploy.sh`. `MAIL_MAILER=resend` without a `RESEND_KEY` now stops the deploy, `smtp` without a host or username warns, and `MAIL_MAILER=log` warns with its consequence spelled out rather than staying silent. It warns instead of dying on `log` on purpose: that is the default in `.env.production.example`, and refusing it would make a first deploy on a fresh clone impossible.
+- Added a production-configuration block to the end of every deploy — app url, database, mailer, from address, PDF engine and account count — with an explicit note when `APP_URL` is localhost, since that decides whether a password-reset link is openable anywhere but the host.
+
 - Added Resend as a supported mail provider, via `resend/resend-php`. `MailManager::createResendTransport()` calls `Resend::client()`, so the `resend` mailer was a fatal `Class "Resend" not found` with the package absent. No application code changed: `MailManager` falls back to `config('services.resend.key')` when the mailer config carries no `key`, so setting `RESEND_KEY` is the whole configuration. `.env.production.example` documents it and keeps `MAIL_MAILER=log`, which stays the right default until a provider is chosen.
 
 - Added cached configuration and compiled views to the production deploy. Production previously ran with no cached config and no compiled views, so every request re-read every config file and recompiled every blade template it touched.
