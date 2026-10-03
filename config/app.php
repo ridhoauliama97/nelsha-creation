@@ -125,4 +125,19 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | API Rate Limit
+    |--------------------------------------------------------------------------
+    |
+    | Requests per minute allowed by the "api" rate limiter in
+    | AppServiceProvider. It lives here rather than being read with env() at
+    | that call site, because production caches its configuration and env()
+    | returns null for everything outside config/ once that cache is warm —
+    | which would have quietly pinned this to 120 on the VPS.
+    |
+    */
+
+    'api_rate_limit_per_minute' => (int) env('API_RATE_LIMIT_PER_MINUTE', 120),
+
 ];

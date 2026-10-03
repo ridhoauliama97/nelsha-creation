@@ -1,6 +1,6 @@
 # AGENTS.md — Point of Sales (Larapos fork)
 
-Open-source POS. Laravel 13 + Inertia 3.0 + React 19. Current version `v2.10.5` (`APP_VERSION` in `.env`/`.env.example` must match the git tag).
+Open-source POS. Laravel 13 + Inertia 3.0 + React 19. Current version `v2.11.0` (`APP_VERSION` in `.env`/`.env.example`/`.env.production*` must match the git tag).
 
 ## Repo & Git
 
@@ -86,11 +86,16 @@ Scheduling lives in `routes/console.php` (3 daily commands + Laravel's default `
 
 ## CI
 
-Two workflows, and they are **not** equivalent:
+Two workflows. They cover the same ground on purpose:
 
 - **`.github/workflows/build.yml`** — push to `main`/`development` + all PRs. PHP 8.4, Node 22, `pdo_sqlite`. Order: `composer install` → `npm ci` → `cp .env.example .env && key:generate` → **`vendor/bin/pint --test`** → **`npm run format:check`** → **`npm run build`** (before tests, so the Vite manifest exists) → **`npm run lint`** → **`php artisan test`**. This is the workflow that gates a PR. A second parallel job builds the Docker image with `push: false`.
-- **`.github/workflows/deploy.yml`** — push/PR to `main`. Its `ci` job only runs `composer validate` + installs + `npm run build`. It runs **neither Pint nor the test suite**, so a green `deploy.yml` does not mean tests passed.
+- **`.github/workflows/deploy.yml`** — push/PR to `main`. Its `ci` job is now **the same gate as `build.yml`**: `composer validate` → `composer install` → `npm ci` → `cp .env.example .env && key:generate` → `vendor/bin/pint --test` → `npm run format:check` → `npm run build` → `npm run lint` → `php artisan test`. Before Oct 2026 it ran only `composer validate` + installs + `npm run build`, so a green `deploy.yml` did not mean tests passed. **Keep the two files' step lists identical** — that divergence is the whole bug.
 - The `deploy` job is gated on `push` to `main` **and** a guard step that skips gracefully when `secrets.VPS_HOST` is empty. It SSHes to `/var/www/Larapos.web.id` (Node 24.15.0 via nvm, `php8.4 artisan migrate --force`) and fails the job unless `https://Larapos.web.id/` returns 200.
+- **Deployment order is load-bearing: build assets *before* `migrate`.** Vite fingerprints every bundle, so freshly-checked-out code asks for a filename that does not exist until `npm run build` finishes. The old order (`migrate` first, build second) left a ~2-minute window where a normal page load returned a blank screen. Sequence is now checkout → composer → `npm ci && npm run build` → `migrate --force` → caches → `queue:restart` → reload php-fpm.
+- **Deploys are serialised by a job-level `concurrency: {group: deploy-production, cancel-in-progress: false}`.** Job-level, not workflow-level — a workflow-level group would also put pull-request CI behind a production deploy. Two pushes arriving mid-deploy queue instead of interleaving two checkouts on one web root.
+- **The deploy verifies which commit it deployed.** `TARGET_SHA` is forwarded as a step-level env var (`env:` + `envs:`, *not* an input, and not interpolated into the script body), the server compares `git rev-parse HEAD` against it, and the success line prints the SHA. The health check retries 10× over 30s instead of curling once — `systemctl reload php8.4-fpm` plus an opcache reset is not instant, and the single curl was a coin flip. An `ERR` trap prints a rollback command naming the previous SHA.
+- **`git clean -fd` in the deploy script must never become `-fx`.** `.env`, `storage/` and `public/build` are gitignored and carry the deployed configuration, uploads and built assets.
+- **Production caches its config and views** — `config:cache` + `view:cache` in the deploy script, `config:cache` in the Docker entrypoint. That is why `route:cache` is still left off (`php artisan optimize` is off for the same reason, and it pulls in `route:cache` and `event:cache`). It also means **`env()` returns null everywhere outside `config/`** — see the guard test below.
 
 ## Testing
 
@@ -110,6 +115,8 @@ Conventions:
 - PHPUnit 12: **no `$faker` property** — use `static int $seq` counters or `uniqid()`
 - API tests: `Sanctum::actingAs($user, ['*'])` or a real token. `TransientToken` does **not** bypass the `abilities` middleware
 - There is **no JS test runner**. Frontend correctness is checked by `npm run build` + ESLint only
+
+Because there is no JS test runner, several classes are instead **guard tests over the source tree** — pure `PHPUnit\Framework\TestCase`, no `RefreshDatabase`, no HTTP. They fail with a `file:line` you can act on, which is the whole point: `TranslationCatalogTest` (locale parity), `PublicPageTranslationsTest` (key parity + dynamic item counts + locale-independent anchor ids), and `ConfigCacheSafetyTest`. The last one scans `app/`, `bootstrap/`, `database/` and `routes/` for an `env(` call — legal in `config/`, and a silent production-only bug anywhere else, because production runs `config:cache`. Its regex uses a `(?<![\w$])` lookbehind so `getenv(` does not match.
 
 ## JS Lint & Format (added Sept 2026)
 
@@ -285,7 +292,7 @@ Exception rendering (`bootstrap/app.php`): `AuthenticationException` → JSON 40
 
 **Exports** — `app/Exports/*` via `maatwebsite/excel`, all `FromCollection + ShouldAutoSize + WithHeadings + WithMapping`. Every string cell goes through `App\Support\SpreadsheetSanitizer::sanitize()`, which prefixes `'` when the **first** character is `= + - @ \t \r` (CSV/Excel formula injection). Money is cast to `(int)`, so don't expect cents. Filenames are hardcoded Indonesian (`produk.xlsx`, `customer.xlsx`, `transaksi.xlsx`) and not localized.
 
-**`puppeteer` and `html5-qrcode` were removed from the root `package.json` (Sept 2026)** — zero importers. The `PUPPETEER_SKIP_DOWNLOAD=true` prefixes still in the `Dockerfile`, both workflows, and the docs are now **vestigial no-ops** for this repo; they are harmless. Note `whatsapp-service/` has its *own* lockfile that really does pull Chromium via `whatsapp-web.js` — never leak the skip flag into that install or WhatsApp breaks with no browser.
+**`puppeteer` and `html5-qrcode` were removed from the root `package.json` (Sept 2026)** — zero importers. The `PUPPETEER_SKIP_DOWNLOAD=true` prefixes left in the `Dockerfile`, the docs and `README.md` are **vestigial no-ops** for this repo; they are harmless. They were dropped from both CI workflows in Oct 2026 — nothing downloaded Chromium for that flag to skip. Note `whatsapp-service/` has its *own* lockfile that really does pull Chromium via `whatsapp-web.js` — never leak the skip flag into that install or WhatsApp breaks with no browser.
 
 ## PDF / Gotenberg
 
@@ -299,7 +306,7 @@ Gotenberg resolves assets relative to attached files and **cannot read local pat
 - **Dead keys in `.env.production.example`:** `MIDTRANS_CLIENT_KEY` and `MIDTRANS_IS_PRODUCTION` are never read. `config/services.php` only reads `MIDTRANS_SERVER_KEY`, `XENDIT_SECRET_KEY`, `XENDIT_CALLBACK_TOKEN`; client keys and sandbox/production mode live in the **`payment_settings` table** (with env fallbacks). `docs/configuration.md` no longer lists `XENDIT_PUBLIC_KEY` (nothing ever read it); `MIDTRANS_CLIENT_KEY` / `MIDTRANS_IS_PRODUCTION` are still physically present in `.env.production.example` — harmless, but don't trust them.
 - Midtrans/Xendit webhooks need a publicly reachable `APP_URL`; they never work against `localhost`.
 - `SECURITY_BASELINE_ALLOW_HTTP=true` silences the production security baseline (only for HTTP-only LAN deploys).
-- Puppeteer's Chromium download no longer applies to the root project (`puppeteer` removed Sept 2026). The leftover `PUPPETEER_SKIP_DOWNLOAD=true` prefixes are harmless no-ops; don't bother stripping them unless you're already touching those files.
+- Puppeteer's Chromium download no longer applies to the root project (`puppeteer` removed Sept 2026). The leftover `PUPPETEER_SKIP_DOWNLOAD=true` prefixes in the `Dockerfile` and docs are harmless no-ops; don't bother stripping them unless you're already touching those files.
 - Product/avatar images need `php artisan storage:link` locally; the Docker entrypoint creates the symlink itself.
 - A stale permission cache survives re-seeding (the session keeps the old set) — log out and back in.
 - Running Pint can produce a large diff unrelated to your change (it expands multi-line arrays and closures). Reformat only the files you touched: `vendor/bin/pint path/to/File.php`.
