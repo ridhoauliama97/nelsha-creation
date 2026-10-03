@@ -43,6 +43,11 @@ services:
     # No `ports:`. See above.
     environment:
       PORT: "3001"
+      # Bring the gateway up on its own. Without it the container answers
+      # /status with connected:false until a human opens the settings page and
+      # presses Start, and invoice and CRM messages silently stop.
+      WA_AUTO_START: "true"
+      WA_RETRY_MS: "15000"
     volumes:
       # Must be ./session relative to server.js's WORKDIR, i.e. /app/session.
       # This is the WhatsApp login: lose it and every restart demands a new QR.
