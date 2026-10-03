@@ -19,7 +19,7 @@ import {
     IconBook,
 } from '@tabler/icons-react';
 import Notification from '@/Components/Dashboard/Notification';
-import LanguageSwitcher from '@/Components/Dashboard/LanguageSwitcher';
+import LanguageSwitcher from '@/Components/Shared/LanguageSwitcher';
 import { useTour } from '@/Hooks/useTour';
 import { formatCurrency, formatDate, formatTime } from '@/Utils/format';
 import { getPendingCount } from '@/Utils/offlineDb';

@@ -1647,5 +1647,440 @@
         "translatedFallback": "Dokumen ini belum diterjemahkan — versi Bahasa Indonesia yang ditampilkan.",
         "switchTo": "Baca dalam {{language}}",
         "pagination": "Navigasi dokumen"
+    },
+    "public": {
+        "nav": {
+            "features": "Fitur",
+            "documentation": "Dokumentasi",
+            "roadmap": "Roadmap",
+            "contributing": "Kontribusi",
+            "star": "Star",
+            "signIn": "Masuk",
+            "getSource": "Get Source"
+        },
+        "footer": {
+            "tagline": "Sistem kasir open source untuk UMKM",
+            "github": "GitHub",
+            "license": "Lisensi MIT",
+            "madeBy": "Dibuat oleh",
+            "updatedBy": "Updated & Maintained by"
+        },
+        "welcome": {
+            "meta": "Larapos — Sistem Kasir Open Source untuk UMKM",
+            "hero": {
+                "badge": "Open Source · Lisensi MIT",
+                "title": "Sistem Kasir Modern",
+                "titleAccent": "Gratis & Open Source",
+                "lead": "Larapos adalah aplikasi point of sale lengkap untuk warung, toko, dan UMKM Indonesia — multi-warehouse, PPN, loyalty & CRM, WhatsApp gateway, hingga offline mode. Self-hosted, data 100% milik Anda.",
+                "starCta": "Star di GitHub",
+                "tryDemo": "Coba Demo",
+                "previewAlt": "Pratinjau POS Larapos"
+            },
+            "stats": {
+                "stars": "GitHub Stars",
+                "features": "Fitur Lengkap",
+                "openSource": "Open Source",
+                "modules": "Modul Terintegrasi"
+            },
+            "screenshots": {
+                "title": "Tampilan Aplikasi",
+                "lead": "Dari kasir harian hingga laporan manajemen — semua dalam satu aplikasi yang rapi dan cepat.",
+                "viewAll": "Lihat galeri lengkap (33 screenshot)",
+                "item": {
+                    "dashboard": "Dasbor",
+                    "pos": "Kasir",
+                    "opname": "Stock Opname",
+                    "receivables": "Piutang",
+                    "salesReport": "Laporan Penjualan"
+                }
+            },
+            "features": {
+                "title": "Fitur Lengkap untuk Bisnis Nyata",
+                "lead": "44+ modul terintegrasi — dari transaksi harian sampai analitik lanjutan, dirancang untuk kebutuhan UMKM Indonesia.",
+                "exploreAll": "Jelajahi semua fitur"
+            },
+            "feature": {
+                "pos": {
+                    "title": "POS Cepat & Mudah",
+                    "desc": "Cari produk via barcode atau keyboard, scan pakai kamera (PWA), cart hold/resume, dan checkout dalam hitungan detik."
+                },
+                "payments": {
+                    "title": "Multi-Pembayaran",
+                    "desc": "Tunai, transfer bank, QRIS (Midtrans), Xendit, hingga pay later (piutang) — semua dalam satu kasir."
+                },
+                "warehouse": {
+                    "title": "Multi-Gudang",
+                    "desc": "Stok terpisah per gudang/cabang, transfer antar gudang, stock opname, dan tracking batch/expiry (FEFO)."
+                },
+                "tax": {
+                    "title": "PPN & Pajak",
+                    "desc": "Dukungan PPN 11% (exclusive/inclusive), data NPWP pelanggan, dan laporan pajak yang rapi."
+                },
+                "reports": {
+                    "title": "Laporan & Insight",
+                    "desc": "Laporan penjualan, profit & margin, performa per kasir, jam sibuk, dan repeat customer."
+                },
+                "finance": {
+                    "title": "Piutang & Hutang",
+                    "desc": "Kelola piutang pelanggan & hutang supplier dengan aging analysis dan partial payment."
+                },
+                "crm": {
+                    "title": "CRM & Loyalitas",
+                    "desc": "Member tiers, poin loyalitas, voucher, segmentasi pelanggan otomatis, dan campaign pemasaran."
+                },
+                "whatsapp": {
+                    "title": "WhatsApp Gateway",
+                    "desc": "Kirim struk, pengingat piutang, dan promo via WhatsApp jika service Node dan perangkat sudah terhubung."
+                },
+                "rbac": {
+                    "title": "RBAC & Audit Log",
+                    "desc": "Kontrol akses per role (admin/kasir), persetujuan diskon, dan jejak audit before/after setiap perubahan."
+                },
+                "offline": {
+                    "title": "Mode Offline",
+                    "desc": "Checkout yang sudah disiapkan dapat masuk antrean offline dan tersinkron saat koneksi kembali."
+                },
+                "dineIn": {
+                    "title": "Menu QR Dine-in",
+                    "desc": "Pelanggan memindai QR meja, melihat menu, membuat pesanan, dan memantau statusnya sampai diproses staf."
+                },
+                "api": {
+                    "title": "API & Integrasi",
+                    "desc": "API terautentikasi untuk master data, POS, checkout, shift, transaksi, dan sinkronisasi offline."
+                }
+            },
+            "techStack": {
+                "title": "Teknologi Modern",
+                "lead": "Dibangun dengan teknologi yang teruji, cepat, dan mudah dikembangkan"
+            },
+            "install": {
+                "title": "Instalasi dalam Hitungan Menit",
+                "lead": "Clone, install, lalu buka wizard setup untuk membuat akun admin, profil toko, kategori, dan gudang utama.",
+                "commentRun": "Jalankan server, queue, logs, dan Vite",
+                "commentOpen": "Buka http://localhost:8000 dan selesaikan wizard /setup",
+                "readDocs": "Baca dokumentasi lengkap"
+            },
+            "demo": {
+                "title": "Ingin Coba Langsung?",
+                "lead": "Untuk mencoba aplikasi, jalankan instalasi lokal dan selesaikan wizard setup. Seeder utama tidak membuat akun demo atau sample data.",
+                "cta": "Mulai Setup"
+            },
+            "faq": {
+                "title": "Pertanyaan Umum",
+                "free": {
+                    "q": "Apakah Larapos benar-benar gratis?",
+                    "a": "Ya. Larapos dirilis di bawah lisensi MIT, sehingga bebas digunakan, dimodifikasi, dan didistribusikan. Hosting, hardware, biaya payment gateway, dan layanan pihak ketiga tetap menjadi tanggung jawab pengguna."
+                },
+                "multiBranch": {
+                    "q": "Bisakah dipakai untuk bisnis multi-cabang?",
+                    "a": "Bisa. Larapos mendukung multi-warehouse dengan stok terpisah per gudang/cabang, transfer stok antar gudang, dan laporan per gudang."
+                },
+                "offline": {
+                    "q": "Bagaimana kalau internet di toko mati?",
+                    "a": "Checkout yang sudah disiapkan dapat masuk antrean lokal dan tersinkron otomatis saat koneksi kembali. Menambahkan produk baru ke cart saat offline masih memiliki keterbatasan karena cart berbasis server."
+                },
+                "install": {
+                    "q": "Apa saja yang dibutuhkan untuk instalasi?",
+                    "a": "PHP 8.3+, MySQL/MariaDB, Composer, Node.js 18+, dan npm. Untuk WhatsApp Gateway, siapkan Chrome/Chromium dan service Node terpisah. Semua panduan ada di dokumentasi getting-started."
+                },
+                "contribute": {
+                    "q": "Bagaimana cara berkontribusi?",
+                    "a": "Fork repository, buat branch dari development (feature/nama-fitur), lalu buat Pull Request ke development. Pastikan php artisan test lulus sebelum submit."
+                }
+            },
+            "cta": {
+                "title": "Siap Kelola Bisnis dengan Larapos?",
+                "lead": "Gratis digunakan dan dimodifikasi di bawah lisensi MIT, dengan data tetap berada di infrastruktur Anda."
+            }
+        },
+        "features": {
+            "meta": "Fitur Lengkap — Larapos",
+            "title": "Fitur Lengkap untuk Bisnis Nyata",
+            "lead": "Fitur terintegrasi dari kasir harian sampai analitik lanjutan, gratis digunakan dan open source di bawah lisensi MIT.",
+            "pillNavLabel": "Daftar fitur",
+            "screenshotAlt": "Screenshot {{module}}",
+            "cta": {
+                "title": "Ada fitur yang kamu butuhkan?",
+                "lead": "Karena open source, fitur baru bisa datang dari siapa saja — termasuk kamu.",
+                "button": "Ajukan ide fitur di GitHub"
+            },
+            "module": {
+                "pos": {
+                    "title": "POS & Transaksi",
+                    "desc": "Inti dari Larapos — kasir yang cepat, fleksibel, dan bisa diandalkan setiap hari.",
+                    "item1": "Pencarian produk via barcode / keyword",
+                    "item2": "Scan barcode dengan kamera (PWA)",
+                    "item3": "Cart multi-item dengan hold & resume",
+                    "item4": "Checkout multi-metode: tunai, transfer, Midtrans, Xendit, pay later",
+                    "item5": "Multi-satuan produk (pcs, box, kg, karton) dengan konversi stok",
+                    "item6": "Promo engine: diskon, qty break, bundle, buy-x-get-y",
+                    "item7": "Persetujuan diskon (approval workflow)",
+                    "item8": "Cetak struk thermal 58/80mm (WebUSB)",
+                    "item9": "Offline checkout — transaksi yang sudah disiapkan diantrikan dan disinkronkan saat online"
+                },
+                "inventory": {
+                    "title": "Inventory & Multi-Warehouse",
+                    "desc": "Kontrol penuh atas stok di semua gudang dan cabang.",
+                    "item1": "Produk, kategori, dan barcode",
+                    "item2": "Stok terpisah per gudang/cabang",
+                    "item3": "Transfer stok antar warehouse (draft → send → receive)",
+                    "item4": "Stock opname per warehouse",
+                    "item5": "Riwayat mutasi stok lengkap",
+                    "item6": "Tracking batch & expiry date (FEFO)",
+                    "item7": "Composite products / kits",
+                    "item8": "Reorder point + rekomendasi PO otomatis",
+                    "item9": "Notifikasi stok menipis"
+                },
+                "purchasing": {
+                    "title": "Purchasing & Supplier",
+                    "desc": "Rantai pengadaan yang rapi dari PO sampai hutang supplier.",
+                    "item1": "Purchase Order (draft → ordered → partial → completed)",
+                    "item2": "Goods Receiving dengan input batch",
+                    "item3": "Supplier Returns",
+                    "item4": "Kelola data supplier",
+                    "item5": "Hutang supplier (payables) dengan aging analysis"
+                },
+                "finance": {
+                    "title": "Finance & Piutang",
+                    "desc": "Arus uang terkontrol — piutang, hutang, dan pajak dalam satu tempat.",
+                    "item1": "Piutang pelanggan dengan partial payment",
+                    "item2": "Aging analysis + catatan penagihan",
+                    "item3": "Hutang supplier & pembayaran",
+                    "item4": "PPN 11% (exclusive/inclusive) & data NPWP",
+                    "item5": "Customer portal: pelanggan lihat invoice & bayar online"
+                },
+                "crm": {
+                    "title": "CRM & Loyalty",
+                    "desc": "Tumbuhkan bisnis dengan pelanggan yang kembali lagi.",
+                    "item1": "Manajemen customer + wilayah Indonesia",
+                    "item2": "Member tiers (regular, silver, gold, platinum)",
+                    "item3": "Poin loyalty (earn & redeem)",
+                    "item4": "Voucher pelanggan",
+                    "item5": "Segmentasi otomatis (manual & rule-based)",
+                    "item6": "Campaign automation: reminder & promo",
+                    "item7": "WhatsApp Gateway: struk, reminder, dan promo otomatis"
+                },
+                "reports": {
+                    "title": "Laporan & Insight",
+                    "desc": "Keputusan bisnis berbasis data, bukan perasaan.",
+                    "item1": "Laporan penjualan dengan filter & ringkasan",
+                    "item2": "Laporan profit & margin analysis",
+                    "item3": "Advanced insights: jam sibuk, performa kasir, repeat customer",
+                    "item4": "PDF invoice, receipt (80/58mm), shipping label",
+                    "item5": "PDF piutang & hutang",
+                    "item6": "Export ke Excel (produk, customer, transaksi)"
+                },
+                "admin": {
+                    "title": "Admin & Keamanan",
+                    "desc": "Siapa punya akses apa, dan siapa mengubah apa — selalu jelas.",
+                    "item1": "RBAC penuh: users, roles, permissions",
+                    "item2": "Audit log with before/after snapshot",
+                    "item3": "Step-up authentication untuk aksi sensitif",
+                    "item4": "Import produk & customer dari Excel",
+                    "item5": "App versioning terpusat (APP_VERSION)",
+                    "item6": "Manajemen shift kasir"
+                },
+                "payments": {
+                    "title": "Payment & Pengaturan",
+                    "desc": "Terima pembayaran apa pun yang pelanggan Anda pakai.",
+                    "item1": "Payment gateway: Midtrans & Xendit",
+                    "item2": "Bank accounts untuk transfer manual",
+                    "item3": "Multi price list per kelompok pelanggan",
+                    "item4": "Sales target & store profile",
+                    "item5": "Pengaturan printer & pajak",
+                    "item6": "Multi-bahasa: Indonesia & English"
+                },
+                "dineIn": {
+                    "title": "Dine-in QR & Self-Order",
+                    "desc": "Pelanggan dapat membuka menu dari QR meja, membuat pesanan, dan memantau statusnya.",
+                    "item1": "Area dan floor plan meja",
+                    "item2": "QR code unik per meja",
+                    "item3": "Menu publik dan keranjang pelanggan",
+                    "item4": "Status order dengan polling",
+                    "item5": "Staff dapat menerima atau menolak pesanan",
+                    "item6": "Pembayaran saat ini melalui kasir"
+                },
+                "api": {
+                    "title": "API & Integrasi",
+                    "desc": "Endpoint terautentikasi untuk integrasi aplikasi, perangkat, dan sinkronisasi POS.",
+                    "item1": "Auth token berbasis Sanctum",
+                    "item2": "Master data produk, customer, kategori, gudang, dan supplier",
+                    "item3": "Cart, shift, checkout, transaksi, dan offline sync",
+                    "item4": "Proteksi ability sesuai permission pengguna",
+                    "item5": "Dokumentasi API tersedia melalui Scramble"
+                }
+            }
+        },
+        "roadmap": {
+            "meta": "Roadmap — Larapos",
+            "badge": "Roadmap",
+            "title": "Perjalanan Larapos",
+            "lead": "Dari kasir sederhana menjadi ekosistem POS lengkap — dan masih terus berkembang bersama komunitas.",
+            "directionsTitle": "Arah ke Depan",
+            "directionsLead": "Prioritas dibentuk bersama komunitas — dari feedback pengguna dan kontributor.",
+            "cta": {
+                "title": "Roadmap dibentuk oleh komunitas",
+                "lead": "Punya ide fitur? Laporkan bug? Atau ingin mengerjakan salah satu arah di atas? Semua dimulai dari GitHub.",
+                "issue": "Buat Issue / Ide",
+                "contribute": "Mulai berkontribusi"
+            },
+            "release": {
+                "v2_0": {
+                    "date": "2025",
+                    "tag": "Revamp besar",
+                    "item1": "Redesign UI modern & responsive",
+                    "item2": "33 screenshot dokumentasi semua modul",
+                    "item3": "Fondasi arsitektur service layer"
+                },
+                "v2_1": {
+                    "date": "2025",
+                    "tag": "Komunikasi",
+                    "item1": "WhatsApp Gateway via whatsapp-web.js",
+                    "item2": "App versioning terpusat (APP_VERSION)",
+                    "item3": "Notifikasi low stock & aging"
+                },
+                "v2_2": {
+                    "date": "2026",
+                    "tag": "Upgrade Stack",
+                    "item1": "Upgrade Laravel 12 → 13",
+                    "item2": "Inertia v3 + React 19",
+                    "item3": "Multi-language (Indonesia & English)"
+                },
+                "v2_3": {
+                    "date": "2026",
+                    "tag": "Penguatan POS",
+                    "item1": "Perbaikan cart & penanganan shift",
+                    "item2": "Fallback stok per warehouse",
+                    "item3": "Dokumentasi lengkap per modul"
+                },
+                "v2_3_1": {
+                    "date": "Agu 2026",
+                    "tag": "Maintenance",
+                    "item1": "Rilis pemeliharaan & penyempurnaan",
+                    "item2": "CI/CD pipeline (build + auto-deploy)",
+                    "item3": "Landing page & situs publik baru",
+                    "item4": "Perbaikan portal customer & invoice PDF"
+                },
+                "v2_4_0": {
+                    "date": "Sep 2026",
+                    "tag": "Dine-in QR",
+                    "item1": "QR menu dan self-order pelanggan",
+                    "item2": "Floor plan area dan meja",
+                    "item3": "Status pesanan publik dan alur accept/reject staff"
+                },
+                "v2_5_0": {
+                    "date": "Sep 2026",
+                    "tag": "Onboarding",
+                    "item1": "First-install setup wizard",
+                    "item2": "Unified local development command"
+                },
+                "v2_6_0": {
+                    "date": "Sep 2026",
+                    "tag": "Guided Tour",
+                    "item1": "Guided tour untuk onboarding pengguna baru"
+                },
+                "v2_7_0": {
+                    "date": "Sep 2026",
+                    "tag": "Setup Checklist",
+                    "item1": "Tour replay dan checklist setup aplikasi"
+                },
+                "v2_8_0": {
+                    "date": "Sep 2026",
+                    "tag": "Offline & QRIS",
+                    "item1": "Offline transaction sync dan dynamic QRIS"
+                },
+                "v2_9_0": {
+                    "date": "Sep 2026",
+                    "tag": "Cashier Operations",
+                    "item1": "Cash movement shift, laporan X/Z, dan order types"
+                },
+                "v2_10_0": {
+                    "date": "Sep 2026",
+                    "tag": "Printing",
+                    "item1": "Auto-print dan ESC/POS WebUSB"
+                },
+                "v2_10_1": {
+                    "date": "Sep 2026",
+                    "tag": "Maintenance",
+                    "item1": "Perbaikan walk-in checkout dan dokumentasi"
+                },
+                "v2_10_2": {
+                    "date": "Sep 2026",
+                    "tag": "Maintenance",
+                    "item1": "Perbaikan tour dan replay behavior"
+                },
+                "v2_10_3": {
+                    "date": "Sep 2026",
+                    "tag": "Maintenance",
+                    "item1": "Stabilisasi setup wizard dan first-run flow"
+                },
+                "v2_10_4": {
+                    "date": "Sep 2026",
+                    "tag": "Rilis saat ini",
+                    "item1": "Reuse warehouse seeded pada setup wizard",
+                    "item2": "Perbaikan submission form setup wizard"
+                }
+            },
+            "direction": {
+                "mobile": {
+                    "title": "Pengalaman mobile yang lebih dalam",
+                    "desc": "Penyempurnaan offline: conflict handling, retry queue, observability, dan dukungan master data yang lebih luas."
+                },
+                "ecosystem": {
+                    "title": "Integrasi ekosistem",
+                    "desc": "Ekspansi payment gateway & kurir pengiriman, konektor akuntansi, dan integrasi e-commerce."
+                },
+                "developer": {
+                    "title": "Ekosistem pengembang",
+                    "desc": "Memperluas dokumentasi API yang sudah tersedia, tema/plugin, dan tooling yang memudahkan kontribusi."
+                }
+            }
+        },
+        "contributing": {
+            "meta": "Kontribusi — Larapos",
+            "badge": "Kontribusi",
+            "title": "Bantu Larapos Tumbuh",
+            "lead": "Open source hidup dari kontributor — laporan bug, perbaikan kode, dokumentasi, atau sekadar ide. Semua disambut!",
+            "gitWorkflow": {
+                "title": "Git Workflow",
+                "branchHeader": "Branch",
+                "purposeHeader": "Fungsi",
+                "branches": {
+                    "main": "Production. Hanya dari merge release",
+                    "development": "Integrasi. Semua feature branch merge ke sini",
+                    "feature/*": "Kerja fitur baru. Branch dari development, PR ke development",
+                    "fix/*": "Hotfix. Branch dari main, PR ke main + development",
+                    "release/*": "Release candidate. Dari development, merge ke main + tag"
+                },
+                "flow": "feature/nama-fitur → development → release/x.y.z → main (tag vX.Y.Z)"
+            },
+            "setup": {
+                "title": "Setup Lingkungan Dev",
+                "twoTerminals": "Jalankan di 2 terminal",
+                "seedNote": "Data contoh (produk, transaksi, user) sudah termasuk via {{command}}. Akun default: {{admin}} (admin) dan {{cashier}} (kasir), password: {{password}}."
+            },
+            "testing": {
+                "title": "Testing",
+                "tools": {
+                    "test": "Test otomatis berjalan di SQLite in-memory — tidak butuh MySQL untuk mengetes.",
+                    "pint": "Format kode PHP otomatis sesuai standar Laravel."
+                },
+                "tip": "Saat menulis test produk, set tax_rate=0 agar grand_total tidak berubah oleh PPN."
+            },
+            "checklist": {
+                "title": "Checklist Pull Request",
+                "item1": "Jalankan php artisan test — pastikan semua lulus",
+                "item2": "Jalankan vendor/bin/pint untuk formatting kode",
+                "item3": "Tulis deskripsi PR yang jelas (apa & mengapa)",
+                "item4": "Referensikan issue yang dikerjakan (fixes #123)",
+                "item5": "Sertakan screenshot sebelum/after untuk perubahan UI"
+            },
+            "cta": {
+                "title": "Siap Berkontribusi?",
+                "lead": "Mulai dari issue berlabel \"good first issue\" — atau baca panduan lengkap di CONTRIBUTING.md.",
+                "findIssue": "Cari Good First Issue",
+                "readContributing": "Baca CONTRIBUTING.md"
+            }
+        }
     }
 }

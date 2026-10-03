@@ -1658,5 +1658,440 @@
         "translatedFallback": "This document has not been translated — the Bahasa Indonesia version is shown.",
         "switchTo": "Read in {{language}}",
         "pagination": "Document navigation"
+    },
+    "public": {
+        "nav": {
+            "features": "Features",
+            "documentation": "Documentation",
+            "roadmap": "Roadmap",
+            "contributing": "Contributing",
+            "star": "Star",
+            "signIn": "Sign in",
+            "getSource": "Get Source"
+        },
+        "footer": {
+            "tagline": "Open source POS for small businesses",
+            "github": "GitHub",
+            "license": "MIT License",
+            "madeBy": "Created by",
+            "updatedBy": "Updated & Maintained by"
+        },
+        "welcome": {
+            "meta": "Larapos — Open Source POS for Small Businesses",
+            "hero": {
+                "badge": "Open Source · MIT License",
+                "title": "A Modern POS System",
+                "titleAccent": "Free & Open Source",
+                "lead": "Larapos is a complete point-of-sale application for Indonesian shops and small businesses — multi-warehouse, VAT, loyalty & CRM, a WhatsApp gateway, and offline mode. Self-hosted, with your data staying yours.",
+                "starCta": "Star on GitHub",
+                "tryDemo": "Try the Demo",
+                "previewAlt": "Larapos POS preview"
+            },
+            "stats": {
+                "stars": "GitHub Stars",
+                "features": "Complete Features",
+                "openSource": "Open Source",
+                "modules": "Integrated Modules"
+            },
+            "screenshots": {
+                "title": "Inside the App",
+                "lead": "From the daily till to management reports — all in one tidy, fast application.",
+                "viewAll": "View the full gallery (33 screenshots)",
+                "item": {
+                    "dashboard": "Dashboard",
+                    "pos": "Till",
+                    "opname": "Stock Opname",
+                    "receivables": "Receivables",
+                    "salesReport": "Sales Report"
+                }
+            },
+            "features": {
+                "title": "Complete Features for a Real Business",
+                "lead": "44+ integrated modules — from daily transactions through advanced analytics, built around how Indonesian small businesses actually work.",
+                "exploreAll": "Explore every feature"
+            },
+            "feature": {
+                "pos": {
+                    "title": "Fast & Easy POS",
+                    "desc": "Find products by barcode or keyboard, scan with the camera (PWA), hold and resume carts, and check out in seconds."
+                },
+                "payments": {
+                    "title": "Multiple Payment Methods",
+                    "desc": "Cash, bank transfer, QRIS (Midtrans), Xendit, and even pay later (receivables) — all on one till."
+                },
+                "warehouse": {
+                    "title": "Multi-Warehouse",
+                    "desc": "Stock split per warehouse or branch, transfers between them, stock opname, and batch/expiry tracking (FEFO)."
+                },
+                "tax": {
+                    "title": "VAT & Tax",
+                    "desc": "11% VAT support (exclusive/inclusive), customer tax numbers, and tidy tax reporting."
+                },
+                "reports": {
+                    "title": "Reports & Insights",
+                    "desc": "Sales, profit and margin, per-cashier performance, busy hours, and repeat customers."
+                },
+                "finance": {
+                    "title": "Receivables & Payables",
+                    "desc": "Manage customer receivables and supplier payables with aging analysis and partial payments."
+                },
+                "crm": {
+                    "title": "CRM & Loyalty",
+                    "desc": "Member tiers, loyalty points, vouchers, automatic customer segmentation, and marketing campaigns."
+                },
+                "whatsapp": {
+                    "title": "WhatsApp Gateway",
+                    "desc": "Send receipts, receivable reminders, and promotions over WhatsApp once the Node service and a device are connected."
+                },
+                "rbac": {
+                    "title": "RBAC & Audit Log",
+                    "desc": "Per-role access control (admin/cashier), discount approval, and a before/after audit trail of every change."
+                },
+                "offline": {
+                    "title": "Offline Mode",
+                    "desc": "A checkout that was already prepared can go into the offline queue and sync once you are back online."
+                },
+                "dineIn": {
+                    "title": "Dine-in QR Menu",
+                    "desc": "Customers scan the table QR, browse the menu, place an order, and track its status until staff process it."
+                },
+                "api": {
+                    "title": "API & Integrations",
+                    "desc": "An authenticated API for master data, POS, checkout, shifts, transactions, and offline sync."
+                }
+            },
+            "techStack": {
+                "title": "Modern Tech Stack",
+                "lead": "Built on technology that is proven, fast, and easy to extend"
+            },
+            "install": {
+                "title": "Installation in Minutes",
+                "lead": "Clone, install, then open the setup wizard to create the admin account, store profile, categories, and main warehouse.",
+                "commentRun": "Run the server, queue, logs, and Vite",
+                "commentOpen": "Open http://localhost:8000 and finish the /setup wizard",
+                "readDocs": "Read the full documentation"
+            },
+            "demo": {
+                "title": "Want to Try It Yourself?",
+                "lead": "To try the application, run a local install and finish the setup wizard. The main seeder creates no demo account or sample data.",
+                "cta": "Start Setup"
+            },
+            "faq": {
+                "title": "Frequently Asked Questions",
+                "free": {
+                    "q": "Is Larapos really free?",
+                    "a": "Yes. Larapos is released under the MIT licence, so you are free to use, modify, and redistribute it. Hosting, hardware, payment gateway fees, and third-party services remain your responsibility."
+                },
+                "multiBranch": {
+                    "q": "Can it be used for a multi-branch business?",
+                    "a": "Yes. Larapos supports multi-warehouse with stock split per warehouse or branch, transfers between warehouses, and per-warehouse reports."
+                },
+                "offline": {
+                    "q": "What if the shop loses internet?",
+                    "a": "A checkout that was already prepared can go into a local queue and sync automatically once you are back online. Adding new products to the cart while offline is still limited, because the cart is server-based."
+                },
+                "install": {
+                    "q": "What do I need to install it?",
+                    "a": "PHP 8.3+, MySQL/MariaDB, Composer, Node.js 18+, and npm. For the WhatsApp Gateway you also need Chrome/Chromium and a separate Node service. Every guide is in the getting-started documentation."
+                },
+                "contribute": {
+                    "q": "How can I contribute?",
+                    "a": "Fork the repository, branch from development (feature/your-feature), then open a Pull Request against development. Make sure php artisan test passes before you submit."
+                }
+            },
+            "cta": {
+                "title": "Ready to Run Your Business on Larapos?",
+                "lead": "Free to use and modify under the MIT licence, with your data staying on your own infrastructure."
+            }
+        },
+        "features": {
+            "meta": "Complete Features — Larapos",
+            "title": "Complete Features for a Real Business",
+            "lead": "Integrated features from the daily till through advanced analytics, free to use and open source under the MIT licence.",
+            "pillNavLabel": "Feature list",
+            "screenshotAlt": "{{module}} screenshot",
+            "cta": {
+                "title": "Missing a feature you need?",
+                "lead": "Because it is open source, new features can come from anyone — including you.",
+                "button": "Suggest a feature on GitHub"
+            },
+            "module": {
+                "pos": {
+                    "title": "POS & Transactions",
+                    "desc": "The heart of Larapos — a till that is fast, flexible, and dependable every day.",
+                    "item1": "Product search by barcode or keyword",
+                    "item2": "Scan barcodes with the camera (PWA)",
+                    "item3": "Multi-item cart with hold and resume",
+                    "item4": "Multi-method checkout: cash, transfer, Midtrans, Xendit, pay later",
+                    "item5": "Multiple units per product (pcs, box, kg, carton) with stock conversion",
+                    "item6": "Promo engine: discounts, quantity breaks, bundles, buy-x-get-y",
+                    "item7": "Discount approval workflow",
+                    "item8": "Thermal receipt printing 58/80mm (WebUSB)",
+                    "item9": "Offline checkout — prepared transactions queue up and sync once online"
+                },
+                "inventory": {
+                    "title": "Inventory & Multi-Warehouse",
+                    "desc": "Full control of stock across every warehouse and branch.",
+                    "item1": "Products, categories, and barcodes",
+                    "item2": "Stock split per warehouse or branch",
+                    "item3": "Stock transfers between warehouses (draft → send → receive)",
+                    "item4": "Stock opname per warehouse",
+                    "item5": "A complete stock-movement history",
+                    "item6": "Batch and expiry-date tracking (FEFO)",
+                    "item7": "Composite products and kits",
+                    "item8": "Reorder points and automatic purchase-order suggestions",
+                    "item9": "Low-stock notifications"
+                },
+                "purchasing": {
+                    "title": "Purchasing & Suppliers",
+                    "desc": "A tidy procurement chain, from purchase order to supplier debt.",
+                    "item1": "Purchase orders (draft → ordered → partial → completed)",
+                    "item2": "Goods receiving with batch entry",
+                    "item3": "Supplier returns",
+                    "item4": "Supplier records",
+                    "item5": "Supplier payables with aging analysis"
+                },
+                "finance": {
+                    "title": "Finance & Receivables",
+                    "desc": "Money under control — receivables, payables, and tax in one place.",
+                    "item1": "Customer receivables with partial payment",
+                    "item2": "Aging analysis plus collection notes",
+                    "item3": "Supplier payables and payments",
+                    "item4": "11% VAT (exclusive/inclusive) and tax numbers",
+                    "item5": "Customer portal: customers view invoices and pay online"
+                },
+                "crm": {
+                    "title": "CRM & Loyalty",
+                    "desc": "Grow the business with customers who come back.",
+                    "item1": "Customer records with Indonesian regions",
+                    "item2": "Member tiers (regular, silver, gold, platinum)",
+                    "item3": "Loyalty points (earn and redeem)",
+                    "item4": "Customer vouchers",
+                    "item5": "Automatic segmentation (manual and rule-based)",
+                    "item6": "Campaign automation: reminders and promotions",
+                    "item7": "WhatsApp gateway: receipts, reminders, and automatic promotions"
+                },
+                "reports": {
+                    "title": "Reports & Insights",
+                    "desc": "Business decisions based on data, not on gut feel.",
+                    "item1": "Sales reports with filters and summaries",
+                    "item2": "Profit and margin analysis reports",
+                    "item3": "Advanced insights: busy hours, cashier performance, repeat customers",
+                    "item4": "PDF invoices, receipts (80/58mm), shipping labels",
+                    "item5": "PDF receivables and payables",
+                    "item6": "Excel exports (products, customers, transactions)"
+                },
+                "admin": {
+                    "title": "Administration & Security",
+                    "desc": "Who can access what, and who changed what — always on the record.",
+                    "item1": "Full RBAC: users, roles, permissions",
+                    "item2": "Audit log with before/after snapshots",
+                    "item3": "Step-up authentication for sensitive actions",
+                    "item4": "Import products and customers from Excel",
+                    "item5": "Centralised app versioning (APP_VERSION)",
+                    "item6": "Cashier shift management"
+                },
+                "payments": {
+                    "title": "Payments & Settings",
+                    "desc": "Accept whatever payment methods your customers use.",
+                    "item1": "Payment gateways: Midtrans and Xendit",
+                    "item2": "Bank accounts for manual transfers",
+                    "item3": "Multiple price lists per customer group",
+                    "item4": "Sales targets and store profile",
+                    "item5": "Printer and tax settings",
+                    "item6": "Multiple languages: Indonesian and English"
+                },
+                "dineIn": {
+                    "title": "Dine-in QR & Self-Order",
+                    "desc": "Customers open the menu from a table QR, place an order, and track its status.",
+                    "item1": "Areas and a table floor plan",
+                    "item2": "A unique QR code per table",
+                    "item3": "Public menu and customer cart",
+                    "item4": "Order status with polling",
+                    "item5": "Staff can accept or reject an order",
+                    "item6": "Payment is currently handled at the till"
+                },
+                "api": {
+                    "title": "API & Integrations",
+                    "desc": "Authenticated endpoints for integrating apps, devices, and POS sync.",
+                    "item1": "Sanctum-based auth tokens",
+                    "item2": "Master data for products, customers, categories, warehouses, and suppliers",
+                    "item3": "Cart, shift, checkout, transactions, and offline sync",
+                    "item4": "Ability checks driven by user permissions",
+                    "item5": "API documentation is available through Scramble"
+                }
+            }
+        },
+        "roadmap": {
+            "meta": "Roadmap — Larapos",
+            "badge": "Roadmap",
+            "title": "The Larapos Journey",
+            "lead": "From a simple till into a complete POS ecosystem — and still growing with the community.",
+            "directionsTitle": "Where It Goes Next",
+            "directionsLead": "Priorities are set with the community, from user and contributor feedback.",
+            "cta": {
+                "title": "The roadmap is shaped by the community",
+                "lead": "Got a feature idea? Found a bug? Want to work on one of the directions above? It all starts on GitHub.",
+                "issue": "Open an Issue / Idea",
+                "contribute": "Start contributing"
+            },
+            "release": {
+                "v2_0": {
+                    "date": "2025",
+                    "tag": "Major revamp",
+                    "item1": "A modern, responsive UI redesign",
+                    "item2": "33 documentation screenshots covering every module",
+                    "item3": "A service-layer architecture foundation"
+                },
+                "v2_1": {
+                    "date": "2025",
+                    "tag": "Communication",
+                    "item1": "WhatsApp gateway via whatsapp-web.js",
+                    "item2": "Centralised app versioning (APP_VERSION)",
+                    "item3": "Low-stock and ageing notifications"
+                },
+                "v2_2": {
+                    "date": "2026",
+                    "tag": "Stack Upgrade",
+                    "item1": "Upgraded Laravel 12 → 13",
+                    "item2": "Inertia v3 + React 19",
+                    "item3": "Multi-language (Indonesian and English)"
+                },
+                "v2_3": {
+                    "date": "2026",
+                    "tag": "POS Hardening",
+                    "item1": "Cart and shift-handling fixes",
+                    "item2": "Per-warehouse stock fallback",
+                    "item3": "Full documentation for every module"
+                },
+                "v2_3_1": {
+                    "date": "Aug 2026",
+                    "tag": "Maintenance",
+                    "item1": "A maintenance and polish release",
+                    "item2": "CI/CD pipeline (build plus auto-deploy)",
+                    "item3": "A new landing page and public site",
+                    "item4": "Customer-portal and PDF-invoice fixes"
+                },
+                "v2_4_0": {
+                    "date": "Sep 2026",
+                    "tag": "Dine-in QR",
+                    "item1": "QR menu and customer self-order",
+                    "item2": "Area and table floor plan",
+                    "item3": "Public order status and a staff accept/reject flow"
+                },
+                "v2_5_0": {
+                    "date": "Sep 2026",
+                    "tag": "Onboarding",
+                    "item1": "A first-install setup wizard",
+                    "item2": "A single local-development command"
+                },
+                "v2_6_0": {
+                    "date": "Sep 2026",
+                    "tag": "Guided Tour",
+                    "item1": "A guided tour for new users"
+                },
+                "v2_7_0": {
+                    "date": "Sep 2026",
+                    "tag": "Setup Checklist",
+                    "item1": "Tour replay and an app setup checklist"
+                },
+                "v2_8_0": {
+                    "date": "Sep 2026",
+                    "tag": "Offline & QRIS",
+                    "item1": "Offline transaction sync and dynamic QRIS"
+                },
+                "v2_9_0": {
+                    "date": "Sep 2026",
+                    "tag": "Cashier Operations",
+                    "item1": "Shift cash movements, X/Z reports, and order types"
+                },
+                "v2_10_0": {
+                    "date": "Sep 2026",
+                    "tag": "Printing",
+                    "item1": "Auto-print and ESC/POS over WebUSB"
+                },
+                "v2_10_1": {
+                    "date": "Sep 2026",
+                    "tag": "Maintenance",
+                    "item1": "Walk-in checkout and documentation fixes"
+                },
+                "v2_10_2": {
+                    "date": "Sep 2026",
+                    "tag": "Maintenance",
+                    "item1": "Tour and replay behaviour fixes"
+                },
+                "v2_10_3": {
+                    "date": "Sep 2026",
+                    "tag": "Maintenance",
+                    "item1": "Setup-wizard and first-run flow stabilised"
+                },
+                "v2_10_4": {
+                    "date": "Sep 2026",
+                    "tag": "Current release",
+                    "item1": "Reuse the warehouse seeded by the setup wizard",
+                    "item2": "Setup-wizard form submission fixes"
+                }
+            },
+            "direction": {
+                "mobile": {
+                    "title": "A deeper mobile experience",
+                    "desc": "Offline refinements: conflict handling, a retry queue, observability, and broader master-data support."
+                },
+                "ecosystem": {
+                    "title": "Ecosystem integrations",
+                    "desc": "More payment gateways and shipping couriers, accounting connectors, and e-commerce integrations."
+                },
+                "developer": {
+                    "title": "Developer ecosystem",
+                    "desc": "Growing the existing API documentation, adding themes and plugins, and tooling that makes contributing easier."
+                }
+            }
+        },
+        "contributing": {
+            "meta": "Contributing — Larapos",
+            "badge": "Contributing",
+            "title": "Help Larapos Grow",
+            "lead": "Open source lives off contributors — bug reports, code fixes, documentation, or just an idea. All of it is welcome!",
+            "gitWorkflow": {
+                "title": "Git Workflow",
+                "branchHeader": "Branch",
+                "purposeHeader": "Purpose",
+                "branches": {
+                    "main": "Production. Reached only by merging a release",
+                    "development": "Integration. Every feature branch merges here",
+                    "feature/*": "New feature work. Branch from development, PR into development",
+                    "fix/*": "Hotfixes. Branch from main, PR into main plus development",
+                    "release/*": "Release candidates. From development, merged into main and tagged"
+                },
+                "flow": "feature/your-feature → development → release/x.y.z → main (tag vX.Y.Z)"
+            },
+            "setup": {
+                "title": "Dev Environment Setup",
+                "twoTerminals": "Run these in two terminals",
+                "seedNote": "Sample data (products, transactions, users) comes with {{command}}. Default accounts: {{admin}} (admin) and {{cashier}} (cashier), password: {{password}}."
+            },
+            "testing": {
+                "title": "Testing",
+                "tools": {
+                    "test": "The automated tests run on in-memory SQLite, so you do not need MySQL to test.",
+                    "pint": "Automatically formats PHP code to the Laravel standard."
+                },
+                "tip": "When writing product tests, set tax_rate=0 so VAT does not change the grand_total."
+            },
+            "checklist": {
+                "title": "Pull Request Checklist",
+                "item1": "Run php artisan test and make sure everything passes",
+                "item2": "Run vendor/bin/pint to format the code",
+                "item3": "Write a clear PR description (what and why)",
+                "item4": "Reference the issue you worked on (fixes #123)",
+                "item5": "Include before/after screenshots for UI changes"
+            },
+            "cta": {
+                "title": "Ready to Contribute?",
+                "lead": "Start with an issue labelled \"good first issue\", or read the full guide in CONTRIBUTING.md.",
+                "findIssue": "Find a Good First Issue",
+                "readContributing": "Read CONTRIBUTING.md"
+            }
+        }
     }
 }

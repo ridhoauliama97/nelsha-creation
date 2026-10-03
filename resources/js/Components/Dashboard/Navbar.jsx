@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
-import { IconMenu2, IconMoon, IconSun, IconBook, IconBook2 } from '@tabler/icons-react';
+import { IconMenu2, IconBook, IconBook2 } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import AuthDropdown from '@/Components/Dashboard/AuthDropdown';
 import Breadcrumb from '@/Components/Dashboard/Breadcrumb';
-import LanguageSwitcher from '@/Components/Dashboard/LanguageSwitcher';
+import LanguageSwitcher from '@/Components/Shared/LanguageSwitcher';
 import Notification from '@/Components/Dashboard/Notification';
+import ThemeToggle from '@/Components/Shared/ThemeToggle';
 import { useTour } from '@/Hooks/useTour';
 
-export default function Navbar({ toggleSidebar, themeSwitcher, darkMode }) {
+export default function Navbar({ toggleSidebar }) {
     const { t } = useTranslation();
     const { auth, storeProfile } = usePage().props;
     const { start: startTour, isActive: tourActive } = useTour('dashboard');
@@ -83,26 +84,7 @@ export default function Navbar({ toggleSidebar, themeSwitcher, darkMode }) {
                 <LanguageSwitcher />
 
                 {/* Theme Toggle */}
-                <button
-                    onClick={themeSwitcher}
-                    className="rounded-xl p-2.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-                    title={
-                        darkMode
-                            ? t('components.navbar.lightMode')
-                            : t('components.navbar.darkMode')
-                    }
-                    aria-label={
-                        darkMode
-                            ? t('components.navbar.lightMode')
-                            : t('components.navbar.darkMode')
-                    }
-                >
-                    {darkMode ? (
-                        <IconSun size={20} strokeWidth={1.5} className="text-amber-500" />
-                    ) : (
-                        <IconMoon size={20} strokeWidth={1.5} />
-                    )}
-                </button>
+                <ThemeToggle />
 
                 {/* Notifications */}
                 <Notification />

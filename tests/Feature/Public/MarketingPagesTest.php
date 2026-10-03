@@ -47,14 +47,14 @@ class MarketingPagesTest extends TestCase
         // neither the hrefs nor the ids exist in the response HTML.
         //
         // So this asserts the property that makes drift impossible rather than
-        // re-checking ten slugs: both sides call the same slugFor().
+        // re-checking ten slugs: both sides read the same `slug` field.
         $source = file_get_contents(resource_path('js/Pages/Public/Features.jsx'));
 
         $this->assertIsString($source);
         $this->assertStringContainsString('const slugFor =', $source);
-        $this->assertStringContainsString('id={slugFor(mod.title)}', $source);
         $this->assertStringContainsString('href={`#${slug}`}', $source);
-        $this->assertStringContainsString('const slug = slugFor(m.title);', $source);
+        $this->assertStringContainsString('const slug = m.slug;', $source);
+        $this->assertStringContainsString('id={mod.slug}', $source);
 
         // The inline form is what this replaced; one left behind means one
         // anchor pair can drift from the other again.
@@ -62,6 +62,30 @@ class MarketingPagesTest extends TestCase
             0,
             preg_match_all('/(?:mod|m)\.title\.toLowerCase\(\)/', $source),
             'An inline slug regex is back in the JSX; use slugFor() for both href and id.'
+        );
+    }
+
+    public function test_anchor_ids_do_not_depend_on_the_display_language(): void
+    {
+        // slugFor() takes the module key, not the module title. Once the titles
+        // came out of the locale files, slugFor(m.title) meant a guest who
+        // switched to English got #modul-laporan-insight where the Indonesian
+        // page had linked to #modul-laporan--insight — every shared anchor, every
+        // bookmark and every back-button entry broke on the language switch.
+        $source = file_get_contents(resource_path('js/Pages/Public/Features.jsx'));
+
+        $this->assertIsString($source);
+        $this->assertStringContainsString('slug: slugFor(mod.key)', $source);
+        $this->assertSame(
+            0,
+            preg_match_all('/slugFor\((?:mod|m)\.title\)/', $source),
+            'An anchor id is derived from a translated title; it must come from the stable key.'
+        );
+
+        // The key itself must survive the round trip unchanged.
+        $this->assertMatchesRegularExpression(
+            '/const slugFor = \(key\) => `modul-\$\{key\}`;/',
+            $source
         );
     }
 
