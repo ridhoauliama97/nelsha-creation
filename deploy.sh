@@ -20,7 +20,20 @@ ok()   { printf '\033[32m ✓ \033[0m %s\n' "$*"; }
 warn() { printf '\033[33m ! \033[0m %s\n' "$*"; }
 die()  { printf '\033[31m ✗ \033[0m %s\n' "$*" >&2; exit 1; }
 
-env_value() { grep -E "^$1=" "$ENV_FILE" 2>/dev/null | tail -n 1 | cut -d'=' -f2- | sed 's/^"\(.*\)"$/\1/; s/^'"'"'\(.*\)'"'"'$/\1/'; }
+# Read one key out of .env.production.
+#
+# Trailing ` # comment` is stripped before the quotes are, because this file is
+# parsed by three different readers and only one of them ignores an inline
+# comment: docker compose's --env-file drops it, Laravel's Dotenv keeps it, and
+# a bare `cut -d= -f2-` keeps it too. A value like
+# `GOTENBERG_URL=http://localhost:3000  # bundled` therefore reached Laravel as
+# a string with the sentence attached. Comments now live on their own line, and
+# this strips them anyway so a hand-edited file cannot drift back.
+env_value() {
+  grep -E "^$1=" "$ENV_FILE" 2>/dev/null | tail -n 1 | cut -d'=' -f2- \
+    | sed -e 's/[[:space:]]*#.*$//' -e 's/[[:space:]]*$//' \
+          -e 's/^"\(.*\)"$/\1/' -e "s/^'\(.*\)'\$/\1/"
+}
 
 SEED=0
 BUILD=1
@@ -86,22 +99,54 @@ fi
 
 APP_URL="$(env_value APP_URL)"
 [ -n "$APP_URL" ] || die "APP_URL is empty in $ENV_FILE"
+
+# 0.0.0.0 is a bind address, not a destination. Laravel builds every absolute
+# URL from APP_URL, so a wildcard here lands in password-reset emails, in the
+# callback URLs handed to Midtrans/Xendit, and in the public share-invoice link.
+case "$APP_URL" in
+  *//0.0.0.0*)
+    die "APP_URL is $APP_URL. 0.0.0.0 is the address the server binds to, not one a browser can reach — every generated link would point at it. Use http://localhost, or your real hostname."
+    ;;
+esac
+
 case "$APP_URL" in
   http://*)
     if [ "$(env_value SECURITY_BASELINE_ALLOW_HTTP)" != "true" ]; then
       warn "APP_URL is HTTP ($APP_URL). Payment webhooks (Midtrans/Xendit) need a public HTTPS URL."
       warn "For local HTTP testing, set SECURITY_BASELINE_ALLOW_HTTP=true in $ENV_FILE to silence the warning."
     fi
+
+    # Refused, not warned. With a Secure session cookie over plain HTTP, browsers
+    # refuse to store the cookie at all, so the XSRF-TOKEN never comes back and
+    # every Inertia POST — login included — answers 419. The one exception is
+    # http://localhost, which Chrome treats as a secure context, so this looks
+    # completely healthy from the machine running the stack and is unusable from
+    # a tablet on the LAN. Verified against this repo: same build, 200 on
+    # /dashboard from localhost, 302 back to /login from the LAN address.
+    if [ "$(env_value SESSION_SECURE_COOKIE)" = "true" ]; then
+      die "APP_URL is HTTP ($APP_URL) but SESSION_SECURE_COOKIE=true. Browsers drop Secure cookies over plain HTTP, so nothing outside localhost can log in — set SESSION_SECURE_COOKIE=false in $ENV_FILE, or serve over HTTPS."
+    fi
     ;;
 esac
 
-# PDF engine env sanity (soft): the bundled Gotenberg runs inside the app container on :3000
+# ---------- database driver ----------
+# docker-compose.yml runs postgres:17. .env.example defaults DB_CONNECTION to
+# mysql, so carrying settings over without noticing yields an app container that
+# boots fine and then fails every single query against the wrong driver.
+DB_CONNECTION="$(env_value DB_CONNECTION)"
+if [ -n "$DB_CONNECTION" ] && [ "$DB_CONNECTION" != "pgsql" ]; then
+  die "DB_CONNECTION is '$DB_CONNECTION' but docker-compose.yml runs postgres:17. Set DB_CONNECTION=pgsql in $ENV_FILE."
+fi
+
+# PDF engine env sanity (soft): the bundled Gotenberg runs inside the app
+# container on :3000, so that is the only address that resolves from in there.
 if [ -n "$(env_value LARAVEL_PDF_DRIVER)" ] && [ "$(env_value LARAVEL_PDF_DRIVER)" != "gotenberg" ]; then
   warn "LARAVEL_PDF_DRIVER is '$(env_value LARAVEL_PDF_DRIVER)' — bundled Gotenberg requires 'gotenberg'"
 fi
-case "$(env_value GOTENBERG_URL)" in
-  *gotenberg:*) warn "GOTENBERG_URL points at a separate 'gotenberg' service, but the engine is bundled in the app container. Set GOTENBERG_URL=http://localhost:3000" ;;
-esac
+GOTENBERG_URL="$(env_value GOTENBERG_URL)"
+if [ -n "$GOTENBERG_URL" ] && [ "$GOTENBERG_URL" != "http://localhost:3000" ]; then
+  warn "GOTENBERG_URL is '$GOTENBERG_URL'. The engine is bundled in the app container and only reachable at http://localhost:3000 from inside it — any other value breaks PDF rendering at runtime, not at boot."
+fi
 
 # ---------- build & run ----------
 info "Building and starting containers (postgres 17, redis 7, app + bundled Gotenberg PDF engine)..."
@@ -130,13 +175,31 @@ until "${COMPOSE[@]}" exec -T app curl -sf -o /dev/null http://localhost:3000/he
 done
 ok "Gotenberg PDF engine is ready"
 
+# ---------- how many accounts exist ----------
+# `|| true` is required, not defensive noise. This script runs under
+# `set -euo pipefail`, so a failing `docker compose exec` would abort the deploy
+# right here — after the stack is already up, healthy and answering — turning a
+# successful deployment red over a step that only prints a message.
+count_users() {
+  "${COMPOSE[@]}" exec -T app php artisan tinker --execute='echo \App\Models\User::count();' 2>/dev/null | tr -dc '0-9' || true
+}
+
+USER_COUNT="$(count_users)"
+
 # ---------- first-install seeding ----------
 if [ "$SEED" = "1" ]; then
-  info "Seeding database (permissions, roles, default users, settings)..."
+  info "Seeding database (permissions, roles, settings, PUSAT warehouse)..."
   "${COMPOSE[@]}" exec app php artisan db:seed --force
-  ok "Seeded — note: UserSeeder skips default accounts in production; create the first user via /setup or the admin dashboard"
-elif [ "$CMD" = "deploy" ]; then
-  warn "Database was not seeded. First install? Run: ./deploy.sh --seed"
+  USER_COUNT="$(count_users)"
+fi
+
+# Only speak up when there genuinely is nobody to log in as. This used to be an
+# unconditional "Database was not seeded, run ./deploy.sh --seed" on every single
+# deploy, telling an already-installed system to seed itself every time.
+if [ "${USER_COUNT:-0}" = "0" ]; then
+  warn "No accounts exist yet — UserSeeder does not create the default admin/cashier accounts in production, by design."
+  warn "Open ${APP_URL}/setup and complete the wizard. It creates the first super-admin, already verified."
+  warn "That verification is not cosmetic: every dashboard route requires 'verified', /setup closes itself once completed, and MAIL_MAILER=log means no verification email can rescue an unverified account."
 fi
 
 # ---------- one-off SQLite → PostgreSQL data migration ----------

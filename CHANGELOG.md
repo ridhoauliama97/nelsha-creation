@@ -7,23 +7,33 @@ All notable application releases are listed here. Git tags using the same
 
 ### Fixed
 
+- Fixed a fresh production install locking its owner out. `UserSeeder` creates no accounts in production, so `./deploy.sh --seed` leaves an empty user table and `/setup` is the only way in — but the wizard created its user without `email_verified_at` and then set `app_setup_completed`, which closes `/setup` for good. Since every dashboard route requires `verified` and `MAIL_MAILER=log` means no verification email ever arrives, the wizard finished by telling the user to log in when login was impossible, with no second account and no second visit available. The wizard now marks its user verified.
+- Fixed `./deploy.sh` telling an already-installed system to seed itself. "Database was not seeded. First install? Run: ./deploy.sh --seed" printed on every single deploy regardless of state; it now counts accounts and only speaks up when there are genuinely none.
+- Fixed `deploy.sh` refusing to notice a wrong database driver. `docker-compose.yml` runs postgres:17 while `.env.example` defaults `DB_CONNECTION` to mysql, so settings carried over from development produced a container that booted, answered `/up`, and then failed every query. It is now rejected before the build starts.
+- Fixed `deploy.sh` letting a wrong `GOTENBERG_URL` through. The check matched only a literal `gotenberg:`, so a wrong port passed silently and broke PDF rendering at runtime instead of at deploy time. It now warns on any value other than the bundled `http://localhost:3000`.
+- Fixed `./deploy.sh --seed` reporting "create the first user via /setup or the admin dashboard" after seeding. On a first install there is no admin dashboard to create anyone from, and the message never said that zero accounts had been created. It now counts users and states which situation you are in.
+- Fixed the production stack being unreachable from anything except `localhost`. `SESSION_SECURE_COOKIE=true` alongside an `http://` `APP_URL` makes browsers refuse to store the session cookie at all, so `XSRF-TOKEN` never came back and every Inertia POST — login included — answered 419. `http://localhost` hid it completely, because Chrome treats localhost as a secure context: on one build `/dashboard` returned 200 from localhost and redirected back to `/login` from the LAN address. A tablet on the LAN is the real client.
+- Fixed `APP_URL` defaulting to `http://0.0.0.0:8080`. `0.0.0.0` is the address the server binds to, not one a browser can reach, and Laravel builds every absolute URL from it — password-reset emails, the callback URLs handed to Midtrans/Xendit, and the public share-invoice link all carried it.
+- Fixed the queue worker never coming back. `queue:work` runs with `--max-time=3600`, which Laravel treats as a clean stop, so the worker exited an hour after boot and nothing restarted it. `crond` and Gotenberg are now supervised by the same pattern, and every command inside those loops ends in `|| true` — under `set -e` a non-zero exit otherwise tears down the subshell before it reaches its restart sleep.
+- Fixed `deploy.sh` reading `KEY=value  # note` three different ways. Docker Compose's `--env-file` drops the comment, Laravel's Dotenv keeps it, and a bare `cut -d= -f2-` keeps it too, which is how `GOTENBERG_URL` reached the container with the trailing sentence attached.
 - Fixed the production deploy pipeline shipping code that had never passed Pint, Prettier, ESLint or the test suite. The `ci` job in `deploy.yml` only ran `composer validate` and a frontend build, so a green run of that workflow proved nothing about the release it was about to put on the server.
 - Fixed the deploy running `artisan migrate` before `npm run build`. Vite fingerprints every bundle, so the freshly checked-out code requests an asset filename that does not exist until the build finishes, leaving roughly two minutes of blank screen on every deploy. The build now runs first and the migration second.
 - Fixed the deploy health check curling the site a single time, three seconds after reloading PHP-FPM. An opcache reset is not that fast, so a healthy release could be reported as failed. It now retries ten times, and a failure prints a rollback command naming the previous commit.
-- Fixed `API_RATE_LIMIT_PER_MINUTE` being ignored in production. It was read with `env()` inside `AppServiceProvider`, which returns null once `config:cache` is warm, so the limit was silently pinned to 120 no matter what the operator configured. It now lives in `config/app.php`.
-- Fixed `APP_VERSION` in `.env.production.example` reporting `v2.10.5` while the shipped tag was `v2.11.0`, which made a Docker deployment display a version two releases behind in the sidebar and the POS navbar.
+- Fixed `API_RATE_LIMIT_PER_MINUTE` being ignored in production. It was read with `env()` inside `AppServiceProvider`, which returns null once `config:cache` is warm — and `docker/entrypoint.sh` has cached config on every boot since the image was written. The limit was silently pinned to 120 in every Docker deployment regardless of the configured value. It now lives in `config/app.php`.
+- Fixed `APP_VERSION` in `.env.production.example` reporting `v2.10.5` while the shipped tag was `v2.11.0`.
 - Fixed two concurrent pushes interleaving their checkouts, migrations and builds on the same web root. Deploys are now serialised by a concurrency group that queues rather than cancels.
 
 ### Added
 
 - Added cached configuration and compiled views to the production deploy. Production previously ran with no cached config and no compiled views, so every request re-read every config file and recompiled every blade template it touched.
 - Added a check that the deploy actually deployed the commit the workflow pushed, rather than trusting the checkout to have landed on the right SHA.
+- Added a guard that refuses to deploy an `http://` `APP_URL` with `SESSION_SECURE_COOKIE=true`, and another that rejects `0.0.0.0` as an `APP_URL`.
 - Added `queue:restart` to the deploy so long-lived workers stop serving the previous release's code.
 - Added `ConfigCacheSafetyTest`, which fails on any `env()` call outside `config/` and reports it as a `file:line`.
 
 ### Improved
 
-- Hardened the deployment script against a partial release: the previous commit is captured before checkout and an `ERR` trap prints a ready-to-run rollback command if any step fails.
+- Hardened the deployment script against a partial release: the previous commit is captured before checkout and every deliberate failure now prints a ready-to-run rollback command. `exit 1` does not fire an `ERR` trap, so a trap alone would have stayed silent on every path that fails on purpose.
 - Bumped `appleboy/ssh-action` from `v1.0.3` to `v1.2.5`, and pinned the workflow to a read-only token.
 - Dropped the vestigial `PUPPETEER_SKIP_DOWNLOAD=true` prefix from both CI workflows, now that `puppeteer` is no longer a dependency.
 

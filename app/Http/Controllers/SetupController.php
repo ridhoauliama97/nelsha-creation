@@ -77,6 +77,21 @@ class SetupController extends Controller
                 'email' => $validated['user_email'],
                 'password' => Hash::make($validated['password']),
             ]);
+
+            // Verified on creation, deliberately. `UserSeeder` refuses to create
+            // accounts in production, so this wizard is the only way into a
+            // fresh install — and it closes itself by setting
+            // app_setup_completed below, which locks /setup for good. Every
+            // dashboard route requires `verified`, so an unverified bootstrap
+            // user is bounced straight back to the verification notice with no
+            // way to recover: no second account, no second visit to /setup, and
+            // with MAIL_MAILER=log no verification email to click. Whoever
+            // completes this wizard already has the server.
+            //
+            // markEmailAsVerified() rather than an `email_verified_at` key in
+            // create(): that column is not fillable.
+            $user->markEmailAsVerified();
+
             $user->assignRole('super-admin');
 
             if (! empty($validated['warehouse_id'])) {

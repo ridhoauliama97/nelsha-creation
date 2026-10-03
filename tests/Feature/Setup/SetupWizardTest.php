@@ -218,4 +218,44 @@ class SetupWizardTest extends TestCase
         $warehouse = Warehouse::where('code', 'PUSAT')->first();
         $this->assertSame($warehouse->id, (int) Setting::get('setup_warehouse_id'));
     }
+
+    public function test_setup_marks_the_new_user_verified(): void
+    {
+        $this->post(route('setup.store'), $this->validPayload())
+            ->assertRedirect(route('login'));
+
+        $user = User::where('email', 'owner@example.com')->first();
+
+        $this->assertNotNull($user->email_verified_at);
+        $this->assertTrue($user->hasVerifiedEmail());
+    }
+
+    /**
+     * The whole point of the assertion above: without it the person who just
+     * finished the wizard cannot get in. UserSeeder creates no accounts in
+     * production, the wizard sets app_setup_completed — which closes /setup for
+     * good — and every dashboard route requires `verified`, so an unverified
+     * bootstrap user is stuck with no second account and, under MAIL_MAILER=log,
+     * no verification email.
+     */
+    public function test_the_user_the_wizard_creates_can_actually_reach_the_dashboard(): void
+    {
+        $this->post(route('setup.store'), $this->validPayload());
+
+        $user = User::where('email', 'owner@example.com')->firstOrFail();
+
+        $response = $this->actingAs($user)->get(route('dashboard'));
+
+        $response->assertOk();
+        $this->assertNotSame(route('verification.notice'), $response->headers->get('Location'));
+    }
+
+    public function test_setup_user_is_not_left_behind_by_the_wizard_closing(): void
+    {
+        // Guard the premise of the recovery story: once setup completes, /setup
+        // is unreachable, so it cannot be a second route to a working account.
+        $this->post(route('setup.store'), $this->validPayload());
+
+        $this->get(route('setup.index'))->assertRedirect(route('login'));
+    }
 }

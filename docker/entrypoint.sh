@@ -39,7 +39,34 @@ chown -h www-data:www-data public/storage
 (
   echo "* * * * * cd /var/www/html && php artisan schedule:run >> /dev/null 2>&1"
 ) | crontab -u www-data - 2>/dev/null || true
-crond -b 2>/dev/null || true
+
+# Both of these need supervising, and neither had it. crond was started bare, so
+# one crash silently ended every scheduled command. queue:work carries
+# --max-time=3600, which Laravel treats as a clean stop
+# (WorkerStopReason::MaxTimeExceeded -> exit 0), so the worker walked away an
+# hour after boot and nothing brought it back — queued work would then sit in the
+# jobs table forever.
+#
+# `|| true` on every command in these loops is load-bearing, not decoration. This
+# script runs under `set -e`, so a non-zero exit takes the whole subshell down
+# before it reaches the `sleep` and the restart never happens. Gotenberg's loop
+# further down had the same flaw and survived only because Gotenberg had not
+# crashed yet. `-f` rather than `-b` on crond, because inside a subshell already
+# backgrounded with `&`, `-b` would return immediately and the loop would spawn a
+# new crond every two seconds.
+(
+  while true; do
+    crond -f 2>/dev/null || true
+    sleep 2
+  done
+) &
+
+(
+  while true; do
+    su -s /bin/sh www-data -c "cd /var/www/html && php artisan queue:work --sleep=3 --tries=1 --max-time=3600" || true
+    sleep 2
+  done
+) &
 
 # Bundled Gotenberg PDF engine (same container): auto-restart loop, internal port 3000.
 # Gotenberg 8.37 needs these envs because it runs on Alpine instead of its own image.
@@ -56,11 +83,10 @@ export LIBREOFFICE_BIN_PATH=/usr/local/bin/unoconverter
 export UNOCONVERTER_BIN_PATH=/usr/local/bin/unoconverter
 (
   while true; do
-    gotenberg --api-port=3000 --log-level=error >/dev/null 2>&1
+    gotenberg --api-port=3000 --log-level=error >/dev/null 2>&1 || true
     sleep 2
   done
 ) &
 
-su -s /bin/sh www-data -c "cd /var/www/html && php artisan queue:work --sleep=3 --tries=1 --max-time=3600" &
 nginx
 exec php-fpm -F
