@@ -7,6 +7,7 @@ All notable application releases are listed here. Git tags using the same
 
 ### Fixed
 
+- Fixed a high-severity denial of service in `league/commonmark` (2.10.1 → 2.10.3): a quadratic-time scan in the GitHub Flavored Markdown table extension. `/dokumentasi` and `/dashboard/documentation` render `docs/` on a public route and most of that tree is tables. `composer audit` now reports no advisories at all.
 - Fixed a fresh production install locking its owner out. `UserSeeder` creates no accounts in production, so `./deploy.sh --seed` leaves an empty user table and `/setup` is the only way in — but the wizard created its user without `email_verified_at` and then set `app_setup_completed`, which closes `/setup` for good. Since every dashboard route requires `verified` and `MAIL_MAILER=log` means no verification email ever arrives, the wizard finished by telling the user to log in when login was impossible, with no second account and no second visit available. The wizard now marks its user verified.
 - Fixed `./deploy.sh` conflating seeding with data migration. `--seed` runs the seeders, which only create permissions, roles, settings and the PUSAT warehouse, and never read `database/database.sqlite` — so it silently does nothing about local products, customers and transactions no matter how often it is run. The two commands now say so on screen, and `./deploy.sh --help` prints the usage block, which previously existed only as a comment in the script.
 - Fixed `./deploy.sh` telling an already-installed system to seed itself. "Database was not seeded. First install? Run: ./deploy.sh --seed" printed on every single deploy regardless of state; it now counts accounts and only speaks up when there are genuinely none.
@@ -25,6 +26,8 @@ All notable application releases are listed here. Git tags using the same
 - Fixed two concurrent pushes interleaving their checkouts, migrations and builds on the same web root. Deploys are now serialised by a concurrency group that queues rather than cancels.
 
 ### Added
+
+- Added Resend as a supported mail provider, via `resend/resend-php`. `MailManager::createResendTransport()` calls `Resend::client()`, so the `resend` mailer was a fatal `Class "Resend" not found` with the package absent. No application code changed: `MailManager` falls back to `config('services.resend.key')` when the mailer config carries no `key`, so setting `RESEND_KEY` is the whole configuration. `.env.production.example` documents it and keeps `MAIL_MAILER=log`, which stays the right default until a provider is chosen.
 
 - Added cached configuration and compiled views to the production deploy. Production previously ran with no cached config and no compiled views, so every request re-read every config file and recompiled every blade template it touched.
 - Added a check that the deploy actually deployed the commit the workflow pushed, rather than trusting the checkout to have landed on the right SHA.
