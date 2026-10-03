@@ -18,11 +18,19 @@ import { setLanguage } from '@/i18n';
  */
 export default function DocsLanguageSwitcher({ locales, label, switchTo }) {
     const page = usePage();
-    const current = page.props.locale?.current;
-    const names = page.props.locale?.names ?? {};
+
+    // The shared `locale` prop from HandleInertiaRequests is an OBJECT
+    // ({current, available, names}) — never a bare string. Read defensively
+    // anyway: `locale?.current` silently yields undefined on any page that sends
+    // its own `locale`, and an undefined current falls through to locales[0],
+    // which pins the selection to Indonesian on an English reader and makes the
+    // button look like it never worked.
+    const locale = page.props.locale ?? {};
+    const current = typeof locale === 'string' ? locale : locale.current;
+    const names = typeof locale === 'string' ? {} : (locale.names ?? {});
     const [busy, setBusy] = useState(false);
 
-    const selected = locales.includes(current) ? current : locales[0];
+    const selected = current && locales.includes(current) ? current : locales[0];
 
     const handleChange = async (code) => {
         if (busy || code === selected) {

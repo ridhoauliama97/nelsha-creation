@@ -476,18 +476,63 @@ class DocumentationReaderTest extends TestCase
 
     public function test_the_reader_exposes_what_the_language_switcher_needs(): void
     {
-        // The switcher reloads the page rather than patching props, but these are
-        // the props it reads to decide which button is pressed and what to call
-        // each one, so a rename here would silently break the control.
         $props = $this->props($this->get(route('documentation.show', ['slug' => 'getting-started'])));
 
-        $this->assertSame('id', $props['locale']);
         $this->assertSame(['id', 'en'], $props['availableLocales']);
 
         $index = $this->props($this->get(route('documentation.index')));
 
         $this->assertSame(0, $index['untranslated']);
         $this->assertSame(['id', 'en'], $index['availableLocales']);
+    }
+
+    public function test_the_reader_does_not_shadow_the_shared_locale_prop(): void
+    {
+        // Inertia merges page props over shared ones (PropsResolver::resolve is
+        // `array_merge($shared, $props)`), so a page-level `locale` string
+        // replaced the shared `{current, available, names}` object. Every
+        // component reading `locale.current` — the dashboard LanguageSwitcher
+        // included — then saw undefined, which is what made the docs language
+        // button never mark a language as selected.
+        foreach ([
+            route('documentation.index'),
+            route('documentation.show', ['slug' => 'getting-started']),
+        ] as $url) {
+            $locale = $this->props($this->get($url))['locale'];
+
+            $this->assertIsArray($locale, "{$url} shadowed the shared locale prop");
+            $this->assertArrayHasKey('current', $locale, "{$url} shadowed the shared locale prop");
+            $this->assertArrayHasKey('available', $locale);
+            $this->assertArrayHasKey('names', $locale);
+            $this->assertSame('id', $locale['current']);
+        }
+    }
+
+    public function test_the_shared_locale_prop_follows_the_reader_locale(): void
+    {
+        // The other half of the same bug: the switcher marks a button selected by
+        // comparing against locale.current, so it has to track the request.
+        $this->assertSame(
+            'en',
+            $this->props($this->withHeader('Accept-Language', 'en')->get(route('documentation.index')))['locale']['current']
+        );
+    }
+
+    public function test_the_heading_permalink_precedes_the_heading_text(): void
+    {
+        $this->useFixture();
+        $this->write('a.md', "# A\n\n## Daftar Isi\n\n- satu\n");
+
+        $html = trim($this->readIn('id', 'a')['html']);
+
+        // CommonMark emits `<h2><a class="heading-permalink">¶</a>Daftar Isi</h2>`.
+        // The gap between the pilcrow and the words is therefore margin on the
+        // anchor's RIGHT — margin-left pushes it away from the heading edge and
+        // leaves the two glued together, which is what the reader reported.
+        $this->assertMatchesRegularExpression(
+            '/<h2><a id="[^"]+" href="[^"]+" class="heading-permalink"[^>]*>¶<\/a>Daftar Isi<\/h2>/',
+            $html
+        );
     }
 
     public function test_the_rendered_body_follows_the_locale_too(): void
@@ -533,7 +578,7 @@ class DocumentationReaderTest extends TestCase
         );
 
         $this->assertSame(1, $index['untranslated']);
-        $this->assertSame('en', $index['locale']);
+        $this->assertSame('en', $index['locale']['current']);
         $this->assertSame(['id', 'en'], $index['availableLocales']);
 
         // Reading in the source language there is nothing to warn about, however
@@ -622,7 +667,7 @@ class DocumentationReaderTest extends TestCase
         // to `en`. That is exactly the value the pin exists to stop leaking in.
         $props = $this->props($this->get(route('documentation.show', ['slug' => 'getting-started'])));
 
-        $this->assertSame('id', $props['locale']);
+        $this->assertSame('id', $props['locale']['current']);
         $this->assertSame('id', $props['document']['locale']);
         $this->assertTrue($props['document']['translated']);
         $this->assertSame(['id', 'en'], $props['availableLocales']);

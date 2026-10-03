@@ -48,9 +48,12 @@ const PROSE = [
     '[&_blockquote]:my-4 [&_blockquote]:rounded-r-lg [&_blockquote]:border-l-4 [&_blockquote]:border-primary-300 [&_blockquote]:bg-primary-50/50 [&_blockquote]:px-4 [&_blockquote]:py-2 dark:[&_blockquote]:border-primary-800 dark:[&_blockquote]:bg-primary-950/20',
     '[&_hr]:my-6 [&_hr]:border-slate-200 dark:[&_hr]:border-slate-700',
     '[&_img]:my-4 [&_img]:w-full [&_img]:rounded-xl [&_img]:border [&_img]:border-slate-200 dark:[&_img]:border-slate-700',
-    // CommonMark's heading permalink is aria-hidden and skipped by the tab order,
-    // so it reads as a hover affordance rather than a stray pilcrow.
-    '[&_.heading-permalink]:ml-2 [&_.heading-permalink]:text-slate-300 [&_.heading-permalink]:no-underline hover:[&_.heading-permalink]:text-primary-500 dark:[&_.heading-permalink]:text-slate-600',
+    // CommonMark renders the permalink anchor *before* the heading text:
+    // `<h2><a class="heading-permalink">¶</a>Daftar Isi</h2>`. So the gap that
+    // separates the pilcrow from the words is margin on its right — ml-2 pushes
+    // the ¶ away from the heading edge instead and leaves ¶Daftar Isi glued
+    // together. mr-1.5 is the gap; opacity keeps it out of the way until hover.
+    '[&_.heading-permalink]:-mr-1 [&_.heading-permalink]:mr-1.5 [&_.heading-permalink]:select-none [&_.heading-permalink]:text-slate-300 [&_.heading-permalink]:opacity-0 [&_.heading-permalink]:transition-opacity [&_.heading-permalink]:no-underline hover:[&_.heading-permalink]:text-primary-500 [&_h2:hover>.heading-permalink]:opacity-100 [&_h3:hover>.heading-permalink]:opacity-100 [&_h4:hover>.heading-permalink]:opacity-100 dark:[&_.heading-permalink]:text-slate-600',
 ].join(' ');
 
 /** Every heading id in the table of contents, in document order. */

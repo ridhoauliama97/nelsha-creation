@@ -83,14 +83,21 @@ class DocumentationController extends Controller
     }
 
     /**
-     * The languages the reader can switch to, plus the one it is reading in.
+     * The languages this reader can switch to.
+     *
+     * Deliberately does NOT send a `locale` key. `HandleInertiaRequests` already
+     * shares `locale` as `{current, available, names}`, and Inertia merges page
+     * props over shared ones (`PropsResolver::resolve` is
+     * `array_merge($shared, $props)`). A page-level `locale` string therefore
+     * replaced the object the dashboard's `LanguageSwitcher` reads
+     * `locale.current` from — on the docs pages it was always undefined, so no
+     * language ever showed as selected.
      *
      * @return array<string, mixed>
      */
     private function localeProps(): array
     {
         return [
-            'locale' => app()->getLocale(),
             'availableLocales' => array_values((array) config('documentation.locales', ['id'])),
         ];
     }
