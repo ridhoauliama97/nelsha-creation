@@ -1,15 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { IconArrowLeft, IconTrash } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
-
-const formatPrice = (v = 0) => Number(v).toLocaleString('id-ID');
+import { formatNumber } from '@/Utils/format';
 
 export default function PriceListItems({ priceList, products }) {
+    const { t } = useTranslation();
     const { flash } = usePage().props;
     const [search, setSearch] = useState('');
-    if (flash?.success) toast.success(flash.success);
+
+    // Was called during render, which is a side effect in the render body: it fires
+    // on every re-render and twice under StrictMode. An effect keyed on the flash
+    // message fires once per new message instead.
+    useEffect(() => {
+        if (flash?.success) toast.success(flash.success);
+    }, [flash?.success]);
 
     const filtered = products.filter(
         (p) =>
@@ -18,7 +25,10 @@ export default function PriceListItems({ priceList, products }) {
     const existingProductIds = priceList.items.map((i) => i.product_id);
 
     const addPrice = (product) => {
-        const price = prompt(`Harga untuk ${product.title}:`, String(product.sell_price));
+        const price = prompt(
+            t('priceLists.items.pricePrompt', { title: product.title }),
+            String(product.sell_price)
+        );
         if (price === null) return;
         router.post(route('price-lists.items.update', priceList.id), {
             product_id: product.id,
@@ -27,34 +37,42 @@ export default function PriceListItems({ priceList, products }) {
     };
 
     const removeItem = (item) => {
-        if (!confirm(`Hapus ${item.product?.title} dari price list?`)) return;
+        if (!confirm(t('priceLists.items.removeConfirm', { title: item.product?.title }))) return;
         router.delete(route('price-lists.items.destroy', [priceList.id, item.product_id]));
     };
 
     return (
         <>
-            <Head title={`Price List: ${priceList.name}`} />
+            <Head title={t('priceLists.items.headTitle', { name: priceList.name })} />
             <div className="space-y-6">
                 <div className="flex items-center gap-4">
                     <Link
                         href={route('price-lists.index')}
+                        title={t('common.buttons.back')}
+                        aria-label={t('common.buttons.back')}
                         className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
                     >
                         <IconArrowLeft size={20} />
                     </Link>
                     <div>
                         <h1 className="text-2xl font-bold">{priceList.name}</h1>
-                        <p className="text-sm text-slate-500">{priceList.items.length} produk</p>
+                        <p className="text-sm text-slate-500">
+                            {t('priceLists.items.productCount', {
+                                count: priceList.items.length,
+                            })}
+                        </p>
                     </div>
                 </div>
 
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-                    <h3 className="mb-3 font-semibold">Tambah Harga</h3>
+                    <h3 className="mb-3 font-semibold">{t('priceLists.items.addPrice')}</h3>
                     <input
+                        type="search"
+                        aria-label={t('priceLists.items.searchPlaceholder')}
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Cari produk..."
-                        className="mb-3 h-11 w-full rounded-xl border border-slate-200 px-4 text-sm"
+                        placeholder={t('priceLists.items.searchPlaceholder')}
+                        className="mb-3 h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-800 placeholder-slate-400 transition-colors focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     />
                     {search &&
                         filtered
@@ -72,7 +90,7 @@ export default function PriceListItems({ priceList, products }) {
                                         <span className="text-slate-400">({p.sku || '-'})</span>
                                     </span>
                                     <span className="font-medium text-primary-500">
-                                        {formatPrice(p.sell_price)}
+                                        {formatNumber(p.sell_price)}
                                     </span>
                                 </button>
                             ))}
@@ -88,15 +106,20 @@ export default function PriceListItems({ priceList, products }) {
                                             {item.product?.title || '-'}
                                         </p>
                                         <p className="text-sm text-slate-500">
-                                            {item.product?.sku || '-'} • Harga normal:{' '}
-                                            {formatPrice(item.product?.sell_price)}
+                                            {item.product?.sku || '-'} •{' '}
+                                            {t('priceLists.items.normalPrice', {
+                                                amount: formatNumber(item.product?.sell_price),
+                                            })}
                                         </p>
                                     </div>
                                     <span className="font-bold text-primary-600">
-                                        {formatPrice(item.price)}
+                                        {formatNumber(item.price)}
                                     </span>
                                     <button
+                                        type="button"
                                         onClick={() => removeItem(item)}
+                                        title={t('common.buttons.delete')}
+                                        aria-label={t('common.buttons.delete')}
                                         className="rounded-lg p-2 text-danger-500 hover:bg-danger-50"
                                     >
                                         <IconTrash size={18} />
@@ -106,7 +129,7 @@ export default function PriceListItems({ priceList, products }) {
                         </div>
                     ) : (
                         <div className="p-8 text-center text-slate-400">
-                            Belum ada item. Cari produk di atas untuk menambah.
+                            {t('priceLists.items.empty')}
                         </div>
                     )}
                 </div>

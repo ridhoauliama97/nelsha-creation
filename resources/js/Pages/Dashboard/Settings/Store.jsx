@@ -1,10 +1,12 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, useForm } from '@inertiajs/react';
+import Button from '@/Components/Dashboard/Button';
 import Input from '@/Components/Dashboard/Input';
 import Textarea from '@/Components/Dashboard/TextArea';
 import ImageDropzone from '@/Components/Dashboard/ImageDropzone';
 import toast from 'react-hot-toast';
 import { useState, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
     IconDeviceFloppy,
     IconPhone,
@@ -17,6 +19,7 @@ import {
 } from '@tabler/icons-react';
 
 export default function Store({ settings }) {
+    const { t } = useTranslation();
     const { data, setData, transform, post, processing, errors, reset } = useForm({
         store_name: settings.store_name || '',
         store_logo: null,
@@ -80,24 +83,24 @@ export default function Store({ settings }) {
         post(route('settings.store.update'), {
             preserveScroll: true,
             onSuccess: () => {
-                toast.success('Profil toko disimpan');
+                toast.success(t('settings.storeProfile.saveSuccess'));
                 reset('store_logo');
             },
-            onError: () => toast.error('Gagal menyimpan profil toko'),
+            onError: () => toast.error(t('settings.storeProfile.saveFailed')),
         });
     };
 
     return (
         <>
-            <Head title="Profil Toko" />
+            <Head title={t('settings.storeProfile.title')} />
 
             <div className="space-y-6">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                        Pengaturan Toko
+                        {t('settings.storeProfile.pageTitle')}
                     </h1>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                        Atur identitas toko yang muncul di struk dan laporan.
+                        {t('settings.storeProfile.subtitle')}
                     </p>
                 </div>
 
@@ -110,7 +113,7 @@ export default function Store({ settings }) {
                         <div className="lg:w-1/3">
                             <label className="mb-3 block flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
                                 <IconPhoto size={18} />
-                                Logo Toko
+                                {t('settings.storeProfile.storeLogo')}
                             </label>
                             <ImageDropzone
                                 preview={logoPreview}
@@ -125,14 +128,14 @@ export default function Store({ settings }) {
                         {/* Info */}
                         <div className="space-y-4 lg:flex-1">
                             <Input
-                                label="Nama Toko"
+                                label={t('settings.storeProfile.storeName')}
                                 value={data.store_name}
                                 errors={errors.store_name}
                                 onChange={(e) => setData('store_name', e.target.value)}
-                                placeholder="Nama toko"
+                                placeholder={t('settings.storeProfile.storeName')}
                             />
                             <Textarea
-                                label="Alamat Lengkap"
+                                label={t('settings.storeProfile.fullAddress')}
                                 value={data.store_address}
                                 errors={errors.store_address}
                                 onChange={(e) => setData('store_address', e.target.value)}
@@ -140,15 +143,15 @@ export default function Store({ settings }) {
                             />
                             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                 <Input
-                                    label="Kota/Kabupaten"
+                                    label={t('settings.storeProfile.cityLabel')}
                                     value={data.store_city}
                                     errors={errors.store_city}
                                     onChange={(e) => setData('store_city', e.target.value)}
-                                    placeholder="contoh: Surabaya"
+                                    placeholder={t('settings.storeProfile.cityPlaceholder')}
                                     icon={<IconMapPin size={16} />}
                                 />
                                 <Input
-                                    label="Nomor Telepon"
+                                    label={t('settings.storeProfile.storePhone')}
                                     value={data.store_phone}
                                     errors={errors.store_phone}
                                     onChange={(e) => setData('store_phone', e.target.value)}
@@ -158,7 +161,7 @@ export default function Store({ settings }) {
                             </div>
                             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                 <Input
-                                    label="Email"
+                                    label={t('settings.storeProfile.storeEmail')}
                                     type="email"
                                     value={data.store_email}
                                     errors={errors.store_email}
@@ -167,7 +170,7 @@ export default function Store({ settings }) {
                                     icon={<IconMail size={16} />}
                                 />
                                 <Input
-                                    label="Website / Sosial Media"
+                                    label={t('settings.storeProfile.websiteLabel')}
                                     value={data.store_website}
                                     errors={errors.store_website}
                                     onChange={(e) => setData('store_website', e.target.value)}
@@ -182,11 +185,11 @@ export default function Store({ settings }) {
                     <div className="border-t border-slate-100 pt-6 dark:border-slate-800">
                         <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold text-slate-800 dark:text-white">
                             <IconReceiptTax size={20} className="text-primary-500" />
-                            Informasi Pajak & Legal
+                            {t('settings.storeProfile.taxLegal')}
                         </h2>
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                             <Input
-                                label="NPWP Toko"
+                                label={t('settings.storeProfile.npwp')}
                                 value={data.store_npwp}
                                 errors={errors.store_npwp}
                                 onChange={(e) => setData('store_npwp', e.target.value)}
@@ -194,16 +197,16 @@ export default function Store({ settings }) {
                                 icon={<IconFileCertificate size={16} />}
                             />
                             <Input
-                                label="NIB"
+                                label={t('settings.storeProfile.nib')}
                                 value={data.store_nib}
                                 errors={errors.store_nib}
                                 onChange={(e) => setData('store_nib', e.target.value)}
-                                placeholder="Nomor Induk Berusaha"
+                                placeholder={t('settings.storeProfile.nibPlaceholder')}
                             />
                         </div>
                         <div className="mt-4">
                             <Input
-                                label="Tarif PPN Default (%)"
+                                label={t('settings.storeProfile.defaultTaxRate')}
                                 type="number"
                                 step="0.01"
                                 min="0"
@@ -214,20 +217,19 @@ export default function Store({ settings }) {
                                 placeholder="11.00"
                             />
                             <p className="mt-1 text-xs text-slate-400">
-                                Tarif default untuk produk baru. Dapat diubah per produk.
+                                {t('settings.storeProfile.defaultTaxRateHint')}
                             </p>
                         </div>
                     </div>
 
                     <div className="flex justify-end border-t border-slate-100 pt-4 dark:border-slate-800">
-                        <button
+                        <Button
                             type="submit"
-                            disabled={processing}
-                            className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-5 py-2.5 font-medium text-white transition-colors hover:bg-primary-600 disabled:opacity-50"
-                        >
-                            <IconDeviceFloppy size={18} />
-                            {processing ? 'Menyimpan...' : 'Simpan Profil'}
-                        </button>
+                            processing={processing}
+                            icon={<IconDeviceFloppy size={18} />}
+                            label={t('settings.storeProfile.save')}
+                            className="bg-primary-500 text-white hover:bg-primary-600"
+                        />
                     </div>
                 </form>
             </div>

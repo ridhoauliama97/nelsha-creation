@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, router, useForm } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import {
@@ -13,6 +14,7 @@ import { useAuthorization } from '@/Utils/authorization';
 import Drawer from '@/Components/Dashboard/Drawer';
 import ImageDropzone from '@/Components/Dashboard/ImageDropzone';
 import Input from '@/Components/Dashboard/Input';
+import Button from '@/Components/Dashboard/Button';
 
 const blankAccount = {
     _method: 'POST',
@@ -24,6 +26,7 @@ const blankAccount = {
 };
 
 export default function BankAccounts({ bankAccounts = [] }) {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canUpdatePaymentSettings = can('payment-settings-update');
 
@@ -96,12 +99,12 @@ export default function BankAccounts({ bankAccounts = [] }) {
         const onSuccess = () => {
             toast.success(
                 editing
-                    ? 'Rekening bank berhasil diperbarui.'
-                    : 'Rekening bank berhasil ditambahkan.'
+                    ? t('settings.bankAccounts.updateSuccess')
+                    : t('settings.bankAccounts.createSuccess')
             );
             setDrawerOpen(false);
         };
-        const onError = () => toast.error('Gagal menyimpan rekening bank.');
+        const onError = () => toast.error(t('settings.bankAccounts.saveFailed'));
 
         // `forceFormData` is required for the logo upload. The update route is
         // PUT-only, so the edit case still relies on `_method` spoofing in the body.
@@ -121,10 +124,10 @@ export default function BankAccounts({ bankAccounts = [] }) {
     };
 
     const handleDelete = (bank) => {
-        if (!confirm(`Hapus rekening ${bank.bank_name}?`)) return;
+        if (!confirm(t('settings.bankAccounts.deleteConfirm', { name: bank.bank_name }))) return;
         router.delete(route('settings.bank-accounts.destroy', bank.id), {
-            onSuccess: () => toast.success('Rekening bank berhasil dihapus.'),
-            onError: () => toast.error('Gagal menghapus rekening bank.'),
+            onSuccess: () => toast.success(t('settings.bankAccounts.deleteSuccess')),
+            onError: () => toast.error(t('settings.bankAccounts.deleteFailed')),
         });
     };
 
@@ -132,23 +135,25 @@ export default function BankAccounts({ bankAccounts = [] }) {
         router.patch(route('settings.bank-accounts.toggle', bank.id), {
             onSuccess: () =>
                 toast.success(
-                    bank.is_active ? 'Rekening bank dinonaktifkan.' : 'Rekening bank diaktifkan.'
+                    bank.is_active
+                        ? t('settings.bankAccounts.deactivated')
+                        : t('settings.bankAccounts.activated')
                 ),
-            onError: () => toast.error('Gagal mengubah status rekening bank.'),
+            onError: () => toast.error(t('settings.bankAccounts.toggleFailed')),
         });
     };
 
     return (
         <>
-            <Head title="Pengaturan Rekening Bank" />
+            <Head title={t('settings.bankAccounts.headTitle')} />
 
             <div className="mb-6">
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                     <IconBuildingBank size={28} className="text-primary-500" />
-                    Rekening Bank
+                    {t('settings.bankAccounts.title')}
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    Kelola rekening bank untuk pembayaran transfer
+                    {t('settings.bankAccounts.subtitle')}
                 </p>
             </div>
 
@@ -156,16 +161,18 @@ export default function BankAccounts({ bankAccounts = [] }) {
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
                     <div className="flex items-center justify-between border-b border-slate-200 p-4 dark:border-slate-800">
                         <h3 className="font-semibold text-slate-800 dark:text-white">
-                            Daftar Rekening ({bankAccounts.length})
+                            {t('settings.bankAccounts.listTitle', {
+                                count: bankAccounts.length,
+                            })}
                         </h3>
                         {canUpdatePaymentSettings && (
-                            <button
+                            <Button
+                                type="button"
                                 onClick={openCreate}
-                                className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-600"
-                            >
-                                <IconPlus size={18} />
-                                Tambah Bank
-                            </button>
+                                icon={<IconPlus size={18} />}
+                                label={t('settings.bankAccounts.add')}
+                                className="bg-primary-500 text-white hover:bg-primary-600"
+                            />
                         )}
                     </div>
 
@@ -207,23 +214,33 @@ export default function BankAccounts({ bankAccounts = [] }) {
                                         {canUpdatePaymentSettings && (
                                             <>
                                                 <button
+                                                    type="button"
                                                     onClick={() => handleToggle(bank)}
+                                                    aria-pressed={bank.is_active}
                                                     className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                                                         bank.is_active
                                                             ? 'bg-success-100 text-success-700 dark:bg-success-900/30 dark:text-success-400'
                                                             : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                                                     }`}
                                                 >
-                                                    {bank.is_active ? 'Aktif' : 'Nonaktif'}
+                                                    {bank.is_active
+                                                        ? t('common.labels.active')
+                                                        : t('common.labels.inactive')}
                                                 </button>
                                                 <button
+                                                    type="button"
                                                     onClick={() => openEdit(bank)}
+                                                    title={t('common.buttons.edit')}
+                                                    aria-label={t('common.buttons.edit')}
                                                     className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800"
                                                 >
                                                     <IconPencil size={18} />
                                                 </button>
                                                 <button
+                                                    type="button"
                                                     onClick={() => handleDelete(bank)}
+                                                    title={t('common.buttons.delete')}
+                                                    aria-label={t('common.buttons.delete')}
                                                     className="rounded-lg p-2 text-danger-500 transition-colors hover:bg-danger-50 dark:hover:bg-danger-900/20"
                                                 >
                                                     <IconTrash size={18} />
@@ -241,7 +258,7 @@ export default function BankAccounts({ bankAccounts = [] }) {
                                 className="mx-auto mb-3 text-slate-300 dark:text-slate-600"
                             />
                             <p className="text-slate-500 dark:text-slate-400">
-                                Belum ada rekening bank
+                                {t('settings.bankAccounts.empty')}
                             </p>
                         </div>
                     )}
@@ -251,11 +268,11 @@ export default function BankAccounts({ bankAccounts = [] }) {
             <Drawer
                 show={drawerOpen}
                 onClose={() => setDrawerOpen(false)}
-                title={editing ? 'Edit Rekening Bank' : 'Tambah Rekening Bank'}
+                title={editing ? t('settings.bankAccounts.edit') : t('settings.bankAccounts.add')}
             >
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <Input
-                        label="Nama Bank"
+                        label={t('settings.bankAccounts.bankName')}
                         placeholder="BCA, Mandiri, BNI..."
                         value={data.bank_name}
                         onChange={(e) => setData('bank_name', e.target.value)}
@@ -263,7 +280,7 @@ export default function BankAccounts({ bankAccounts = [] }) {
                         disabled={!canUpdatePaymentSettings}
                     />
                     <Input
-                        label="Nomor Rekening"
+                        label={t('settings.bankAccounts.accountNumber')}
                         placeholder="1234567890"
                         value={data.account_number}
                         onChange={(e) => setData('account_number', e.target.value)}
@@ -271,8 +288,8 @@ export default function BankAccounts({ bankAccounts = [] }) {
                         disabled={!canUpdatePaymentSettings}
                     />
                     <Input
-                        label="Atas Nama"
-                        placeholder="Nama pemilik rekening"
+                        label={t('settings.bankAccounts.accountName')}
+                        placeholder={t('settings.bankAccounts.accountNamePlaceholder')}
                         value={data.account_name}
                         onChange={(e) => setData('account_name', e.target.value)}
                         errors={errors.account_name}
@@ -280,7 +297,7 @@ export default function BankAccounts({ bankAccounts = [] }) {
                     />
                     <div>
                         <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Logo Bank (opsional)
+                            {t('settings.bankAccounts.logo')}
                         </label>
                         <ImageDropzone
                             preview={logoPreview}
@@ -289,7 +306,7 @@ export default function BankAccounts({ bankAccounts = [] }) {
                             onReset={handleLogoReset}
                             error={errors.logo}
                             accept="image/png,image/jpeg"
-                            hint="PNG atau JPG. Maksimal 1 MB."
+                            hint={t('settings.bankAccounts.logoHint')}
                             disabled={!canUpdatePaymentSettings}
                         />
                     </div>
@@ -301,23 +318,21 @@ export default function BankAccounts({ bankAccounts = [] }) {
                             disabled={!canUpdatePaymentSettings}
                             className="rounded border-slate-300 text-primary-600 focus:ring-primary-500 dark:border-slate-600"
                         />
-                        Aktif
+                        {t('settings.bankAccounts.isActive')}
                     </label>
                     <div className="flex justify-end gap-3 pt-2">
-                        <button
+                        <Button
                             type="button"
                             onClick={() => setDrawerOpen(false)}
-                            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-                        >
-                            Batal
-                        </button>
-                        <button
+                            label={t('common.buttons.cancel')}
+                        />
+                        <Button
                             type="submit"
-                            disabled={processing || !canUpdatePaymentSettings}
-                            className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-600 disabled:opacity-50"
-                        >
-                            {processing ? 'Menyimpan...' : editing ? 'Update' : 'Simpan'}
-                        </button>
+                            processing={processing}
+                            disabled={!canUpdatePaymentSettings}
+                            label={editing ? t('common.buttons.update') : t('common.buttons.save')}
+                            className="bg-primary-500 text-white hover:bg-primary-600"
+                        />
                     </div>
                 </form>
             </Drawer>

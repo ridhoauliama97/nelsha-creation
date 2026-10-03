@@ -1,11 +1,14 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, useForm } from '@inertiajs/react';
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import Button from '@/Components/Dashboard/Button';
 import toast from 'react-hot-toast';
 import axios from 'axios';
 import { IconBrandWhatsapp, IconPlugConnected, IconPlugConnectedX } from '@tabler/icons-react';
 
 export default function Whatsapp({ settings, waStatus }) {
+    const { t } = useTranslation();
     const { data, setData, post, processing } = useForm({
         wa_service_url: settings.wa_service_url || '',
         wa_enabled: settings.wa_enabled || false,
@@ -31,10 +34,7 @@ export default function Whatsapp({ settings, waStatus }) {
         } catch (e) {
             // Previously swallowed: the card sat on "Terputus" with no hint that the
             // Node service was unreachable, and the 3s poll kept hammering it.
-            setStatusError(
-                e.response?.data?.message ||
-                    'Gagal menghubungi WhatsApp service. Pastikan service berjalan di port 3001.'
-            );
+            setStatusError(e.response?.data?.message || t('settings.whatsapp.serviceUnreachable'));
             setPolling(false);
         }
     };
@@ -55,7 +55,7 @@ export default function Whatsapp({ settings, waStatus }) {
             setPolling(true);
             setStatus((s) => ({ ...s, starting: true }));
         } catch {
-            toast.error('Gagal menghubungkan');
+            toast.error(t('settings.whatsapp.connectFailed'));
         }
     };
 
@@ -63,9 +63,9 @@ export default function Whatsapp({ settings, waStatus }) {
         try {
             await axios.post(route('settings.whatsapp.disconnect'));
             setStatus({ connected: false, phone: null, qr: null, starting: false });
-            toast.success('Koneksi diputuskan');
+            toast.success(t('settings.whatsapp.disconnectedToast'));
         } catch {
-            toast.error('Gagal memutuskan koneksi');
+            toast.error(t('settings.whatsapp.disconnectFailed'));
         }
     };
 
@@ -73,32 +73,32 @@ export default function Whatsapp({ settings, waStatus }) {
         e.preventDefault();
         post(route('settings.whatsapp.update'), {
             preserveScroll: true,
-            onSuccess: () => toast.success('Pengaturan WhatsApp disimpan'),
-            onError: () => toast.error('Gagal menyimpan'),
+            onSuccess: () => toast.success(t('settings.whatsapp.saveSuccess')),
+            onError: () => toast.error(t('settings.whatsapp.saveFailed')),
         });
     };
 
     const handleTest = async () => {
-        if (!testNumber) return toast.error('Masukkan nomor tujuan');
+        if (!testNumber) return toast.error(t('settings.whatsapp.targetRequired'));
         try {
             await axios.post(route('settings.whatsapp.test'), { target: testNumber });
-            toast.success('Pesan test terkirim!');
+            toast.success(t('settings.whatsapp.testSent'));
         } catch {
-            toast.error('Gagal mengirim');
+            toast.error(t('settings.whatsapp.sendFailed'));
         }
     };
 
     return (
         <>
-            <Head title="Pengaturan WhatsApp" />
+            <Head title={t('settings.whatsapp.title')} />
             <div className="space-y-6">
                 <div>
                     <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                         <IconBrandWhatsapp size={28} className="text-emerald-500" />
-                        WhatsApp Gateway
+                        {t('settings.whatsapp.pageTitle')}
                     </h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                        Hubungkan WhatsApp untuk kirim pesan otomatis via campaign CRM
+                        {t('settings.whatsapp.subtitle')}
                     </p>
                 </div>
 
@@ -110,10 +110,12 @@ export default function Whatsapp({ settings, waStatus }) {
                         />
                         <span className="font-medium text-slate-800 dark:text-white">
                             {status.connected
-                                ? `Terhubung (${status.phone})`
+                                ? t('settings.whatsapp.status.connectedWithPhone', {
+                                      phone: status.phone,
+                                  })
                                 : status.starting
-                                  ? 'Menghubungkan...'
-                                  : 'Terputus'}
+                                  ? t('settings.whatsapp.status.connecting')
+                                  : t('settings.whatsapp.status.disconnected')}
                         </span>
                     </div>
 
@@ -125,32 +127,40 @@ export default function Whatsapp({ settings, waStatus }) {
 
                     {status.qr && !status.connected && (
                         <div className="mb-4 text-center">
-                            <img src={status.qr} alt="QR Code" className="mx-auto h-48 w-48" />
+                            <img
+                                src={status.qr}
+                                alt={t('settings.whatsapp.qrAlt')}
+                                className="mx-auto h-48 w-48"
+                            />
                             <p className="mt-2 text-xs text-slate-400">
-                                Scan dengan WhatsApp &gt; Perangkat Tertaut &gt; Perangkat Baru
+                                {t('settings.whatsapp.scanHint')}
                             </p>
                         </div>
                     )}
 
                     {!status.connected && (
-                        <button
+                        <Button
+                            type="button"
                             onClick={handleConnect}
                             disabled={processing || status.starting}
-                            className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 font-medium text-white transition-colors hover:bg-emerald-600 disabled:opacity-50"
-                        >
-                            <IconPlugConnected size={18} />
-                            {status.starting ? 'Menghubungkan...' : 'Hubungkan WhatsApp'}
-                        </button>
+                            icon={<IconPlugConnected size={18} />}
+                            label={
+                                status.starting
+                                    ? t('settings.whatsapp.status.connecting')
+                                    : t('settings.whatsapp.connect')
+                            }
+                            className="bg-emerald-500 text-white hover:bg-emerald-600"
+                        />
                     )}
                     {status.connected && (
-                        <button
+                        <Button
+                            type="button"
                             onClick={handleDisconnect}
                             disabled={processing}
-                            className="inline-flex items-center gap-2 rounded-xl bg-rose-500 px-4 py-2 font-medium text-white transition-colors hover:bg-rose-600 disabled:opacity-50"
-                        >
-                            <IconPlugConnectedX size={18} />
-                            Putuskan Koneksi
-                        </button>
+                            icon={<IconPlugConnectedX size={18} />}
+                            label={t('settings.whatsapp.disconnectConnection')}
+                            className="bg-rose-500 text-white hover:bg-rose-600"
+                        />
                     )}
                 </div>
 
@@ -161,17 +171,18 @@ export default function Whatsapp({ settings, waStatus }) {
                 >
                     <div>
                         <label className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">
-                            URL Service WhatsApp
+                            {t('settings.whatsapp.serviceUrl')}
                         </label>
                         <input
-                            type="text"
+                            type="url"
+                            aria-label={t('settings.whatsapp.serviceUrl')}
                             value={data.wa_service_url}
                             onChange={(e) => setData('wa_service_url', e.target.value)}
-                            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm"
+                            className="h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-800 placeholder-slate-400 transition-colors focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                             placeholder="http://localhost:3001"
                         />
                         <p className="mt-1 text-xs text-slate-400">
-                            Alamat Node.js service whatsapp-web.js
+                            {t('settings.whatsapp.serviceUrlHint')}
                         </p>
                     </div>
 
@@ -182,12 +193,12 @@ export default function Whatsapp({ settings, waStatus }) {
                             onChange={(e) => setData('wa_enabled', e.target.checked)}
                             className="rounded border-slate-300 text-primary-600 focus:ring-primary-500"
                         />
-                        Aktifkan WhatsApp Gateway
+                        {t('settings.whatsapp.enable')}
                     </label>
 
                     <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
                         <h3 className="mb-3 text-sm font-semibold text-slate-700 dark:text-slate-300">
-                            Kirim Otomatis
+                            {t('settings.whatsapp.autoSendSection')}
                         </h3>
                         <label className="mb-2 flex cursor-pointer items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
                             <input
@@ -196,7 +207,7 @@ export default function Whatsapp({ settings, waStatus }) {
                                 onChange={(e) => setData('wa_auto_reminder', e.target.checked)}
                                 className="rounded border-slate-300 text-primary-600 focus:ring-primary-500"
                             />
-                            Kirim reminder piutang otomatis
+                            {t('settings.whatsapp.autoReminder')}
                         </label>
                         <label className="flex cursor-pointer items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
                             <input
@@ -205,18 +216,17 @@ export default function Whatsapp({ settings, waStatus }) {
                                 onChange={(e) => setData('wa_auto_invoice', e.target.checked)}
                                 className="rounded border-slate-300 text-primary-600 focus:ring-primary-500"
                             />
-                            Kirim invoice setelah transaksi
+                            {t('settings.whatsapp.autoInvoice')}
                         </label>
                     </div>
 
                     <div className="flex justify-end border-t border-slate-100 pt-4 dark:border-slate-800">
-                        <button
+                        <Button
                             type="submit"
-                            disabled={processing}
-                            className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-5 py-2.5 font-medium text-white transition-colors hover:bg-primary-600 disabled:opacity-50"
-                        >
-                            Simpan Pengaturan
-                        </button>
+                            processing={processing}
+                            label={t('settings.whatsapp.save')}
+                            className="bg-primary-500 text-white hover:bg-primary-600"
+                        />
                     </div>
                 </form>
 
@@ -224,23 +234,24 @@ export default function Whatsapp({ settings, waStatus }) {
                 {status.connected && (
                     <div className="max-w-lg rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                         <h3 className="mb-3 text-sm font-semibold text-slate-700 dark:text-slate-300">
-                            Test Kirim Pesan
+                            {t('settings.whatsapp.testSendTitle')}
                         </h3>
                         <div className="flex gap-2">
                             <input
-                                type="text"
+                                type="tel"
+                                aria-label={t('settings.whatsapp.targetNumber')}
                                 value={testNumber}
                                 onChange={(e) => setTestNumber(e.target.value)}
                                 placeholder="0812xxxxxxx"
-                                className="h-11 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm"
+                                className="h-11 min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-800 placeholder-slate-400 transition-colors focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                             />
-                            <button
+                            <Button
+                                type="button"
                                 onClick={handleTest}
                                 disabled={processing}
-                                className="rounded-xl bg-emerald-500 px-4 py-2.5 font-medium text-white transition-colors hover:bg-emerald-600 disabled:opacity-50"
-                            >
-                                Kirim
-                            </button>
+                                label={t('settings.whatsapp.send')}
+                                className="bg-emerald-500 text-white hover:bg-emerald-600"
+                            />
                         </div>
                     </div>
                 )}

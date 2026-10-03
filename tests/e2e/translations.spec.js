@@ -309,6 +309,120 @@ test.describe('translation + component consistency', () => {
         await expect(pager).toContainText('Halaman');
     });
 
+    /**
+     * Settings pages, one at a time.
+     *
+     * `headings` is a positive assertion: it proves the English copy actually
+     * rendered. A leak list alone cannot distinguish "translated" from "blank",
+     * and an earlier version of this test proved nothing because its only needle
+     * — /Gudang/ — matched the seeded warehouse names ("Gudang Pusat", "Gudang
+     * Stok") in the list, which are database rows and must stay as they are.
+     *
+     * Note the payments route is plural: /dashboard/settings/payment 404s.
+     */
+    const settingsPages = [
+        {
+            path: '/dashboard/settings/warehouses',
+            headings: ['Warehouse', 'Add Warehouse'],
+            title: 'Warehouse Settings',
+        },
+        {
+            path: '/dashboard/settings/units',
+            headings: ['Units', 'Add Unit'],
+            title: 'Unit Settings',
+        },
+        {
+            path: '/dashboard/settings/price-lists',
+            headings: ['Price Lists'],
+            title: 'Price Lists',
+        },
+        {
+            path: '/dashboard/settings/bank-accounts',
+            headings: ['Bank Accounts', 'Add Bank Account'],
+            title: 'Bank Account Settings',
+        },
+        {
+            path: '/dashboard/settings/loyalty',
+            headings: ['Loyalty Settings', 'Save Settings'],
+            title: 'Loyalty Settings',
+        },
+        {
+            path: '/dashboard/settings/payments',
+            headings: ['Payment Gateway Settings'],
+            title: 'Payment Settings',
+        },
+        {
+            path: '/dashboard/settings/printer',
+            headings: ['Printer Settings'],
+            title: 'Printer Settings',
+        },
+        {
+            path: '/dashboard/settings/whatsapp',
+            headings: ['WhatsApp Gateway'],
+            title: 'WhatsApp',
+        },
+        {
+            path: '/dashboard/settings/target',
+            headings: ['Sales Target', 'Save Target'],
+            title: 'Sales Target',
+        },
+        {
+            path: '/dashboard/settings/store',
+            headings: ['Store Settings'],
+            title: 'Store Profile',
+        },
+    ];
+
+    test('settings module has no untranslated copy', async ({ page }) => {
+        await useLocale(page, 'en');
+
+        for (const { path, headings } of settingsPages) {
+            await gotoRendered(page, path, 'main');
+            await expect(page.locator('h1').first()).toBeVisible();
+
+            for (const heading of headings) {
+                await expect(
+                    page.getByText(heading, { exact: false }).first(),
+                    `"${heading}" missing on ${path} in the English UI`
+                ).toBeVisible();
+            }
+
+            // Button labels come from the shared Button / component catalog, so a
+            // leak here means a page passed raw copy instead.
+            await expectAbsent(
+                page,
+                [
+                    /Pengaturan/,
+                    /Satuan berhasil/,
+                    /Gagal menyimpan/i,
+                    /Gagal menghapus/i,
+                    /Belum ada/,
+                    /\bSimpan\b/,
+                    /\bNonaktif\b/,
+                ],
+                `Indonesian copy leaked onto ${path} in the English UI`
+            );
+        }
+    });
+
+    test('settings document titles are translated', async ({ page }) => {
+        await useLocale(page, 'en');
+
+        // <Head title> feeds the browser tab and the browser history. A stale
+        // Indonesian title there is the most visible leftover of a partial pass,
+        // and it is invisible to innerText, so it needs its own check.
+        for (const { path, title: expectedTitle } of settingsPages) {
+            await gotoRendered(page, path, 'main');
+            const title = await page.title();
+            expect(title, `document title for ${path} is not English`).not.toMatch(
+                /Pengaturan|Gudang|Satuan|Rekening Bank|Pengaturan Printer/
+            );
+            expect(title, `document title for ${path} is not "${expectedTitle}"`).toContain(
+                expectedTitle
+            );
+        }
+    });
+
     test('POS cart chrome is translated', async ({ page }) => {
         // The POS is a different layout (POSLayout), so it gets its own check. Its
         // search field is a bare <input> inside ProductGrid, not a <form>.

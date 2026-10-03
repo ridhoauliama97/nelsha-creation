@@ -26,7 +26,9 @@
             "deny": "Deny",
             "retry": "Retry",
             "selectFile": "Select File",
-            "downloadTemplate": "Download Template"
+            "downloadTemplate": "Download Template",
+            "update": "Update",
+            "copy": "Copy"
         },
         "labels": {
             "no": "No",
@@ -72,7 +74,9 @@
             "rowNumber": "#",
             "optionalOnly": "Optional",
             "paymentMethod": "Payment method",
-            "type": "Type"
+            "type": "Type",
+            "code": "Code",
+            "symbol": "Symbol"
         },
         "messages": {
             "confirmDelete": "Are you sure you want to delete this data?",
@@ -962,7 +966,37 @@
         "customerScope": "Customer Scope",
         "products": "Products",
         "addProducts": "Add Products",
-        "specialPrice": "Special Price"
+        "specialPrice": "Special Price",
+        "subtitle": "Special prices per customer group",
+        "slug": "Slug",
+        "priority": "Priority",
+        "priorityLabel": "Priority {{priority}}",
+        "edit": "Edit Price List",
+        "itemCount": "{{count}} products",
+        "empty": "No price lists yet.",
+        "scopes": {
+            "all": "All customers",
+            "walkIn": "Walk-in",
+            "registered": "Registered",
+            "member": "Member",
+            "segment": "Segment"
+        },
+        "createSuccess": "Price list added successfully.",
+        "updateSuccess": "Price list updated successfully.",
+        "saveFailed": "Failed to save the price list.",
+        "deleteConfirm": "Delete the price list {{name}}?",
+        "deleteSuccess": "Price list deleted successfully.",
+        "deleteFailed": "Failed to delete the price list.",
+        "items": {
+            "headTitle": "Price List: {{name}}",
+            "productCount": "{{count}} products",
+            "addPrice": "Add Price",
+            "searchPlaceholder": "Search products...",
+            "pricePrompt": "Price for {{title}}:",
+            "removeConfirm": "Remove {{title}} from the price list?",
+            "normalPrice": "Normal price: {{amount}}",
+            "empty": "No items yet. Search for a product above to add one."
+        }
     },
     "vouchers": {
         "title": "Vouchers",
@@ -1062,7 +1096,20 @@
             "storeCity": "City",
             "storeLogo": "Store Logo",
             "npwp": "NPWP",
-            "nib": "NIB"
+            "nib": "NIB",
+            "pageTitle": "Store Settings",
+            "subtitle": "Set the store identity that appears on receipts and reports.",
+            "fullAddress": "Full Address",
+            "cityLabel": "City / Regency",
+            "cityPlaceholder": "e.g. Surabaya",
+            "websiteLabel": "Website / Social Media",
+            "taxLegal": "Tax & Legal Information",
+            "defaultTaxRate": "Default VAT Rate (%)",
+            "defaultTaxRateHint": "The default rate for new products. It can be changed per product.",
+            "nibPlaceholder": "Business Identification Number",
+            "save": "Save Profile",
+            "saveSuccess": "Store profile saved",
+            "saveFailed": "Failed to save the store profile"
         },
         "payment": {
             "title": "Payment Settings",
@@ -1079,7 +1126,25 @@
                 "publicKey": "Public Key",
                 "callbackToken": "Callback Token",
                 "mode": "Mode"
-            }
+            },
+            "headTitle": "Payment Settings",
+            "pageTitle": "Payment Gateway Settings",
+            "subtitle": "Configure the payment methods and gateways",
+            "defaultGatewayHint": "The default payment gateway the cashier uses when opening the transactions page.",
+            "readOnlyWarning": "You only have view access. Changing payment settings requires the update permission and a fresh password confirmation.",
+            "pickGateway": "Pick a Gateway",
+            "gatewayDisabled": "{{label}} (disabled)",
+            "bankTransfer": "Bank Transfer",
+            "bankTransferHint": "Manual payment via bank transfer. The cashier records the transaction as pending, then an admin confirms it once the funds arrive.",
+            "manageBankAccounts": "Manage Bank Accounts",
+            "productionMode": "Production Mode",
+            "webhookUrls": "Webhook URLs",
+            "webhookUrlsHint": "Copy the URLs below and paste them into the Midtrans/Xendit dashboard as the Notification/Callback URL.",
+            "urlCopied": "URL copied!",
+            "keepCurrentValue": "Leave empty to keep the current value",
+            "refillSecretHint": "Only refill it if you want to replace the secret.",
+            "refillTokenHint": "Only refill it if you want to replace the token.",
+            "save": "Save Configuration"
         },
         "bankAccounts": {
             "title": "Bank Accounts",
@@ -1087,7 +1152,25 @@
             "bankName": "Bank Name",
             "accountNumber": "Account Number",
             "accountName": "Account Name",
-            "isActive": "Active"
+            "isActive": "Active",
+            "headTitle": "Bank Account Settings",
+            "subtitle": "Manage the bank accounts offered for transfer payments",
+            "listTitle": "Account list ({{count}})",
+            "add": "Add Bank Account",
+            "edit": "Edit Bank Account",
+            "empty": "No bank accounts yet",
+            "accountNamePlaceholder": "Account holder name",
+            "logo": "Bank logo (optional)",
+            "logoHint": "PNG or JPG. 1 MB maximum.",
+            "createSuccess": "Bank account added successfully.",
+            "updateSuccess": "Bank account updated successfully.",
+            "saveFailed": "Failed to save the bank account.",
+            "deleteConfirm": "Delete the {{name}} account?",
+            "deleteSuccess": "Bank account deleted successfully.",
+            "deleteFailed": "Failed to delete the bank account.",
+            "activated": "Bank account enabled.",
+            "deactivated": "Bank account disabled.",
+            "toggleFailed": "Failed to change the bank account status."
         },
         "printer": {
             "title": "Printer Settings",
@@ -1097,7 +1180,25 @@
                 "58mm": "58mm"
             },
             "autoPrint": "Auto Print",
-            "charset": "Character Set"
+            "charset": "Character Set",
+            "subtitle": "Set up the thermal printer for automatic receipt printing",
+            "autoPrintHint": "Print automatically after a transaction",
+            "webusbHint": "The thermal printer connects over WebUSB (Chrome/Edge)",
+            "connect": "Connect Printer",
+            "testPrint": "Test Print",
+            "testPrintName": "TEST PRINT",
+            "testPrintItem": "Test Print Product",
+            "testPrintSent": "Test print sent",
+            "testPrintFailed": "Test print failed",
+            "openDrawer": "Open Drawer (Kick)",
+            "drawerOpened": "Drawer kicked",
+            "drawerFailed": "Failed to kick the drawer",
+            "connected": "Printer connected",
+            "connectFailed": "Failed to connect the printer",
+            "save": "Save Settings",
+            "saveSuccess": "Printer settings saved",
+            "saveFailed": "Failed to save",
+            "disconnect": "Disconnect"
         },
         "loyalty": {
             "title": "Loyalty Settings",
@@ -1110,12 +1211,24 @@
                 "silver": "Silver",
                 "gold": "Gold",
                 "platinum": "Platinum"
-            }
+            },
+            "subtitle": "Set the earn rate, redeem value and member tier thresholds.",
+            "save": "Save Settings",
+            "saveSuccess": "Loyalty settings saved",
+            "saveFailed": "Failed to save the loyalty settings"
         },
         "target": {
             "title": "Sales Target",
             "monthlyTarget": "Monthly Target",
-            "currentProgress": "Current Progress"
+            "currentProgress": "Current Progress",
+            "subtitle": "Set a monthly sales target for your business",
+            "examplePlaceholder": "Example: 50000000",
+            "summary": "Target: {{amount}}",
+            "save": "Save Target",
+            "saveSuccess": "Target saved successfully",
+            "saveFailed": "Failed to save the target",
+            "tipLabel": "Tip:",
+            "tipBody": "The sales target is shown on the Dashboard as a progress bar so you can track your monthly achievement."
         },
         "warehouse": {
             "title": "Warehouse",
@@ -1127,7 +1240,25 @@
                 "main": "Main Warehouse",
                 "branch": "Branch",
                 "stock": "Stock Warehouse"
-            }
+            },
+            "headTitle": "Warehouse Settings",
+            "subtitle": "Manage warehouses and branches so stock is separated per location",
+            "listTitle": "Warehouse list ({{count}})",
+            "add": "Add Warehouse",
+            "edit": "Edit Warehouse",
+            "empty": "No warehouses yet",
+            "namePlaceholder": "Branch Warehouse A",
+            "sortLabel": "Sort: {{order}}",
+            "sortOrder": "Sort Order",
+            "isActive": "Active",
+            "createSuccess": "Warehouse added successfully.",
+            "updateSuccess": "Warehouse updated successfully.",
+            "saveFailed": "Failed to save the warehouse.",
+            "deleteConfirm": "Delete the warehouse {{name}}?",
+            "deleteSuccess": "Warehouse deleted successfully.",
+            "deleteFailed": "Failed to delete the warehouse.",
+            "editAria": "Edit {{name}}",
+            "deleteAria": "Delete {{name}}"
         },
         "whatsapp": {
             "title": "WhatsApp",
@@ -1140,8 +1271,51 @@
             "status": {
                 "connected": "Connected",
                 "disconnected": "Disconnected",
-                "connecting": "Connecting..."
-            }
+                "connecting": "Connecting...",
+                "connectedWithPhone": "Connected ({{phone}})"
+            },
+            "pageTitle": "WhatsApp Gateway",
+            "subtitle": "Connect WhatsApp to send automatic messages via CRM campaigns",
+            "serviceUnreachable": "Could not reach the WhatsApp service. Make sure the service is running on port 3001.",
+            "connectFailed": "Failed to connect",
+            "disconnectedToast": "Connection closed",
+            "disconnectFailed": "Failed to close the connection",
+            "disconnectConnection": "Close Connection",
+            "saveSuccess": "WhatsApp settings saved",
+            "saveFailed": "Failed to save",
+            "targetRequired": "Enter a target number",
+            "testSent": "Test message sent!",
+            "sendFailed": "Failed to send",
+            "qrAlt": "WhatsApp QR code",
+            "scanHint": "Scan with WhatsApp > Linked devices > Link a new device",
+            "serviceUrlHint": "Address of the whatsapp-web.js Node.js service",
+            "enable": "Enable WhatsApp Gateway",
+            "autoSendSection": "Automatic Sending",
+            "autoReminder": "Send automatic receivable reminders",
+            "autoInvoice": "Send the invoice after a transaction",
+            "save": "Save Settings",
+            "testSendTitle": "Test Message",
+            "targetNumber": "Target phone number",
+            "send": "Send"
+        },
+        "units": {
+            "headTitle": "Unit Settings",
+            "title": "Units",
+            "subtitle": "Product unit master (pcs, box, carton, etc.) for multi-unit selling",
+            "listTitle": "Unit list ({{count}})",
+            "add": "Add Unit",
+            "edit": "Edit Unit",
+            "empty": "No units yet",
+            "nameLabel": "Unit Name",
+            "usedBy": "used by {{count}} products",
+            "createSuccess": "Unit added successfully.",
+            "updateSuccess": "Unit updated successfully.",
+            "saveFailed": "Failed to save the unit.",
+            "deleteConfirm": "Delete the unit {{name}}?",
+            "deleteSuccess": "Unit deleted successfully.",
+            "deleteFailed": "Failed to delete the unit.",
+            "editAria": "Edit {{name}}",
+            "deleteAria": "Delete {{name}}"
         }
     },
     "reports": {

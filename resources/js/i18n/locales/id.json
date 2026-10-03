@@ -26,7 +26,9 @@
             "deny": "Tolak",
             "retry": "Coba Lagi",
             "selectFile": "Pilih File",
-            "downloadTemplate": "Download Template"
+            "downloadTemplate": "Download Template",
+            "update": "Perbarui",
+            "copy": "Salin"
         },
         "labels": {
             "no": "Tidak",
@@ -72,7 +74,9 @@
             "rowNumber": "No",
             "optionalOnly": "Opsional",
             "paymentMethod": "Metode Pembayaran",
-            "type": "Tipe"
+            "type": "Tipe",
+            "code": "Kode",
+            "symbol": "Simbol"
         },
         "messages": {
             "confirmDelete": "Yakin ingin menghapus data ini?",
@@ -952,7 +956,37 @@
         "customerScope": "Scope Pelanggan",
         "products": "Produk",
         "addProducts": "Tambah Produk",
-        "specialPrice": "Harga Khusus"
+        "specialPrice": "Harga Khusus",
+        "subtitle": "Harga khusus per kelompok pelanggan",
+        "slug": "Slug",
+        "priority": "Prioritas",
+        "priorityLabel": "Prioritas {{priority}}",
+        "edit": "Edit Price List",
+        "itemCount": "{{count}} produk",
+        "empty": "Belum ada price list.",
+        "scopes": {
+            "all": "Semua Pelanggan",
+            "walkIn": "Walk-in",
+            "registered": "Terdaftar",
+            "member": "Member",
+            "segment": "Segmen"
+        },
+        "createSuccess": "Price list berhasil ditambahkan.",
+        "updateSuccess": "Price list berhasil diperbarui.",
+        "saveFailed": "Gagal menyimpan price list.",
+        "deleteConfirm": "Hapus price list {{name}}?",
+        "deleteSuccess": "Price list berhasil dihapus.",
+        "deleteFailed": "Gagal menghapus price list.",
+        "items": {
+            "headTitle": "Price List: {{name}}",
+            "productCount": "{{count}} produk",
+            "addPrice": "Tambah Harga",
+            "searchPlaceholder": "Cari produk...",
+            "pricePrompt": "Harga untuk {{title}}:",
+            "removeConfirm": "Hapus {{title}} dari price list?",
+            "normalPrice": "Harga normal: {{amount}}",
+            "empty": "Belum ada item. Cari produk di atas untuk menambah."
+        }
     },
     "vouchers": {
         "title": "Voucher",
@@ -1052,7 +1086,20 @@
             "storeCity": "Kota",
             "storeLogo": "Logo Toko",
             "npwp": "NPWP",
-            "nib": "NIB"
+            "nib": "NIB",
+            "pageTitle": "Pengaturan Toko",
+            "subtitle": "Atur identitas toko yang muncul di struk dan laporan.",
+            "fullAddress": "Alamat Lengkap",
+            "cityLabel": "Kota/Kabupaten",
+            "cityPlaceholder": "contoh: Surabaya",
+            "websiteLabel": "Website / Sosial Media",
+            "taxLegal": "Informasi Pajak & Legal",
+            "defaultTaxRate": "Tarif PPN Default (%)",
+            "defaultTaxRateHint": "Tarif default untuk produk baru. Dapat diubah per produk.",
+            "nibPlaceholder": "Nomor Induk Berusaha",
+            "save": "Simpan Profil",
+            "saveSuccess": "Profil toko disimpan",
+            "saveFailed": "Gagal menyimpan profil toko"
         },
         "payment": {
             "title": "Pengaturan Pembayaran",
@@ -1069,7 +1116,25 @@
                 "publicKey": "Public Key",
                 "callbackToken": "Callback Token",
                 "mode": "Mode"
-            }
+            },
+            "headTitle": "Pengaturan Payment",
+            "pageTitle": "Pengaturan Payment Gateway",
+            "subtitle": "Konfigurasi metode pembayaran dan gateway",
+            "defaultGatewayHint": "Gateway pembayaran default yang digunakan kasir saat membuka halaman transaksi.",
+            "readOnlyWarning": "Anda hanya memiliki akses lihat. Perubahan payment settings memerlukan permission update dan konfirmasi password ulang.",
+            "pickGateway": "Pilih Gateway",
+            "gatewayDisabled": "{{label}} (nonaktif)",
+            "bankTransfer": "Transfer Bank",
+            "bankTransferHint": "Pembayaran manual via transfer bank. Kasir akan memasukkan transaksi dengan status pending, kemudian admin mengkonfirmasi setelah dana diterima.",
+            "manageBankAccounts": "Kelola Rekening Bank",
+            "productionMode": "Mode Produksi",
+            "webhookUrls": "Webhook URLs",
+            "webhookUrlsHint": "Salin URL berikut dan paste ke dashboard Midtrans/Xendit sebagai Notification/Callback URL.",
+            "urlCopied": "URL disalin!",
+            "keepCurrentValue": "Kosongkan untuk mempertahankan nilai saat ini",
+            "refillSecretHint": "Isi ulang hanya jika ingin mengganti secret.",
+            "refillTokenHint": "Isi ulang hanya jika ingin mengganti token.",
+            "save": "Simpan Konfigurasi"
         },
         "bankAccounts": {
             "title": "Rekening Bank",
@@ -1077,7 +1142,25 @@
             "bankName": "Nama Bank",
             "accountNumber": "Nomor Rekening",
             "accountName": "Nama Pemilik",
-            "isActive": "Aktif"
+            "isActive": "Aktif",
+            "headTitle": "Pengaturan Rekening Bank",
+            "subtitle": "Kelola rekening bank untuk pembayaran transfer",
+            "listTitle": "Daftar Rekening ({{count}})",
+            "add": "Tambah Rekening Bank",
+            "edit": "Edit Rekening Bank",
+            "empty": "Belum ada rekening bank",
+            "accountNamePlaceholder": "Nama pemilik rekening",
+            "logo": "Logo Bank (opsional)",
+            "logoHint": "PNG atau JPG. Maksimal 1 MB.",
+            "createSuccess": "Rekening bank berhasil ditambahkan.",
+            "updateSuccess": "Rekening bank berhasil diperbarui.",
+            "saveFailed": "Gagal menyimpan rekening bank.",
+            "deleteConfirm": "Hapus rekening {{name}}?",
+            "deleteSuccess": "Rekening bank berhasil dihapus.",
+            "deleteFailed": "Gagal menghapus rekening bank.",
+            "activated": "Rekening bank diaktifkan.",
+            "deactivated": "Rekening bank dinonaktifkan.",
+            "toggleFailed": "Gagal mengubah status rekening bank."
         },
         "printer": {
             "title": "Pengaturan Printer",
@@ -1087,7 +1170,25 @@
                 "58mm": "58mm"
             },
             "autoPrint": "Auto Cetak",
-            "charset": "Karakter Set"
+            "charset": "Karakter Set",
+            "subtitle": "Atur printer thermal untuk cetak struk otomatis",
+            "autoPrintHint": "Cetak otomatis setelah transaksi",
+            "webusbHint": "Printer thermal terhubung via WebUSB (Chrome/Edge)",
+            "connect": "Hubungkan Printer",
+            "testPrint": "Test Print",
+            "testPrintName": "TEST PRINT",
+            "testPrintItem": "Produk Uji Cetak",
+            "testPrintSent": "Test print terkirim",
+            "testPrintFailed": "Gagal test print",
+            "openDrawer": "Buka Laci (Kick)",
+            "drawerOpened": "Drawer dikick",
+            "drawerFailed": "Gagal kick drawer",
+            "connected": "Printer terhubung",
+            "connectFailed": "Gagal menghubungkan printer",
+            "save": "Simpan Pengaturan",
+            "saveSuccess": "Pengaturan printer disimpan",
+            "saveFailed": "Gagal menyimpan",
+            "disconnect": "Putuskan"
         },
         "loyalty": {
             "title": "Pengaturan Loyalty",
@@ -1100,12 +1201,24 @@
                 "silver": "Silver",
                 "gold": "Gold",
                 "platinum": "Platinum"
-            }
+            },
+            "subtitle": "Atur earn rate, redeem value, dan threshold tier member.",
+            "save": "Simpan Pengaturan",
+            "saveSuccess": "Pengaturan loyalty disimpan",
+            "saveFailed": "Gagal menyimpan pengaturan loyalty"
         },
         "target": {
             "title": "Target Penjualan",
             "monthlyTarget": "Target Bulanan",
-            "currentProgress": "Progress Saat Ini"
+            "currentProgress": "Progress Saat Ini",
+            "subtitle": "Atur target penjualan bulanan untuk bisnis Anda",
+            "examplePlaceholder": "Contoh: 50000000",
+            "summary": "Target: {{amount}}",
+            "save": "Simpan Target",
+            "saveSuccess": "Target berhasil disimpan",
+            "saveFailed": "Gagal menyimpan target",
+            "tipLabel": "Tip:",
+            "tipBody": "Target penjualan akan ditampilkan di Dashboard sebagai progress bar untuk memantau pencapaian bulanan Anda."
         },
         "warehouse": {
             "title": "Gudang",
@@ -1117,7 +1230,25 @@
                 "main": "Gudang Utama",
                 "branch": "Cabang",
                 "stock": "Gudang Stok"
-            }
+            },
+            "headTitle": "Pengaturan Gudang",
+            "subtitle": "Kelola gudang dan cabang untuk pemisahan stok per lokasi",
+            "listTitle": "Daftar Gudang ({{count}})",
+            "add": "Tambah Gudang",
+            "edit": "Edit Gudang",
+            "empty": "Belum ada gudang",
+            "namePlaceholder": "Gudang Cabang A",
+            "sortLabel": "Urutan: {{order}}",
+            "sortOrder": "Urutan",
+            "isActive": "Aktif",
+            "createSuccess": "Gudang berhasil ditambahkan.",
+            "updateSuccess": "Gudang berhasil diperbarui.",
+            "saveFailed": "Gagal menyimpan gudang.",
+            "deleteConfirm": "Hapus gudang {{name}}?",
+            "deleteSuccess": "Gudang berhasil dihapus.",
+            "deleteFailed": "Gagal menghapus gudang.",
+            "editAria": "Edit {{name}}",
+            "deleteAria": "Hapus {{name}}"
         },
         "whatsapp": {
             "title": "WhatsApp",
@@ -1130,8 +1261,51 @@
             "status": {
                 "connected": "Terhubung",
                 "disconnected": "Terputus",
-                "connecting": "Menghubungkan..."
-            }
+                "connecting": "Menghubungkan...",
+                "connectedWithPhone": "Terhubung ({{phone}})"
+            },
+            "pageTitle": "WhatsApp Gateway",
+            "subtitle": "Hubungkan WhatsApp untuk kirim pesan otomatis via campaign CRM",
+            "serviceUnreachable": "Gagal menghubungi WhatsApp service. Pastikan service berjalan di port 3001.",
+            "connectFailed": "Gagal menghubungkan",
+            "disconnectedToast": "Koneksi diputuskan",
+            "disconnectFailed": "Gagal memutuskan koneksi",
+            "disconnectConnection": "Putuskan Koneksi",
+            "saveSuccess": "Pengaturan WhatsApp disimpan",
+            "saveFailed": "Gagal menyimpan",
+            "targetRequired": "Masukkan nomor tujuan",
+            "testSent": "Pesan test terkirim!",
+            "sendFailed": "Gagal mengirim",
+            "qrAlt": "QR code WhatsApp",
+            "scanHint": "Scan dengan WhatsApp > Perangkat Tertaut > Perangkat Baru",
+            "serviceUrlHint": "Alamat Node.js service whatsapp-web.js",
+            "enable": "Aktifkan WhatsApp Gateway",
+            "autoSendSection": "Kirim Otomatis",
+            "autoReminder": "Kirim reminder piutang otomatis",
+            "autoInvoice": "Kirim invoice setelah transaksi",
+            "save": "Simpan Pengaturan",
+            "testSendTitle": "Test Kirim Pesan",
+            "targetNumber": "Nomor telepon tujuan",
+            "send": "Kirim"
+        },
+        "units": {
+            "headTitle": "Pengaturan Satuan",
+            "title": "Satuan",
+            "subtitle": "Master satuan produk (pcs, box, karton, dll) untuk penjualan multi-satuan",
+            "listTitle": "Daftar Satuan ({{count}})",
+            "add": "Tambah Satuan",
+            "edit": "Edit Satuan",
+            "empty": "Belum ada satuan",
+            "nameLabel": "Nama Satuan",
+            "usedBy": "dipakai {{count}} produk",
+            "createSuccess": "Satuan berhasil ditambahkan.",
+            "updateSuccess": "Satuan berhasil diperbarui.",
+            "saveFailed": "Gagal menyimpan satuan.",
+            "deleteConfirm": "Hapus satuan {{name}}?",
+            "deleteSuccess": "Satuan berhasil dihapus.",
+            "deleteFailed": "Gagal menghapus satuan.",
+            "editAria": "Edit {{name}}",
+            "deleteAria": "Hapus {{name}}"
         }
     },
     "reports": {
