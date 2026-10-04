@@ -1267,6 +1267,12 @@
             "itemsTitle": "Item Pembelian",
             "emptyItems": "Cari produk di atas untuk ditambahkan ke PO.",
             "save": "Simpan PO"
+        },
+        "indexSubtitle": "Kelola pemesanan pembelian ke supplier.",
+        "empty": "Belum ada purchase order.",
+        "index": {
+            "searchPlaceholder": "Cari nomor dokumen...",
+            "allSuppliers": "Semua Supplier"
         }
     },
     "goodsReceivings": {
@@ -2104,7 +2110,20 @@
         "emptyTitle": "Belum Ada Pengguna",
         "emptyHint": "Tambahkan pengguna pertama Anda.",
         "groupCount_other": "{{count}} group akses",
-        "bulkDelete_other": "Hapus {{count}}"
+        "bulkDelete_other": "Hapus {{count}}",
+        "backToList": "Kembali ke Pengguna",
+        "createTitle": "Tambah Pengguna Baru",
+        "editTitle": "Edit Pengguna",
+        "accountInfo": "Informasi Akun",
+        "avatar": "Avatar",
+        "namePlaceholder": "Masukkan nama",
+        "passwordPlaceholder": "Minimal 8 karakter",
+        "passwordKeepPlaceholder": "Kosongkan jika tidak diubah",
+        "confirmPasswordNewPlaceholder": "Ulangi kata sandi baru",
+        "createSuccess": "Pengguna berhasil ditambahkan",
+        "updateSuccess": "Pengguna berhasil diperbarui",
+        "createFailed": "Gagal menyimpan pengguna",
+        "updateFailed": "Gagal memperbarui pengguna"
     },
     "roles": {
         "title": "Role",

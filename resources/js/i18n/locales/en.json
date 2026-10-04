@@ -1281,6 +1281,12 @@
             "itemsTitle": "Purchase Items",
             "emptyItems": "Search for a product above to add it to the PO.",
             "save": "Save PO"
+        },
+        "indexSubtitle": "Manage purchase orders sent to suppliers.",
+        "empty": "No purchase orders yet.",
+        "index": {
+            "searchPlaceholder": "Search document number...",
+            "allSuppliers": "All suppliers"
         }
     },
     "goodsReceivings": {
@@ -2125,7 +2131,20 @@
         "groupCount_one": "{{count}} access group",
         "groupCount_other": "{{count}} access groups",
         "bulkDelete_one": "Delete {{count}}",
-        "bulkDelete_other": "Delete {{count}}"
+        "bulkDelete_other": "Delete {{count}}",
+        "backToList": "Back to Users",
+        "createTitle": "Add New User",
+        "editTitle": "Edit User",
+        "accountInfo": "Account Information",
+        "avatar": "Avatar",
+        "namePlaceholder": "Enter the name",
+        "passwordPlaceholder": "At least 8 characters",
+        "passwordKeepPlaceholder": "Leave empty to keep the current password",
+        "confirmPasswordNewPlaceholder": "Repeat the new password",
+        "createSuccess": "User added successfully",
+        "updateSuccess": "User updated successfully",
+        "createFailed": "Failed to save the user",
+        "updateFailed": "Failed to update the user"
     },
     "roles": {
         "title": "Roles",

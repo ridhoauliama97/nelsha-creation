@@ -8,7 +8,8 @@ import Select from '@/Components/Dashboard/Select';
 import { useAuthorization } from '@/Utils/authorization';
 import { IconCirclePlus, IconEye, IconSearch, IconShoppingCart } from '@tabler/icons-react';
 
-const statusBadge = (status) => {
+// Plain module-scope function, not a component: `t` comes in as an argument.
+const statusBadge = (status, t) => {
     const base = 'inline-flex rounded-full px-2.5 py-1 text-xs font-semibold';
     const map = {
         draft: 'bg-warning-100 text-warning-700 dark:bg-warning-950/30 dark:text-warning-400',
@@ -19,24 +20,30 @@ const statusBadge = (status) => {
         cancelled: 'bg-rose-100 text-rose-700 dark:bg-rose-950/30 dark:text-rose-400',
     };
     const labels = {
-        draft: 'Draft',
-        ordered: 'Dipesan',
-        partial_received: 'Sebagian Diterima',
-        completed: 'Selesai',
-        cancelled: 'Dibatalkan',
+        draft: t('purchaseOrders.statuses.draft'),
+        ordered: t('purchaseOrders.statuses.ordered'),
+        partial_received: t('purchaseOrders.statuses.partialReceived'),
+        completed: t('purchaseOrders.statuses.completed'),
+        cancelled: t('purchaseOrders.statuses.cancelled'),
     };
     return (
         <span className={`${base} ${map[status] || map.draft}`}>{labels[status] || status}</span>
     );
 };
 
-const statusOptions = [
-    { value: '', label: 'Semua Status' },
-    { value: 'draft', label: 'Draft' },
-    { value: 'ordered', label: 'Dipesan' },
-    { value: 'partial_received', label: 'Sebagian Diterima' },
-    { value: 'completed', label: 'Selesai' },
-    { value: 'cancelled', label: 'Dibatalkan' },
+const statusOptions = (t) => [
+    {
+        value: '',
+        label: t('pricingRules.index.filters.allStatuses'),
+    },
+    { value: 'draft', label: t('purchaseOrders.statuses.draft') },
+    { value: 'ordered', label: t('purchaseOrders.statuses.ordered') },
+    {
+        value: 'partial_received',
+        label: t('purchaseOrders.statuses.partialReceived'),
+    },
+    { value: 'completed', label: t('purchaseOrders.statuses.completed') },
+    { value: 'cancelled', label: t('purchaseOrders.statuses.cancelled') },
 ];
 
 export default function Index({ orders, filters, suppliers }) {
@@ -53,14 +60,14 @@ export default function Index({ orders, filters, suppliers }) {
 
     return (
         <>
-            <Head title="Purchase Orders" />
+            <Head title={t('purchaseOrders.title')} />
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                        Purchase Orders
+                        {t('purchaseOrders.title')}
                     </h1>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                        Kelola pemesanan pembelian ke supplier.
+                        {t('purchaseOrders.indexSubtitle')}
                     </p>
                 </div>
                 {can('purchase-orders-create') && (
@@ -69,7 +76,7 @@ export default function Index({ orders, filters, suppliers }) {
                         href={route('purchase-orders.create')}
                         icon={<IconCirclePlus size={18} />}
                         className="bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600"
-                        label="Buat PO"
+                        label={t('purchaseOrders.createPO')}
                     />
                 )}
             </div>
@@ -80,7 +87,7 @@ export default function Index({ orders, filters, suppliers }) {
                         type="text"
                         value={filters.search || ''}
                         onChange={(e) => handleFilterChange('search', e.target.value)}
-                        placeholder="Cari nomor dokumen..."
+                        placeholder={t('purchaseOrders.index.searchPlaceholder')}
                         className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 pr-11 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     />
                     <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400">
@@ -90,14 +97,17 @@ export default function Index({ orders, filters, suppliers }) {
                 <Select
                     value={filters.status || ''}
                     onChange={(value) => handleFilterChange('status', value)}
-                    options={statusOptions}
+                    options={statusOptions(t)}
                     size="sm"
                 />
                 <Select
                     value={filters.supplier || ''}
                     onChange={(value) => handleFilterChange('supplier', value)}
                     options={[
-                        { value: '', label: 'Semua Supplier' },
+                        {
+                            value: '',
+                            label: t('purchaseOrders.index.allSuppliers'),
+                        },
                         ...suppliers.map((s) => ({ value: s.id, label: s.name })),
                     ]}
                     size="sm"
@@ -134,7 +144,7 @@ export default function Index({ orders, filters, suppliers }) {
                                         </p>
                                     </Table.Td>
                                     <Table.Td>{order.supplier?.name || '-'}</Table.Td>
-                                    <Table.Td>{statusBadge(order.status)}</Table.Td>
+                                    <Table.Td>{statusBadge(order.status, t)}</Table.Td>
                                     <Table.Td>{order.items_count}</Table.Td>
                                     <Table.Td>{order.creator?.name || '-'}</Table.Td>
                                     <Table.Td className="text-center">
@@ -152,7 +162,7 @@ export default function Index({ orders, filters, suppliers }) {
                                 colSpan={6}
                                 message={
                                     <div className="text-slate-500 dark:text-slate-400">
-                                        Belum ada purchase order.
+                                        {t('purchaseOrders.empty')}
                                     </div>
                                 }
                             >

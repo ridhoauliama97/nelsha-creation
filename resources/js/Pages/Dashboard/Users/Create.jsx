@@ -71,14 +71,14 @@ export default function Create() {
     const submit = (e) => {
         e.preventDefault();
         post(route('users.store'), {
-            onSuccess: () => toast.success('Pengguna berhasil ditambahkan'),
-            onError: () => toast.error('Gagal menyimpan pengguna'),
+            onSuccess: () => toast.success(t('users.createSuccess')),
+            onError: () => toast.error(t('users.createFailed')),
         });
     };
 
     return (
         <>
-            <Head title="Tambah Pengguna" />
+            <Head title={t('users.addUser')} />
 
             <div className="mb-6">
                 <Link
@@ -86,11 +86,11 @@ export default function Create() {
                     className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
                 >
                     <IconArrowLeft size={16} />
-                    Kembali ke Pengguna
+                    {t('users.backToList')}
                 </Link>
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                     <IconUserPlus size={28} className="text-primary-500" />
-                    Tambah Pengguna Baru
+                    {t('users.createTitle')}
                 </h1>
             </div>
 
@@ -99,12 +99,12 @@ export default function Create() {
                     {/* Account Info */}
                     <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                         <h3 className="mb-4 text-sm font-semibold text-slate-700 dark:text-slate-300">
-                            Informasi Akun
+                            {t('users.accountInfo')}
                         </h3>
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                             <div className="md:col-span-2">
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Avatar
+                                    {t('users.avatar')}
                                 </label>
                                 <div className="max-w-[168px]">
                                     <ImageDropzone
@@ -120,8 +120,8 @@ export default function Create() {
                             </div>
                             <Input
                                 type="text"
-                                label="Nama Lengkap"
-                                placeholder="Masukkan nama"
+                                label={t('users.userName')}
+                                placeholder={t('users.namePlaceholder')}
                                 value={data.name}
                                 onChange={(e) => setData('name', e.target.value)}
                                 errors={errors.name}
@@ -136,16 +136,16 @@ export default function Create() {
                             />
                             <Input
                                 type="password"
-                                label="Kata Sandi"
-                                placeholder="Minimal 8 karakter"
+                                label={t('users.newPassword')}
+                                placeholder={t('users.passwordPlaceholder')}
                                 value={data.password}
                                 onChange={(e) => setData('password', e.target.value)}
                                 errors={errors.password}
                             />
                             <Input
                                 type="password"
-                                label="Konfirmasi Kata Sandi"
-                                placeholder="Ulangi kata sandi"
+                                label={t('users.confirmPassword')}
+                                placeholder={t('users.confirmPasswordPlaceholder')}
                                 value={data.password_confirmation}
                                 onChange={(e) => setData('password_confirmation', e.target.value)}
                                 errors={errors.password_confirmation}
@@ -157,7 +157,7 @@ export default function Create() {
                     <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                         <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
                             <IconShield size={16} />
-                            Akses Group
+                            {t('roles.permissions')}
                         </h3>
                         <div className="flex flex-wrap gap-4">
                             {roles.map((role, i) => (

@@ -206,7 +206,9 @@ export default function Edit() {
                             className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-5 py-2.5 font-medium text-white transition-colors hover:bg-primary-600 disabled:opacity-50"
                         >
                             <IconDeviceFloppy size={18} />
-                            {processing ? 'Menyimpan...' : 'Simpan Perubahan'}
+                            {processing
+                                ? t('common.labels.processing')
+                                : t('common.buttons.update')}
                         </button>
                     </div>
                 </div>
