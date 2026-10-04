@@ -13,21 +13,21 @@ import {
     IconTrash,
 } from '@tabler/icons-react';
 import { useAuthorization } from '@/Utils/authorization';
+import { formatCurrency, formatDateTime } from '@/Utils/format';
 
-const formatCurrency = (value = 0) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(value);
-
-const discountLabel = (rule) => {
+// These take `t` because `t` is a hook and cannot be called at module scope —
+// the same constraint that makes Utils/Menu.jsx a plain function.
+const discountLabel = (rule, t) => {
     if (rule.kind === 'bundle_price') {
-        return `Bundle ${formatCurrency(rule.discount_value)}`;
+        return t('pricingRules.index.discount.bundle', {
+            amount: formatCurrency(rule.discount_value),
+        });
     }
 
     if (rule.kind === 'buy_x_get_y') {
-        return `${rule.buy_get_items_count || 0} item rule`;
+        return t('pricingRules.index.discount.buyGetItems', {
+            count: rule.buy_get_items_count || 0,
+        });
     }
 
     if (rule.discount_type === 'percentage') {
@@ -35,54 +35,59 @@ const discountLabel = (rule) => {
     }
 
     if (rule.discount_type === 'fixed_price') {
-        return `Harga ${formatCurrency(rule.discount_value)}`;
+        return t('pricingRules.index.discount.fixedPrice', {
+            amount: formatCurrency(rule.discount_value),
+        });
     }
 
-    return `Potong ${formatCurrency(rule.discount_value)}`;
+    return t('pricingRules.index.discount.fixedAmount', {
+        amount: formatCurrency(rule.discount_value),
+    });
 };
 
-const targetLabel = (rule) => {
-    if (rule.target_type === 'product') return rule.product?.title || 'Produk';
+const targetLabel = (rule, t) => {
+    if (rule.target_type === 'product')
+        return rule.product?.title || t('pricingRules.targetProduct');
     if (rule.target_type === 'category') {
-        return rule.category?.name || 'Kategori';
+        return rule.category?.name || t('categories.title');
     }
 
-    return 'Semua Produk';
+    return t('pricingRules.targetAll');
 };
 
-const customerScopeLabel = (scope) => {
-    if (scope === 'walk_in') return 'Umum';
-    if (scope === 'registered') return 'Pelanggan';
-    if (scope === 'member') return 'Member';
-    return 'Semua';
+const customerScopeLabel = (scope, t) => {
+    if (scope === 'walk_in') return t('pricingRules.index.scopes.walkIn');
+    if (scope === 'registered') return t('pricingRules.index.scopes.registered');
+    if (scope === 'member') return t('pricingRules.index.scopes.member');
+    return t('pricingRules.index.scopes.all');
 };
 
-const kindLabel = (kind) => {
-    if (kind === 'qty_break') return 'Grosir';
-    if (kind === 'bundle_price') return 'Bundle';
-    if (kind === 'buy_x_get_y') return 'BXGY';
-    return 'Standar';
+const kindLabel = (kind, t) => {
+    if (kind === 'qty_break') return t('pricingRules.index.kindShort.qtyBreak');
+    if (kind === 'bundle_price') return t('pricingRules.index.kindShort.bundle');
+    if (kind === 'buy_x_get_y') return t('pricingRules.index.kindShort.buyGet');
+    return t('pricingRules.index.kindShort.standard');
 };
 
-const statusOptions = [
-    { value: '', label: 'Semua Status' },
-    { value: 'active', label: 'Aktif' },
-    { value: 'inactive', label: 'Nonaktif' },
+const statusOptions = (t) => [
+    { value: '', label: t('pricingRules.index.filters.allStatuses') },
+    { value: 'active', label: t('common.labels.active') },
+    { value: 'inactive', label: t('common.labels.inactive') },
 ];
 
-const targetOptions = [
-    { value: '', label: 'Semua Target' },
-    { value: 'all', label: 'Semua Produk' },
-    { value: 'product', label: 'Produk' },
-    { value: 'category', label: 'Kategori' },
+const targetOptions = (t) => [
+    { value: '', label: t('pricingRules.index.filters.allTargets') },
+    { value: 'all', label: t('pricingRules.targetAll') },
+    { value: 'product', label: t('pricingRules.targetProduct') },
+    { value: 'category', label: t('pricingRules.targetCategory') },
 ];
 
-const kindOptions = [
-    { value: '', label: 'Semua Jenis' },
-    { value: 'standard_discount', label: 'Standar' },
-    { value: 'qty_break', label: 'Grosir' },
-    { value: 'bundle_price', label: 'Bundle' },
-    { value: 'buy_x_get_y', label: 'BXGY' },
+const kindOptions = (t) => [
+    { value: '', label: t('pricingRules.index.filters.allKinds') },
+    { value: 'standard_discount', label: t('pricingRules.index.kindShort.standard') },
+    { value: 'qty_break', label: t('pricingRules.index.kindShort.qtyBreak') },
+    { value: 'bundle_price', label: t('pricingRules.index.kindShort.bundle') },
+    { value: 'buy_x_get_y', label: t('pricingRules.index.kindShort.buyGet') },
 ];
 
 export default function Index({ rules, filters, summary = {}, recentAudits = [] }) {
@@ -100,16 +105,16 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
 
     return (
         <>
-            <Head title="Promo Harga" />
+            <Head title={t('pricingRules.index.headTitle')} />
 
             <div className="w-full">
                 <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                            Promo Harga
+                            {t('pricingRules.index.pageTitle')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Atur diskon dan harga otomatis untuk POS.
+                            {t('pricingRules.index.subtitle')}
                         </p>
                     </div>
                     {can('pricing-rules-create') && (
@@ -118,20 +123,32 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                             href={route('pricing-rules.create')}
                             icon={<IconCirclePlus size={18} />}
                             className="bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600"
-                            label="Buat Rule"
+                            label={t('pricingRules.createRule')}
                         />
                     )}
                 </div>
 
                 <div className="mb-4 grid gap-3 md:grid-cols-4">
                     {[
-                        { label: 'Aktif', value: summary.active || 0 },
-                        { label: 'Terjadwal', value: summary.scheduled || 0 },
-                        { label: 'Expired', value: summary.expired || 0 },
-                        { label: 'Inactive', value: summary.inactive || 0 },
+                        {
+                            label: t('pricingRules.index.summary.active'),
+                            value: summary.active || 0,
+                        },
+                        {
+                            label: t('pricingRules.index.summary.scheduled'),
+                            value: summary.scheduled || 0,
+                        },
+                        {
+                            label: t('pricingRules.index.summary.expired'),
+                            value: summary.expired || 0,
+                        },
+                        {
+                            label: t('pricingRules.index.summary.inactive'),
+                            value: summary.inactive || 0,
+                        },
                     ].map((item) => (
                         <div
-                            key={item.label}
+                            key={item.value}
                             className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
                         >
                             <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
@@ -153,7 +170,7 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                                 onChange={(event) =>
                                     handleFilterChange('search', event.target.value)
                                 }
-                                placeholder="Cari nama rule..."
+                                placeholder={t('pricingRules.index.searchPlaceholder')}
                                 className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 pr-11 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                             />
                             <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400">
@@ -163,19 +180,19 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                         <Select
                             value={filters.status || ''}
                             onChange={(value) => handleFilterChange('status', value)}
-                            options={statusOptions}
+                            options={statusOptions(t)}
                             size="sm"
                         />
                         <Select
                             value={filters.target_type || ''}
                             onChange={(value) => handleFilterChange('target_type', value)}
-                            options={targetOptions}
+                            options={targetOptions(t)}
                             size="sm"
                         />
                         <Select
                             value={filters.kind || ''}
                             onChange={(value) => handleFilterChange('kind', value)}
-                            options={kindOptions}
+                            options={kindOptions(t)}
                             size="sm"
                         />
                     </div>
@@ -215,24 +232,22 @@ export default function Index({ rules, filters, summary = {}, recentAudits = [] 
                                                     </p>
                                                     <p className="text-xs text-slate-500 dark:text-slate-400">
                                                         {rule.starts_at
-                                                            ? new Date(
-                                                                  rule.starts_at
-                                                              ).toLocaleString('id-ID')
-                                                            : 'Tanpa jadwal mulai'}
+                                                            ? formatDateTime(rule.starts_at)
+                                                            : t('pricingRules.index.noStartDate')}
                                                     </p>
                                                 </div>
                                             </div>
                                         </Table.Td>
-                                        <Table.Td>{targetLabel(rule)}</Table.Td>
+                                        <Table.Td>{targetLabel(rule, t)}</Table.Td>
                                         <Table.Td>
-                                            {customerScopeLabel(rule.customer_scope)}
+                                            {customerScopeLabel(rule.customer_scope, t)}
                                         </Table.Td>
                                         <Table.Td>
                                             <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                                                {kindLabel(rule.kind)}
+                                                {kindLabel(rule.kind, t)}
                                             </span>
                                         </Table.Td>
-                                        <Table.Td>{discountLabel(rule)}</Table.Td>
+                                        <Table.Td>{discountLabel(rule, t)}</Table.Td>
                                         <Table.Td>{rule.priority}</Table.Td>
                                         <Table.Td>
                                             <span

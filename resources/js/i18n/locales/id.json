@@ -744,7 +744,66 @@
         "checkoutSuccess": "Transaksi berhasil!",
         "checkoutFailed": "Gagal menyimpan transaksi",
         "redeemPoints": "Redeem Poin",
-        "maxPoints": "Maks {{points}} poin"
+        "maxPoints": "Maks {{points}} poin",
+        "history": {
+            "headTitle": "Riwayat Transaksi",
+            "startDate": "Tanggal Mulai",
+            "endDate": "Tanggal Akhir",
+            "warehouseLabel": "Gudang / Cabang",
+            "allWarehouses": "Semua Gudang",
+            "warehouseOption": "{{code}} — {{name}}",
+            "receivableBadge": "Piutang",
+            "paidBadge": "Lunas",
+            "confirmBadge": "Pending - Konfirmasi",
+            "returnDone": "Retur selesai",
+            "shareMessage": "Invoice {{invoice}}: {{url}}",
+            "emptyTitle": "Belum Ada Transaksi",
+            "emptyFiltered": "Tidak ada transaksi sesuai filter.",
+            "emptyHint": "Transaksi akan muncul di sini.",
+            "confirmPayment": "Konfirmasi Pembayaran",
+            "confirmWarning": "Pastikan dana sudah diterima sebelum mengkonfirmasi pembayaran ini. Tindakan ini tidak dapat dibatalkan.",
+            "markPaid": "Konfirmasi Lunas"
+        },
+        "print": {
+            "headTitle": "Invoice Penjualan",
+            "qrisPaid": "Pembayaran QRIS diterima!",
+            "yourStore": "Toko Anda",
+            "footer": "Terima kasih!",
+            "autoPrinted": "Struk tercetak otomatis.",
+            "printerUnavailable": "Printer tidak tersedia. Gunakan tombol \"Cetak\" untuk cetak manual.",
+            "backToRegister": "Kembali ke kasir",
+            "thermalUnavailable": "Printer thermal tidak tersedia.",
+            "print": "Cetak",
+            "invoiceMode": "Invoice",
+            "receipt80": "Struk 80mm",
+            "receipt58": "Struk 58mm",
+            "scanQris": "Scan QRIS untuk membayar",
+            "awaitingPayment": "Menunggu pembayaran…",
+            "linkCopied": "Link invoice disalin",
+            "confirmPayment": "Konfirmasi Bayar",
+            "pdfInvoice": "PDF Invoice",
+            "pdfReceipt": "PDF Struk {{size}}",
+            "pdfShippingLabel": "PDF Resi",
+            "transferToAccount": "Silakan Transfer ke Rekening",
+            "activePromo": "Promo aktif",
+            "thankYou": "Terima kasih telah berbelanja",
+            "paymentMethods": {
+                "cash": "Tunai",
+                "bankTransfer": "Transfer Bank",
+                "midtrans": "Midtrans",
+                "xendit": "Xendit",
+                "payLater": "Piutang"
+            },
+            "status": {
+                "paid": "Lunas",
+                "pending": "Menunggu",
+                "failed": "Gagal",
+                "expired": "Kedaluwarsa",
+                "unpaid": "Belum Lunas",
+                "partial": "Parsial"
+            },
+            "thermalPrintFailed": "Gagal cetak thermal: {{reason}}"
+        }
     },
     "receivables": {
         "title": "Piutang",
@@ -789,7 +848,8 @@
         "storeCredit": "Saldo Toko",
         "purchasedQty": "Qty Beli",
         "alreadyReturned": "Sudah Retur",
-        "restock": "Restock"
+        "restock": "Restock",
+        "shortLabel": "Retur"
     },
     "cashierShifts": {
         "title": "Shift Kasir",
@@ -950,7 +1010,95 @@
         "preview": "Preview",
         "listCard": "Daftar Rule Pricing",
         "targetLabel": "Target",
-        "empty": "Belum ada rule promo harga."
+        "empty": "Belum ada rule promo harga.",
+        "createTitle": "Buat Promo Harga",
+        "editTitle": "Edit Promo Harga",
+        "formSubtitle": "Kelola promo standar, grosir, bundle, dan buy x get y dalam satu engine.",
+        "backToList": "Kembali ke promo harga",
+        "kindLabel": "Jenis Rule",
+        "pickProduct": "Pilih produk",
+        "pickCategory": "Pilih kategori",
+        "minQty": "Min qty",
+        "bundlePriceLabel": "Harga Bundle",
+        "runPreview": "Jalankan Preview",
+        "saveRule": "Simpan Rule",
+        "discountTypes": {
+            "percentage": "Persentase (%)",
+            "fixedAmount": "Potongan Nominal",
+            "fixedPrice": "Harga Final"
+        },
+        "buyGetRoles": {
+            "buy": "Buy",
+            "get": "Get"
+        },
+        "sections": {
+            "basics": {
+                "title": "Informasi Rule",
+                "description": "Identitas dasar rule, jenis promo, dan prioritas penerapan."
+            },
+            "target": {
+                "title": "Target & Scope",
+                "description": "Tentukan produk/kategori yang terkena promo dan siapa yang berhak."
+            },
+            "discount": {
+                "title": "Diskon Rule",
+                "description": "Tentukan tipe diskon yang dipakai rule ini."
+            },
+            "qtyBreak": {
+                "title": "Qty Break / Grosir",
+                "description": "Satu rule bisa memiliki beberapa breakpoint quantity."
+            },
+            "bundle": {
+                "description": "Pilih kombinasi produk dan harga paket final."
+            },
+            "buyGet": {
+                "description": "Atur item pembelian (buy) dan item hadiah/diskon (get)."
+            },
+            "schedule": {
+                "title": "Jadwal & Catatan",
+                "description": "Gunakan jadwal bila promo hanya aktif pada periode tertentu."
+            },
+            "preview": {
+                "title": "Preview Draft",
+                "description": "Simulasikan rule ini terhadap contoh produk sebelum disimpan."
+            }
+        },
+        "index": {
+            "headTitle": "Promo Harga",
+            "pageTitle": "Promo Harga",
+            "subtitle": "Atur diskon dan harga otomatis untuk POS.",
+            "searchPlaceholder": "Cari nama rule...",
+            "noStartDate": "Tanpa jadwal mulai",
+            "summary": {
+                "active": "Aktif",
+                "scheduled": "Terjadwal",
+                "expired": "Expired",
+                "inactive": "Inactive"
+            },
+            "filters": {
+                "allStatuses": "Semua Status",
+                "allTargets": "Semua Target",
+                "allKinds": "Semua Jenis"
+            },
+            "kindShort": {
+                "standard": "Standar",
+                "qtyBreak": "Grosir",
+                "bundle": "Bundle",
+                "buyGet": "BXGY"
+            },
+            "scopes": {
+                "all": "Semua",
+                "walkIn": "Umum",
+                "registered": "Pelanggan",
+                "member": "Member"
+            },
+            "discount": {
+                "bundle": "Bundle {{amount}}",
+                "buyGetItems_other": "{{count}} item rule",
+                "fixedPrice": "Harga {{amount}}",
+                "fixedAmount": "Potong {{amount}}"
+            }
+        }
     },
     "priceLists": {
         "title": "Price List",
@@ -1063,7 +1211,10 @@
         "empty": "Belum ada campaign CRM.",
         "queueCard": "Reminder & Campaign Queue",
         "target": "Target",
-        "quickActions": "Aksi Cepat",
+        "quickActions": {
+            "share": "Buat campaign share",
+            "campaign": "Campaign WA"
+        },
         "emptyQueue": "Belum ada reminder atau campaign queue."
     },
     "discountApprovals": {

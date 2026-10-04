@@ -754,7 +754,66 @@
         "checkoutSuccess": "Transaction completed!",
         "checkoutFailed": "Failed to save the transaction",
         "redeemPoints": "Redeem points",
-        "maxPoints": "Max {{points}} points"
+        "maxPoints": "Max {{points}} points",
+        "history": {
+            "headTitle": "Transaction History",
+            "startDate": "Start Date",
+            "endDate": "End Date",
+            "warehouseLabel": "Warehouse / Branch",
+            "allWarehouses": "All warehouses",
+            "warehouseOption": "{{code}} — {{name}}",
+            "receivableBadge": "Receivable",
+            "paidBadge": "Paid",
+            "confirmBadge": "Pending - Confirm",
+            "returnDone": "Return complete",
+            "shareMessage": "Invoice {{invoice}}: {{url}}",
+            "emptyTitle": "No Transactions Yet",
+            "emptyFiltered": "No transactions match the filters.",
+            "emptyHint": "Transactions will show up here.",
+            "confirmPayment": "Confirm Payment",
+            "confirmWarning": "Make sure the funds have arrived before confirming this payment. This action cannot be undone.",
+            "markPaid": "Confirm as Paid"
+        },
+        "print": {
+            "headTitle": "Sales Invoice",
+            "qrisPaid": "QRIS payment received!",
+            "yourStore": "Your Store",
+            "footer": "Thank you!",
+            "autoPrinted": "Receipt printed automatically.",
+            "printerUnavailable": "Printer unavailable. Use the \"Print\" button to print manually.",
+            "backToRegister": "Back to the register",
+            "thermalUnavailable": "Thermal printer unavailable.",
+            "print": "Print",
+            "invoiceMode": "Invoice",
+            "receipt80": "Receipt 80mm",
+            "receipt58": "Receipt 58mm",
+            "scanQris": "Scan the QRIS code to pay",
+            "awaitingPayment": "Waiting for payment…",
+            "linkCopied": "Invoice link copied",
+            "confirmPayment": "Confirm Payment",
+            "pdfInvoice": "PDF Invoice",
+            "pdfReceipt": "PDF Receipt {{size}}",
+            "pdfShippingLabel": "PDF Shipping Label",
+            "transferToAccount": "Please transfer to this account",
+            "activePromo": "Promo applied",
+            "thankYou": "Thank you for shopping",
+            "paymentMethods": {
+                "cash": "Cash",
+                "bankTransfer": "Bank Transfer",
+                "midtrans": "Midtrans",
+                "xendit": "Xendit",
+                "payLater": "Receivable"
+            },
+            "status": {
+                "paid": "Paid",
+                "pending": "Pending",
+                "failed": "Failed",
+                "expired": "Expired",
+                "unpaid": "Unpaid",
+                "partial": "Partial"
+            },
+            "thermalPrintFailed": "Thermal print failed: {{reason}}"
+        }
     },
     "receivables": {
         "title": "Receivables",
@@ -799,7 +858,8 @@
         "storeCredit": "Store Credit",
         "purchasedQty": "Purchased qty",
         "alreadyReturned": "Already returned",
-        "restock": "Restock"
+        "restock": "Restock",
+        "shortLabel": "Return"
     },
     "cashierShifts": {
         "title": "Cashier Shifts",
@@ -960,7 +1020,96 @@
         "preview": "Preview",
         "listCard": "Pricing rule list",
         "targetLabel": "Target",
-        "empty": "No pricing rules yet."
+        "empty": "No pricing rules yet.",
+        "createTitle": "Create Price Promo",
+        "editTitle": "Edit Price Promo",
+        "formSubtitle": "Manage standard, bulk, bundle and buy-x-get-y promos in one engine.",
+        "backToList": "Back to price promos",
+        "kindLabel": "Rule Type",
+        "pickProduct": "Pick a product",
+        "pickCategory": "Pick a category",
+        "minQty": "Min qty",
+        "bundlePriceLabel": "Bundle Price",
+        "runPreview": "Run Preview",
+        "saveRule": "Save Rule",
+        "discountTypes": {
+            "percentage": "Percentage (%)",
+            "fixedAmount": "Fixed Amount Off",
+            "fixedPrice": "Final Price"
+        },
+        "buyGetRoles": {
+            "buy": "Buy",
+            "get": "Get"
+        },
+        "sections": {
+            "basics": {
+                "title": "Rule Information",
+                "description": "The rule's basic identity, promo type and application priority."
+            },
+            "target": {
+                "title": "Target & Scope",
+                "description": "Choose which products or categories the promo applies to and who is eligible."
+            },
+            "discount": {
+                "title": "Rule Discount",
+                "description": "Choose the discount type this rule uses."
+            },
+            "qtyBreak": {
+                "title": "Qty Break / Bulk",
+                "description": "One rule can have several quantity breakpoints."
+            },
+            "bundle": {
+                "description": "Pick the product combination and the final package price."
+            },
+            "buyGet": {
+                "description": "Set the purchased (buy) items and the giveaway or discounted (get) items."
+            },
+            "schedule": {
+                "title": "Schedule & Notes",
+                "description": "Use a schedule when the promo only runs during certain periods."
+            },
+            "preview": {
+                "title": "Preview Draft",
+                "description": "Simulate this rule against sample products before saving it."
+            }
+        },
+        "index": {
+            "headTitle": "Price Promos",
+            "pageTitle": "Price Promos",
+            "subtitle": "Set up discounts and automatic pricing for the POS.",
+            "searchPlaceholder": "Search rule name...",
+            "noStartDate": "No start schedule",
+            "summary": {
+                "active": "Active",
+                "scheduled": "Scheduled",
+                "expired": "Expired",
+                "inactive": "Inactive"
+            },
+            "filters": {
+                "allStatuses": "All statuses",
+                "allTargets": "All targets",
+                "allKinds": "All types"
+            },
+            "kindShort": {
+                "standard": "Standard",
+                "qtyBreak": "Bulk",
+                "bundle": "Bundle",
+                "buyGet": "BXGY"
+            },
+            "scopes": {
+                "all": "All",
+                "walkIn": "General",
+                "registered": "Customer",
+                "member": "Member"
+            },
+            "discount": {
+                "bundle": "Bundle {{amount}}",
+                "buyGetItems_one": "{{count}} item rule",
+                "buyGetItems_other": "{{count}} item rule",
+                "fixedPrice": "Price {{amount}}",
+                "fixedAmount": "Off {{amount}}"
+            }
+        }
     },
     "priceLists": {
         "title": "Price Lists",
@@ -1073,7 +1222,10 @@
         "empty": "No CRM campaigns yet.",
         "queueCard": "Reminder & campaign queue",
         "target": "Target",
-        "quickActions": "Quick actions",
+        "quickActions": {
+            "share": "Create a share campaign",
+            "campaign": "WA Campaign"
+        },
         "emptyQueue": "No reminder or campaign queue yet."
     },
     "discountApprovals": {

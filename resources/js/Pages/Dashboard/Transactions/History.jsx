@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, router, Link } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Pagination from '@/Components/Dashboard/Pagination';
 import Select from '@/Components/Dashboard/Select';
 import { useAuthorization } from '@/Utils/authorization';
+import { formatCurrency } from '@/Utils/format';
 import {
     IconDatabaseOff,
     IconSearch,
@@ -25,14 +27,8 @@ const defaultFilters = {
     warehouse_id: '',
 };
 
-const formatCurrency = (value = 0) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(value);
-
 const History = ({ transactions, filters, warehouses = [] }) => {
+    const { t } = useTranslation();
     const { can } = useAuthorization();
     const canCreateSalesReturn = can('sales-returns-create');
     const canConfirmPayment = can('transactions-confirm-payment');
@@ -93,7 +89,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
 
     return (
         <>
-            <Head title="Riwayat Transaksi" />
+            <Head title={t('transactions.history.headTitle')} />
 
             <div className="space-y-6">
                 {/* Header */}
@@ -101,7 +97,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                     <div>
                         <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                             <IconHistory size={28} className="text-primary-500" />
-                            Riwayat Transaksi
+                            {t('transactions.history.headTitle')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
                             {transactions?.total || 0} transaksi tercatat
@@ -127,7 +123,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                             className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-primary-500/30 transition-colors hover:bg-primary-600"
                         >
                             <IconReceipt size={18} />
-                            <span>Transaksi Baru</span>
+                            <span>{t('transactions.newTransaction')}</span>
                         </Link>
                     </div>
                 </div>
@@ -139,7 +135,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Nomor Invoice
+                                        {t('transactions.invoice')}
                                     </label>
                                     <input
                                         type="text"
@@ -151,7 +147,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                 </div>
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Tanggal Mulai
+                                        {t('transactions.history.startDate')}
                                     </label>
                                     <input
                                         type="date"
@@ -162,7 +158,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                 </div>
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Tanggal Akhir
+                                        {t('transactions.history.endDate')}
                                     </label>
                                     <input
                                         type="date"
@@ -173,16 +169,22 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                 </div>
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Gudang / Cabang
+                                        {t('transactions.history.warehouseLabel')}
                                     </label>
                                     <Select
                                         value={filterData.warehouse_id}
                                         onChange={(value) => handleChange('warehouse_id', value)}
                                         options={[
-                                            { value: '', label: 'Semua Gudang' },
+                                            {
+                                                value: '',
+                                                label: t('transactions.history.allWarehouses'),
+                                            },
                                             ...warehouses.map((w) => ({
                                                 value: w.id,
-                                                label: `${w.code} — ${w.name}`,
+                                                label: t('transactions.history.warehouseOption', {
+                                                    code: w.code,
+                                                    name: w.name,
+                                                }),
                                             })),
                                         ]}
                                         className="w-full"
@@ -285,12 +287,12 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                                 {transaction.payment_method === 'pay_later' &&
                                                 transaction.payment_status !== 'paid' ? (
                                                     <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 text-xs font-medium text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
-                                                        Piutang
+                                                        {t('transactions.history.receivableBadge')}
                                                     </span>
                                                 ) : transaction.payment_status === 'paid' ? (
                                                     <span className="inline-flex items-center gap-1 rounded-full bg-success-100 px-2 py-1 text-xs font-medium text-success-700 dark:bg-success-900/30 dark:text-success-400">
                                                         <IconCheck size={12} />
-                                                        Lunas
+                                                        {t('transactions.history.paidBadge')}
                                                     </span>
                                                 ) : transaction.payment_status === 'pending' &&
                                                   canConfirmPayment ? (
@@ -303,7 +305,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                                         }
                                                         className="inline-flex items-center gap-1 rounded-full bg-warning-100 px-2 py-1 text-xs font-medium text-warning-700 transition-colors hover:bg-warning-200 dark:bg-warning-900/30 dark:text-warning-400 dark:hover:bg-warning-900/50"
                                                     >
-                                                        Pending - Konfirmasi
+                                                        {t('transactions.history.confirmBadge')}
                                                     </button>
                                                 ) : (
                                                     <span className="inline-flex items-center rounded-full bg-danger-100 px-2 py-1 text-xs font-medium text-danger-700 dark:bg-danger-900/30 dark:text-danger-400">
@@ -321,28 +323,37 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                                                     transaction.id
                                                                 )}
                                                                 className="inline-flex items-center justify-center rounded-lg bg-warning-50 px-3 py-2 text-xs font-semibold text-warning-700 hover:bg-warning-100 dark:bg-warning-950/30 dark:text-warning-300"
-                                                                title="Buat retur"
+                                                                title={t(
+                                                                    'salesReturns.createReturn'
+                                                                )}
                                                             >
-                                                                Retur
+                                                                {t('salesReturns.shortLabel')}
                                                             </Link>
                                                         ) : (
                                                             <span className="inline-flex items-center justify-center rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                                                                Retur selesai
+                                                                {t(
+                                                                    'transactions.history.returnDone'
+                                                                )}
                                                             </span>
                                                         )
                                                     ) : null}
                                                     <a
                                                         href={`https://wa.me/?text=${encodeURIComponent(
-                                                            `Invoice ${transaction.invoice}: ${route(
-                                                                'transactions.public',
-                                                                transaction.invoice,
-                                                                { token: transaction.access_token }
-                                                            )}`
+                                                            t('transactions.history.shareMessage', {
+                                                                invoice: transaction.invoice,
+                                                                url: route(
+                                                                    'transactions.public',
+                                                                    transaction.invoice,
+                                                                    {
+                                                                        token: transaction.access_token,
+                                                                    }
+                                                                ),
+                                                            })
                                                         )}`}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
                                                         className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-green-50 text-green-600 transition-colors hover:bg-green-100 hover:text-green-700 dark:bg-green-900/30 dark:hover:bg-green-900/50"
-                                                        title="Bagikan ke WhatsApp"
+                                                        title={t('transactions.shareTransaction')}
                                                     >
                                                         <IconBrandWhatsapp size={18} />
                                                     </a>
@@ -355,7 +366,9 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                                             method="post"
                                                             as="button"
                                                             className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary-600 transition-colors hover:bg-primary-100 hover:text-primary-700 dark:bg-primary-950/30 dark:hover:bg-primary-950/50"
-                                                            title="Buat campaign share"
+                                                            title={t(
+                                                                'campaigns.quickActions.share'
+                                                            )}
                                                         >
                                                             <IconBuildingBank size={18} />
                                                         </Link>
@@ -366,7 +379,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                                             transaction.invoice
                                                         )}
                                                         className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-primary-50 hover:text-primary-600 dark:hover:bg-primary-950/50"
-                                                        title="Cetak Struk"
+                                                        title={t('transactions.printReceipt')}
                                                     >
                                                         <IconPrinter size={18} />
                                                     </Link>
@@ -402,12 +415,12 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                                 {transaction.payment_method === 'pay_later' &&
                                                 transaction.payment_status !== 'paid' ? (
                                                     <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 text-xs font-medium text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
-                                                        Piutang
+                                                        {t('transactions.history.receivableBadge')}
                                                     </span>
                                                 ) : transaction.payment_status === 'paid' ? (
                                                     <span className="inline-flex items-center gap-1 rounded-full bg-success-100 px-2 py-1 text-xs font-medium text-success-700 dark:bg-success-900/30 dark:text-success-400">
                                                         <IconCheck size={12} />
-                                                        Lunas
+                                                        {t('transactions.history.paidBadge')}
                                                     </span>
                                                 ) : transaction.payment_status === 'pending' &&
                                                   canConfirmPayment ? (
@@ -480,11 +493,11 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                                     )}
                                                     className="inline-flex items-center justify-center gap-1 rounded-lg bg-warning-50 px-3 py-2 text-xs font-semibold text-warning-700 hover:bg-warning-100 dark:bg-warning-950/30 dark:text-warning-300"
                                                 >
-                                                    Retur
+                                                    {t('salesReturns.shortLabel')}
                                                 </Link>
                                             ) : (
                                                 <div className="inline-flex items-center justify-center gap-1 rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                                                    Retur selesai
+                                                    {t('transactions.history.returnDone')}
                                                 </div>
                                             )
                                         ) : null}
@@ -516,7 +529,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                                 as="button"
                                                 className="inline-flex items-center justify-center gap-1 rounded-lg bg-primary-50 px-3 py-2 text-xs font-semibold text-primary-700 hover:bg-primary-100 dark:bg-primary-900/30 dark:text-primary-300 dark:hover:bg-primary-900/50"
                                             >
-                                                Campaign WA
+                                                {t('campaigns.quickActions.campaign')}
                                             </Link>
                                         )}
                                         <a
@@ -546,12 +559,12 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                             />
                         </div>
                         <h3 className="mb-1 text-lg font-medium text-slate-800 dark:text-slate-200">
-                            Belum Ada Transaksi
+                            {t('transactions.history.emptyTitle')}
                         </h3>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
                             {hasActiveFilters
-                                ? 'Tidak ada transaksi sesuai filter.'
-                                : 'Transaksi akan muncul di sini.'}
+                                ? t('transactions.history.emptyFiltered')
+                                : t('transactions.history.emptyHint')}
                         </p>
                     </div>
                 )}
@@ -579,8 +592,12 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                     <IconBuildingBank size={24} />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-bold">Konfirmasi Pembayaran</h3>
-                                    <p className="text-sm opacity-90">Transfer Bank</p>
+                                    <h3 className="text-lg font-bold">
+                                        {t('transactions.history.confirmPayment')}
+                                    </h3>
+                                    <p className="text-sm opacity-90">
+                                        {t('settings.payment.bankTransfer')}
+                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -622,8 +639,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                     className="mt-0.5 flex-shrink-0 text-warning-600 dark:text-warning-400"
                                 />
                                 <p className="text-sm text-warning-800 dark:text-warning-300">
-                                    Pastikan dana sudah diterima sebelum mengkonfirmasi pembayaran
-                                    ini. Tindakan ini tidak dapat dibatalkan.
+                                    {t('transactions.history.confirmWarning')}
                                 </p>
                             </div>
                         </div>
@@ -686,12 +702,12 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                                 d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                                             />
                                         </svg>
-                                        Memproses...
+                                        {t('common.labels.processing')}
                                     </>
                                 ) : (
                                     <>
                                         <IconCheck size={18} />
-                                        Konfirmasi Lunas
+                                        {t('transactions.history.markPaid')}
                                     </>
                                 )}
                             </button>

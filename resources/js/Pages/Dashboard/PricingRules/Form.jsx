@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, useForm } from '@inertiajs/react';
 import axios from 'axios';
 import Button from '@/Components/Dashboard/Button';
@@ -11,29 +12,39 @@ import {
     IconTrash,
 } from '@tabler/icons-react';
 
-const targetOptions = [
-    { value: 'all', label: 'Semua Produk' },
-    { value: 'product', label: 'Produk Tertentu' },
-    { value: 'category', label: 'Kategori Tertentu' },
+// Factories, not constants: `t` is a hook, so a label cannot be resolved at module
+// scope. These are called during render instead — the same reason Utils/Menu.jsx is
+// a plain function rather than a component.
+const targetOptions = (t) => [
+    { value: 'all', label: t('pricingRules.targetAll') },
+    { value: 'product', label: t('pricingRules.targetProduct') },
+    { value: 'category', label: t('pricingRules.targetCategory') },
 ];
 
-const customerScopeOptions = [
-    { value: 'all', label: 'Semua Pelanggan' },
-    { value: 'walk_in', label: 'Tanpa Pelanggan / Umum' },
-    { value: 'registered', label: 'Pelanggan Terdaftar' },
-    { value: 'member', label: 'Member Loyalty' },
+const customerScopeOptions = (t) => [
+    { value: 'all', label: t('pricingRules.scopeAll') },
+    { value: 'walk_in', label: t('pricingRules.scopeWalkIn') },
+    { value: 'registered', label: t('pricingRules.scopeRegistered') },
+    { value: 'member', label: t('pricingRules.scopeMember') },
 ];
 
-const discountTypeOptions = [
-    { value: 'percentage', label: 'Persentase (%)' },
-    { value: 'fixed_amount', label: 'Potongan Nominal' },
-    { value: 'fixed_price', label: 'Harga Final' },
+const discountTypeOptions = (t) => [
+    { value: 'percentage', label: t('pricingRules.discountTypes.percentage') },
+    { value: 'fixed_amount', label: t('pricingRules.discountTypes.fixedAmount') },
+    { value: 'fixed_price', label: t('pricingRules.discountTypes.fixedPrice') },
 ];
 
-const buyGetRoleOptions = [
-    { value: 'buy', label: 'Buy' },
-    { value: 'get', label: 'Get' },
+const buyGetRoleOptions = (t) => [
+    { value: 'buy', label: t('pricingRules.buyGetRoles.buy') },
+    { value: 'get', label: t('pricingRules.buyGetRoles.get') },
 ];
+
+/** The controller sends `labelKey`; the wording lives in the locale catalogues. */
+const resolveKindOptions = (options, t) =>
+    options.map((option) => ({
+        value: option.value,
+        label: option.labelKey ? t(option.labelKey) : (option.label ?? option.value),
+    }));
 
 function InputError({ message }) {
     if (!message) return null;
@@ -62,6 +73,7 @@ export default function Form({
     tierOptions = [],
     kindOptions = [],
 }) {
+    const { t } = useTranslation();
     const isEdit = mode === 'edit';
     const { data, setData, post, put, processing, errors } = useForm({
         name: rule?.name ?? '',
@@ -165,7 +177,7 @@ export default function Form({
 
     return (
         <>
-            <Head title={isEdit ? 'Edit Promo Harga' : 'Buat Promo Harga'} />
+            <Head title={isEdit ? t('pricingRules.editTitle') : t('pricingRules.createTitle')} />
 
             <div className="w-full">
                 <div className="mb-6">
@@ -174,25 +186,25 @@ export default function Form({
                         href={route('pricing-rules.index')}
                         icon={<IconArrowLeft size={18} />}
                         className="mb-3 border-none bg-transparent px-0 text-slate-500 shadow-none hover:bg-transparent hover:text-primary-600 dark:text-slate-400"
-                        label="Kembali ke promo harga"
+                        label={t('pricingRules.backToList')}
                     />
                     <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                        {isEdit ? 'Edit Promo Harga' : 'Buat Promo Harga'}
+                        {isEdit ? t('pricingRules.editTitle') : t('pricingRules.createTitle')}
                     </h1>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                        Kelola promo standar, grosir, bundle, dan buy x get y dalam satu engine.
+                        {t('pricingRules.formSubtitle')}
                     </p>
                 </div>
 
                 <form onSubmit={submit} className="space-y-6">
                     <CardSection
-                        title="Informasi Rule"
-                        description="Identitas dasar rule, jenis promo, dan prioritas penerapan."
+                        title={t('pricingRules.sections.basics.title')}
+                        description={t('pricingRules.sections.basics.description')}
                     >
                         <div className="grid gap-4 md:grid-cols-2">
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Nama Rule
+                                    {t('pricingRules.ruleName')}
                                 </label>
                                 <input
                                     type="text"
@@ -204,12 +216,12 @@ export default function Form({
                             </div>
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Jenis Rule
+                                    {t('pricingRules.kindLabel')}
                                 </label>
                                 <Select
                                     value={data.kind}
                                     onChange={(value) => setData('kind', value)}
-                                    options={kindOptions}
+                                    options={resolveKindOptions(kindOptions, t)}
                                     className="w-full"
                                 />
                                 <InputError message={errors.kind} />
@@ -244,18 +256,18 @@ export default function Form({
                     </CardSection>
 
                     <CardSection
-                        title="Target & Scope"
-                        description="Tentukan produk/kategori yang terkena promo dan siapa yang berhak."
+                        title={t('pricingRules.sections.target.title')}
+                        description={t('pricingRules.sections.target.description')}
                     >
                         <div className="grid gap-4 md:grid-cols-2">
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Target Rule
+                                    {t('pricingRules.targetLabel')}
                                 </label>
                                 <Select
                                     value={data.target_type}
                                     onChange={(value) => setData('target_type', value)}
-                                    options={targetOptions}
+                                    options={targetOptions(t)}
                                     className="w-full"
                                 />
                             </div>
@@ -266,7 +278,7 @@ export default function Form({
                                 <Select
                                     value={data.customer_scope}
                                     onChange={(value) => setData('customer_scope', value)}
-                                    options={customerScopeOptions}
+                                    options={customerScopeOptions(t)}
                                     className="w-full"
                                 />
                             </div>
@@ -279,7 +291,7 @@ export default function Form({
                                         value={data.product_id}
                                         onChange={(value) => setData('product_id', value)}
                                         options={productOptions}
-                                        placeholder="Pilih produk"
+                                        placeholder={t('pricingRules.pickProduct')}
                                         className="w-full"
                                     />
                                     <InputError message={errors.product_id} />
@@ -288,7 +300,7 @@ export default function Form({
                             {data.target_type === 'category' && (
                                 <div className="md:col-span-2">
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Kategori
+                                        {t('categories.title')}
                                     </label>
                                     <Select
                                         value={data.category_id}
@@ -297,7 +309,7 @@ export default function Form({
                                             value: category.id,
                                             label: category.name,
                                         }))}
-                                        placeholder="Pilih kategori"
+                                        placeholder={t('pricingRules.pickCategory')}
                                         className="w-full"
                                     />
                                     <InputError message={errors.category_id} />
@@ -348,8 +360,8 @@ export default function Form({
 
                     {(data.kind === 'standard_discount' || data.kind === 'qty_break') && (
                         <CardSection
-                            title="Diskon Rule"
-                            description="Tentukan tipe diskon yang dipakai rule ini."
+                            title={t('pricingRules.sections.discount.title')}
+                            description={t('pricingRules.sections.discount.description')}
                         >
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div>
@@ -359,7 +371,7 @@ export default function Form({
                                     <Select
                                         value={data.discount_type}
                                         onChange={(value) => setData('discount_type', value)}
-                                        options={discountTypeOptions}
+                                        options={discountTypeOptions(t)}
                                         className="w-full"
                                     />
                                 </div>
@@ -385,8 +397,8 @@ export default function Form({
 
                     {data.kind === 'qty_break' && (
                         <CardSection
-                            title="Qty Break / Grosir"
-                            description="Satu rule bisa memiliki beberapa breakpoint quantity."
+                            title={t('pricingRules.sections.qtyBreak.title')}
+                            description={t('pricingRules.sections.qtyBreak.description')}
                         >
                             <div className="space-y-3">
                                 {data.qty_breaks.map((row, index) => (
@@ -407,7 +419,7 @@ export default function Form({
                                                 )
                                             }
                                             className="h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-                                            placeholder="Min qty"
+                                            placeholder={t('pricingRules.minQty')}
                                         />
                                         <Select
                                             value={row.discount_type}
@@ -419,7 +431,7 @@ export default function Form({
                                                     value
                                                 )
                                             }
-                                            options={discountTypeOptions}
+                                            options={discountTypeOptions(t)}
                                         />
                                         <input
                                             type="number"
@@ -468,12 +480,12 @@ export default function Form({
 
                     {data.kind === 'bundle_price' && (
                         <CardSection
-                            title="Bundle Price"
-                            description="Pilih kombinasi produk dan harga paket final."
+                            title={t('pricingRules.types.bundlePrice')}
+                            description={t('pricingRules.sections.bundle.description')}
                         >
                             <div className="mb-4">
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Harga Bundle
+                                    {t('pricingRules.bundlePriceLabel')}
                                 </label>
                                 <input
                                     type="number"
@@ -502,7 +514,7 @@ export default function Form({
                                                 )
                                             }
                                             options={productOptions}
-                                            placeholder="Pilih produk"
+                                            placeholder={t('pricingRules.pickProduct')}
                                         />
                                         <input
                                             type="number"
@@ -548,8 +560,8 @@ export default function Form({
 
                     {data.kind === 'buy_x_get_y' && (
                         <CardSection
-                            title="Buy X Get Y"
-                            description="Atur item pembelian (buy) dan item hadiah/diskon (get)."
+                            title={t('pricingRules.types.buyXGetY')}
+                            description={t('pricingRules.sections.buyGet.description')}
                         >
                             <div className="space-y-3">
                                 {data.buy_get_items.map((row, index) => (
@@ -567,7 +579,7 @@ export default function Form({
                                                     value
                                                 )
                                             }
-                                            options={buyGetRoleOptions}
+                                            options={buyGetRoleOptions(t)}
                                         />
                                         <Select
                                             value={row.product_id}
@@ -580,7 +592,7 @@ export default function Form({
                                                 )
                                             }
                                             options={productOptions}
-                                            placeholder="Pilih produk"
+                                            placeholder={t('pricingRules.pickProduct')}
                                         />
                                         <input
                                             type="number"
@@ -625,13 +637,13 @@ export default function Form({
                     )}
 
                     <CardSection
-                        title="Jadwal & Catatan"
-                        description="Gunakan jadwal bila promo hanya aktif pada periode tertentu."
+                        title={t('pricingRules.sections.schedule.title')}
+                        description={t('pricingRules.sections.schedule.description')}
                     >
                         <div className="grid gap-4 md:grid-cols-2">
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Mulai
+                                    {t('pricingRules.startDate')}
                                 </label>
                                 <input
                                     type="datetime-local"
@@ -674,17 +686,19 @@ export default function Form({
                     </CardSection>
 
                     <CardSection
-                        title="Preview Draft"
-                        description="Simulasikan rule ini terhadap contoh produk sebelum disimpan."
+                        title={t('pricingRules.sections.preview.title')}
+                        description={t('pricingRules.sections.preview.description')}
                     >
                         <div className="mb-4 flex flex-wrap gap-3">
                             <button
                                 type="button"
                                 onClick={runPreview}
-                                className="inline-flex items-center gap-2 rounded-xl border border-primary-200 bg-primary-50 px-4 py-2 text-sm font-medium text-primary-700 dark:border-primary-900/50 dark:bg-primary-950/40 dark:text-primary-300"
+                                className="inline-flex h-11 items-center gap-2 rounded-xl border border-primary-200 bg-primary-50 px-4 text-sm font-medium text-primary-700 transition-colors hover:bg-primary-100 dark:border-primary-900/50 dark:bg-primary-950/40 dark:text-primary-300"
                             >
                                 <IconChartInfographic size={16} />
-                                {previewState.loading ? 'Memuat preview...' : 'Jalankan Preview'}
+                                {previewState.loading
+                                    ? t('common.labels.loading')
+                                    : t('pricingRules.runPreview')}
                             </button>
                         </div>
 
@@ -760,16 +774,15 @@ export default function Form({
                             type="link"
                             href={route('pricing-rules.index')}
                             className="border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-                            label="Batal"
+                            label={t('common.buttons.cancel')}
                         />
-                        <button
+                        <Button
                             type="submit"
-                            disabled={processing}
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-500 px-5 py-2.5 font-medium text-white hover:bg-primary-600 disabled:opacity-50"
-                        >
-                            <IconDeviceFloppy size={18} />
-                            {processing ? 'Menyimpan...' : 'Simpan Rule'}
-                        </button>
+                            processing={processing}
+                            icon={<IconDeviceFloppy size={18} />}
+                            label={t('pricingRules.saveRule')}
+                            className="bg-primary-500 text-white hover:bg-primary-600"
+                        />
                     </div>
                 </form>
             </div>

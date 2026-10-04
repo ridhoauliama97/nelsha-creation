@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     IconArrowLeft,
@@ -16,10 +17,12 @@ import ThermalReceipt, { ThermalReceipt58mm } from '@/Components/Receipt/Thermal
 import ShippingLabel from '@/Components/Receipt/ShippingLabel';
 import { useAuthorization } from '@/Utils/authorization';
 import { hasCachedPrinter, kickDrawer, printReceipt } from '@/Utils/escpos';
+import { formatCurrency } from '@/Utils/format';
 import toast from 'react-hot-toast';
 import SimpleBarcode from '@/Components/Receipt/SimpleBarcode';
 
 export default function Print({ transaction }) {
+    const { t } = useTranslation();
     const { storeProfile, printerSettings } = usePage().props;
     const { can } = useAuthorization();
     const [printMode, setPrintMode] = useState('invoice'); // 'invoice' | 'thermal80' | 'thermal58'
@@ -43,7 +46,7 @@ export default function Print({ transaction }) {
                 if (data.payment_status && data.payment_status !== liveStatus) {
                     setLiveStatus(data.payment_status);
                     if (data.payment_status === 'paid') {
-                        toast.success('Pembayaran QRIS diterima!');
+                        toast.success(t('transactions.print.qrisPaid'));
                         router.reload({ only: ['transaction'] });
                     }
                 }
@@ -54,12 +57,9 @@ export default function Print({ transaction }) {
         return () => clearInterval(timer);
     }, [showQris, transaction?.invoice, liveStatus]);
 
-    const formatPrice = (price = 0) =>
-        Number(price || 0).toLocaleString('id-ID', {
-            style: 'currency',
-            currency: 'IDR',
-            minimumFractionDigits: 0,
-        });
+    // Receipt paper keeps the currency's own locale (Utils/format pins that), so the
+    // printed total is identical in both languages.
+    const formatPrice = (price = 0) => formatCurrency(price);
 
     const formatDateTime = (value) =>
         new Date(value).toLocaleString('id-ID', {
@@ -88,33 +88,37 @@ export default function Print({ transaction }) {
 
     const store = useMemo(
         () => ({
-            name: storeProfile?.name || 'Toko Anda',
+            name: storeProfile?.name || t('transactions.print.yourStore'),
             logo: storeProfile?.logo || null,
             address: storeProfile?.address || '',
             phone: storeProfile?.phone || '',
             email: storeProfile?.email || '',
             website: storeProfile?.website || '',
         }),
-        [storeProfile]
+        [storeProfile, t]
     );
 
     const paymentLabels = {
-        cash: 'Tunai',
-        bank_transfer: 'Transfer Bank',
-        midtrans: 'Midtrans',
-        xendit: 'Xendit',
-        pay_later: 'Piutang',
+        cash: t('transactions.print.paymentMethods.cash'),
+        bank_transfer: t('transactions.print.paymentMethods.bankTransfer'),
+        midtrans: t('transactions.print.paymentMethods.midtrans'),
+        xendit: t('transactions.print.paymentMethods.xendit'),
+        pay_later: t('transactions.print.paymentMethods.payLater'),
     };
     const paymentMethodKey = (transaction?.payment_method || 'cash').toLowerCase();
-    const paymentMethodLabel = paymentLabels[paymentMethodKey] ?? 'Tunai';
+    const paymentMethodLabel =
+        paymentLabels[paymentMethodKey] ?? t('transactions.print.paymentMethods.cash');
 
     const paymentStatuses = {
-        paid: 'Lunas',
-        pending: transaction?.payment_method === 'pay_later' ? 'Belum Lunas' : 'Menunggu',
-        failed: 'Gagal',
-        expired: 'Kedaluwarsa',
-        unpaid: 'Belum Lunas',
-        partial: 'Parsial',
+        paid: t('transactions.print.status.paid'),
+        pending:
+            transaction?.payment_method === 'pay_later'
+                ? t('transactions.print.status.unpaid')
+                : t('transactions.print.status.pending'),
+        failed: t('transactions.print.status.failed'),
+        expired: t('transactions.print.status.expired'),
+        unpaid: t('transactions.print.status.unpaid'),
+        partial: t('transactions.print.status.partial'),
     };
     const paymentStatusKey = (transaction?.payment_status || '').toLowerCase();
     const paymentStatusLabel =
@@ -140,9 +144,9 @@ export default function Print({ transaction }) {
         if (!transaction?.details?.length) return;
         if (showQris) return; // wait for payment confirmation first
         const orderTypeLabels = {
-            in_store: 'Di Tempat',
-            takeaway: 'Bawa Pulang',
-            delivery: 'Diantar',
+            in_store: t('transactions.orderTypes.inStore'),
+            takeaway: t('transactions.orderTypes.takeaway'),
+            delivery: t('transactions.orderTypes.delivery'),
         };
         const discountTotal =
             Number(transaction.discount || 0) +
@@ -173,12 +177,12 @@ export default function Print({ transaction }) {
             cash_received: isNonCash ? null : Number(transaction.cash || 0),
             change: Number(transaction.change || 0),
             note: transaction.note,
-            footer: 'Terima kasih!',
+            footer: t('transactions.print.footer'),
         };
         (async () => {
             try {
                 await printReceipt(data, printerSettings.paperSize);
-                toast.success('Struk tercetak otomatis.');
+                toast.success(t('transactions.print.autoPrinted'));
                 if (!isNonCash) {
                     await kickDrawer().catch(() => {});
                 }
@@ -189,7 +193,7 @@ export default function Print({ transaction }) {
                 // cashier got no receipt and no explanation. Tell them, and point
                 // them at the manual print button.
                 setPrintFailed(true);
-                toast.error('Printer tidak tersedia. Gunakan tombol "Cetak" untuk cetak manual.', {
+                toast.error(t('transactions.print.printerUnavailable'), {
                     duration: 8000,
                 });
             }
@@ -203,7 +207,7 @@ export default function Print({ transaction }) {
 
     return (
         <>
-            <Head title="Invoice Penjualan" />
+            <Head title={t('transactions.print.headTitle')} />
 
             <div className="min-h-screen bg-slate-100 px-4 py-8 dark:bg-slate-950 print:bg-white print:p-0">
                 <div className="mx-auto max-w-4xl space-y-6">
@@ -214,19 +218,19 @@ export default function Print({ transaction }) {
                             className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
                         >
                             <IconArrowLeft size={18} />
-                            Kembali ke kasir
+                            {t('transactions.print.backToRegister')}
                         </Link>
 
                         <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center">
                             {printFailed && (
                                 <div className="flex w-full items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300 sm:w-auto">
-                                    <span>Printer thermal tidak tersedia.</span>
+                                    <span>{t('transactions.print.thermalUnavailable')}</span>
                                     <button
                                         type="button"
                                         onClick={handlePrint}
                                         className="shrink-0 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-amber-700"
                                     >
-                                        Cetak
+                                        {t('transactions.print.print')}
                                     </button>
                                 </div>
                             )}
@@ -241,7 +245,7 @@ export default function Print({ transaction }) {
                                     }`}
                                 >
                                     <IconFileInvoice size={16} className="mr-1 inline" />
-                                    Invoice
+                                    {t('transactions.print.invoiceMode')}
                                 </button>
                                 <button
                                     onClick={() => setPrintMode('thermal80')}
@@ -252,7 +256,7 @@ export default function Print({ transaction }) {
                                     }`}
                                 >
                                     <IconReceipt size={16} className="mr-1 inline" />
-                                    Struk 80mm
+                                    {t('transactions.print.receipt80')}
                                 </button>
                                 <button
                                     onClick={() => setPrintMode('thermal58')}
@@ -263,7 +267,7 @@ export default function Print({ transaction }) {
                                     }`}
                                 >
                                     <IconReceipt size={16} className="mr-1 inline" />
-                                    Struk 58mm
+                                    {t('transactions.print.receipt58')}
                                 </button>
                                 <button
                                     onClick={() => setPrintMode('shipping')}
@@ -290,7 +294,11 @@ export default function Print({ transaction }) {
                                         const url = URL.createObjectURL(blob);
                                         window.open(url, '_blank', 'width=400,height=600');
                                     } catch (e) {
-                                        alert('Gagal cetak thermal: ' + e.message);
+                                        alert(
+                                            t('transactions.print.thermalPrintFailed', {
+                                                reason: e.message,
+                                            })
+                                        );
                                     }
                                 }}
                                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 sm:w-auto"
@@ -319,11 +327,11 @@ export default function Print({ transaction }) {
                                         className="h-48 w-48 rounded-lg bg-white p-2"
                                     />
                                     <p className="text-xs font-semibold text-primary-700 dark:text-primary-300">
-                                        Scan QRIS untuk membayar
+                                        {t('transactions.print.scanQris')}
                                     </p>
                                     <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
                                         <span className="h-2 w-2 animate-pulse rounded-full bg-warning-500" />
-                                        Menunggu pembayaran…
+                                        {t('transactions.print.awaitingPayment')}
                                     </span>
                                 </div>
                             )}
@@ -338,7 +346,7 @@ export default function Print({ transaction }) {
                                     navigator.clipboard?.writeText(
                                         window.location.origin + '/' + url.replace(/^\/+/, '')
                                     );
-                                    alert('Link invoice disalin');
+                                    alert(t('transactions.print.linkCopied'));
                                 }}
                                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 sm:w-auto"
                             >
@@ -355,7 +363,7 @@ export default function Print({ transaction }) {
                                         className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-success-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-success-600 sm:w-auto"
                                     >
                                         <IconCheck size={18} />
-                                        Konfirmasi Bayar
+                                        {t('transactions.print.confirmPayment')}
                                     </button>
                                 )}
 
@@ -367,7 +375,7 @@ export default function Print({ transaction }) {
                                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary-500/30 transition-colors hover:bg-primary-600 sm:w-auto"
                                 >
                                     <IconPrinter size={18} />
-                                    PDF Invoice
+                                    {t('transactions.print.pdfInvoice')}
                                 </a>
                             )}
 
@@ -382,7 +390,9 @@ export default function Print({ transaction }) {
                                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-800 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-900 sm:w-auto"
                                 >
                                     <IconPrinter size={18} />
-                                    PDF Struk {printMode === 'thermal58' ? '58mm' : '80mm'}
+                                    {t('transactions.print.pdfReceipt', {
+                                        size: printMode === 'thermal58' ? '58mm' : '80mm',
+                                    })}
                                 </a>
                             )}
 
@@ -394,7 +404,7 @@ export default function Print({ transaction }) {
                                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 sm:w-auto"
                                 >
                                     <IconPrinter size={18} />
-                                    PDF Resi
+                                    {t('transactions.print.pdfShippingLabel')}
                                 </a>
                             )}
                         </div>
@@ -537,9 +547,15 @@ export default function Print({ transaction }) {
                                             {transaction.order_type && (
                                                 <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                                                     {{
-                                                        in_store: 'Di Tempat',
-                                                        takeaway: 'Bawa Pulang',
-                                                        delivery: 'Diantar',
+                                                        in_store: t(
+                                                            'transactions.orderTypes.inStore'
+                                                        ),
+                                                        takeaway: t(
+                                                            'transactions.orderTypes.takeaway'
+                                                        ),
+                                                        delivery: t(
+                                                            'transactions.orderTypes.delivery'
+                                                        ),
                                                     }[transaction.order_type] ??
                                                         transaction.order_type}
                                                 </span>
@@ -560,7 +576,7 @@ export default function Print({ transaction }) {
                             {paymentMethodKey === 'bank_transfer' && transaction.bank_account && (
                                 <div className="mx-6 mb-6 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
                                     <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                                        Silakan Transfer ke Rekening
+                                        {t('transactions.print.transferToAccount')}
                                     </p>
                                     <p className="text-lg font-bold text-slate-900 dark:text-white">
                                         {transaction.bank_account.bank_name}
@@ -624,7 +640,9 @@ export default function Print({ transaction }) {
                                                                 <p className="text-xs font-medium text-rose-500 dark:text-rose-400">
                                                                     {item.pricing_group_label ||
                                                                         item.pricing_rule_name ||
-                                                                        'Promo aktif'}
+                                                                        t(
+                                                                            'transactions.print.activePromo'
+                                                                        )}
                                                                 </p>
                                                             )}
                                                             {item.product?.barcode && (
@@ -666,17 +684,17 @@ export default function Print({ transaction }) {
                                     </div>
                                     {promoDiscountTotal > 0 && (
                                         <div className="flex justify-between text-slate-600 dark:text-slate-400">
-                                            <span>Promo Otomatis</span>
+                                            <span>{t('transactions.promoAuto')}</span>
                                             <span>- {formatPrice(promoDiscountTotal)}</span>
                                         </div>
                                     )}
                                     <div className="flex justify-between text-slate-600 dark:text-slate-400">
-                                        <span>Diskon Manual</span>
+                                        <span>{t('transactions.manualDiscount')}</span>
                                         <span>- {formatPrice(transaction.discount)}</span>
                                     </div>
                                     {transaction.shipping_cost > 0 && (
                                         <div className="flex justify-between text-slate-600 dark:text-slate-400">
-                                            <span>Ongkos Kirim</span>
+                                            <span>{t('transactions.shippingCost')}</span>
                                             <span>+ {formatPrice(transaction.shipping_cost)}</span>
                                         </div>
                                     )}
@@ -724,7 +742,7 @@ export default function Print({ transaction }) {
                                 />
                                 <div className="mt-4 text-center">
                                     <p className="text-xs uppercase tracking-widest text-slate-400 dark:text-slate-500">
-                                        Terima kasih telah berbelanja
+                                        {t('transactions.print.thankYou')}
                                     </p>
                                 </div>
                             </div>
@@ -751,8 +769,12 @@ export default function Print({ transaction }) {
                                     <IconBuildingBank size={24} />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-bold">Konfirmasi Pembayaran</h3>
-                                    <p className="text-sm opacity-90">Transfer Bank</p>
+                                    <h3 className="text-lg font-bold">
+                                        {t('transactions.history.confirmPayment')}
+                                    </h3>
+                                    <p className="text-sm opacity-90">
+                                        {t('settings.payment.bankTransfer')}
+                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -794,8 +816,7 @@ export default function Print({ transaction }) {
                                     className="mt-0.5 flex-shrink-0 text-warning-600 dark:text-warning-400"
                                 />
                                 <p className="text-sm text-warning-800 dark:text-warning-300">
-                                    Pastikan dana sudah diterima sebelum mengkonfirmasi pembayaran
-                                    ini. Tindakan ini tidak dapat dibatalkan.
+                                    {t('transactions.history.confirmWarning')}
                                 </p>
                             </div>
                         </div>
@@ -847,12 +868,12 @@ export default function Print({ transaction }) {
                                                 d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                                             />
                                         </svg>
-                                        Memproses...
+                                        {t('common.labels.processing')}
                                     </>
                                 ) : (
                                     <>
                                         <IconCheck size={18} />
-                                        Konfirmasi Lunas
+                                        {t('transactions.history.markPaid')}
                                     </>
                                 )}
                             </button>

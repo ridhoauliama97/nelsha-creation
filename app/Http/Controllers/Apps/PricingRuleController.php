@@ -231,11 +231,16 @@ class PricingRuleController extends Controller
             'products' => Product::orderBy('title')->get(['id', 'title', 'sell_price', 'category_id']),
             'categories' => Category::orderBy('name')->get(['id', 'name']),
             'tierOptions' => $this->loyaltyService->tierOptions(),
+            // `labelKey`, not `label`: these were Indonesian literals here, which
+            // put user-facing copy in the wrong layer — the locale catalogues live in
+            // resources/js/i18n/locales, and PHP's lang/ holds only audit, messages,
+            // pdf and setup strings. The enum values stay server-side because the
+            // validation rules below depend on them; only the wording crosses over.
             'kindOptions' => [
-                ['value' => PricingRule::KIND_STANDARD_DISCOUNT, 'label' => 'Diskon Standar'],
-                ['value' => PricingRule::KIND_QTY_BREAK, 'label' => 'Harga Grosir / Qty Break'],
-                ['value' => PricingRule::KIND_BUNDLE_PRICE, 'label' => 'Bundle Price'],
-                ['value' => PricingRule::KIND_BUY_X_GET_Y, 'label' => 'Buy X Get Y'],
+                ['value' => PricingRule::KIND_STANDARD_DISCOUNT, 'labelKey' => 'pricingRules.types.standardDiscount'],
+                ['value' => PricingRule::KIND_QTY_BREAK, 'labelKey' => 'pricingRules.types.qtyBreak'],
+                ['value' => PricingRule::KIND_BUNDLE_PRICE, 'labelKey' => 'pricingRules.types.bundlePrice'],
+                ['value' => PricingRule::KIND_BUY_X_GET_Y, 'labelKey' => 'pricingRules.types.buyXGetY'],
             ],
         ];
     }
