@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
 
 /**
  * Chrome translation + component-consistency checks.
@@ -340,42 +342,36 @@ test.describe('translation + component consistency', () => {
 
         await useLocale(page, 'id');
 
-        for (const slug of pages) {
-            await gotoRendered(page, `/dashboard/${slug}`, 'h1');
-
-            // Scoped to the toggles by their title so a genuinely unlabelled
-            // button elsewhere on the page cannot make this pass or fail falsely.
-            const toggles = page.locator('button[title]').filter({
-                has: page.locator('svg'),
-            });
-
-            await expect
-                .poll(
-                    async () =>
-                        toggles.evaluateAll(
-                            (nodes) =>
-                                nodes
-                                    .map((n) => n.getAttribute('title'))
-                                    .filter((t) => t && /tampilan/i.test(t)).length
-                        ),
-                    { timeout: 10_000 }
-                )
-                .toBe(2);
-
-            // title alone is not an accessible name on touch, and it is not exposed
-            // consistently; aria-label is what makes the control nameable.
-            const names = await toggles.evaluateAll((nodes) =>
+        // Read the two toggles straight out of the DOM. Scoping by the title text
+        // means an unlabelled button elsewhere on the page cannot influence the
+        // result either way, which is the whole point of the check.
+        const toggles = (slug) =>
+            page.$$eval('button[title]', (nodes) =>
                 nodes
                     .map((n) => ({
                         title: n.getAttribute('title'),
                         aria: n.getAttribute('aria-label'),
                     }))
-                    .filter((n) => n.title && /tampilan/i.test(n.title))
+                    .filter((n) => n.title && /tampilan|view/i.test(n.title))
             );
 
-            expect(names, `${slug}: both toggles need title and aria-label`).toHaveLength(2);
-            for (const n of names) {
-                expect(n.aria, `${slug}: aria-label must match the title`).toBe(n.title);
+        await useLocale(page, 'id');
+
+        for (const slug of pages) {
+            await gotoRendered(page, `/dashboard/${slug}`, 'h1');
+
+            const found = await toggles(slug);
+
+            expect(
+                found.map((t) => t.title),
+                `${slug}: both toggles must carry the shared Indonesian wording`
+            ).toEqual(['Tampilan Grid', 'Tampilan List']);
+
+            // A title attribute is not an accessible name on touch, and it is not
+            // exposed consistently; aria-label is what makes the control nameable.
+            // Users/Index had neither, so a screen reader announced only "button".
+            for (const t of found) {
+                expect(t.aria, `${slug}: aria-label must match the title`).toBe(t.title);
             }
         }
 
@@ -384,58 +380,81 @@ test.describe('translation + component consistency', () => {
         for (const slug of pages) {
             await gotoRendered(page, `/dashboard/${slug}`, 'h1');
 
-            const titles = await page.$$eval('button[title]', (nodes) =>
-                nodes.map((n) => n.getAttribute('title')).filter((t) => t && /view/i.test(t))
-            );
-
             expect(
-                titles,
+                (await toggles(slug)).map((t) => t.title),
                 `${slug}: both toggles should read as English in the English shell`
-            ).toHaveLength(2);
+            ).toEqual(['Grid view', 'List view']);
         }
     });
 
     test('documentation notice never leaks an unresolved placeholder', async ({ page }) => {
         // documentation.untranslatedNotice carries {{language}}, and the catalogue
         // banner used to be built by a hand-written .replace() chain that filled
-        // {{count}} and {{total}} and left {{language}} alone — so every reader who
-        // had switched away from the source language saw a literal "{{language}}"
-        // in the notice. Nothing in CI could see it.
+        // {{count}} and {{total}} and left {{language}} alone — so it would have
+        // shipped a literal "{{language}}" to any reader shown an untranslated
+        // document. Nothing in CI could see it.
         //
-        // Asserted on the whole page, not on a banner element. Adding role="status"
+        // The bug is latent: all 38 documents have an English counterpart, so
+        // `untranslated` is 0, the notice never renders, and an assertion that it
+        // does is false for a reason unrelated to the fix. The first version of this
+        // test failed exactly there. So the test has to *make* a document genuinely
+        // untranslated — which is also the only way to reach the branch at all.
+        //
+        // Asserted on the page text, not on a banner element. Adding role="status"
         // to the notice was the obvious way to target it and it was wrong twice
         // over: DocsCatalog already uses role="status" for the results counter, so
-        // the locator matched "38 DOCUMENTS" instead; and the notice is static, so
-        // a live region would claim it changes when it does not. The positive
-        // assertion is therefore the full rendered sentence, which only the notice
-        // can produce — "English" on its own also matches the language switcher.
+        // the locator matched "38 DOCUMENTS", and the notice is static, so a live
+        // region would claim it changes when it does not.
+        const docPath = path.join(process.cwd(), 'docs', 'features', 'zz-e2e-untranslated.md');
+
         await gotoRendered(page, '/dashboard/roles', 'h1');
 
-        for (const locale of ['en', 'id']) {
-            await useLocale(page, locale);
+        fs.writeFileSync(
+            docPath,
+            [
+                '# Dokumen Sementara Belum Terjemahkan',
+                '',
+                'Dipakai oleh tests/e2e/translations.spec.js untuk memaksa branch',
+                'dokumen belum diterjemahkan. Dihapus otomatis setelah test.',
+                '',
+                'Kembali ke indeks dokumentasi',
+                '',
+            ].join('\n')
+        );
 
-            await page.goto('/dokumentasi');
-            await expect(page.locator('h1').first()).toBeVisible({ timeout: 20_000 });
+        try {
+            for (const locale of ['en', 'id']) {
+                await useLocale(page, locale);
 
-            const body = await page.innerText('body');
+                await page.goto('/dokumentasi');
+                await expect(page.locator('h1').first()).toBeVisible({ timeout: 20_000 });
 
-            for (const placeholder of ['{{language}}', '{{count}}', '{{total}}']) {
-                expect(body, `"${placeholder}" reached the reader`).not.toContain(placeholder);
+                const body = await page.innerText('body');
+
+                for (const placeholder of ['{{language}}', '{{count}}', '{{total}}']) {
+                    expect(body, `"${placeholder}" reached the reader`).not.toContain(placeholder);
+                }
+
+                expect(body, 'an unresolved placeholder shape is still visible').not.toMatch(
+                    /\{\{|\}\}/
+                );
+
+                // In the source language the new document is the source, not a
+                // fallback, so there is nothing to warn about.
+                await expect(page.getByText(/not yet available in|tidak tersedia di/i)).toHaveCount(
+                    locale === 'id' ? 0 : 1
+                );
+
+                if (locale === 'en') {
+                    // The full rendered sentence, which only the notice can produce.
+                    // "English" alone would also match the language switcher.
+                    expect(body).toMatch(/\d+ of \d+ documents are not yet available in English/);
+                }
             }
-
-            expect(body, 'an unresolved placeholder shape is still visible').not.toMatch(
-                /\{\{|\}\}/
-            );
-
-            if (locale === 'id') {
-                // In the source language every document is translated by definition —
-                // docs/en mirrors docs/ — so there is nothing to warn about and the
-                // notice is correctly absent.
-                await expect(page.getByText(/not yet available in/i)).toHaveCount(0);
-                continue;
-            }
-
-            expect(body).toMatch(/\d+ of \d+ documents are not yet available in English/);
+        } finally {
+            // Must run even on failure: a leftover file with no English counterpart
+            // fails test_every_shipped_document_exists_in_english in the PHP suite.
+            if (fs.existsSync(docPath)) fs.unlinkSync(docPath);
         }
     });
 
