@@ -20,6 +20,9 @@ import Swal from 'sweetalert2';
 
 // User Card for Grid View
 function UserCard({ user, isSelected, onSelect, onDelete, canUpdate, canDelete }) {
+    // Its own hook: UserCard is a real component, not part of Index's body.
+    const { t } = useTranslation();
+
     const initial =
         user.name?.charAt(0)?.toUpperCase() || user.email?.charAt(0)?.toUpperCase() || '?';
     const roles = user.roles ?? [];
@@ -108,7 +111,7 @@ function UserCard({ user, isSelected, onSelect, onDelete, canUpdate, canDelete }
                                 : 'bg-danger-100 text-danger-600 dark:bg-danger-900/50 dark:text-danger-400'
                         }`}
                     >
-                        {primaryRole || 'Tanpa group'}
+                        {primaryRole || t('users.noGroup')}
                     </span>
                 </div>
                 <h3 className="mb-1 line-clamp-2 text-sm font-semibold text-slate-800 dark:text-slate-200">
@@ -120,10 +123,10 @@ function UserCard({ user, isSelected, onSelect, onDelete, canUpdate, canDelete }
 
                 <div className="mt-2 border-t border-slate-100 pt-2 dark:border-slate-800">
                     <p className="text-base font-bold text-primary-600 dark:text-primary-400 sm:text-lg">
-                        {roles.length} group akses
+                        {t('users.groupCount', { count: roles.length })}
                     </p>
                     <p className="mt-1 line-clamp-1 text-xs text-slate-400 dark:text-slate-500">
-                        {roleNames || 'Belum memiliki akses'}
+                        {roleNames || t('users.noAccess')}
                     </p>
                 </div>
             </div>
@@ -166,20 +169,20 @@ export default function Index() {
 
     const deleteData = async (id) => {
         Swal.fire({
-            title: 'Hapus Pengguna?',
-            text: 'Data yang dihapus tidak dapat dikembalikan!',
+            title: t('users.deleteTitle'),
+            text: t('users.deleteText'),
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#ef4444',
             cancelButtonColor: '#64748b',
-            confirmButtonText: 'Ya, Hapus!',
-            cancelButtonText: 'Batal',
+            confirmButtonText: t('roles.confirmDelete'),
+            cancelButtonText: t('common.buttons.cancel'),
         }).then((result) => {
             if (result.isConfirmed) {
                 destroy(route('users.destroy', [id]));
                 Swal.fire({
-                    title: 'Berhasil!',
-                    text: 'Data berhasil dihapus!',
+                    title: t('users.deletedTitle'),
+                    text: t('users.deletedText'),
                     icon: 'success',
                     showConfirmButton: false,
                     timer: 1500,
@@ -210,7 +213,9 @@ export default function Index() {
                                 type={'bulk'}
                                 icon={<IconTrash size={18} />}
                                 className={'bg-danger-500 text-white hover:bg-danger-600'}
-                                label={`Hapus ${data.selectedUser.length}`}
+                                label={t('users.bulkDelete', {
+                                    count: data.selectedUser.length,
+                                })}
                                 onClick={() => deleteData(data.selectedUser)}
                             />
                         )}
@@ -406,10 +411,10 @@ export default function Index() {
                         <IconDatabaseOff size={32} className="text-slate-400" strokeWidth={1.5} />
                     </div>
                     <h3 className="mb-1 text-lg font-medium text-slate-800 dark:text-slate-200">
-                        Belum Ada Pengguna
+                        {t('users.emptyTitle')}
                     </h3>
                     <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-                        Tambahkan pengguna pertama Anda.
+                        {t('users.emptyHint')}
                     </p>
                     {canCreateUsers && (
                         <Button

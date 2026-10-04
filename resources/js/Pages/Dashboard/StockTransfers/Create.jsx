@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
@@ -13,6 +14,7 @@ import {
 import toast from 'react-hot-toast';
 
 export default function Create({ warehouses, products }) {
+    const { t } = useTranslation();
     const { data, setData, post, processing, errors } = useForm({
         source_warehouse_id: '',
         destination_warehouse_id: '',
@@ -30,7 +32,7 @@ export default function Create({ warehouses, products }) {
 
     const addItem = (product) => {
         if (data.items.some((i) => i.product_id === product.id)) {
-            toast.error('Produk sudah ada di daftar.');
+            toast.error(t('supplierReturns.create.duplicateProduct'));
             return;
         }
         setData('items', [
@@ -58,15 +60,15 @@ export default function Create({ warehouses, products }) {
     const submit = (e) => {
         e.preventDefault();
         if (data.items.length === 0) {
-            toast.error('Tambahkan minimal satu item.');
+            toast.error(t('supplierReturns.create.needAnItem'));
             return;
         }
         if (data.source_warehouse_id === data.destination_warehouse_id) {
-            toast.error('Gudang asal dan tujuan harus berbeda.');
+            toast.error(t('stock.transfer.sameWarehouse'));
             return;
         }
         post(route('stock-transfers.store'), {
-            onError: () => toast.error('Gagal membuat transfer'),
+            onError: () => toast.error(t('stock.transfer.submitFailed')),
         });
     };
 
@@ -75,17 +77,17 @@ export default function Create({ warehouses, products }) {
 
     return (
         <>
-            <Head title="Transfer Stok Baru" />
+            <Head title={t('stock.transfer.headTitle')} />
             <div className="mb-6">
                 <Link
                     href={route('stock-transfers.index')}
                     className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
                 >
-                    <IconArrowLeft size={16} /> Kembali ke daftar transfer
+                    <IconArrowLeft size={16} /> {t('stock.transfer.backToList')}
                 </Link>
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                     <IconArrowsLeftRight size={28} className="text-primary-500" />
-                    Transfer Stok Baru
+                    {t('stock.transfer.headTitle')}
                 </h1>
             </div>
 
@@ -93,12 +95,12 @@ export default function Create({ warehouses, products }) {
                 <div className="space-y-6">
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Informasi Transfer
+                            {t('stock.transfer.infoSection')}
                         </h2>
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
                             <div>
                                 <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                                    Gudang Asal
+                                    {t('stock.transfer.sourceWarehouse')}
                                 </label>
                                 <Select
                                     value={data.source_warehouse_id}
@@ -107,15 +109,18 @@ export default function Create({ warehouses, products }) {
                                     }
                                     options={warehouses.map((w) => ({
                                         value: w.id,
-                                        label: `${w.code} — ${w.name}`,
+                                        label: t('transactions.history.warehouseOption', {
+                                            code: w.code,
+                                            name: w.name,
+                                        }),
                                     }))}
-                                    placeholder="Pilih Gudang"
+                                    placeholder={t('stock.transfer.pickWarehouse')}
                                     error={errors.source_warehouse_id}
                                 />
                             </div>
                             <div>
                                 <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                                    Gudang Tujuan
+                                    {t('stock.transfer.destinationWarehouse')}
                                 </label>
                                 <Select
                                     value={data.destination_warehouse_id}
@@ -123,21 +128,27 @@ export default function Create({ warehouses, products }) {
                                         setData({ ...data, destination_warehouse_id: value })
                                     }
                                     options={warehousesExcept(data.source_warehouse_id).map(
-                                        (w) => ({ value: w.id, label: `${w.code} — ${w.name}` })
+                                        (w) => ({
+                                            value: w.id,
+                                            label: t('transactions.history.warehouseOption', {
+                                                code: w.code,
+                                                name: w.name,
+                                            }),
+                                        })
                                     )}
-                                    placeholder="Pilih Gudang"
+                                    placeholder={t('stock.transfer.pickWarehouse')}
                                     error={errors.destination_warehouse_id}
                                 />
                             </div>
                             <div>
                                 <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                                    Nomor Dokumen
+                                    {t('stock.transfer.documentNumber')}
                                 </label>
                                 <input
                                     type="text"
                                     value={data.document_number}
                                     onChange={(e) => setData('document_number', e.target.value)}
-                                    placeholder="Kosongkan auto-generate"
+                                    placeholder={t('stock.transfer.documentPlaceholder')}
                                     className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                                 />
                             </div>
@@ -158,14 +169,14 @@ export default function Create({ warehouses, products }) {
 
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Item Transfer
+                            {t('stock.transfer.itemsTitle')}
                         </h2>
                         <div className="mb-4">
                             <input
                                 type="text"
                                 value={searchProduct}
                                 onChange={(e) => setSearchProduct(e.target.value)}
-                                placeholder="Cari produk untuk ditambahkan..."
+                                placeholder={t('supplierReturns.create.searchPlaceholder')}
                                 className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                             />
                         </div>
@@ -250,7 +261,7 @@ export default function Create({ warehouses, products }) {
                                     className="mx-auto text-slate-300 dark:text-slate-600"
                                 />
                                 <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                                    Cari produk di atas untuk ditambahkan ke transfer.
+                                    {t('stock.transfer.emptyItems')}
                                 </p>
                             </div>
                         )}
@@ -261,13 +272,17 @@ export default function Create({ warehouses, products }) {
                             href={route('stock-transfers.index')}
                             className="flex h-11 items-center rounded-xl border border-slate-200 bg-white px-6 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                         >
-                            Batal
+                            {t('common.buttons.cancel')}
                         </Link>
                         <Button
                             type="submit"
                             icon={<IconPlus size={18} />}
                             className="bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600"
-                            label={processing ? 'Menyimpan...' : 'Simpan Draft'}
+                            label={
+                                processing
+                                    ? t('common.labels.processing')
+                                    : t('stock.transfer.saveDraft')
+                            }
                             disabled={processing}
                         />
                     </div>

@@ -28,7 +28,10 @@ const formatDateTime = (value) =>
           }).format(new Date(value))
         : '-';
 
-const statusBadge = (status) => {
+// A plain function called during the page component render, not a component of its own —
+// the Utils/Menu.jsx arrangement. `t` is passed in because it is a hook and cannot be
+// called at module scope.
+const statusBadge = (status, t) => {
     const base = 'inline-flex rounded-full px-2.5 py-1 text-xs font-semibold';
     const map = {
         draft: 'bg-warning-100 text-warning-700 dark:bg-warning-950/30 dark:text-warning-400',
@@ -39,11 +42,11 @@ const statusBadge = (status) => {
         cancelled: 'bg-rose-100 text-rose-700 dark:bg-rose-950/30 dark:text-rose-400',
     };
     const labels = {
-        draft: 'Draft',
-        ordered: 'Dipesan',
-        partial_received: 'Sebagian Diterima',
-        completed: 'Selesai',
-        cancelled: 'Dibatalkan',
+        draft: t('purchaseOrders.statuses.draft'),
+        ordered: t('purchaseOrders.statuses.ordered'),
+        partial_received: t('purchaseOrders.statuses.partialReceived'),
+        completed: t('purchaseOrders.statuses.completed'),
+        cancelled: t('purchaseOrders.statuses.cancelled'),
     };
     return (
         <span className={`${base} ${map[status] || map.draft}`}>{labels[status] || status}</span>
@@ -62,8 +65,8 @@ export default function Show({ order }) {
             {},
             {
                 preserveScroll: true,
-                onSuccess: () => toast.success('PO berhasil dipesan'),
-                onError: () => toast.error('Gagal memesan PO'),
+                onSuccess: () => toast.success(t('purchaseOrders.placedSuccess')),
+                onError: () => toast.error(t('purchaseOrders.placeFailed')),
             }
         );
     };
@@ -74,8 +77,8 @@ export default function Show({ order }) {
             {},
             {
                 preserveScroll: true,
-                onSuccess: () => toast.success('PO dibatalkan'),
-                onError: () => toast.error('Gagal membatalkan PO'),
+                onSuccess: () => toast.success(t('purchaseOrders.cancelledSuccess')),
+                onError: () => toast.error(t('purchaseOrders.cancelFailed')),
             }
         );
     };
@@ -92,7 +95,7 @@ export default function Show({ order }) {
                     className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
                 >
                     <IconArrowLeft size={16} />
-                    Kembali ke daftar PO
+                    {t('purchaseOrders.backToList')}
                 </Link>
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div>
@@ -100,7 +103,7 @@ export default function Show({ order }) {
                             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
                                 {order.document_number}
                             </h1>
-                            {statusBadge(order.status)}
+                            {statusBadge(order.status, t)}
                         </div>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
                             Supplier: {order.supplier?.name || '-'} &bull; Dibuat oleh{' '}
@@ -118,7 +121,7 @@ export default function Show({ order }) {
                                 type="button"
                                 icon={<IconCheck size={18} />}
                                 className="bg-primary-500 text-white hover:bg-primary-600"
-                                label="Pesan ke Supplier"
+                                label={t('purchaseOrders.placeWithSupplier')}
                                 onClick={placeOrder}
                             />
                         )}
@@ -127,7 +130,7 @@ export default function Show({ order }) {
                                 type="button"
                                 icon={<IconCircleX size={18} />}
                                 className="bg-rose-500 text-white hover:bg-rose-600"
-                                label="Batalkan PO"
+                                label={t('purchaseOrders.cancelOrder')}
                                 onClick={cancelOrder}
                             />
                         )}
@@ -140,7 +143,7 @@ export default function Show({ order }) {
                                     })}
                                     icon={<IconTruckDelivery size={18} />}
                                     className="bg-success-500 text-white hover:bg-success-600"
-                                    label="Terima Barang"
+                                    label={t('purchaseOrders.receiveGoods')}
                                 />
                             )}
                     </div>
@@ -151,7 +154,7 @@ export default function Show({ order }) {
                 <div className="space-y-6">
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Item Purchase Order
+                            {t('purchaseOrders.itemsTitle')}
                         </h2>
                         <Table>
                             <Table.Thead>
@@ -176,7 +179,12 @@ export default function Show({ order }) {
                                                 <Table.Td>
                                                     <p className="font-medium text-slate-800 dark:text-slate-200">
                                                         {item.product?.title ||
-                                                            'Produk #' + item.product_id}
+                                                            t(
+                                                                'supplierReturns.create.fallbackProduct',
+                                                                {
+                                                                    id: item.product_id,
+                                                                }
+                                                            )}
                                                     </p>
                                                     <p className="text-xs text-slate-500">
                                                         {item.product?.sku || '-'}
@@ -207,7 +215,7 @@ export default function Show({ order }) {
                                         colSpan={6}
                                         message={
                                             <div className="text-slate-500 dark:text-slate-400">
-                                                Tidak ada item pada PO ini.
+                                                {t('purchaseOrders.emptyItems')}
                                             </div>
                                         }
                                     >
@@ -223,7 +231,7 @@ export default function Show({ order }) {
                     {order.goods_receivings?.length > 0 && (
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                                Riwayat Penerimaan Barang
+                                {t('purchaseOrders.receivingHistory')}
                             </h2>
                             <Table>
                                 <Table.Thead>
@@ -276,7 +284,7 @@ export default function Show({ order }) {
                     {order.payable && (
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">
-                                Hutang Supplier
+                                {t('purchaseOrders.supplierDebt')}
                             </h2>
                             <div className="space-y-2 text-sm">
                                 <div className="flex justify-between">
@@ -301,7 +309,7 @@ export default function Show({ order }) {
                                     href={route('payables.show', order.payable.id)}
                                     className="mt-3 inline-flex text-sm font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400"
                                 >
-                                    Lihat Detail Hutang &rarr;
+                                    {t('purchaseOrders.viewDebt')} &rarr;
                                 </Link>
                             </div>
                         </div>
@@ -314,15 +322,13 @@ export default function Show({ order }) {
                         <div className="space-y-3 text-sm text-slate-500 dark:text-slate-400">
                             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
                                 <p className="font-medium text-slate-700 dark:text-slate-200">
-                                    Alur PO
+                                    {t('purchaseOrders.workflow')}
                                 </p>
                                 <ul className="mt-2 space-y-2">
-                                    <li>1. Buat PO dengan status Draft.</li>
-                                    <li>
-                                        2. Pesan ke supplier untuk mengubah status menjadi Ordered.
-                                    </li>
-                                    <li>3. Terima barang melalui menu Terima Barang.</li>
-                                    <li>4. Hutang supplier akan otomatis tercatat.</li>
+                                    <li>{t('purchaseOrders.workflowSteps.create')}</li>
+                                    <li>{t('purchaseOrders.workflowSteps.place')}</li>
+                                    <li>{t('purchaseOrders.workflowSteps.receive')}</li>
+                                    <li>{t('purchaseOrders.workflowSteps.debt')}</li>
                                 </ul>
                             </div>
                         </div>

@@ -1112,7 +1112,20 @@
             },
             "listCard": "Daftar Transfer Stok",
             "from": "Asal",
-            "to": "Tujuan"
+            "to": "Tujuan",
+            "headTitle": "Transfer Stok Baru",
+            "backToList": "Kembali ke daftar transfer",
+            "infoSection": "Informasi Transfer",
+            "sourceWarehouse": "Gudang Asal",
+            "destinationWarehouse": "Gudang Tujuan",
+            "documentNumber": "Nomor Dokumen",
+            "documentPlaceholder": "Kosongkan auto-generate",
+            "itemsTitle": "Item Transfer",
+            "pickWarehouse": "Pilih Gudang",
+            "emptyItems": "Cari produk di atas untuk ditambahkan ke transfer.",
+            "saveDraft": "Simpan Draft",
+            "sameWarehouse": "Gudang asal dan tujuan harus berbeda.",
+            "submitFailed": "Gagal membuat transfer"
         },
         "createdBy": "Dibuat Oleh"
     },
@@ -1138,7 +1151,34 @@
         "document": "Dokumen",
         "orderedQty": "Qty Dipesan",
         "receivedQty": "Qty Diterima",
-        "remaining": "Sisa"
+        "remaining": "Sisa",
+        "backToList": "Kembali ke daftar PO",
+        "placeWithSupplier": "Pesan ke Supplier",
+        "cancelOrder": "Batalkan PO",
+        "receiveGoods": "Terima Barang",
+        "itemsTitle": "Item Purchase Order",
+        "emptyItems": "Tidak ada item pada PO ini.",
+        "receivingHistory": "Riwayat Penerimaan Barang",
+        "supplierDebt": "Hutang Supplier",
+        "viewDebt": "Lihat Detail Hutang",
+        "workflow": "Alur PO",
+        "placedSuccess": "PO berhasil dipesan",
+        "placeFailed": "Gagal memesan PO",
+        "cancelledSuccess": "PO dibatalkan",
+        "cancelFailed": "Gagal membatalkan PO",
+        "statuses": {
+            "draft": "Draft",
+            "ordered": "Dipesan",
+            "partialReceived": "Sebagian Diterima",
+            "completed": "Selesai",
+            "cancelled": "Dibatalkan"
+        },
+        "workflowSteps": {
+            "create": "1. Buat PO dengan status Draft.",
+            "place": "2. Pesan ke supplier untuk mengubah status menjadi Ordered.",
+            "receive": "3. Terima barang melalui menu Terima Barang.",
+            "debt": "4. Hutang supplier akan otomatis tercatat."
+        }
     },
     "goodsReceivings": {
         "title": "Penerimaan Barang",
@@ -1922,7 +1962,17 @@
         "newPassword": "Password Baru",
         "confirmPassword": "Konfirmasi Password",
         "userList": "Data Pengguna",
-        "searchPlaceholder": "Cari pengguna..."
+        "searchPlaceholder": "Cari pengguna...",
+        "noGroup": "Tanpa group",
+        "noAccess": "Belum memiliki akses",
+        "deleteTitle": "Hapus Pengguna?",
+        "deleteText": "Data yang dihapus tidak dapat dikembalikan!",
+        "deletedTitle": "Berhasil!",
+        "deletedText": "Data berhasil dihapus!",
+        "emptyTitle": "Belum Ada Pengguna",
+        "emptyHint": "Tambahkan pengguna pertama Anda.",
+        "groupCount_other": "{{count}} group akses",
+        "bulkDelete_other": "Hapus {{count}}"
     },
     "roles": {
         "title": "Role",
@@ -2184,6 +2234,31 @@
             "createSuccess": "Member baru berhasil didaftarkan",
             "updateFailed": "Gagal memperbarui data member",
             "createFailed": "Gagal mendaftarkan member"
+        },
+        "title": "Member",
+        "index": {
+            "subtitle": "Kelola pendaftaran, status, dan performa member tanpa memisahkan data dari customer inti.",
+            "searchPlaceholder": "Cari nama member atau nomor anggota...",
+            "noMemberCode": "Belum ada nomor anggota",
+            "topMemberBySpending": "Top Member by Spending",
+            "quickHelp": "Bantuan cepat",
+            "quickHelpBody": "Daftarkan member baru dari halaman ini atau langsung dari POS. Untuk upgrade pelanggan biasa menjadi member, gunakan tombol upgrade di detail pelanggan atau picker pelanggan di POS.",
+            "summary": {
+                "total": "Total Member",
+                "totalHelper": "Seluruh member yang pernah terdaftar",
+                "active": "Member Aktif",
+                "activeHelper": "Masih menerima benefit member",
+                "revenue": "Omzet Member",
+                "revenueHelper": "Kontribusi transaksi dari member",
+                "repeatRate": "Repeat Rate",
+                "topMember": "Top member: {{name}}",
+                "noTopMember": "Belum ada top member"
+            },
+            "filters": {
+                "allTiers": "Semua Tier",
+                "active": "Member Aktif",
+                "inactive": "Member Nonaktif"
+            }
         }
     },
     "dineIn": {

@@ -1124,7 +1124,20 @@
             },
             "listCard": "Stock transfer list",
             "from": "From",
-            "to": "To"
+            "to": "To",
+            "headTitle": "New Stock Transfer",
+            "backToList": "Back to the transfer list",
+            "infoSection": "Transfer Information",
+            "sourceWarehouse": "Source Warehouse",
+            "destinationWarehouse": "Destination Warehouse",
+            "documentNumber": "Document Number",
+            "documentPlaceholder": "Leave empty to auto-generate",
+            "itemsTitle": "Transfer Items",
+            "pickWarehouse": "Pick a warehouse",
+            "emptyItems": "Search for a product above to add it to the transfer.",
+            "saveDraft": "Save Draft",
+            "sameWarehouse": "The source and destination warehouses must be different.",
+            "submitFailed": "Failed to create the transfer"
         },
         "createdBy": "Created by"
     },
@@ -1150,7 +1163,34 @@
         "document": "Document",
         "orderedQty": "Ordered qty",
         "receivedQty": "Received qty",
-        "remaining": "Remaining"
+        "remaining": "Remaining",
+        "backToList": "Back to the PO list",
+        "placeWithSupplier": "Order from Supplier",
+        "cancelOrder": "Cancel PO",
+        "receiveGoods": "Receive Goods",
+        "itemsTitle": "Purchase Order Items",
+        "emptyItems": "No items on this PO yet.",
+        "receivingHistory": "Goods Receiving History",
+        "supplierDebt": "Supplier Debt",
+        "viewDebt": "View Debt Details",
+        "workflow": "PO workflow",
+        "placedSuccess": "PO ordered successfully",
+        "placeFailed": "Failed to order the PO",
+        "cancelledSuccess": "PO cancelled",
+        "cancelFailed": "Failed to cancel the PO",
+        "statuses": {
+            "draft": "Draft",
+            "ordered": "Ordered",
+            "partialReceived": "Partially Received",
+            "completed": "Completed",
+            "cancelled": "Cancelled"
+        },
+        "workflowSteps": {
+            "create": "1. Create the PO with Draft status.",
+            "place": "2. Order from the supplier to move the status to Ordered.",
+            "receive": "3. Receive the goods from the Receive Goods menu.",
+            "debt": "4. The supplier debt is recorded automatically."
+        }
     },
     "goodsReceivings": {
         "title": "Goods Receiving",
@@ -1939,7 +1979,19 @@
         "newPassword": "New Password",
         "confirmPassword": "Confirm Password",
         "userList": "User list",
-        "searchPlaceholder": "Search users..."
+        "searchPlaceholder": "Search users...",
+        "noGroup": "No group",
+        "noAccess": "No access yet",
+        "deleteTitle": "Delete User?",
+        "deleteText": "Deleted data cannot be restored!",
+        "deletedTitle": "Done!",
+        "deletedText": "The data was deleted successfully!",
+        "emptyTitle": "No Users Yet",
+        "emptyHint": "Add your first user.",
+        "groupCount_one": "{{count}} access group",
+        "groupCount_other": "{{count}} access groups",
+        "bulkDelete_one": "Delete {{count}}",
+        "bulkDelete_other": "Delete {{count}}"
     },
     "roles": {
         "title": "Roles",
@@ -2204,6 +2256,31 @@
             "createSuccess": "New member registered successfully",
             "updateFailed": "Failed to update the member data",
             "createFailed": "Failed to register the member"
+        },
+        "title": "Members",
+        "index": {
+            "subtitle": "Manage membership, status and member performance without separating the data from core customers.",
+            "searchPlaceholder": "Search member name or member number...",
+            "noMemberCode": "No member number yet",
+            "topMemberBySpending": "Top Member by Spending",
+            "quickHelp": "Quick help",
+            "quickHelpBody": "Register a new member from this page or straight from the POS. To upgrade a regular customer to a member, use the upgrade button on the customer detail page or the customer picker in the POS.",
+            "summary": {
+                "total": "Total Members",
+                "totalHelper": "Every member ever registered",
+                "active": "Active Members",
+                "activeHelper": "Still receiving member benefits",
+                "revenue": "Member Revenue",
+                "revenueHelper": "Transaction contribution from members",
+                "repeatRate": "Repeat Rate",
+                "topMember": "Top member: {{name}}",
+                "noTopMember": "No top member yet"
+            },
+            "filters": {
+                "allTiers": "All tiers",
+                "active": "Active Members",
+                "inactive": "Inactive Members"
+            }
         }
     },
     "dineIn": {
