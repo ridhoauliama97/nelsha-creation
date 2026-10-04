@@ -223,7 +223,7 @@ const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) =
                                 </div>
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Invoice
+                                        {t('transactions.invoice')}
                                     </label>
                                     <input
                                         type="text"
@@ -271,7 +271,7 @@ const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) =
                                     className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-6 py-2.5 font-medium text-white transition-colors hover:bg-primary-600"
                                 >
                                     <IconSearch size={18} />
-                                    Terapkan
+                                    {t('common.buttons.apply')}
                                 </button>
                             </div>
                         </form>
@@ -289,25 +289,25 @@ const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) =
                                 <thead>
                                     <tr className="border-b border-slate-100 dark:border-slate-800">
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase text-slate-500">
-                                            No
+                                            {t('common.labels.rowNumber')}
                                         </th>
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase text-slate-500">
-                                            Invoice
+                                            {t('transactions.invoice')}
                                         </th>
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase text-slate-500">
-                                            Tanggal
+                                            {t('common.labels.date')}
                                         </th>
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase text-slate-500">
-                                            Kasir
+                                            {t('common.columns.cashier')}
                                         </th>
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase text-slate-500">
-                                            Pelanggan
+                                            {t('common.columns.customer')}
                                         </th>
                                         <th className="px-4 py-4 text-center text-xs font-semibold uppercase text-slate-500">
-                                            Item
+                                            {t('common.columns.item')}
                                         </th>
                                         <th className="px-4 py-4 text-right text-xs font-semibold uppercase text-slate-500">
-                                            Penjualan
+                                            {t('transactions.title')}
                                         </th>
                                         <th className="px-4 py-4 text-right text-xs font-semibold uppercase text-slate-500">
                                             Profit
@@ -383,7 +383,7 @@ const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) =
                                     <div className="grid grid-cols-2 gap-2 text-sm text-slate-600 dark:text-slate-300">
                                         <div>
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                Kasir
+                                                {t('common.columns.cashier')}
                                             </p>
                                             <p className="font-medium">
                                                 {trx.cashier?.name ?? '-'}
@@ -391,7 +391,7 @@ const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) =
                                         </div>
                                         <div className="text-right">
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                Pelanggan
+                                                {t('common.columns.customer')}
                                             </p>
                                             <p className="font-medium">
                                                 {trx.customer?.name ?? '-'}
@@ -399,7 +399,7 @@ const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) =
                                         </div>
                                         <div>
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                Item
+                                                {t('common.columns.item')}
                                             </p>
                                             <p className="font-medium">{trx.total_items ?? 0}</p>
                                         </div>

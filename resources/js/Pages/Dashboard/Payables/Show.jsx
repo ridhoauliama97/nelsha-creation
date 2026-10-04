@@ -88,7 +88,7 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                             className="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-3 py-2 text-slate-700 transition-colors hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                         >
                             <IconArrowLeft size={18} />
-                            Kembali
+                            {t('common.buttons.back')}
                         </Link>
                         <div>
                             <p className="text-xs text-slate-500">Dokumen</p>
@@ -222,7 +222,7 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                             <form onSubmit={submitPayment} className="mt-4 space-y-3">
                                 <div>
                                     <label className="text-sm font-medium text-slate-700 dark:text-slate-200">
-                                        Nominal
+                                        {t('common.labels.amount')}
                                     </label>
                                     <input
                                         type="number"
@@ -261,7 +261,7 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                         }`}
                                     >
                                         <IconCash size={16} />
-                                        Tunai
+                                        {t('transactions.print.paymentMethods.cash')}
                                     </button>
                                     <button
                                         type="button"
@@ -273,13 +273,13 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                         }`}
                                     >
                                         <IconCreditCard size={16} />
-                                        Transfer
+                                        {t('transactions.print.paymentMethods.bankTransfer')}
                                     </button>
                                 </div>
                                 {data.method === 'bank_transfer' && (
                                     <div>
                                         <label className="text-sm font-medium text-slate-700 dark:text-slate-200">
-                                            Rekening
+                                            {t('common.columns.account')}
                                         </label>
                                         <Select
                                             value={data.bank_account_id}
@@ -358,7 +358,7 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                     onClick={() => setShowPreview(false)}
                                     className="rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-300"
                                 >
-                                    Tutup
+                                    {t('common.buttons.close')}
                                 </button>
                             </div>
                         </div>

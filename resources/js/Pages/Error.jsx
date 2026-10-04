@@ -127,7 +127,7 @@ export default function Error({ status, homeUrl, homeLabel }) {
                                             className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-primary-300 hover:text-primary-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-primary-700 dark:hover:text-primary-400"
                                         >
                                             <IconArrowLeft size={18} />
-                                            Kembali
+                                            {t('common.buttons.back')}
                                         </button>
                                     </div>
                                 </div>

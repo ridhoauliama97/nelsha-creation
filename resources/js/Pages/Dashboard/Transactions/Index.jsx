@@ -349,7 +349,14 @@ export default function Index({
             {
                 preserveScroll: true,
                 onSuccess: () => {
-                    toast.success(`${product.title}${unit ? ` (${unit.code})` : ''} ditambahkan`);
+                    toast.success(
+                        unit
+                            ? t('transactions.productAddedWithUnit', {
+                                  name: product.title,
+                                  unit: unit.code,
+                              })
+                            : t('transactions.productAdded', { name: product.title })
+                    );
                     setAddingProductId(null);
                 },
                 onError: () => {
@@ -683,7 +690,7 @@ export default function Index({
     if (!activeCashierShift) {
         return (
             <>
-                <Head title="Buka Shift Kasir" />
+                <Head title={t('cashierShifts.posBlockedTitle')} />
 
                 <div className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-3xl items-center justify-center px-4 py-10">
                     <div className="w-full rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
@@ -725,7 +732,7 @@ export default function Index({
                                     value={shiftNotesInput}
                                     onChange={(event) => setShiftNotesInput(event.target.value)}
                                     className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                                    placeholder="Opsional"
+                                    placeholder={t('common.labels.optional')}
                                 />
                             </div>
                         </div>
@@ -757,7 +764,7 @@ export default function Index({
 
     return (
         <>
-            <Head title="Transaksi" />
+            <Head title={t('transactions.title')} />
 
             <div className="flex h-[calc(100vh-4rem)] flex-col lg:flex-row">
                 {/* Mobile Tab Switcher */}
@@ -1610,10 +1617,12 @@ export default function Index({
                                             : !selectedCustomer
                                               ? t('transactions.selectCustomer')
                                               : paymentMethod === 'cash' && cash < payable
-                                                ? `Kurang ${formatPrice(payable - cash)}`
+                                                ? t('transactions.shortBy', {
+                                                      amount: formatPrice(payable - cash),
+                                                  })
                                                 : isLoadingPricing
-                                                  ? 'Menghitung Promo...'
-                                                  : 'Selesaikan Transaksi'}
+                                                  ? t('transactions.calculatingPromo')
+                                                  : t('transactions.completeTransaction')}
                                     </span>
                                 </>
                             )}
@@ -1627,7 +1636,7 @@ export default function Index({
                 isOpen={numpadOpen}
                 onClose={() => setNumpadOpen(false)}
                 onConfirm={handleNumpadConfirm}
-                title="Jumlah Bayar"
+                title={t('transactions.paymentAmount')}
                 initialValue={Number(cashInput) || 0}
                 isCurrency={true}
             />

@@ -159,7 +159,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
                         <div className="mt-5 grid gap-4 md:grid-cols-2">
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                    Kasir
+                                    {t('common.columns.cashier')}
                                 </p>
                                 <p className="mt-2 text-sm text-slate-900 dark:text-white">
                                     {cashierShift.user?.name || '-'}
@@ -278,7 +278,7 @@ export default function Show({ cashierShift, canForceClose = false }) {
                                 </div>
                                 <div className="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3 dark:bg-slate-800/60">
                                     <span className="text-sm text-slate-500 dark:text-slate-400">
-                                        Selisih
+                                        {t('common.columns.difference')}
                                     </span>
                                     <span className="font-semibold text-slate-900 dark:text-white">
                                         {cashierShift.cash_difference === null

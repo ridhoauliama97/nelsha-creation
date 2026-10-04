@@ -285,7 +285,7 @@ export default function Form({
                             {data.target_type === 'product' && (
                                 <div className="md:col-span-2">
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Produk
+                                        {t('products.title')}
                                     </label>
                                     <Select
                                         value={data.product_id}
@@ -654,7 +654,7 @@ export default function Form({
                             </div>
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Berakhir
+                                    {t('pricingRules.index.summary.expired')}
                                 </label>
                                 <input
                                     type="datetime-local"
@@ -665,7 +665,7 @@ export default function Form({
                             </div>
                             <div className="md:col-span-2">
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Catatan
+                                    {t('common.labels.note')}
                                 </label>
                                 <textarea
                                     rows="3"

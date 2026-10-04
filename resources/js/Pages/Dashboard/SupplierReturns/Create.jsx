@@ -140,7 +140,7 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                             <div>
                                 <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                                    Supplier
+                                    {t('suppliers.title')}
                                 </label>
                                 <Select
                                     value={data.supplier_id}
@@ -280,19 +280,19 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                     <thead>
                                         <tr className="border-b border-slate-200 dark:border-slate-700">
                                             <th className="px-3 py-2 text-left font-semibold text-slate-700 dark:text-slate-200">
-                                                Produk
+                                                {t('products.title')}
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
                                                 Qty
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
-                                                Harga
+                                                {t('common.labels.price')}
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
-                                                Subtotal
+                                                {t('transactions.subtotal')}
                                             </th>
                                             <th className="px-3 py-2 text-left font-semibold text-slate-700 dark:text-slate-200">
-                                                Alasan
+                                                {t('common.columns.reason')}
                                             </th>
                                             <th className="w-16 px-3 py-2"></th>
                                         </tr>
@@ -382,7 +382,7 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                                 colSpan={3}
                                                 className="px-3 py-3 text-right font-bold text-slate-800 dark:text-slate-200"
                                             >
-                                                Total
+                                                {t('common.labels.total')}
                                             </td>
                                             <td className="px-3 py-3 text-right font-bold text-danger-600">
                                                 {formatCurrency(total)}

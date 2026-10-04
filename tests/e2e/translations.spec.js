@@ -299,6 +299,28 @@ test.describe('translation + component consistency', () => {
         await expect(page.getByRole('columnheader', { name: 'Difference' })).toBeVisible();
     });
 
+    test('single-word column headers and actions are translated', async ({ page }) => {
+        await useLocale(page, 'id');
+        await gotoRendered(page, '/dashboard/transactions/history', 'table');
+
+        // These are all one word, which is precisely why an audit pass that skipped
+        // space-less literals reported this page as clean while nine Indonesian
+        // headers were still on screen.
+        await expect(page.getByRole('columnheader', { name: 'Kasir' })).toBeVisible();
+        await expect(page.getByRole('columnheader', { name: 'Pelanggan' })).toBeVisible();
+        await expect(page.getByRole('columnheader', { name: 'Aksi' })).toBeVisible();
+
+        await switchTo(page, 'English');
+        await expect(page.getByRole('columnheader', { name: 'Cashier' })).toBeVisible();
+        await expect(page.getByRole('columnheader', { name: 'Customer' })).toBeVisible();
+        await expect(page.getByRole('columnheader', { name: 'Action' })).toBeVisible();
+
+        // And an action button on the same screen. There is no back link on this page,
+        // so the filter toggle is the one-word control worth pinning here.
+        await expect(page.getByRole('button', { name: /^filter$/i }).first()).toBeVisible();
+        await expect(page.getByRole('button', { name: /^filter$/i }).first()).toHaveCount(1);
+    });
+
     test('pagination chrome is translated', async ({ page }) => {
         await useLocale(page, 'id');
         await gotoRendered(page, '/dashboard/products', 'form[role="search"] input');

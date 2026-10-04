@@ -109,7 +109,7 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
                             <div>
                                 <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                                    Supplier
+                                    {t('suppliers.title')}
                                 </label>
                                 <Select
                                     value={data.supplier_id}
@@ -149,7 +149,7 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                             </div>
                             <div>
                                 <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                                    Catatan
+                                    {t('common.labels.note')}
                                 </label>
                                 <input
                                     type="text"
@@ -208,16 +208,16 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                     <thead>
                                         <tr className="border-b border-slate-200 dark:border-slate-700">
                                             <th className="px-3 py-2 text-left font-semibold text-slate-700 dark:text-slate-200">
-                                                Produk
+                                                {t('products.title')}
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
                                                 Qty
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
-                                                Harga
+                                                {t('common.labels.price')}
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
-                                                Subtotal
+                                                {t('transactions.subtotal')}
                                             </th>
                                             <th className="w-16 px-3 py-2"></th>
                                         </tr>
@@ -290,7 +290,7 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                                 colSpan={3}
                                                 className="px-3 py-3 text-right font-bold text-slate-800 dark:text-slate-200"
                                             >
-                                                Total
+                                                {t('common.labels.total')}
                                             </td>
                                             <td className="px-3 py-3 text-right font-bold text-primary-600 dark:text-primary-400">
                                                 {formatCurrency(total)}
@@ -318,7 +318,7 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                             href={route('purchase-orders.index')}
                             className="flex h-11 items-center rounded-xl border border-slate-200 bg-white px-6 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                         >
-                            Batal
+                            {t('common.buttons.cancel')}
                         </Link>
                         <Button
                             type="submit"

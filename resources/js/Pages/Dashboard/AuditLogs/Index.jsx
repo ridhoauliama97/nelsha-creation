@@ -190,7 +190,7 @@ export default function Index({ auditLogs, filters, users = [], modules = [], ev
                                             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                                         >
                                             <IconEye size={14} />
-                                            Detail
+                                            {t('common.columns.detail')}
                                         </Link>
                                     </Table.Td>
                                 </tr>

@@ -358,7 +358,7 @@ export default function Insights({
                         }`}
                     >
                         <IconFilter size={18} />
-                        Filter
+                        {t('common.buttons.filter')}
                     </button>
                 </div>
 
@@ -484,7 +484,7 @@ export default function Insights({
                                     className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-6 py-2.5 font-medium text-white transition-colors hover:bg-primary-600"
                                 >
                                     <IconSearch size={18} />
-                                    Terapkan
+                                    {t('common.buttons.apply')}
                                 </button>
                             </div>
                         </form>

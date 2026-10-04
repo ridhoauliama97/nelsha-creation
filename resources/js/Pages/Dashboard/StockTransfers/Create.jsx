@@ -154,7 +154,7 @@ export default function Create({ warehouses, products }) {
                             </div>
                             <div>
                                 <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                                    Catatan
+                                    {t('common.labels.note')}
                                 </label>
                                 <input
                                     type="text"
@@ -207,7 +207,7 @@ export default function Create({ warehouses, products }) {
                                     <thead>
                                         <tr className="border-b border-slate-200 dark:border-slate-700">
                                             <th className="px-3 py-2 text-left font-semibold text-slate-700 dark:text-slate-200">
-                                                Produk
+                                                {t('products.title')}
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
                                                 Qty

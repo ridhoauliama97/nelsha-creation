@@ -566,7 +566,7 @@ export default function Show({ stockOpname, availableProducts, productFilters })
                                             </p>
                                         </div>
                                         <span className="inline-flex rounded-lg bg-primary-500 px-3 py-2 text-xs font-semibold text-white">
-                                            Tambah
+                                            {t('common.buttons.add')}
                                         </span>
                                     </button>
                                 ))}

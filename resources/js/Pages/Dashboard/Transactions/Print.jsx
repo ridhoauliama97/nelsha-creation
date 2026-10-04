@@ -278,7 +278,7 @@ export default function Print({ transaction }) {
                                     }`}
                                 >
                                     <IconTruck size={16} className="mr-1 inline" />
-                                    Resi
+                                    {t('common.columns.shippingLabel')}
                                 </button>
                             </div>
 
@@ -315,7 +315,7 @@ export default function Print({ transaction }) {
                                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary-200 px-4 py-2.5 text-sm font-semibold text-primary-600 transition-colors hover:bg-primary-50 dark:border-primary-800 dark:text-primary-400 dark:hover:bg-primary-950/50 sm:w-auto"
                                 >
                                     <IconExternalLink size={18} />
-                                    Pembayaran
+                                    {t('common.columns.payment')}
                                 </a>
                             )}
 
@@ -511,7 +511,7 @@ export default function Print({ transaction }) {
                             <div className="grid gap-4 border-b border-slate-100 px-4 py-4 dark:border-slate-800 sm:gap-6 sm:px-6 sm:py-6 md:grid-cols-2">
                                 <div className="rounded-xl bg-slate-50/60 p-3 dark:bg-slate-800/40 sm:p-4">
                                     <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                                        Pelanggan
+                                        {t('common.columns.customer')}
                                     </p>
                                     <p className="text-base font-semibold text-slate-900 dark:text-white">
                                         {transaction.customer?.name ?? 'Umum'}
@@ -529,7 +529,7 @@ export default function Print({ transaction }) {
                                 </div>
                                 <div className="rounded-xl bg-slate-50/60 p-3 dark:bg-slate-800/40 sm:p-4">
                                     <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                                        Kasir
+                                        {t('common.columns.cashier')}
                                     </p>
                                     <div className="flex items-start justify-between gap-3">
                                         <p className="text-base font-semibold text-slate-900 dark:text-white">
@@ -597,16 +597,16 @@ export default function Print({ transaction }) {
                                         <thead>
                                             <tr className="border-b border-slate-100 dark:border-slate-800">
                                                 <th className="pb-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                                                    Produk
+                                                    {t('products.title')}
                                                 </th>
                                                 <th className="pb-3 text-right text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                                                    Harga
+                                                    {t('common.labels.price')}
                                                 </th>
                                                 <th className="pb-3 text-center text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                                                     Qty
                                                 </th>
                                                 <th className="pb-3 text-right text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                                                    Subtotal
+                                                    {t('transactions.subtotal')}
                                                 </th>
                                             </tr>
                                         </thead>
@@ -785,7 +785,7 @@ export default function Print({ transaction }) {
                             <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-800">
                                 <div className="mb-2 flex items-center justify-between">
                                     <span className="text-sm text-slate-500 dark:text-slate-400">
-                                        Invoice
+                                        {t('transactions.invoice')}
                                     </span>
                                     <span className="text-sm font-bold text-slate-900 dark:text-white">
                                         {transaction.invoice}
@@ -793,7 +793,7 @@ export default function Print({ transaction }) {
                                 </div>
                                 <div className="mb-2 flex items-center justify-between">
                                     <span className="text-sm text-slate-500 dark:text-slate-400">
-                                        Pelanggan
+                                        {t('common.columns.customer')}
                                     </span>
                                     <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
                                         {transaction.customer?.name ?? 'Umum'}
@@ -801,7 +801,7 @@ export default function Print({ transaction }) {
                                 </div>
                                 <div className="flex items-center justify-between">
                                     <span className="text-sm text-slate-500 dark:text-slate-400">
-                                        Total
+                                        {t('common.labels.total')}
                                     </span>
                                     <span className="text-lg font-bold text-primary-600 dark:text-primary-400">
                                         {formatPrice(transaction.grand_total ?? 0)}
@@ -828,7 +828,7 @@ export default function Print({ transaction }) {
                                 disabled={isConfirming}
                                 className="flex-1 rounded-xl border border-slate-200 px-4 py-3 font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                             >
-                                Batal
+                                {t('common.buttons.cancel')}
                             </button>
                             <button
                                 onClick={() => {

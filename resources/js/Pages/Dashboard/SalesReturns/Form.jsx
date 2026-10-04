@@ -391,7 +391,7 @@ export default function SalesReturnForm({
 
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Catatan
+                                        {t('common.labels.note')}
                                     </label>
                                     <textarea
                                         rows={4}

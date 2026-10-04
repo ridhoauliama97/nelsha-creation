@@ -230,7 +230,7 @@ export default function Form({ mode = 'create', member = null }) {
                                         }
                                         className="h-4 w-4 rounded border-slate-300 text-primary-500"
                                     />
-                                    Aktif
+                                    {t('common.labels.active')}
                                 </label>
                             </div>
 
@@ -261,7 +261,7 @@ export default function Form({ mode = 'create', member = null }) {
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                             <div>
                                 <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Provinsi
+                                    {t('customers.selectProvince')}
                                 </label>
                                 <Select
                                     className="mt-2 w-full"
@@ -306,7 +306,7 @@ export default function Form({ mode = 'create', member = null }) {
                         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
                             <div>
                                 <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Kecamatan
+                                    {t('customers.selectDistrict')}
                                 </label>
                                 <Select
                                     className="mt-2 w-full"
@@ -328,7 +328,7 @@ export default function Form({ mode = 'create', member = null }) {
 
                             <div>
                                 <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Kelurahan
+                                    {t('customers.selectVillage')}
                                 </label>
                                 <Select
                                     className="mt-2 w-full"
@@ -366,7 +366,7 @@ export default function Form({ mode = 'create', member = null }) {
                             href={route('members.index')}
                             className="rounded-xl border border-slate-200 px-5 py-2.5 font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                         >
-                            Batal
+                            {t('common.buttons.cancel')}
                         </Link>
                         <button
                             type="submit"

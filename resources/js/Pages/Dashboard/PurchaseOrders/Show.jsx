@@ -258,7 +258,7 @@ export default function Show({ order }) {
                                                     href={route('goods-receivings.show', gr.id)}
                                                     className="text-sm font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400"
                                                 >
-                                                    Detail
+                                                    {t('common.columns.detail')}
                                                 </Link>
                                             </Table.Td>
                                         </tr>
@@ -273,7 +273,7 @@ export default function Show({ order }) {
                     {order.notes && (
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <h2 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">
-                                Catatan
+                                {t('common.labels.note')}
                             </h2>
                             <p className="text-sm text-slate-600 dark:text-slate-400">
                                 {order.notes}
@@ -317,7 +317,7 @@ export default function Show({ order }) {
 
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Informasi
+                            {t('common.columns.information')}
                         </h2>
                         <div className="space-y-3 text-sm text-slate-500 dark:text-slate-400">
                             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">

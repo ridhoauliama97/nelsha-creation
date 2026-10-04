@@ -30,7 +30,9 @@
             "selectFile": "Select File",
             "downloadTemplate": "Download Template",
             "update": "Update",
-            "copy": "Copy"
+            "copy": "Copy",
+            "logout": "Log Out",
+            "refresh": "Refresh"
         },
         "labels": {
             "no": "No",
@@ -139,6 +141,29 @@
             "nameRequired": "Name is required",
             "phoneRequired": "Phone number is required",
             "addressRequired": "Address is required"
+        },
+        "columns": {
+            "actor": "Actor",
+            "reason": "Reason",
+            "detail": "Details",
+            "document": "Document",
+            "information": "Information",
+            "item": "Item",
+            "number": "Number",
+            "notification": "Notification",
+            "customer": "Customer",
+            "cashier": "Cashier",
+            "payment": "Payment",
+            "profile": "Profile",
+            "account": "Account",
+            "shippingLabel": "Shipping Label",
+            "vat": "VAT",
+            "comment": "Comment",
+            "payable": "Payable",
+            "voucher": "Voucher",
+            "promo": "Promo",
+            "receiver": "Receiver",
+            "difference": "Difference"
         }
     },
     "setup": {
@@ -243,23 +268,34 @@
             "registerLink": "Register Now",
             "heroTitle": "Manage Your Business with Ease",
             "heroDescription": "A modern Point of Sale system that helps you manage transactions, inventory, and financial reports efficiently.",
-            "features": [
-                "Fast Transactions",
-                "Real-time Reports",
-                "Multi User"
-            ]
+            "features": ["Fast Transactions", "Real-time Reports", "Multi User"]
         },
         "register": {
-            "title": "Register",
-            "subtitle": "Create New Account",
+            "title": "Create a New Account",
+            "subtitle": "Register your business now",
             "name": "Full Name",
             "email": "Email",
             "password": "Password",
             "confirmPassword": "Confirm Password",
-            "submit": "Create Account",
+            "submit": "Sign Up Now",
             "submitting": "Processing...",
             "hasAccount": "Already have an account?",
-            "loginHere": "Sign in here"
+            "loginHere": "Sign in here",
+            "joinTitle": "Join Us",
+            "joinBody": "Start running your business on a modern, fast and easy-to-use point of sale.",
+            "features": {
+                "freeToStart": "Free to get started",
+                "fiveMinuteSetup": "Set up in 5 minutes",
+                "fullSupport": "Full support"
+            },
+            "appName": "Point of Sale App",
+            "nameLabel": "Full Name",
+            "namePlaceholder": "Your name",
+            "passwordPlaceholder": "At least 8 characters",
+            "confirmPasswordLabel": "Confirm Password",
+            "confirmPasswordPlaceholder": "Repeat the password",
+            "haveAccount": "Already have an account?",
+            "signIn": "Sign in here"
         },
         "forgotPassword": {
             "title": "Forgot Password",
@@ -842,7 +878,14 @@
                 "partial": "Partial"
             },
             "thermalPrintFailed": "Thermal print failed: {{reason}}"
-        }
+        },
+        "productAdded_one": "{{name}} added",
+        "productAdded_other": "{{name}} added",
+        "productAddedWithUnit_one": "{{name}} ({{unit}}) added",
+        "productAddedWithUnit_other": "{{name}} ({{unit}}) added",
+        "calculatingPromo": "Calculating promo…",
+        "completeTransaction": "Complete Sale",
+        "paymentAmount": "Payment Amount"
     },
     "receivables": {
         "title": "Receivables",
@@ -1044,7 +1087,8 @@
         },
         "warehouse": {
             "sortOrder": "Sort Order"
-        }
+        },
+        "posBlockedTitle": "Open Cashier Shift"
     },
     "stock": {
         "opname": {
@@ -3027,5 +3071,28 @@
         "title": "Pick Access",
         "subtitle": "This page appears when you have no dashboard access.",
         "empty": "No access available. Contact an admin."
+    },
+    "notifications": {
+        "title": "Notification Preferences",
+        "enableAll": "Enable all",
+        "saved": "Notification preferences saved",
+        "enabledCount_one": "{{enabled}} of {{total}} notification types active",
+        "enabledCount_other": "{{enabled}} of {{total}} notification types active",
+        "types": {
+            "transaction": "Sales Transactions",
+            "transactionHint": "Whenever a new transaction comes in.",
+            "lowStock": "Low Stock",
+            "lowStockHint": "When a product's stock reaches its minimum threshold.",
+            "stockMutation": "Stock Movements",
+            "stockMutationHint": "Every time stock going in or out is recorded.",
+            "stockTransfer": "Stock Transfers",
+            "stockTransferHint": "When a transfer between warehouses is dispatched, received or cancelled.",
+            "receivable": "Receivables",
+            "receivableHint": "When a new receivable appears from a credit transaction.",
+            "payable": "Payables",
+            "payableHint": "When a new payable to a supplier appears.",
+            "security": "Security",
+            "securityHint": "Failed login attempts (super-admins only)."
+        }
     }
 }

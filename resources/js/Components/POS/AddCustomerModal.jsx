@@ -245,7 +245,7 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
                             onClick={handleClose}
                             className="h-11 flex-1 rounded-xl border border-slate-200 font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                         >
-                            Batal
+                            {t('common.buttons.cancel')}
                         </button>
                         <button
                             type="submit"
@@ -260,7 +260,7 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
                             ) : (
                                 <>
                                     <IconCheck size={18} />
-                                    Simpan
+                                    {t('common.buttons.save')}
                                 </>
                             )}
                         </button>

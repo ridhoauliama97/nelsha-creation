@@ -262,7 +262,7 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                                 </div>
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Invoice
+                                        {t('transactions.invoice')}
                                     </label>
                                     <input
                                         type="text"
@@ -304,7 +304,7 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                                     className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-6 py-2.5 font-medium text-white transition-colors hover:bg-primary-600"
                                 >
                                     <IconSearch size={18} />
-                                    Terapkan
+                                    {t('common.buttons.apply')}
                                 </button>
                             </div>
                         </form>
@@ -322,25 +322,25 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                                 <thead>
                                     <tr className="border-b border-slate-100 dark:border-slate-800">
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
-                                            No
+                                            {t('common.labels.rowNumber')}
                                         </th>
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
-                                            Invoice
+                                            {t('transactions.invoice')}
                                         </th>
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
-                                            Tanggal
+                                            {t('common.labels.date')}
                                         </th>
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
-                                            Pelanggan
+                                            {t('common.columns.customer')}
                                         </th>
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
-                                            Kasir
+                                            {t('common.columns.cashier')}
                                         </th>
                                         <th className="px-4 py-4 text-center text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
-                                            Item
+                                            {t('common.columns.item')}
                                         </th>
                                         <th className="px-4 py-4 text-right text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
-                                            Total
+                                            {t('common.labels.total')}
                                         </th>
                                         <th className="px-4 py-4 text-right text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
                                             Profit

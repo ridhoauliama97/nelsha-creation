@@ -83,7 +83,7 @@ export default function Show({ campaign }) {
                                 className="inline-flex items-center gap-2 rounded-xl bg-rose-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-rose-600"
                             >
                                 <IconPlayerStop size={16} />
-                                Batalkan
+                                {t('common.buttons.cancel')}
                             </button>
                         )}
                     </div>

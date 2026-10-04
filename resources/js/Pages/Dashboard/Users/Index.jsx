@@ -201,7 +201,7 @@ export default function Index() {
                 <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                            Pengguna
+                            {t('users.title')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
                             {users.total || users.data?.length || 0} pengguna terdaftar

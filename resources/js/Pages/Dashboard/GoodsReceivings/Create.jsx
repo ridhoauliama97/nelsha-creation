@@ -136,13 +136,13 @@ export default function Create({ orders }) {
                                                 {t('goodsReceivings.alreadyReceived')}
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
-                                                Sisa
+                                                {t('common.labels.remaining')}
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
                                                 {t('goodsReceivings.qtyReceived')}
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
-                                                Catatan
+                                                {t('common.labels.note')}
                                             </th>
                                         </tr>
                                     </thead>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, useForm } from '@inertiajs/react';
 import AuthBotGuardFields from '@/Components/AuthBotGuardFields';
 import {
@@ -13,6 +14,7 @@ import {
 } from '@tabler/icons-react';
 
 export default function Register({ botGuard }) {
+    const { t } = useTranslation();
     const honeypotField = botGuard?.honeypot_field || 'company_website';
     const tokenField = botGuard?.token_field || 'bot_guard_token';
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -46,23 +48,22 @@ export default function Register({ botGuard }) {
                         <div className="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-2xl bg-white/20">
                             <IconShoppingCart size={48} />
                         </div>
-                        <h2 className="mb-4 text-3xl font-bold">Bergabung Bersama Kami</h2>
-                        <p className="text-lg opacity-90">
-                            Mulai kelola bisnis Anda dengan sistem Point of Sale yang modern, cepat,
-                            dan mudah digunakan.
-                        </p>
+                        <h2 className="mb-4 text-3xl font-bold">{t('auth.register.joinTitle')}</h2>
+                        <p className="text-lg opacity-90">{t('auth.register.joinBody')}</p>
                         <div className="mt-8 space-y-3">
-                            {['Gratis untuk memulai', 'Setup dalam 5 menit', 'Dukungan penuh'].map(
-                                (feature, i) => (
-                                    <div
-                                        key={i}
-                                        className="flex items-center justify-center gap-2 text-sm font-medium"
-                                    >
-                                        <IconCheck size={18} className="text-white/80" />
-                                        {feature}
-                                    </div>
-                                )
-                            )}
+                            {[
+                                t('auth.register.features.freeToStart'),
+                                t('auth.register.features.fiveMinuteSetup'),
+                                t('auth.register.features.fullSupport'),
+                            ].map((feature, i) => (
+                                <div
+                                    key={i}
+                                    className="flex items-center justify-center gap-2 text-sm font-medium"
+                                >
+                                    <IconCheck size={18} className="text-white/80" />
+                                    {feature}
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </div>
@@ -77,14 +78,14 @@ export default function Register({ botGuard }) {
                                     <IconShoppingCart size={24} className="text-white" />
                                 </div>
                                 <span className="text-2xl font-bold text-slate-900 dark:text-white">
-                                    Aplikasi Kasir
+                                    {t('auth.register.appName')}
                                 </span>
                             </Link>
                             <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
-                                Buat Akun Baru
+                                {t('auth.register.title')}
                             </h1>
                             <p className="mt-2 text-slate-600 dark:text-slate-400">
-                                Daftarkan bisnis Anda sekarang
+                                {t('auth.register.subtitle')}
                             </p>
                         </div>
 
@@ -99,7 +100,7 @@ export default function Register({ botGuard }) {
                             {/* Name */}
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Nama Lengkap
+                                    {t('auth.register.nameLabel')}
                                 </label>
                                 <div className="relative">
                                     <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
@@ -109,7 +110,7 @@ export default function Register({ botGuard }) {
                                         type="text"
                                         value={data.name}
                                         onChange={(e) => setData('name', e.target.value)}
-                                        placeholder="Nama Anda"
+                                        placeholder={t('auth.register.namePlaceholder')}
                                         className={`h-12 w-full rounded-xl border-2 pl-12 pr-4 ${
                                             errors.name
                                                 ? 'border-danger-500 focus:border-danger-500'
@@ -161,7 +162,7 @@ export default function Register({ botGuard }) {
                                         type={showPassword ? 'text' : 'password'}
                                         value={data.password}
                                         onChange={(e) => setData('password', e.target.value)}
-                                        placeholder="Minimal 8 karakter"
+                                        placeholder={t('auth.register.passwordPlaceholder')}
                                         className={`h-12 w-full rounded-xl border-2 pl-12 pr-12 ${
                                             errors.password
                                                 ? 'border-danger-500 focus:border-danger-500'
@@ -190,7 +191,7 @@ export default function Register({ botGuard }) {
                             {/* Confirm Password */}
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Konfirmasi Password
+                                    {t('auth.register.confirmPasswordLabel')}
                                 </label>
                                 <div className="relative">
                                     <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
@@ -202,7 +203,7 @@ export default function Register({ botGuard }) {
                                         onChange={(e) =>
                                             setData('password_confirmation', e.target.value)
                                         }
-                                        placeholder="Ulangi password"
+                                        placeholder={t('auth.register.confirmPasswordPlaceholder')}
                                         className={`h-12 w-full rounded-xl border-2 pl-12 pr-12 ${
                                             errors.password_confirmation
                                                 ? 'border-danger-500 focus:border-danger-500'
@@ -237,21 +238,21 @@ export default function Register({ botGuard }) {
                                 {processing ? (
                                     <>
                                         <IconLoader2 size={20} className="animate-spin" />
-                                        Memproses...
+                                        {t('common.labels.processing')}
                                     </>
                                 ) : (
-                                    'Daftar Sekarang'
+                                    t('auth.register.submit')
                                 )}
                             </button>
 
                             {/* Login Link */}
                             <p className="text-center text-sm text-slate-600 dark:text-slate-400">
-                                Sudah punya akun?{' '}
+                                {t('auth.register.haveAccount')}{' '}
                                 <Link
                                     href="/login"
                                     className="font-semibold text-primary-500 hover:text-primary-600"
                                 >
-                                    Masuk disini
+                                    {t('auth.register.signIn')}
                                 </Link>
                             </p>
                         </form>

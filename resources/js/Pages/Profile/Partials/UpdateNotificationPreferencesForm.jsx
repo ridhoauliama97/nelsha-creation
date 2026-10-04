@@ -1,4 +1,5 @@
 import { useForm } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import {
     IconAlertTriangle,
@@ -86,7 +87,11 @@ function Switch({ checked, onChange, label }) {
 }
 
 export default function UpdateNotificationPreferences({ preferences }) {
+    const { t } = useTranslation();
     const { data, setData, patch, processing, errors } = useForm({ preferences });
+
+    // Built here rather than at module scope, because the labels need `t`.
+    const types = NOTIFICATION_TYPES(t);
 
     const toggle = (key) =>
         setData('preferences', {
@@ -108,7 +113,7 @@ export default function UpdateNotificationPreferences({ preferences }) {
         patch(route('profile.notifications.update'), {
             preserveScroll: true,
             preserveState: true,
-            onSuccess: () => toast.success('Preferensi notifikasi disimpan'),
+            onSuccess: () => toast.success(t('notifications.saved')),
         });
     };
 
@@ -122,7 +127,10 @@ export default function UpdateNotificationPreferences({ preferences }) {
                             Preferensi Notifikasi
                         </h2>
                         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                            {enabledCount} dari {NOTIFICATION_TYPES.length} jenis notifikasi aktif
+                            {t('notifications.enabledCount', {
+                                enabled: enabledCount,
+                                total: types.length,
+                            })}
                             untuk akun Anda.
                         </p>
                     </div>
@@ -130,10 +138,10 @@ export default function UpdateNotificationPreferences({ preferences }) {
                     <button
                         type="button"
                         onClick={enableAll}
-                        disabled={enabledCount === NOTIFICATION_TYPES.length}
+                        disabled={enabledCount === types.length}
                         className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                     >
-                        Aktifkan semua
+                        {t('notifications.enableAll')}
                     </button>
                 </header>
 
@@ -144,7 +152,7 @@ export default function UpdateNotificationPreferences({ preferences }) {
                 )}
 
                 <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
-                    {NOTIFICATION_TYPES.map((type) => {
+                    {types.map((type) => {
                         const Icon = type.icon;
                         const checked = Boolean(data.preferences[type.key]);
 

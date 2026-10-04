@@ -129,7 +129,7 @@ export default function Form({ mode = 'create', segment = null }) {
                             </div>
                             <div className="md:col-span-2">
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Deskripsi
+                                    {t('common.labels.description')}
                                 </label>
                                 <textarea
                                     rows="3"

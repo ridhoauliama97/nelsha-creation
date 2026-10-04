@@ -222,31 +222,31 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                 <thead>
                                     <tr className="border-b border-slate-100 dark:border-slate-800">
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                            No
+                                            {t('common.labels.rowNumber')}
                                         </th>
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                            Invoice
+                                            {t('transactions.invoice')}
                                         </th>
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                            Tanggal
+                                            {t('common.labels.date')}
                                         </th>
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                            Kasir
+                                            {t('common.columns.cashier')}
                                         </th>
                                         <th className="px-4 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                            Pelanggan
+                                            {t('common.columns.customer')}
                                         </th>
                                         <th className="px-4 py-4 text-center text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                            Item
+                                            {t('common.columns.item')}
                                         </th>
                                         <th className="px-4 py-4 text-right text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                            Total
+                                            {t('common.labels.total')}
                                         </th>
                                         <th className="px-4 py-4 text-center text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                            Status
+                                            {t('common.labels.status')}
                                         </th>
                                         <th className="px-4 py-4 text-center text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                            Aksi
+                                            {t('common.labels.action')}
                                         </th>
                                     </tr>
                                 </thead>
@@ -450,7 +450,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                     <div className="grid grid-cols-2 gap-2 text-sm text-slate-600 dark:text-slate-300">
                                         <div>
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                Kasir
+                                                {t('common.columns.cashier')}
                                             </p>
                                             <p className="font-medium">
                                                 {transaction.cashier?.name ?? '-'}
@@ -458,7 +458,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                         </div>
                                         <div className="text-right">
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                Pelanggan
+                                                {t('common.columns.customer')}
                                             </p>
                                             <p className="font-medium">
                                                 {transaction.customer?.name ?? 'Umum'}
@@ -466,7 +466,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                         </div>
                                         <div>
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                Item
+                                                {t('common.columns.item')}
                                             </p>
                                             <p className="font-medium">
                                                 {transaction.total_items ?? 0}
@@ -474,7 +474,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                         </div>
                                         <div className="text-right">
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                Pembayaran
+                                                {t('common.columns.payment')}
                                             </p>
                                             <p className="font-medium capitalize">
                                                 {transaction.payment_method?.replace('_', ' ') ??
@@ -505,7 +505,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                             href={route('transactions.print', transaction.invoice)}
                                             className="inline-flex items-center justify-center gap-1 rounded-lg bg-primary-50 px-3 py-2 text-xs font-semibold text-primary-700 hover:bg-primary-100 dark:bg-primary-900/30 dark:text-primary-300 dark:hover:bg-primary-900/50"
                                         >
-                                            Detail
+                                            {t('common.columns.detail')}
                                         </Link>
                                         <a
                                             href={route(
@@ -517,7 +517,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                             rel="noopener noreferrer"
                                             className="inline-flex items-center justify-center gap-1 rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                                         >
-                                            Invoice
+                                            {t('transactions.invoice')}
                                         </a>
                                         {canCreateCrmCampaign && (
                                             <Link
@@ -541,7 +541,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                             rel="noopener noreferrer"
                                             className="inline-flex items-center justify-center gap-1 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
                                         >
-                                            Resi
+                                            {t('common.columns.shippingLabel')}
                                         </a>
                                     </div>
                                 </div>
@@ -608,7 +608,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                             <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-800">
                                 <div className="mb-2 flex items-center justify-between">
                                     <span className="text-sm text-slate-500 dark:text-slate-400">
-                                        Invoice
+                                        {t('transactions.invoice')}
                                     </span>
                                     <span className="text-sm font-bold text-slate-900 dark:text-white">
                                         {confirmModal.transaction.invoice}
@@ -616,7 +616,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                 </div>
                                 <div className="mb-2 flex items-center justify-between">
                                     <span className="text-sm text-slate-500 dark:text-slate-400">
-                                        Pelanggan
+                                        {t('common.columns.customer')}
                                     </span>
                                     <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
                                         {confirmModal.transaction.customer?.name ?? 'Umum'}
@@ -624,7 +624,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                 </div>
                                 <div className="flex items-center justify-between">
                                     <span className="text-sm text-slate-500 dark:text-slate-400">
-                                        Total
+                                        {t('common.labels.total')}
                                     </span>
                                     <span className="text-lg font-bold text-primary-600 dark:text-primary-400">
                                         {formatCurrency(confirmModal.transaction.grand_total ?? 0)}
@@ -656,7 +656,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                 disabled={isConfirming}
                                 className="flex-1 rounded-xl border border-slate-200 px-4 py-3 font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                             >
-                                Batal
+                                {t('common.buttons.cancel')}
                             </button>
                             <button
                                 onClick={() => {

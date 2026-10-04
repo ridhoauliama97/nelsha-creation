@@ -30,7 +30,9 @@
             "selectFile": "Pilih File",
             "downloadTemplate": "Download Template",
             "update": "Perbarui",
-            "copy": "Salin"
+            "copy": "Salin",
+            "logout": "Keluar",
+            "refresh": "Segarkan"
         },
         "labels": {
             "no": "Tidak",
@@ -138,6 +140,29 @@
             "nameRequired": "Nama wajib diisi",
             "phoneRequired": "No. telepon wajib diisi",
             "addressRequired": "Alamat wajib diisi"
+        },
+        "columns": {
+            "actor": "Aktor",
+            "reason": "Alasan",
+            "detail": "Detail",
+            "document": "Dokumen",
+            "information": "Informasi",
+            "item": "Item",
+            "number": "Nomor",
+            "notification": "Notifikasi",
+            "customer": "Pelanggan",
+            "cashier": "Kasir",
+            "payment": "Pembayaran",
+            "profile": "Profil",
+            "account": "Rekening",
+            "shippingLabel": "Resi",
+            "vat": "PPN",
+            "comment": "Komentar",
+            "payable": "Hutang",
+            "voucher": "Voucher",
+            "promo": "Promo",
+            "receiver": "Penerima",
+            "difference": "Selisih"
         }
     },
     "setup": {
@@ -242,15 +267,11 @@
             "registerLink": "Daftar Sekarang",
             "heroTitle": "Kelola Bisnis Anda dengan Mudah",
             "heroDescription": "Sistem Point of Sale modern yang membantu Anda mengelola transaksi, inventori, dan laporan keuangan dengan efisien.",
-            "features": [
-                "Transaksi Cepat",
-                "Laporan Real-time",
-                "Multi User"
-            ]
+            "features": ["Transaksi Cepat", "Laporan Real-time", "Multi User"]
         },
         "register": {
-            "title": "Daftar",
-            "subtitle": "Buat Akun Baru",
+            "title": "Buat Akun Baru",
+            "subtitle": "Daftarkan bisnis Anda sekarang",
             "name": "Nama Lengkap",
             "email": "Email",
             "password": "Password",
@@ -258,7 +279,22 @@
             "submit": "Daftar Sekarang",
             "submitting": "Memproses...",
             "hasAccount": "Sudah punya akun?",
-            "loginHere": "Masuk disini"
+            "loginHere": "Masuk disini",
+            "joinTitle": "Bergabung Bersama Kami",
+            "joinBody": "Mulai kelola bisnis Anda dengan sistem Point of Sale yang modern, cepat, dan mudah digunakan.",
+            "features": {
+                "freeToStart": "Gratis untuk memulai",
+                "fiveMinuteSetup": "Setup dalam 5 menit",
+                "fullSupport": "Dukungan penuh"
+            },
+            "appName": "Aplikasi Kasir",
+            "nameLabel": "Nama Lengkap",
+            "namePlaceholder": "Nama Anda",
+            "passwordPlaceholder": "Minimal 8 karakter",
+            "confirmPasswordLabel": "Konfirmasi Password",
+            "confirmPasswordPlaceholder": "Ulangi password",
+            "haveAccount": "Sudah punya akun?",
+            "signIn": "Masuk disini"
         },
         "forgotPassword": {
             "title": "Lupa Password",
@@ -832,7 +868,12 @@
                 "partial": "Parsial"
             },
             "thermalPrintFailed": "Gagal cetak thermal: {{reason}}"
-        }
+        },
+        "productAdded_other": "{{name}} ditambahkan",
+        "productAddedWithUnit_other": "{{name}} ({{unit}}) ditambahkan",
+        "calculatingPromo": "Menghitung Promo...",
+        "completeTransaction": "Selesaikan Transaksi",
+        "paymentAmount": "Jumlah Bayar"
     },
     "receivables": {
         "title": "Piutang",
@@ -1032,7 +1073,8 @@
         },
         "warehouse": {
             "sortOrder": "Urutan"
-        }
+        },
+        "posBlockedTitle": "Buka Shift Kasir"
     },
     "stock": {
         "opname": {
@@ -3005,5 +3047,27 @@
         "title": "Pilih Akses",
         "subtitle": "Halaman ini muncul ketika Anda tidak memiliki akses dashboard.",
         "empty": "Tidak ada akses tersedia. Hubungi admin."
+    },
+    "notifications": {
+        "title": "Preferensi Notifikasi",
+        "enableAll": "Aktifkan semua",
+        "saved": "Preferensi notifikasi disimpan",
+        "enabledCount_other": "{{enabled}} dari {{total}} jenis notifikasi aktif",
+        "types": {
+            "transaction": "Transaksi Penjualan",
+            "transactionHint": "Saat ada transaksi baru masuk.",
+            "lowStock": "Stok Menipis",
+            "lowStockHint": "Saat stok produk menyentuh batas minimum.",
+            "stockMutation": "Mutasi Stok",
+            "stockMutationHint": "Setiap ada pencatatan keluar-masuk stok.",
+            "stockTransfer": "Transfer Stok",
+            "stockTransferHint": "Saat transfer antar gudang dikirim, diterima, atau dibatalkan.",
+            "receivable": "Piutang",
+            "receivableHint": "Saat muncul piutang baru dari transaksi tempo.",
+            "payable": "Hutang",
+            "payableHint": "Saat muncul hutang baru ke supplier.",
+            "security": "Keamanan",
+            "securityHint": "Percobaan login gagal ke sistem (khusus super-admin)."
+        }
     }
 }

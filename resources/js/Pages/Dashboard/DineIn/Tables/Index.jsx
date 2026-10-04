@@ -255,7 +255,7 @@ export default function Index({ tables, areas, filters }) {
                                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700'
                         }`}
                     >
-                        Semua
+                        {t('common.labels.all')}
                     </button>
                     {areas.map((area) => (
                         <button
