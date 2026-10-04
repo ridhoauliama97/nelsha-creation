@@ -1041,6 +1041,9 @@
         },
         "index": {
             "totalTransactions": "Total Transactions"
+        },
+        "warehouse": {
+            "sortOrder": "Sort Order"
         }
     },
     "stock": {
@@ -1846,9 +1849,27 @@
             "averageTransaction": "Average Transaction",
             "topProducts": "Top Products",
             "salesByCategory": "Sales by Category",
-            "salesByPayment": "Sales by Payment Method"
+            "salesByPayment": "Sales by Payment Method",
+            "headTitle": "Sales Report",
+            "subtitle": "Sales analysis and summary",
+            "netRevenue": "Net Revenue",
+            "netRevenueHint": "Total after discounts",
+            "totalProfit": "Total Profit",
+            "averageProfit": "Average {{amount}}",
+            "itemsSold": "Items Sold",
+            "discountGiven": "Discounts Given",
+            "discountGivenHint": "Accumulated promos"
         },
-        "profit": "Profit",
+        "profit": {
+            "headTitle": "Profit Report",
+            "subtitle": "Profit and margin analysis",
+            "totalProfit": "Total Profit",
+            "totalProfitHint": "Net accumulation",
+            "averageProfit": "Average Profit",
+            "grossMargin": "Gross Margin",
+            "grossMarginHint": "Profit versus sales",
+            "bestTransaction": "Best Transaction"
+        },
         "insights": {
             "title": "Advanced Sales Insights",
             "hourlySales": "Sales by Hour",
@@ -1966,7 +1987,9 @@
             "stockCoverage": "No stock coverage data for this period.",
             "promo": "No active or scheduled promos.",
             "loyalty": "No loyalty members yet.",
-            "crm": "No recent CRM campaigns yet."
+            "crm": "No recent CRM campaigns yet.",
+            "title": "No Data",
+            "filtered": "No transactions match the filters."
         },
         "aging": {
             "headTitle": "Aging & Reminders",
@@ -2349,6 +2372,44 @@
                 "square": "Square",
                 "circle": "Circle"
             }
+        },
+        "orders": {
+            "headTitle": "Dine-In Orders",
+            "emptyTitle": "No Orders Yet",
+            "emptyHint": "Customer orders will show up here.",
+            "acceptConfirm": "Accept this order and continue to the register?",
+            "acceptedToast": "Order accepted.",
+            "acceptFailed": "Failed to accept the order.",
+            "rejectReasonPrompt": "Reason for rejecting (optional):",
+            "rejectedToast": "Order rejected.",
+            "rejectFailed": "Failed to reject the order.",
+            "statuses": {
+                "submitted": "Pending",
+                "accepted": "Accepted",
+                "completed": "Completed",
+                "rejected": "Rejected",
+                "cancelled": "Cancelled"
+            },
+            "payModes": {
+                "atCounter": "Pay at the register",
+                "online": "Pay Online"
+            }
+        },
+        "areas": {
+            "headTitle": "Dine-In Areas",
+            "emptyTitle": "No Areas Yet",
+            "emptyHint": "Add your first dine-in area.",
+            "editTitle": "Edit Area",
+            "addTitle": "Add Area",
+            "nameLabel": "Area Name",
+            "namePlaceholder": "e.g. Indoor, Outdoor, VIP",
+            "isActive": "Area active",
+            "updateSuccess": "Area updated successfully.",
+            "createSuccess": "Area added successfully.",
+            "saveFailed": "Failed to save the area.",
+            "deleteConfirm": "Delete the area \"{{name}}\"?",
+            "deleteSuccess": "Area deleted successfully.",
+            "deleteFailed": "Failed to delete the area."
         }
     },
     "documentation": {

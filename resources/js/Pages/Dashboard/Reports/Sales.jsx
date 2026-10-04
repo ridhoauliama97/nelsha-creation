@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, router } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import InputSelect from '@/Components/Dashboard/InputSelect';
@@ -59,6 +60,7 @@ const formatCurrency = (value = 0) =>
 const castFilterString = (value) => (typeof value === 'number' ? String(value) : (value ?? ''));
 
 const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
+    const { t } = useTranslation();
     const [showFilters, setShowFilters] = useState(false);
     const [filterData, setFilterData] = useState({
         ...defaultFilterState,
@@ -150,30 +152,34 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
 
     const summaryCards = [
         {
-            title: 'Pendapatan Bersih',
+            title: t('reports.sales.netRevenue'),
             value: formatCurrency(safeSummary.revenue_total),
-            description: 'Total setelah diskon',
+            description: t('reports.sales.netRevenueHint'),
             icon: <IconReceipt2 />,
             gradient: 'from-primary-500 to-primary-700',
         },
         {
-            title: 'Total Profit',
+            title: t('reports.sales.totalProfit'),
             value: formatCurrency(safeSummary.profit_total),
-            description: `Rata-rata ${formatCurrency(safeSummary.average_order)}`,
+            description: t('reports.sales.averageProfit', {
+                amount: formatCurrency(safeSummary.average_order),
+            }),
             icon: <IconCoin />,
             gradient: 'from-success-500 to-success-700',
         },
         {
-            title: 'Item Terjual',
+            title: t('reports.sales.itemsSold'),
             value: safeSummary.items_sold.toLocaleString('id-ID'),
-            description: `${safeSummary.orders_count} transaksi`,
+            description: t('reports.insights.transactionCount', {
+                count: safeSummary.orders_count,
+            }),
             icon: <IconShoppingBag />,
             gradient: 'from-accent-500 to-accent-700',
         },
         {
-            title: 'Diskon Diberikan',
+            title: t('reports.sales.discountGiven'),
             value: formatCurrency(safeSummary.discount_total),
-            description: 'Akumulasi promo',
+            description: t('reports.sales.discountGivenHint'),
             icon: <IconDiscount2 />,
             gradient: 'from-warning-500 to-warning-600',
         },
@@ -181,7 +187,7 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
 
     return (
         <>
-            <Head title="Laporan Penjualan" />
+            <Head title={t('reports.sales.headTitle')} />
 
             <div className="space-y-6">
                 {/* Header */}
@@ -192,10 +198,10 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                     <div>
                         <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                             <IconTrendingUp size={28} className="text-primary-500" />
-                            Laporan Penjualan
+                            {t('reports.sales.headTitle')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Analisis dan ringkasan penjualan
+                            {t('reports.sales.subtitle')}
                         </p>
                     </div>
                     <button
@@ -234,7 +240,7 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Tanggal Mulai
+                                        {t('reports.insights.startDate')}
                                     </label>
                                     <input
                                         type="date"
@@ -245,7 +251,7 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                                 </div>
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Tanggal Akhir
+                                        {t('reports.insights.endDate')}
                                     </label>
                                     <input
                                         type="date"
@@ -271,7 +277,7 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                                     data={cashiers}
                                     selected={selectedCashier}
                                     setSelected={handleSelectCashier}
-                                    placeholder="Semua kasir"
+                                    placeholder={t('reports.insights.allCashiers')}
                                     searchable
                                 />
                                 <InputSelect
@@ -279,7 +285,7 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                                     data={customers}
                                     selected={selectedCustomer}
                                     setSelected={handleSelectCustomer}
-                                    placeholder="Semua pelanggan"
+                                    placeholder={t('reports.insights.allCustomers')}
                                     searchable
                                 />
                             </div>
@@ -385,10 +391,10 @@ const Sales = ({ transactions, summary, filters, cashiers, customers }) => {
                             <IconDatabaseOff size={32} className="text-slate-400" />
                         </div>
                         <h3 className="mb-1 text-lg font-medium text-slate-800 dark:text-slate-200">
-                            Tidak Ada Data
+                            {t('reports.empty.title')}
                         </h3>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Tidak ada transaksi sesuai filter.
+                            {t('reports.empty.filtered')}
                         </p>
                     </div>
                 )}

@@ -1029,6 +1029,9 @@
         },
         "index": {
             "totalTransactions": "Total Transaksi"
+        },
+        "warehouse": {
+            "sortOrder": "Urutan"
         }
     },
     "stock": {
@@ -1833,9 +1836,27 @@
             "averageTransaction": "Rata-rata Transaksi",
             "topProducts": "Produk Terlaris",
             "salesByCategory": "Penjualan per Kategori",
-            "salesByPayment": "Penjualan per Metode Bayar"
+            "salesByPayment": "Penjualan per Metode Bayar",
+            "headTitle": "Laporan Penjualan",
+            "subtitle": "Analisis dan ringkasan penjualan",
+            "netRevenue": "Pendapatan Bersih",
+            "netRevenueHint": "Total setelah diskon",
+            "totalProfit": "Total Profit",
+            "averageProfit": "Rata-rata {{amount}}",
+            "itemsSold": "Item Terjual",
+            "discountGiven": "Diskon Diberikan",
+            "discountGivenHint": "Akumulasi promo"
         },
-        "profit": "Profit",
+        "profit": {
+            "headTitle": "Laporan Keuntungan",
+            "subtitle": "Analisis profit dan margin",
+            "totalProfit": "Total Profit",
+            "totalProfitHint": "Akumulasi bersih",
+            "averageProfit": "Rata-rata Profit",
+            "grossMargin": "Margin Kotor",
+            "grossMarginHint": "Profit vs penjualan",
+            "bestTransaction": "Transaksi Terbaik"
+        },
         "insights": {
             "title": "Analisis Penjualan Lanjutan",
             "hourlySales": "Penjualan per Jam",
@@ -1949,7 +1970,9 @@
             "stockCoverage": "Belum ada data stock coverage pada periode ini.",
             "promo": "Belum ada promo aktif atau terjadwal.",
             "loyalty": "Belum ada member loyalty.",
-            "crm": "Belum ada campaign CRM terbaru."
+            "crm": "Belum ada campaign CRM terbaru.",
+            "title": "Tidak Ada Data",
+            "filtered": "Tidak ada transaksi sesuai filter."
         },
         "aging": {
             "headTitle": "Aging & Pengingat",
@@ -2327,6 +2350,44 @@
                 "square": "Kotak",
                 "circle": "Bulat"
             }
+        },
+        "orders": {
+            "headTitle": "Pesanan Dine-In",
+            "emptyTitle": "Tidak Ada Pesanan",
+            "emptyHint": "Pesanan dari pelanggan akan muncul di sini.",
+            "acceptConfirm": "Terima pesanan ini dan lanjutkan ke kasir?",
+            "acceptedToast": "Pesanan diterima.",
+            "acceptFailed": "Gagal menerima pesanan.",
+            "rejectReasonPrompt": "Alasan penolakan (opsional):",
+            "rejectedToast": "Pesanan ditolak.",
+            "rejectFailed": "Gagal menolak pesanan.",
+            "statuses": {
+                "submitted": "Menunggu",
+                "accepted": "Diterima",
+                "completed": "Selesai",
+                "rejected": "Ditolak",
+                "cancelled": "Dibatalkan"
+            },
+            "payModes": {
+                "atCounter": "Bayar di Kasir",
+                "online": "Bayar Online"
+            }
+        },
+        "areas": {
+            "headTitle": "Area Dine-In",
+            "emptyTitle": "Belum Ada Area",
+            "emptyHint": "Tambahkan area dine-in pertama Anda.",
+            "editTitle": "Edit Area",
+            "addTitle": "Tambah Area",
+            "nameLabel": "Nama Area",
+            "namePlaceholder": "Contoh: Indoor, Outdoor, VIP",
+            "isActive": "Area aktif",
+            "updateSuccess": "Area berhasil diperbarui.",
+            "createSuccess": "Area berhasil ditambahkan.",
+            "saveFailed": "Gagal menyimpan area.",
+            "deleteConfirm": "Hapus area \"{{name}}\"?",
+            "deleteSuccess": "Area berhasil dihapus.",
+            "deleteFailed": "Gagal menghapus area."
         }
     },
     "documentation": {

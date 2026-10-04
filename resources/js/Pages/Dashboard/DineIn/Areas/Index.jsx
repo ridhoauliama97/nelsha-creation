@@ -53,10 +53,12 @@ export default function Index({ areas }) {
     const submit = (e) => {
         e.preventDefault();
         const onSuccess = () => {
-            toast.success(editingArea ? 'Area berhasil diperbarui.' : 'Area berhasil ditambahkan.');
+            toast.success(
+                editingArea ? t('dineIn.areas.updateSuccess') : t('dineIn.areas.createSuccess')
+            );
             setModalOpen(false);
         };
-        const onError = () => toast.error('Gagal menyimpan area.');
+        const onError = () => toast.error(t('dineIn.areas.saveFailed'));
 
         if (editingArea) {
             patch(route('dine-areas.update', editingArea.id), { onSuccess, onError });
@@ -66,22 +68,22 @@ export default function Index({ areas }) {
     };
 
     const handleDelete = (area) => {
-        if (!confirm(`Hapus area "${area.name}"?`)) return;
+        if (!confirm(t('dineIn.areas.deleteConfirm', { name: area.name }))) return;
         router.delete(route('dine-areas.destroy', area.id), {
-            onSuccess: () => toast.success('Area berhasil dihapus.'),
-            onError: () => toast.error('Gagal menghapus area.'),
+            onSuccess: () => toast.success(t('dineIn.areas.deleteSuccess')),
+            onError: () => toast.error(t('dineIn.areas.deleteFailed')),
         });
     };
 
     return (
         <>
-            <Head title="Area Dine-In" />
+            <Head title={t('dineIn.areas.headTitle')} />
 
             <div className="mb-6">
                 <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                            Area Dine-In
+                            {t('dineIn.areas.headTitle')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
                             {areas.length} area terdaftar
@@ -181,10 +183,10 @@ export default function Index({ areas }) {
                         <IconDatabaseOff size={32} className="text-slate-400" strokeWidth={1.5} />
                     </div>
                     <h3 className="mb-1 text-lg font-medium text-slate-800 dark:text-slate-200">
-                        Belum Ada Area
+                        {t('dineIn.areas.emptyTitle')}
                     </h3>
                     <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-                        Tambahkan area dine-in pertama Anda.
+                        {t('dineIn.areas.emptyHint')}
                     </p>
                     {canCreate && (
                         <Button
@@ -201,19 +203,19 @@ export default function Index({ areas }) {
             <Modal
                 show={modalOpen}
                 onClose={() => setModalOpen(false)}
-                title={editingArea ? 'Edit Area' : 'Tambah Area'}
+                title={editingArea ? t('dineIn.areas.editTitle') : t('dineIn.areas.addTitle')}
             >
                 <form onSubmit={submit} className="space-y-4">
                     <Input
-                        label="Nama Area"
+                        label={t('dineIn.areas.nameLabel')}
                         value={data.name}
                         onChange={(e) => setData('name', e.target.value)}
                         errors={errors.name}
-                        placeholder="Contoh: Indoor, Outdoor, VIP"
+                        placeholder={t('dineIn.areas.namePlaceholder')}
                         required
                     />
                     <Input
-                        label="Urutan"
+                        label={t('cashierShifts.warehouse.sortOrder')}
                         type="number"
                         min="0"
                         value={data.sort_order}
@@ -228,7 +230,7 @@ export default function Index({ areas }) {
                             className="h-4 w-4 rounded border-slate-300 text-primary-500 focus:ring-primary-500"
                         />
                         <span className="text-sm text-slate-700 dark:text-slate-300">
-                            Area aktif
+                            {t('dineIn.areas.isActive')}
                         </span>
                     </label>
                     <div className="flex justify-end gap-3 pt-2">

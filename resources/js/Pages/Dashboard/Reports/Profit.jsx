@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, router } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import InputSelect from '@/Components/Dashboard/InputSelect';
@@ -55,6 +56,7 @@ const formatCurrency = (value = 0) =>
     }).format(value);
 
 const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) => {
+    const { t } = useTranslation();
     const [showFilters, setShowFilters] = useState(false);
     const [filterData, setFilterData] = useState({
         ...defaultFilters,
@@ -113,28 +115,30 @@ const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) =
 
     const summaryCards = [
         {
-            title: 'Total Profit',
+            title: t('reports.profit.totalProfit'),
             value: formatCurrency(stats.profit_total),
-            description: 'Akumulasi bersih',
+            description: t('reports.profit.totalProfitHint'),
             icon: <IconCoin />,
             gradient: 'from-success-500 to-success-700',
         },
         {
-            title: 'Rata-rata Profit',
+            title: t('reports.profit.averageProfit'),
             value: formatCurrency(stats.average_profit),
-            description: `${stats.orders_count} transaksi`,
+            description: t('reports.insights.transactionCount', {
+                count: stats.orders_count,
+            }),
             icon: <IconTrendingUp />,
             gradient: 'from-primary-500 to-primary-700',
         },
         {
-            title: 'Margin Kotor',
+            title: t('reports.profit.grossMargin'),
             value: `${stats.margin}%`,
-            description: 'Profit vs penjualan',
+            description: t('reports.profit.grossMarginHint'),
             icon: <IconPercentage />,
             gradient: 'from-warning-500 to-warning-600',
         },
         {
-            title: 'Transaksi Terbaik',
+            title: t('reports.profit.bestTransaction'),
             value: stats.best_invoice,
             description: formatCurrency(stats.best_profit),
             icon: <IconReceipt />,
@@ -144,7 +148,7 @@ const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) =
 
     return (
         <>
-            <Head title="Laporan Keuntungan" />
+            <Head title={t('reports.profit.headTitle')} />
 
             <div className="space-y-6">
                 {/* Header */}
@@ -155,10 +159,10 @@ const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) =
                     <div>
                         <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                             <IconCoin size={28} className="text-success-500" />
-                            Laporan Keuntungan
+                            {t('reports.profit.headTitle')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Analisis profit dan margin
+                            {t('reports.profit.subtitle')}
                         </p>
                     </div>
                     <button
@@ -197,7 +201,7 @@ const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) =
                             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Tanggal Mulai
+                                        {t('reports.insights.startDate')}
                                     </label>
                                     <input
                                         type="date"
@@ -208,7 +212,7 @@ const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) =
                                 </div>
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Tanggal Akhir
+                                        {t('reports.insights.endDate')}
                                     </label>
                                     <input
                                         type="date"
@@ -237,7 +241,7 @@ const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) =
                                         setSelectedCashier(v);
                                         handleChange('cashier_id', v ? String(v.id) : '');
                                     }}
-                                    placeholder="Semua kasir"
+                                    placeholder={t('reports.insights.allCashiers')}
                                     searchable
                                 />
                                 <InputSelect
@@ -248,7 +252,7 @@ const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) =
                                         setSelectedCustomer(v);
                                         handleChange('customer_id', v ? String(v.id) : '');
                                     }}
-                                    placeholder="Semua pelanggan"
+                                    placeholder={t('reports.insights.allCustomers')}
                                     searchable
                                 />
                             </div>
@@ -410,9 +414,9 @@ const ProfitReport = ({ transactions, summary, filters, cashiers, customers }) =
                             <IconDatabaseOff size={32} className="text-slate-400" />
                         </div>
                         <h3 className="mb-1 text-lg font-medium text-slate-800 dark:text-slate-200">
-                            Tidak Ada Data
+                            {t('reports.empty.title')}
                         </h3>
-                        <p className="text-sm text-slate-500">Tidak ada transaksi sesuai filter.</p>
+                        <p className="text-sm text-slate-500">{t('reports.empty.filtered')}</p>
                     </div>
                 )}
 
