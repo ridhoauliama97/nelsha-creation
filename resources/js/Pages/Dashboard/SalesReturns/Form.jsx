@@ -149,9 +149,12 @@ export default function SalesReturnForm({
 
         form[submitMethod](submitRoute, {
             preserveScroll: true,
-            onSuccess: () =>
-                toast.success(salesReturn ? 'Draft retur diperbarui' : 'Draft retur dibuat'),
-            onError: () => toast.error('Gagal menyimpan draft retur'),
+            onSuccess: () => {
+                t('salesReturns.form.draftSaved');
+            },
+            onError: () => {
+                t('salesReturns.form.draftSaveFailed');
+            },
         });
     };
 
@@ -161,8 +164,12 @@ export default function SalesReturnForm({
             {},
             {
                 preserveScroll: true,
-                onSuccess: () => toast.success('Retur penjualan diselesaikan'),
-                onError: () => toast.error('Gagal menyelesaikan retur'),
+                onSuccess: () => {
+                    t('salesReturns.form.completed');
+                },
+                onError: () => {
+                    t('salesReturns.form.completeFailed');
+                },
             }
         );
     };
@@ -184,8 +191,8 @@ export default function SalesReturnForm({
                         >
                             <IconArrowLeft size={16} />
                             {salesReturn
-                                ? 'Kembali ke daftar retur'
-                                : 'Kembali ke riwayat transaksi'}
+                                ? t('salesReturns.form.backToList')
+                                : t('salesReturns.form.backToHistory')}
                         </Link>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
                             {title}
@@ -218,28 +225,35 @@ export default function SalesReturnForm({
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                     <InfoCard label="Pelanggan" value={transaction.customer?.name || 'Umum'} />
                     <InfoCard
-                        label="Metode Bayar"
+                        label={t('salesReturns.form.paymentMethod')}
                         value={transaction.payment_method?.replaceAll('_', ' ').toUpperCase()}
                     />
                     <InfoCard
-                        label="Total Transaksi"
+                        label={t('salesReturns.form.transactionTotal')}
                         value={formatCurrency(transaction.grand_total)}
                     />
-                    <InfoCard label="Nominal Retur" value={formatCurrency(summary.totalAmount)} />
+                    <InfoCard
+                        label={t('salesReturns.form.returnAmount')}
+                        value={formatCurrency(summary.totalAmount)}
+                    />
                 </div>
 
                 <form onSubmit={submit} className="grid gap-6 xl:grid-cols-[1.7fr_1fr]">
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <div className="mb-4 flex items-center justify-between">
                             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                                Item Retur
+                                {t('salesReturns.form.returnItems')}
                             </h2>
                             {canEdit && (
                                 <Button
                                     type="submit"
                                     icon={<IconDeviceFloppy size={18} />}
                                     className="bg-primary-500 text-white hover:bg-primary-600"
-                                    label={salesReturn ? 'Simpan Draft' : 'Buat Draft'}
+                                    label={
+                                        salesReturn
+                                            ? t('salesReturns.form.saveDraft')
+                                            : t('salesReturns.form.createDraft')
+                                    }
                                     disabled={form.processing}
                                 />
                             )}
@@ -305,7 +319,9 @@ export default function SalesReturnForm({
                                                         event.target.value
                                                     )
                                                 }
-                                                placeholder="Alasan retur"
+                                                placeholder={t(
+                                                    'salesReturns.form.reasonPlaceholder'
+                                                )}
                                                 className="h-10 min-w-48 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                                             />
                                         </Table.Td>
@@ -338,13 +354,13 @@ export default function SalesReturnForm({
                     <div className="space-y-6">
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                                Penyelesaian Retur
+                                {t('salesReturns.form.settlement')}
                             </h2>
 
                             <div className="space-y-4">
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Metode Penyelesaian
+                                        {t('salesReturns.form.settlementMethod')}
                                     </label>
                                     <Select
                                         value={form.data.return_type}
@@ -353,13 +369,13 @@ export default function SalesReturnForm({
                                         options={[
                                             {
                                                 value: 'refund_cash',
-                                                label: 'Refund Tunai',
+                                                label: t('salesReturns.form.refundCash'),
                                             },
                                             ...(transaction.customer
                                                 ? [
                                                       {
                                                           value: 'store_credit',
-                                                          label: 'Saldo Toko / Credit',
+                                                          label: t('salesReturns.form.storeCredit'),
                                                       },
                                                   ]
                                                 : []),
@@ -368,8 +384,7 @@ export default function SalesReturnForm({
                                     />
                                     {!transaction.customer && (
                                         <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                                            Transaksi tanpa pelanggan hanya dapat memakai refund
-                                            tunai.
+                                            {t('salesReturns.form.noCustomerRefundOnly')}
                                         </p>
                                     )}
                                 </div>
@@ -386,7 +401,7 @@ export default function SalesReturnForm({
                                             form.setData('notes', event.target.value)
                                         }
                                         className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                                        placeholder="Catatan retur"
+                                        placeholder={t('salesReturns.form.notesPlaceholder')}
                                     />
                                 </div>
                             </div>
@@ -394,44 +409,50 @@ export default function SalesReturnForm({
 
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                                Preview Dampak
+                                {t('salesReturns.form.impactPreview')}
                             </h2>
 
                             <div className="space-y-3 text-sm text-slate-600 dark:text-slate-300">
                                 <PreviewRow
-                                    label="Item dipilih"
-                                    value={`${summary.selectedItemsCount} produk`}
+                                    label={t('salesReturns.form.previewItemsSelected')}
+                                    value={t('salesReturns.form.productCount', {
+                                        count: summary.selectedItemsCount,
+                                    })}
                                 />
                                 <PreviewRow
-                                    label="Total qty retur"
-                                    value={`${summary.totalItems} item`}
+                                    label={t('salesReturns.form.previewTotalQty')}
+                                    value={t('salesReturns.form.itemCount', {
+                                        count: summary.totalItems,
+                                    })}
                                 />
                                 <PreviewRow
-                                    label="Stok kembali"
-                                    value={`${summary.restockQty} item`}
+                                    label={t('salesReturns.form.previewRestock')}
+                                    value={t('salesReturns.form.itemCount', {
+                                        count: summary.restockQty,
+                                    })}
                                 />
                                 <PreviewRow
                                     label="Refund"
                                     value={formatCurrency(summary.refundAmount)}
                                 />
                                 <PreviewRow
-                                    label="Saldo toko"
+                                    label={t('salesReturns.form.previewStoreCredit')}
                                     value={formatCurrency(summary.creditedAmount)}
                                 />
                                 {transaction.receivable && (
                                     <>
                                         <PreviewRow
-                                            label="Piutang saat ini"
+                                            label={t('salesReturns.form.previewReceivableNow')}
                                             value={formatCurrency(transaction.receivable.total)}
                                         />
                                         <PreviewRow
-                                            label="Piutang setelah retur"
+                                            label={t('salesReturns.form.previewReceivableAfter')}
                                             value={formatCurrency(summary.receivableAfter ?? 0)}
                                         />
                                     </>
                                 )}
                                 <PreviewRow
-                                    label="Nominal retur"
+                                    label={t('salesReturns.form.previewReturnAmount')}
                                     value={formatCurrency(summary.totalAmount)}
                                     strong
                                 />
@@ -443,7 +464,7 @@ export default function SalesReturnForm({
                                         type="button"
                                         icon={<IconCheck size={18} />}
                                         className="w-full bg-success-500 text-white hover:bg-success-600 disabled:opacity-50"
-                                        label="Selesaikan Retur"
+                                        label={t('salesReturns.form.complete')}
                                         onClick={complete}
                                         disabled={
                                             !summary.hasSelectedItems ||
@@ -453,7 +474,7 @@ export default function SalesReturnForm({
                                     />
                                     {form.isDirty && (
                                         <p className="mt-2 text-xs text-warning-600">
-                                            Simpan draft terlebih dulu sebelum menyelesaikan retur.
+                                            {t('salesReturns.form.saveDraftFirst')}
                                         </p>
                                     )}
                                 </div>

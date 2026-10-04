@@ -6,7 +6,7 @@ import Swal from 'sweetalert2';
 /**
  * Polymorphic button.
  *
- * Two things were fixed here, both about consistency rather than looks:
+ * Three things were fixed here, two about consistency rather than looks:
  *
  * 1. Height. Labelled buttons were `px-4 py-2.5 text-sm`, which computes to 40px —
  *    visibly short next to the `h-11` form controls they sit in line with. They are
@@ -18,6 +18,13 @@ import Swal from 'sweetalert2';
  * 2. `type`. `edit` / `delete` / `modal` rendered a bare `<button>` with no `type`,
  *    which HTML defaults to `submit`. Any of them sitting inside a form submitted
  *    that form as a side effect of clicking delete. They are now `type="button"`.
+ *
+ * 3. `icon` on `edit`. This branch rendered a *self-closing* `<Link />`, so `icon`
+ *    arrived via `...props` as a prop no element ever read, and every call site
+ *    (DineIn Areas, DineIn Tables, Users, Products) drew an empty bordered square:
+ *    the row was clickable and even screen-reader-labelled "Edit", but showed no
+ *    pencil. The sibling `delete` / `modal` branches already rendered `{icon}`;
+ *    `edit` now matches, and renders `label` alongside it exactly like `delete`.
  *
  * `processing` is also destructured out on purpose. It used to fall into ...props
  * and land on the DOM node as an invalid attribute (React logged "Received
@@ -144,7 +151,10 @@ export default function Button({
                     aria-label={label || t('common.buttons.edit')}
                     className={`${baseStyles} ${smallStyles} ${className}`}
                     {...props}
-                />
+                >
+                    {icon}
+                    {label && <span>{label}</span>}
+                </Link>
             )}
             {type === 'bulk' && (
                 <button

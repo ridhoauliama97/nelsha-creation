@@ -19,9 +19,10 @@ import toast from 'react-hot-toast';
 
 const GRID_SIZE = 40;
 
-const shapeOptions = [
-    { value: 'square', label: 'Kotak' },
-    { value: 'circle', label: 'Bulat' },
+// A factory: `t` is a hook and cannot be called at module scope.
+const shapeOptions = (t) => [
+    { value: 'square', label: t('dineIn.tables.shapes.square') },
+    { value: 'circle', label: t('dineIn.tables.shapes.circle') },
 ];
 
 function TableShape({ table, onDragStart, isSelected, onClick }) {
@@ -122,7 +123,7 @@ export default function Index({ tables, areas, filters }) {
 
             patch(route('dine-tables.update', dragItem.current.id), {
                 data: { ...dragItem.current, pos_x: clampedX, pos_y: clampedY },
-                onSuccess: () => toast.success('Posisi meja diperbarui.'),
+                onSuccess: () => toast.success(t('dineIn.tables.positionUpdated')),
                 preserveScroll: true,
             });
             dragItem.current = null;
@@ -167,11 +168,11 @@ export default function Index({ tables, areas, filters }) {
         e.preventDefault();
         const onSuccess = () => {
             toast.success(
-                editingTable ? 'Meja berhasil diperbarui.' : 'Meja berhasil ditambahkan.'
+                editingTable ? t('dineIn.tables.updateSuccess') : t('dineIn.tables.createSuccess')
             );
             setModalOpen(false);
         };
-        const onError = () => toast.error('Gagal menyimpan meja.');
+        const onError = () => toast.error(t('dineIn.tables.saveFailed'));
 
         if (editingTable) {
             patch(route('dine-tables.update', editingTable.id), { onSuccess, onError });
@@ -181,10 +182,10 @@ export default function Index({ tables, areas, filters }) {
     };
 
     const handleDelete = (table) => {
-        if (!confirm(`Hapus meja "${table.name}"?`)) return;
+        if (!confirm(t('dineIn.tables.deleteConfirm', { name: table.name }))) return;
         router.delete(route('dine-tables.destroy', table.id), {
-            onSuccess: () => toast.success('Meja berhasil dihapus.'),
-            onError: () => toast.error('Gagal menghapus meja.'),
+            onSuccess: () => toast.success(t('dineIn.tables.deleteSuccess')),
+            onError: () => toast.error(t('dineIn.tables.deleteFailed')),
         });
     };
 
@@ -208,13 +209,13 @@ export default function Index({ tables, areas, filters }) {
 
     return (
         <>
-            <Head title="Meja Dine-In" />
+            <Head title={t('dineIn.tables.headTitle')} />
 
             <div className="mb-6">
                 <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                            Meja Dine-In
+                            {t('dineIn.tables.title')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
                             {tables.length} meja terdaftar
@@ -409,10 +410,10 @@ export default function Index({ tables, areas, filters }) {
                         <IconDatabaseOff size={32} className="text-slate-400" strokeWidth={1.5} />
                     </div>
                     <h3 className="mb-1 text-lg font-medium text-slate-800 dark:text-slate-200">
-                        Belum Ada Meja
+                        {t('dineIn.tables.emptyTitle')}
                     </h3>
                     <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-                        Tambahkan meja dine-in pertama Anda.
+                        {t('dineIn.tables.emptyHint')}
                     </p>
                     {canCreate && (
                         <Button
@@ -429,26 +430,33 @@ export default function Index({ tables, areas, filters }) {
             <Modal
                 show={modalOpen}
                 onClose={() => setModalOpen(false)}
-                title={editingTable ? `Edit Meja: ${editingTable.name}` : 'Tambah Meja'}
+                title={
+                    editingTable
+                        ? t('dineIn.tables.editTitle', { name: editingTable.name })
+                        : t('dineIn.tables.addTitle')
+                }
             >
                 <form onSubmit={submit} className="space-y-4">
                     <Input
-                        label="Nama Meja"
+                        label={t('dineIn.tables.nameLabel')}
                         value={data.name}
                         onChange={(e) => setData('name', e.target.value)}
                         errors={errors.name}
-                        placeholder="Contoh: M1, Outdoor-1"
+                        placeholder={t('dineIn.tables.namePlaceholder')}
                         required
                     />
                     <div>
                         <label className="mb-1 block text-sm text-slate-600 dark:text-slate-400">
-                            Area
+                            {t('dineIn.tables.areaLabel')}
                         </label>
                         <Select
                             value={data.dine_area_id}
                             onChange={(value) => setData('dine_area_id', value)}
                             options={[
-                                { value: '', label: 'Tanpa Area' },
+                                {
+                                    value: '',
+                                    label: t('dineIn.tables.noArea'),
+                                },
                                 ...areas.map((area) => ({
                                     value: area.id,
                                     label: area.name,
@@ -462,7 +470,7 @@ export default function Index({ tables, areas, filters }) {
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                         <Input
-                            label="Kapasitas (org)"
+                            label={t('dineIn.tables.capacityLabel')}
                             type="number"
                             min="1"
                             value={data.capacity}
@@ -471,19 +479,19 @@ export default function Index({ tables, areas, filters }) {
                         />
                         <div>
                             <label className="mb-1 block text-sm text-slate-600 dark:text-slate-400">
-                                Bentuk
+                                {t('dineIn.tables.shapeLabel')}
                             </label>
                             <Select
                                 value={data.shape}
                                 onChange={(value) => setData('shape', value)}
-                                options={shapeOptions}
+                                options={shapeOptions(t)}
                                 className="w-full"
                             />
                         </div>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                         <Input
-                            label="Posisi X"
+                            label={t('dineIn.tables.posX')}
                             type="number"
                             min="0"
                             max={gridWidth - 1}
@@ -492,7 +500,7 @@ export default function Index({ tables, areas, filters }) {
                             errors={errors.pos_x}
                         />
                         <Input
-                            label="Posisi Y"
+                            label={t('dineIn.tables.posY')}
                             type="number"
                             min="0"
                             max={gridHeight - 1}
@@ -509,7 +517,7 @@ export default function Index({ tables, areas, filters }) {
                             className="h-4 w-4 rounded border-slate-300 text-primary-500 focus:ring-primary-500"
                         />
                         <span className="text-sm text-slate-700 dark:text-slate-300">
-                            Meja aktif
+                            {t('dineIn.tables.isActive')}
                         </span>
                     </label>
                     <div className="flex justify-end gap-3 pt-2">

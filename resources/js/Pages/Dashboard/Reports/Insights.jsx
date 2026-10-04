@@ -48,57 +48,58 @@ const formatDateTime = (value) =>
           }).format(new Date(value))
         : '-';
 
-const coverageStatusConfig = {
+const coverageStatusConfig = (t) => ({
     critical: {
-        label: 'Kritis',
+        label: t('reports.insights.coverage.critical'),
         className: 'bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300',
     },
     low: {
-        label: 'Rendah',
+        label: t('reports.insights.coverage.low'),
         className: 'bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300',
     },
     healthy: {
-        label: 'Sehat',
+        label: t('reports.insights.coverage.healthy'),
         className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300',
     },
     no_movement: {
-        label: 'Tidak Bergerak',
+        label: t('reports.insights.coverage.noMovement'),
         className: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
     },
-};
+});
 
-const promoStatusConfig = {
+const promoStatusConfig = (t) => ({
     active: {
-        label: 'Aktif',
+        label: t('common.labels.active'),
         className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300',
     },
     scheduled: {
-        label: 'Terjadwal',
+        label: t('pricingRules.index.summary.scheduled'),
         className: 'bg-sky-100 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300',
     },
     expired: {
-        label: 'Berakhir',
+        label: t('pricingRules.index.summary.expired'),
         className: 'bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300',
     },
     inactive: {
-        label: 'Nonaktif',
+        label: t('common.labels.inactive'),
         className: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
     },
-};
+});
 
-const promoKindLabel = {
-    standard_discount: 'Discount',
-    qty_break: 'Grosir',
-    bundle_price: 'Bundle',
-    buy_x_get_y: 'BXGY',
-};
+const promoKindLabel = (t) => ({
+    standard_discount: t('pricingRules.discountTypes.percentage'),
+    qty_break: t('pricingRules.index.kindShort.qtyBreak'),
+    bundle_price: t('pricingRules.index.kindShort.bundle'),
+    buy_x_get_y: t('pricingRules.index.kindShort.buyGet'),
+});
 
-const crmCampaignTypeLabel = {
-    promo_broadcast: 'Promo Broadcast',
-    invoice_share: 'Invoice Share',
-    due_date_reminder: 'Due Reminder',
-    repeat_order_reminder: 'Repeat Order',
-};
+// A factory, not a constant: `t` is a hook and cannot be called at module scope.
+const crmCampaignTypeLabel = (t) => ({
+    promo_broadcast: t('reports.insights.campaignTypes.promoBroadcast'),
+    invoice_share: t('reports.insights.campaignTypes.invoiceShare'),
+    due_date_reminder: t('reports.insights.campaignTypes.dueReminder'),
+    repeat_order_reminder: t('reports.insights.campaignTypes.repeatOrder'),
+});
 
 function SummaryCard({ title, value, description, icon: Icon, gradient }) {
     return (
@@ -133,6 +134,10 @@ function EmptyState({ message }) {
 }
 
 function ChartCard({ title, subtitle, chartRef, hasData }) {
+    // Its own hook: ChartCard is a real component declared above Insights, so it
+    // cannot borrow the parent's `t`.
+    const { t } = useTranslation();
+
     return (
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="mb-4">
@@ -144,7 +149,7 @@ function ChartCard({ title, subtitle, chartRef, hasData }) {
                     <canvas ref={chartRef} />
                 </div>
             ) : (
-                <EmptyState message="Belum ada data untuk periode ini." />
+                <EmptyState message={t('reports.insights.emptyPeriod')} />
             )}
         </div>
     );
@@ -230,7 +235,7 @@ export default function Insights({
                 labels: hourChartData.map((item) => item.label),
                 datasets: [
                     {
-                        label: 'Omzet',
+                        label: t('reports.insights.revenueChart'),
                         data: hourChartData.map((item) => item.revenue_total),
                         backgroundColor: '#3b82f6',
                         borderRadius: 8,
@@ -266,7 +271,7 @@ export default function Insights({
                 labels: dayChartData.map((item) => item.label),
                 datasets: [
                     {
-                        label: 'Omzet',
+                        label: t('reports.insights.revenueChart'),
                         data: dayChartData.map((item) => item.revenue_total),
                         borderColor: '#10b981',
                         backgroundColor: 'rgba(16, 185, 129, 0.15)',
@@ -328,7 +333,7 @@ export default function Insights({
 
     return (
         <>
-            <Head title="Advanced Sales Insights" />
+            <Head title={t('reports.insights.headTitle')} />
 
             <div className="space-y-6">
                 <div
@@ -338,11 +343,10 @@ export default function Insights({
                     <div>
                         <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                             <IconChartBar size={28} className="text-primary-500" />
-                            Advanced Sales Insights
+                            {t('reports.insights.headTitle')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Insight operasional penjualan, margin, produk, dan performa kasir dalam
-                            satu dashboard.
+                            {t('reports.insights.subtitle')}
                         </p>
                     </div>
                     <button
@@ -363,30 +367,36 @@ export default function Insights({
                     className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
                 >
                     <SummaryCard
-                        title="Pendapatan"
+                        title={t('reports.insights.revenue')}
                         value={formatCurrency(summary?.revenue_total ?? 0)}
-                        description={`${summary?.orders_count ?? 0} transaksi`}
+                        description={t('reports.insights.transactionCount', {
+                            count: summary?.orders_count ?? 0,
+                        })}
                         icon={IconReceipt2}
                         gradient="from-primary-500 to-primary-700"
                     />
                     <SummaryCard
-                        title="Profit"
+                        title={t('reports.insights.profit')}
                         value={formatCurrency(summary?.profit_total ?? 0)}
-                        description={`Rata-rata ${formatCurrency(summary?.average_order ?? 0)}`}
+                        description={t('reports.insights.averageOrder', {
+                            amount: formatCurrency(summary?.average_order ?? 0),
+                        })}
                         icon={IconCoin}
                         gradient="from-emerald-500 to-emerald-700"
                     />
                     <SummaryCard
-                        title="Item Terjual"
+                        title={t('reports.insights.itemsSold')}
                         value={(summary?.items_sold ?? 0).toLocaleString('id-ID')}
-                        description={`Diskon manual ${formatCurrency(summary?.manual_discount_total ?? 0)}`}
+                        description={t('reports.insights.manualDiscount', {
+                            amount: formatCurrency(summary?.manual_discount_total ?? 0),
+                        })}
                         icon={IconPackage}
                         gradient="from-amber-500 to-amber-700"
                     />
                     <SummaryCard
-                        title="Kasir Aktif di Filter"
+                        title={t('reports.insights.activeCashiers')}
                         value={cashierPerformance.length.toLocaleString('id-ID')}
-                        description="Leaderboard performa kasir"
+                        description={t('reports.insights.cashierLeaderboard')}
                         icon={IconUsers}
                         gradient="from-fuchsia-500 to-fuchsia-700"
                     />
@@ -401,7 +411,7 @@ export default function Insights({
                             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Tanggal Mulai
+                                        {t('reports.insights.startDate')}
                                     </label>
                                     <input
                                         type="date"
@@ -414,7 +424,7 @@ export default function Insights({
                                 </div>
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Tanggal Akhir
+                                        {t('reports.insights.endDate')}
                                     </label>
                                     <input
                                         type="date"
@@ -433,7 +443,7 @@ export default function Insights({
                                         setSelectedCashier(value);
                                         handleChange('cashier_id', value ? String(value.id) : '');
                                     }}
-                                    placeholder="Semua kasir"
+                                    placeholder={t('reports.insights.allCashiers')}
                                     searchable
                                 />
                                 <InputSelect
@@ -444,7 +454,7 @@ export default function Insights({
                                         setSelectedCustomer(value);
                                         handleChange('customer_id', value ? String(value.id) : '');
                                     }}
-                                    placeholder="Semua pelanggan"
+                                    placeholder={t('reports.insights.allCustomers')}
                                     searchable
                                 />
                                 <InputSelect
@@ -455,7 +465,7 @@ export default function Insights({
                                         setSelectedCategory(value);
                                         handleChange('category_id', value ? String(value.id) : '');
                                     }}
-                                    placeholder="Semua kategori"
+                                    placeholder={t('reports.insights.allCategories')}
                                     searchable
                                 />
                             </div>
@@ -483,14 +493,14 @@ export default function Insights({
 
                 <div data-tour="reports-table" className="grid gap-6 xl:grid-cols-2">
                     <ChartCard
-                        title="Sales by Hour"
-                        subtitle="Pola omzet per jam dari transaksi yang lolos filter."
+                        title={t('reports.insights.salesByHour')}
+                        subtitle={t('reports.insights.salesByHourHint')}
                         chartRef={salesHourChartRef}
                         hasData={hourChartData.length > 0}
                     />
                     <ChartCard
-                        title="Sales by Day"
-                        subtitle="Tren omzet harian pada periode aktif."
+                        title={t('reports.insights.salesByDay')}
+                        subtitle={t('reports.insights.salesByDayHint')}
                         chartRef={salesDayChartRef}
                         hasData={dayChartData.length > 0}
                     />
@@ -498,32 +508,38 @@ export default function Insights({
 
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     <SummaryCard
-                        title="Customer Aktif"
+                        title={t('reports.insights.activeCustomers')}
                         value={(repeatSummary.active_customers ?? 0).toLocaleString('id-ID')}
-                        description={`${repeatSummary.new_customers ?? 0} pelanggan baru`}
+                        description={t('reports.insights.newCustomers', {
+                            count: repeatSummary.new_customers ?? 0,
+                        })}
                         icon={IconUsers}
                         gradient="from-sky-500 to-sky-700"
                     />
                     <SummaryCard
-                        title="Repeat Rate"
+                        title={t('reports.insights.repeatRate')}
                         value={`${formatPercentage(repeatSummary.repeat_rate ?? 0)}%`}
-                        description={`${repeatSummary.repeat_customers ?? 0} pelanggan repeat`}
+                        description={t('reports.insights.repeatCustomers', {
+                            count: repeatSummary.repeat_customers ?? 0,
+                        })}
                         icon={IconTrendingUp}
                         gradient="from-violet-500 to-violet-700"
                     />
                     <SummaryCard
-                        title="Member Revenue Share"
+                        title={t('reports.insights.memberRevenueShare')}
                         value={`${formatPercentage(repeatSummary.member_revenue_share ?? 0)}%`}
                         description={formatCurrency(repeatSummary.member_revenue_total ?? 0)}
                         icon={IconCoin}
                         gradient="from-teal-500 to-teal-700"
                     />
                     <SummaryCard
-                        title="Stok Perlu Perhatian"
+                        title={t('reports.insights.stockNeedsAttention')}
                         value={(
                             (stockCoverageSummary.critical ?? 0) + (stockCoverageSummary.low ?? 0)
                         ).toLocaleString('id-ID')}
-                        description={`${stockCoverageSummary.window_days ?? 0} hari jendela analisa`}
+                        description={t('reports.insights.analysisWindowDays', {
+                            days: stockCoverageSummary.window_days ?? 0,
+                        })}
                         icon={IconClock}
                         gradient="from-rose-500 to-rose-700"
                     />
@@ -620,10 +636,10 @@ export default function Insights({
                     <div className="flex flex-col gap-3 border-b border-slate-100 p-5 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                                Margin per Produk / Kategori
+                                {t('reports.insights.marginByProduct')}
                             </h2>
                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                                Perbandingan omzet, profit, dan margin kotor.
+                                {t('reports.insights.marginByProductHint')}
                             </p>
                         </div>
                         <div className="inline-flex rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
@@ -632,14 +648,14 @@ export default function Insights({
                                 onClick={() => setMarginView('product')}
                                 className={`rounded-lg px-3 py-2 text-sm font-medium ${marginView === 'product' ? 'bg-white text-primary-600 shadow dark:bg-slate-900' : 'text-slate-600 dark:text-slate-300'}`}
                             >
-                                Per Produk
+                                {t('reports.insights.perProduct')}
                             </button>
                             <button
                                 type="button"
                                 onClick={() => setMarginView('category')}
                                 className={`rounded-lg px-3 py-2 text-sm font-medium ${marginView === 'category' ? 'bg-white text-primary-600 shadow dark:bg-slate-900' : 'text-slate-600 dark:text-slate-300'}`}
                             >
-                                Per Kategori
+                                {t('reports.insights.perCategory')}
                             </button>
                         </div>
                     </div>
@@ -734,7 +750,7 @@ export default function Insights({
                     <div className="mb-4 grid gap-3 md:grid-cols-3">
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                                Repeat Revenue
+                                {t('reports.insights.repeatRevenue')}
                             </p>
                             <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                 {formatCurrency(repeatSummary.repeat_revenue_total ?? 0)}
@@ -742,7 +758,7 @@ export default function Insights({
                         </div>
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                                Revenue Member
+                                {t('reports.insights.memberRevenue')}
                             </p>
                             <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                 {formatCurrency(repeatSummary.member_revenue_total ?? 0)}
@@ -750,7 +766,7 @@ export default function Insights({
                         </div>
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                                Revenue Non-Member
+                                {t('reports.insights.nonMemberRevenue')}
                             </p>
                             <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                 {formatCurrency(repeatSummary.non_member_revenue_total ?? 0)}
@@ -822,7 +838,7 @@ export default function Insights({
                     <div className="mb-4 grid gap-3 md:grid-cols-4">
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                                Stok Kritis
+                                {t('reports.insights.stock.critical')}
                             </p>
                             <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                 {(stockCoverageSummary.critical ?? 0).toLocaleString('id-ID')}
@@ -830,21 +846,23 @@ export default function Insights({
                         </div>
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                                Stok Rendah
+                                {t('reports.insights.stock.low')}
                             </p>
                             <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                 {(stockCoverageSummary.low ?? 0).toLocaleString('id-ID')}
                             </p>
                         </div>
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
-                            <p className="text-sm text-slate-500 dark:text-slate-400">Stok Sehat</p>
+                            <p className="text-sm text-slate-500 dark:text-slate-400">
+                                {t('reports.insights.stock.healthy')}
+                            </p>
                             <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                 {(stockCoverageSummary.healthy ?? 0).toLocaleString('id-ID')}
                             </p>
                         </div>
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                                Tidak Bergerak
+                                {t('reports.insights.stock.noMovement')}
                             </p>
                             <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                 {(stockCoverageSummary.no_movement ?? 0).toLocaleString('id-ID')}
@@ -867,8 +885,8 @@ export default function Insights({
                             {stockCoverageProducts.length > 0 ? (
                                 stockCoverageProducts.map((item) => {
                                     const status =
-                                        coverageStatusConfig[item.coverage_status] ||
-                                        coverageStatusConfig.no_movement;
+                                        coverageStatusConfig(t)[item.coverage_status] ??
+                                        coverageStatusConfig(t).no_movement;
 
                                     return (
                                         <tr key={item.product_id}>
@@ -924,7 +942,7 @@ export default function Insights({
                         <div className="mb-4 grid gap-3 md:grid-cols-2">
                             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Promo Aktif
+                                    {t('reports.insights.promos.active')}
                                 </p>
                                 <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                     {(promoSummary.active ?? 0).toLocaleString('id-ID')}
@@ -932,7 +950,7 @@ export default function Insights({
                             </div>
                             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Promo Terjadwal
+                                    {t('reports.insights.promos.scheduled')}
                                 </p>
                                 <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                     {(promoSummary.scheduled ?? 0).toLocaleString('id-ID')}
@@ -945,7 +963,7 @@ export default function Insights({
                                     key={key}
                                     className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300"
                                 >
-                                    {promoKindLabel[key] || key}:{' '}
+                                    {promoKindLabel(t)[key] ?? key}{' '}
                                     {Number(count).toLocaleString('id-ID')}
                                 </span>
                             ))}
@@ -966,8 +984,8 @@ export default function Insights({
                                         .slice(0, 8)
                                         .map((item) => {
                                             const status =
-                                                promoStatusConfig[item.status_label] ||
-                                                promoStatusConfig.inactive;
+                                                promoStatusConfig(t)[item.status_label] ??
+                                                promoStatusConfig(t).inactive;
 
                                             return (
                                                 <tr key={`${item.status_label}-${item.id}`}>
@@ -984,7 +1002,7 @@ export default function Insights({
                                                         </div>
                                                     </Table.Td>
                                                     <Table.Td>
-                                                        {promoKindLabel[item.kind] || item.kind}
+                                                        {promoKindLabel(t)[item.kind] ?? item.kind}
                                                     </Table.Td>
                                                     <Table.Td>
                                                         <span
@@ -1013,7 +1031,7 @@ export default function Insights({
                         </Table>
                         <div className="mt-4 space-y-2">
                             <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-                                Audit Promo Terbaru
+                                {t('reports.insights.recentPromoAudit')}
                             </h3>
                             {promoRecentAudits.length > 0 ? (
                                 promoRecentAudits.map((audit) => (
@@ -1031,7 +1049,7 @@ export default function Insights({
                                 ))
                             ) : (
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Belum ada audit promo terbaru.
+                                    {t('reports.insights.noRecentPromoAudit')}
                                 </p>
                             )}
                         </div>
@@ -1041,7 +1059,7 @@ export default function Insights({
                         <div className="mb-4 grid gap-3 md:grid-cols-2">
                             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Total Member
+                                    {t('reports.insights.members.total')}
                                 </p>
                                 <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                     {(loyaltySummary.total_members ?? 0).toLocaleString('id-ID')}
@@ -1049,7 +1067,7 @@ export default function Insights({
                             </div>
                             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Saldo Poin
+                                    {t('reports.insights.members.pointsBalance')}
                                 </p>
                                 <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                     {(loyaltySummary.points_balance_total ?? 0).toLocaleString(
@@ -1059,7 +1077,7 @@ export default function Insights({
                             </div>
                             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Poin Earned
+                                    {t('reports.insights.members.pointsEarned')}
                                 </p>
                                 <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                     {(loyaltySummary.points_earned ?? 0).toLocaleString('id-ID')}
@@ -1067,7 +1085,7 @@ export default function Insights({
                             </div>
                             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Poin Redeemed
+                                    {t('reports.insights.members.pointsRedeemed')}
                                 </p>
                                 <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                     {(loyaltySummary.points_redeemed ?? 0).toLocaleString('id-ID')}
@@ -1090,7 +1108,7 @@ export default function Insights({
                         <div className="mb-4 grid gap-3 md:grid-cols-3">
                             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Voucher Aktif
+                                    {t('vouchers.activeVouchers')}
                                 </p>
                                 <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                     {(loyaltySummary.voucher_summary?.active ?? 0).toLocaleString(
@@ -1100,7 +1118,7 @@ export default function Insights({
                             </div>
                             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Voucher Digunakan
+                                    {t('reports.insights.vouchers.used')}
                                 </p>
                                 <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                     {(loyaltySummary.voucher_summary?.used ?? 0).toLocaleString(
@@ -1110,7 +1128,7 @@ export default function Insights({
                             </div>
                             <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Nominal Voucher
+                                    {t('reports.insights.vouchers.value')}
                                 </p>
                                 <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                     {formatCurrency(loyaltySummary.voucher_discount_total ?? 0)}
@@ -1160,7 +1178,7 @@ export default function Insights({
                     <div className="mb-4 grid gap-3 md:grid-cols-4">
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                                Segment Aktif
+                                {t('reports.insights.crm.activeSegments')}
                             </p>
                             <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                 {(crmSummary.segments_active ?? 0).toLocaleString('id-ID')}
@@ -1168,7 +1186,7 @@ export default function Insights({
                         </div>
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                                Campaign Draft/Ready
+                                {t('reports.insights.crm.campaigns')}
                             </p>
                             <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                 {(
@@ -1179,14 +1197,16 @@ export default function Insights({
                         </div>
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                                Queue Ready
+                                {t('reports.insights.crm.queueReady')}
                             </p>
                             <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                 {(crmSummary.queue_ready_to_send ?? 0).toLocaleString('id-ID')}
                             </p>
                         </div>
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
-                            <p className="text-sm text-slate-500 dark:text-slate-400">Queue Sent</p>
+                            <p className="text-sm text-slate-500 dark:text-slate-400">
+                                {t('reports.insights.crm.queueSent')}
+                            </p>
                             <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-white">
                                 {(crmSummary.queue_sent ?? 0).toLocaleString('id-ID')}
                             </p>
@@ -1226,7 +1246,8 @@ export default function Insights({
                                     <tr key={campaign.id}>
                                         <Table.Td>{campaign.name}</Table.Td>
                                         <Table.Td>
-                                            {crmCampaignTypeLabel[campaign.type] || campaign.type}
+                                            {crmCampaignTypeLabel(t)[campaign.type] ??
+                                                campaign.type}
                                         </Table.Td>
                                         <Table.Td>{campaign.status}</Table.Td>
                                         <Table.Td className="text-right">

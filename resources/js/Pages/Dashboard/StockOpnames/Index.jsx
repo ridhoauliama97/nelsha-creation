@@ -98,20 +98,23 @@ export default function Index({ stockOpnames, filters, warehouses = [] }) {
                     size="sm"
                 />
 
-                <div className="grid grid-cols-2 gap-3">
-                    <input
-                        type="date"
-                        value={filters.date_from || ''}
-                        onChange={(event) => handleFilterChange('date_from', event.target.value)}
-                        className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                    />
-                    <input
-                        type="date"
-                        value={filters.date_to || ''}
-                        onChange={(event) => handleFilterChange('date_to', event.target.value)}
-                        className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                    />
-                </div>
+                {/* Each date input is a direct grid child on `px-4`, matching the filter
+                    rows in StockMutations / AuditLogs / CashierShifts. They used to be
+                    nested in a `grid-cols-2` on `px-3`, which squeezed them into a single
+                    `md:grid-cols-5` track — too narrow for the value text plus the native
+                    calendar picker indicator, which then sat on top of the digits. */}
+                <input
+                    type="date"
+                    value={filters.date_from || ''}
+                    onChange={(event) => handleFilterChange('date_from', event.target.value)}
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                />
+                <input
+                    type="date"
+                    value={filters.date_to || ''}
+                    onChange={(event) => handleFilterChange('date_to', event.target.value)}
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                />
             </div>
 
             <Table.Card title={t('stock.opname.sessionList')}>
