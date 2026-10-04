@@ -27,16 +27,16 @@ export default function Index({ segments, filters }) {
 
     return (
         <>
-            <Head title="Customer Segments" />
+            <Head title={t('customerSegments.title')} />
 
             <div className="w-full">
                 <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                            Customer Segments
+                            {t('customerSegments.title')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Kelola tag manual dan auto segment untuk CRM dan automation.
+                            {t('customerSegments.indexSubtitle')}
                         </p>
                     </div>
                     {can('customer-segments-create') && (
@@ -45,7 +45,7 @@ export default function Index({ segments, filters }) {
                             href={route('customer-segments.create')}
                             icon={<IconCirclePlus size={18} />}
                             className="bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600"
-                            label="Buat Segment"
+                            label={t('customerSegments.create')}
                         />
                     )}
                 </div>
@@ -59,7 +59,7 @@ export default function Index({ segments, filters }) {
                                 onChange={(event) =>
                                     handleFilterChange('search', event.target.value)
                                 }
-                                placeholder="Cari nama segment..."
+                                placeholder={t('customerSegments.index.searchPlaceholder')}
                                 className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 pr-11 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                             />
                             <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400">
@@ -71,9 +71,18 @@ export default function Index({ segments, filters }) {
                             value={filters.type || ''}
                             onChange={(value) => handleFilterChange('type', value)}
                             options={[
-                                { value: '', label: 'Semua Tipe' },
-                                { value: 'manual', label: 'Manual' },
-                                { value: 'auto', label: 'Auto' },
+                                {
+                                    value: '',
+                                    label: t('customerSegments.index.allTypes'),
+                                },
+                                {
+                                    value: 'manual',
+                                    label: t('customerSegments.form.types.manual'),
+                                },
+                                {
+                                    value: 'auto',
+                                    label: t('customerSegments.form.types.auto'),
+                                },
                             ]}
                         />
                     </div>

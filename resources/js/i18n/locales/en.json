@@ -1135,7 +1135,12 @@
     "stock": {
         "opname": {
             "title": "Stock Opname",
-            "create": "Create Stock Opname",
+            "create": {
+                "headTitle": "Create Stock Opname Session",
+                "notesPlaceholder": "e.g. monthly count for the front warehouse",
+                "submit": "Create Session",
+                "failed": "Failed to create the stock opname session"
+            },
             "finalize": "Finalize",
             "systemStock": "System stock",
             "actualStock": "Actual Stock",
@@ -1195,7 +1200,16 @@
             "reference": "Reference",
             "historyCard": "Stock mutation history",
             "type": "Type",
-            "beforeAfter": "Before / After"
+            "beforeAfter": "Before / After",
+            "subtitle": "History of stock changes from stock opnames and a product's initial stock.",
+            "allProducts": "All products",
+            "allTypes": "All types",
+            "types": {
+                "in": "In",
+                "out": "Out",
+                "adjustment": "Adjustment"
+            },
+            "empty": "No stock mutations yet."
         },
         "transfer": {
             "title": "Stock Transfer",
@@ -1347,7 +1361,13 @@
         "confirm": "Confirm Receiving",
         "needAnItem": "Receive at least one item.",
         "recordedSuccess": "Goods receiving recorded successfully",
-        "recordFailed": "Failed to record the receiving"
+        "recordFailed": "Failed to record the receiving",
+        "show": {
+            "emptyItems": "No items on this goods receiving yet.",
+            "referencePo": "Reference PO",
+            "receivedAt": "Received On",
+            "receivedBy": "Received By"
+        }
     },
     "supplierReturns": {
         "title": "Supplier Returns",
@@ -1732,10 +1752,22 @@
             "draft": "Draft",
             "ready": "Ready",
             "processed": "Processed"
+        },
+        "show": {
+            "statusLabel": "status {{status}}",
+            "processedAt": "processed {{date}}",
+            "processAudience": "Process Audience",
+            "deliveryLogs": "Delivery Logs",
+            "noCustomer": "No customer",
+            "audienceSnapshot": "Audience Snapshot",
+            "processedToast": "Campaign processed successfully",
+            "processFailed": "Failed to process the campaign",
+            "cancelledToast": "Campaign cancelled",
+            "cancelFailed": "Failed to cancel the campaign"
         }
     },
     "discountApprovals": {
-        "title": "Discount Approvals",
+        "title": "Discount Approval",
         "pending": "Pending Approval",
         "approve": "Approve",
         "deny": "Deny",
@@ -1743,7 +1775,15 @@
         "requestedAt": "Request Time",
         "discountAmount": "Discount Amount",
         "transaction": "Transaction",
-        "noPending": "No pending requests"
+        "noPending": "No pending requests",
+        "pendingCount_one": "{{count}} transaction awaiting discount approval",
+        "pendingCount_other": "{{count}} transactions awaiting discount approval",
+        "approved": "Discount approved",
+        "rejected": "Discount rejected",
+        "failed": "Failed",
+        "confirmApprove": "Approve the discount on transaction {{invoice}}?",
+        "confirmDeny": "Deny the discount on transaction {{invoice}}?",
+        "allVerified": "Every transaction has been verified."
     },
     "settings": {
         "title": "Settings",
@@ -2165,7 +2205,16 @@
         "time": "Time",
         "actor": "Actor",
         "target": "Target",
-        "empty": "No audit log entries yet."
+        "empty": "No audit log entries yet.",
+        "noData": "No data.",
+        "show": {
+            "headTitle": "Audit Log {{id}}",
+            "detailTitle": "Audit Log Details",
+            "client": "Client",
+            "before": "Before",
+            "after": "After",
+            "meta": "Meta"
+        }
     },
     "users": {
         "title": "Users",
@@ -3172,6 +3221,13 @@
             "addToSegment": "Add to Segment",
             "addManualMember": "Add Manual Member",
             "ruleSummary": "Rule Summary"
+        },
+        "title": "Customer Segments",
+        "create": "Create Segment",
+        "indexSubtitle": "Manage manual tags and automatic segments for the CRM and automation.",
+        "index": {
+            "searchPlaceholder": "Search segment name...",
+            "allTypes": "All types"
         }
     },
     "errors": {

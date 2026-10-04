@@ -1121,7 +1121,12 @@
     "stock": {
         "opname": {
             "title": "Stock Opname",
-            "create": "Buat Stock Opname",
+            "create": {
+                "headTitle": "Buat Sesi Stock Opname",
+                "notesPlaceholder": "Contoh: opname bulanan gudang depan",
+                "submit": "Buat Sesi",
+                "failed": "Gagal membuat sesi stock opname"
+            },
             "finalize": "Finalisasi",
             "systemStock": "Stok Sistem",
             "actualStock": "Stok Aktual",
@@ -1181,7 +1186,16 @@
             "reference": "Referensi",
             "historyCard": "Histori Mutasi Stok",
             "type": "Tipe",
-            "beforeAfter": "Sebelum / Sesudah"
+            "beforeAfter": "Sebelum / Sesudah",
+            "subtitle": "Histori perubahan stok dari stock opname dan initial stock produk.",
+            "allProducts": "Semua Produk",
+            "allTypes": "Semua Tipe",
+            "types": {
+                "in": "In",
+                "out": "Out",
+                "adjustment": "Adjustment"
+            },
+            "empty": "Belum ada mutasi stok."
         },
         "transfer": {
             "title": "Transfer Stok",
@@ -1333,7 +1347,13 @@
         "confirm": "Konfirmasi Penerimaan",
         "needAnItem": "Terima minimal satu item.",
         "recordedSuccess": "Penerimaan barang berhasil dicatat",
-        "recordFailed": "Gagal mencatat penerimaan"
+        "recordFailed": "Gagal mencatat penerimaan",
+        "show": {
+            "emptyItems": "Tidak ada item pada penerimaan ini.",
+            "referencePo": "PO Referensi",
+            "receivedAt": "Tanggal Terima",
+            "receivedBy": "Diterima Oleh"
+        }
     },
     "supplierReturns": {
         "title": "Retur Supplier",
@@ -1717,6 +1737,18 @@
             "draft": "Draft",
             "ready": "Ready",
             "processed": "Processed"
+        },
+        "show": {
+            "statusLabel": "status {{status}}",
+            "processedAt": "diproses {{date}}",
+            "processAudience": "Proses Audience",
+            "deliveryLogs": "Delivery Logs",
+            "noCustomer": "Tanpa customer",
+            "audienceSnapshot": "Audience Snapshot",
+            "processedToast": "Campaign berhasil diproses",
+            "processFailed": "Gagal memproses campaign",
+            "cancelledToast": "Campaign dibatalkan",
+            "cancelFailed": "Gagal membatalkan campaign"
         }
     },
     "discountApprovals": {
@@ -1728,7 +1760,14 @@
         "requestedAt": "Waktu Request",
         "discountAmount": "Jumlah Diskon",
         "transaction": "Transaksi",
-        "noPending": "Tidak ada request pending"
+        "noPending": "Tidak ada request pending",
+        "pendingCount_other": "{{count}} transaksi menunggu persetujuan diskon",
+        "approved": "Diskon disetujui",
+        "rejected": "Diskon ditolak",
+        "failed": "Gagal",
+        "confirmApprove": "Setujui diskon transaksi {{invoice}}?",
+        "confirmDeny": "Tolak diskon transaksi {{invoice}}?",
+        "allVerified": "Semua transaksi sudah diverifikasi."
     },
     "settings": {
         "title": "Pengaturan",
@@ -2146,7 +2185,16 @@
         "time": "Waktu",
         "actor": "Aktor",
         "target": "Target",
-        "empty": "Belum ada data audit log."
+        "empty": "Belum ada data audit log.",
+        "noData": "Tidak ada data.",
+        "show": {
+            "headTitle": "Audit Log {{id}}",
+            "detailTitle": "Detail Audit Log",
+            "client": "Client",
+            "before": "Before",
+            "after": "After",
+            "meta": "Meta"
+        }
     },
     "users": {
         "title": "Pengguna",
@@ -3148,6 +3196,13 @@
             "addToSegment": "Tambahkan ke Segment",
             "addManualMember": "Tambah Anggota Manual",
             "ruleSummary": "Ringkasan Rule"
+        },
+        "title": "Customer Segments",
+        "create": "Buat Segment",
+        "indexSubtitle": "Kelola tag manual dan auto segment untuk CRM dan automation.",
+        "index": {
+            "searchPlaceholder": "Cari nama segment...",
+            "allTypes": "Semua Tipe"
         }
     },
     "errors": {

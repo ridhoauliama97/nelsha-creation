@@ -1,4 +1,5 @@
 import { Head, Link, router } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { IconCheck, IconX, IconAlertCircle, IconEye } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
@@ -11,10 +12,16 @@ const formatCurrency = (v = 0) =>
     });
 
 export default function DiscountApprovals({ pendingTransactions }) {
+    const { t } = useTranslation();
     const confirm = (action, tx) => {
         if (
             !window.confirm(
-                `${action === 'approve' ? 'Setujui' : 'Tolak'} diskon transaksi ${tx.invoice}?`
+                t(
+                    action === 'approve'
+                        ? 'discountApprovals.confirmApprove'
+                        : 'discountApprovals.confirmDeny',
+                    { invoice: tx.invoice }
+                )
             )
         )
             return;
@@ -23,7 +30,11 @@ export default function DiscountApprovals({ pendingTransactions }) {
             {},
             {
                 onSuccess: () =>
-                    toast.success(action === 'approve' ? 'Diskon disetujui' : 'Diskon ditolak'),
+                    toast.success(
+                        action === 'approve'
+                            ? t('discountApprovals.approved')
+                            : t('discountApprovals.rejected')
+                    ),
                 onError: () => toast.error('Gagal'),
             }
         );
@@ -31,15 +42,17 @@ export default function DiscountApprovals({ pendingTransactions }) {
 
     return (
         <>
-            <Head title="Approval Diskon" />
+            <Head title={t('discountApprovals.title')} />
             <div className="space-y-6">
                 <div>
                     <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                         <IconAlertCircle size={28} className="text-amber-500" />
-                        Approval Diskon
+                        {t('discountApprovals.title')}
                     </h1>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                        {pendingTransactions.length} transaksi menunggu persetujuan diskon
+                        {t('discountApprovals.pendingCount', {
+                            count: pendingTransactions.length,
+                        })}
                     </p>
                 </div>
 
@@ -56,10 +69,10 @@ export default function DiscountApprovals({ pendingTransactions }) {
                                             {tx.invoice}
                                         </p>
                                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                                            Kasir: {tx.cashier}
+                                            {t('common.columns.cashier')}: {tx.cashier}
                                         </p>
                                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                                            Pelanggan: {tx.customer}
+                                            {t('common.columns.customer')}: {tx.customer}
                                         </p>
                                     </div>
                                     <Link
@@ -77,7 +90,8 @@ export default function DiscountApprovals({ pendingTransactions }) {
                                         </strong>
                                     </span>
                                     <span className="text-slate-500">
-                                        Total: <strong>{formatCurrency(tx.grand_total)}</strong>
+                                        {t('common.labels.total')}:{' '}
+                                        <strong>{formatCurrency(tx.grand_total)}</strong>
                                     </span>
                                 </div>
                                 <div className="mt-4 flex gap-3">
@@ -85,13 +99,13 @@ export default function DiscountApprovals({ pendingTransactions }) {
                                         onClick={() => confirm('approve', tx)}
                                         className="inline-flex items-center gap-2 rounded-xl bg-success-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-success-600"
                                     >
-                                        <IconCheck size={18} /> Setujui
+                                        <IconCheck size={18} /> {t('common.buttons.approve')}
                                     </button>
                                     <button
                                         onClick={() => confirm('deny', tx)}
                                         className="inline-flex items-center gap-2 rounded-xl border border-danger-200 px-4 py-2 text-sm font-medium text-danger-600 transition-colors hover:bg-danger-50 dark:border-danger-800 dark:text-danger-400"
                                     >
-                                        <IconX size={18} /> Tolak
+                                        <IconX size={18} /> {t('common.buttons.deny')}
                                     </button>
                                 </div>
                             </div>
@@ -101,7 +115,7 @@ export default function DiscountApprovals({ pendingTransactions }) {
                     <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
                         <IconCheck size={48} className="mx-auto mb-3 text-success-400" />
                         <p className="text-slate-500 dark:text-slate-400">
-                            Semua transaksi sudah diverifikasi.
+                            {t('discountApprovals.allVerified')}
                         </p>
                     </div>
                 )}

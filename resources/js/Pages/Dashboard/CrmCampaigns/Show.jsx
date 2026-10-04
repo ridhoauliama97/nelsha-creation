@@ -18,6 +18,28 @@ const formatDateTime = (value) =>
           )
         : '-';
 
+// Enum values arrive from the database in English snake_case; the catalogue names
+// them. Both take `t` because `t` is a hook.
+const campaignTypeLabel = (type, t) => {
+    const labels = {
+        promo_broadcast: 'campaigns.form.campaignTypes.promoBroadcast',
+        invoice_share: 'campaigns.types.invoiceShare',
+        due_date_reminder: 'campaigns.form.campaignTypes.dueDateReminder',
+        repeat_order_reminder: 'campaigns.form.campaignTypes.repeatOrderReminder',
+    };
+    return labels[type] ? t(labels[type]) : type;
+};
+
+const campaignStatusLabel = (status, t) => {
+    const labels = {
+        draft: 'campaigns.statuses.draft',
+        ready: 'campaigns.statuses.ready',
+        processed: 'campaigns.statuses.processed',
+        cancelled: 'common.labels.inactive',
+    };
+    return labels[status] ? t(labels[status]) : status;
+};
+
 export default function Show({ campaign }) {
     const { t } = useTranslation();
     const processCampaign = () => {
@@ -26,8 +48,8 @@ export default function Show({ campaign }) {
             {},
             {
                 preserveScroll: true,
-                onSuccess: () => toast.success('Campaign berhasil diproses'),
-                onError: () => toast.error('Gagal memproses campaign'),
+                onSuccess: () => toast.success(t('campaigns.show.processedToast')),
+                onError: () => toast.error(t('campaigns.show.processFailed')),
             }
         );
     };
@@ -38,8 +60,8 @@ export default function Show({ campaign }) {
             {},
             {
                 preserveScroll: true,
-                onSuccess: () => toast.success('Campaign dibatalkan'),
-                onError: () => toast.error('Gagal membatalkan campaign'),
+                onSuccess: () => toast.success(t('campaigns.show.cancelledToast')),
+                onError: () => toast.error(t('campaigns.show.cancelFailed')),
             }
         );
     };
@@ -53,7 +75,7 @@ export default function Show({ campaign }) {
                     className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
                 >
                     <IconArrowLeft size={16} />
-                    Kembali ke CRM campaigns
+                    {t('campaigns.form.backToList')}
                 </Link>
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div>
@@ -61,8 +83,14 @@ export default function Show({ campaign }) {
                             {campaign.name}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            {campaign.type} • status {campaign.status} • diproses{' '}
-                            {formatDateTime(campaign.processed_at)}
+                            {campaignTypeLabel(campaign.type, t)} •{' '}
+                            {t('campaigns.show.statusLabel', {
+                                status: campaignStatusLabel(campaign.status, t),
+                            })}{' '}
+                            •{' '}
+                            {t('campaigns.show.processedAt', {
+                                date: formatDateTime(campaign.processed_at),
+                            })}
                         </p>
                     </div>
                     <div className="flex gap-2">
@@ -73,7 +101,7 @@ export default function Show({ campaign }) {
                                 className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-primary-600"
                             >
                                 <IconPlayerPlay size={16} />
-                                Proses Audience
+                                {t('campaigns.show.processAudience')}
                             </button>
                         )}
                         {campaign.status !== 'cancelled' && campaign.status !== 'processed' && (
@@ -94,7 +122,7 @@ export default function Show({ campaign }) {
                 <div className="space-y-6">
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Delivery Logs
+                            {t('campaigns.show.deliveryLogs')}
                         </h2>
                         <Table>
                             <Table.Thead>
@@ -123,7 +151,8 @@ export default function Show({ campaign }) {
                                                     }
                                                     className="font-semibold text-slate-800 hover:text-primary-600 dark:text-slate-100"
                                                 >
-                                                    {log.customer?.name || 'Tanpa customer'}
+                                                    {log.customer?.name ||
+                                                        t('campaigns.show.noCustomer')}
                                                 </Link>
                                                 <p className="text-xs text-slate-500 dark:text-slate-400">
                                                     {log.customer?.no_telp || '-'}
@@ -178,7 +207,7 @@ export default function Show({ campaign }) {
                 <div className="space-y-6">
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Audience Snapshot
+                            {t('campaigns.show.audienceSnapshot')}
                         </h2>
                         <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
                             <pre className="overflow-x-auto whitespace-pre-wrap text-xs text-slate-600 dark:text-slate-300">
@@ -189,7 +218,7 @@ export default function Show({ campaign }) {
 
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Template Pesan
+                            {t('campaigns.form.messageTemplate')}
                         </h2>
                         <p className="whitespace-pre-wrap text-sm text-slate-600 dark:text-slate-300">
                             {campaign.message_template || '-'}

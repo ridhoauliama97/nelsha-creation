@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import Textarea from '@/Components/Dashboard/TextArea';
 import Button from '@/Components/Dashboard/Button';
@@ -7,6 +8,7 @@ import { IconArrowLeft, IconClipboardCheck } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
 
 export default function Create({ warehouses = [] }) {
+    const { t } = useTranslation();
     const { errors } = usePage().props;
     const { data, setData, post, processing } = useForm({
         notes: '',
@@ -17,13 +19,13 @@ export default function Create({ warehouses = [] }) {
         event.preventDefault();
 
         post(route('stock-opnames.store'), {
-            onError: () => toast.error('Gagal membuat sesi stock opname'),
+            onError: () => toast.error(t('stock.opname.create.failed')),
         });
     };
 
     return (
         <>
-            <Head title="Buat Stock Opname" />
+            <Head title={t('stock.opname.create.headTitle')} />
 
             <div className="mb-6">
                 <Link
@@ -31,11 +33,11 @@ export default function Create({ warehouses = [] }) {
                     className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
                 >
                     <IconArrowLeft size={16} />
-                    Kembali ke daftar stock opname
+                    {t('stock.opname.show.backToList')}
                 </Link>
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                     <IconClipboardCheck size={28} className="text-primary-500" />
-                    Buat Sesi Stock Opname
+                    {t('stock.opname.create.headTitle')}
                 </h1>
             </div>
 
@@ -43,7 +45,7 @@ export default function Create({ warehouses = [] }) {
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                     <div className="mb-4">
                         <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                            Gudang / Cabang
+                            {t('transactions.history.warehouseLabel')}
                         </label>
                         <Select
                             value={data.warehouse_id}
@@ -56,8 +58,8 @@ export default function Create({ warehouses = [] }) {
                     </div>
 
                     <Textarea
-                        label="Catatan Sesi"
-                        placeholder="Contoh: opname bulanan gudang depan"
+                        label={t('stock.opname.show.sessionNotesTitle')}
+                        placeholder={t('stock.opname.create.notesPlaceholder')}
                         value={data.notes}
                         onChange={(event) => setData('notes', event.target.value)}
                         errors={errors.notes}
@@ -69,7 +71,11 @@ export default function Create({ warehouses = [] }) {
                             type="submit"
                             icon={<IconClipboardCheck size={18} />}
                             className="bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600"
-                            label={processing ? 'Menyimpan...' : 'Buat Sesi'}
+                            label={
+                                processing
+                                    ? t('common.labels.processing')
+                                    : t('stock.opname.create.submit')
+                            }
                             disabled={processing}
                         />
                     </div>

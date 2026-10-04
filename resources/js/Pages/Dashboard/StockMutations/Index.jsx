@@ -25,12 +25,14 @@ export default function Index({ stockMutations, products, warehouses = [], filte
 
     return (
         <>
-            <Head title="Mutasi Stok" />
+            <Head title={t('stock.mutation.title')} />
 
             <div className="mb-6">
-                <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Mutasi Stok</h1>
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+                    {t('stock.mutation.title')}
+                </h1>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                    Histori perubahan stok dari stock opname dan initial stock produk.
+                    {t('stock.mutation.subtitle')}
                 </p>
             </div>
 
@@ -39,7 +41,10 @@ export default function Index({ stockMutations, products, warehouses = [], filte
                     value={filters.product_id || ''}
                     onChange={(value) => updateFilter('product_id', value)}
                     options={[
-                        { value: '', label: 'Semua Produk' },
+                        {
+                            value: '',
+                            label: t('stock.mutation.allProducts'),
+                        },
                         ...products.map((product) => ({
                             value: product.id,
                             label: product.title,
@@ -52,10 +57,16 @@ export default function Index({ stockMutations, products, warehouses = [], filte
                     value={filters.mutation_type || ''}
                     onChange={(value) => updateFilter('mutation_type', value)}
                     options={[
-                        { value: '', label: 'Semua Tipe' },
-                        { value: 'in', label: 'In' },
-                        { value: 'out', label: 'Out' },
-                        { value: 'adjustment', label: 'Adjustment' },
+                        {
+                            value: '',
+                            label: t('stock.mutation.allTypes'),
+                        },
+                        { value: 'in', label: t('stock.mutation.types.in') },
+                        { value: 'out', label: t('stock.mutation.types.out') },
+                        {
+                            value: 'adjustment',
+                            label: t('stock.mutation.types.adjustment'),
+                        },
                     ]}
                     size="sm"
                 />
@@ -64,10 +75,16 @@ export default function Index({ stockMutations, products, warehouses = [], filte
                     value={filters.warehouse_id || ''}
                     onChange={(value) => updateFilter('warehouse_id', value)}
                     options={[
-                        { value: '', label: 'Semua Gudang' },
+                        {
+                            value: '',
+                            label: t('transactions.history.allWarehouses'),
+                        },
                         ...warehouses.map((w) => ({
                             value: w.id,
-                            label: `${w.code} — ${w.name}`,
+                            label: t('transactions.history.warehouseOption', {
+                                code: w.code,
+                                name: w.name,
+                            }),
                         })),
                     ]}
                     size="sm"
@@ -150,7 +167,7 @@ export default function Index({ stockMutations, products, warehouses = [], filte
                                 colSpan={8}
                                 message={
                                     <div className="text-slate-500 dark:text-slate-400">
-                                        Belum ada mutasi stok.
+                                        {t('stock.mutation.empty')}
                                     </div>
                                 }
                             >

@@ -30,7 +30,7 @@ export default function Show({ receiving }) {
                     className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
                 >
                     <IconArrowLeft size={16} />
-                    Kembali ke daftar penerimaan
+                    {t('goodsReceivings.backToList')}
                 </Link>
                 <div className="flex items-center gap-2">
                     <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -53,7 +53,7 @@ export default function Show({ receiving }) {
             <div className="grid gap-6 xl:grid-cols-[1.7fr_1fr]">
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                     <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                        Item Diterima
+                        {t('goodsReceivings.itemsTitle')}
                     </h2>
                     <Table>
                         <Table.Thead>
@@ -77,7 +77,12 @@ export default function Show({ receiving }) {
                                             <Table.Td>
                                                 <p className="font-medium text-slate-800 dark:text-slate-200">
                                                     {item.product?.title ||
-                                                        'Produk #' + item.product_id}
+                                                        t(
+                                                            'supplierReturns.create.fallbackProduct',
+                                                            {
+                                                                id: item.product_id,
+                                                            }
+                                                        )}
                                                 </p>
                                                 <p className="text-xs text-slate-500">
                                                     {item.product?.sku || '-'}
@@ -101,7 +106,7 @@ export default function Show({ receiving }) {
                                     colSpan={5}
                                     message={
                                         <div className="text-slate-500 dark:text-slate-400">
-                                            Tidak ada item pada penerimaan ini.
+                                            {t('goodsReceivings.show.emptyItems')}
                                         </div>
                                     }
                                 >
@@ -131,13 +136,17 @@ export default function Show({ receiving }) {
                         </h2>
                         <div className="space-y-2 text-sm">
                             <div className="flex justify-between">
-                                <span className="text-slate-500">Dokumen</span>
+                                <span className="text-slate-500">
+                                    {t('common.columns.document')}
+                                </span>
                                 <span className="font-medium text-slate-800 dark:text-slate-200">
                                     {receiving.document_number}
                                 </span>
                             </div>
                             <div className="flex justify-between">
-                                <span className="text-slate-500">PO Referensi</span>
+                                <span className="text-slate-500">
+                                    {t('goodsReceivings.show.referencePo')}
+                                </span>
                                 <Link
                                     href={route(
                                         'purchase-orders.show',
@@ -149,13 +158,17 @@ export default function Show({ receiving }) {
                                 </Link>
                             </div>
                             <div className="flex justify-between">
-                                <span className="text-slate-500">Tanggal Terima</span>
+                                <span className="text-slate-500">
+                                    {t('goodsReceivings.show.receivedAt')}
+                                </span>
                                 <span className="font-medium text-slate-800 dark:text-slate-200">
                                     {formatDateTime(receiving.received_at)}
                                 </span>
                             </div>
                             <div className="flex justify-between">
-                                <span className="text-slate-500">Diterima Oleh</span>
+                                <span className="text-slate-500">
+                                    {t('goodsReceivings.show.receivedBy')}
+                                </span>
                                 <span className="font-medium text-slate-800 dark:text-slate-200">
                                     {receiving.receiver?.name || '-'}
                                 </span>
