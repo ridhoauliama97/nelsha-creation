@@ -319,6 +319,22 @@
                 "secure": "Secure & Reliable",
                 "complete": "Complete Features"
             }
+        },
+        "verifyEmail": {
+            "headTitle": "Email Verification",
+            "title": "Verify Your Email",
+            "body": "Before entering the dashboard, click the verification link we sent to your email. If you never received it, resend it from this page.",
+            "resentNotice": "A new verification link has been sent to your email.",
+            "spamHint": "Also check your spam or promotions folder if the email is not visible in your inbox.",
+            "resending": "Resending...",
+            "resendAction": "Resend Verification Email",
+            "safetyTitle": "Safer Account Activation",
+            "safetyBody": "Email verification makes sure only valid accounts can reach the dashboard and your store's operational data.",
+            "benefits": {
+                "verifiedAccess": "Verified Access",
+                "accountProtection": "Account Protection",
+                "safeDashboard": "Safe Dashboard"
+            }
         }
     },
     "sidebar": {
@@ -890,7 +906,9 @@
         "productAddedWithUnit_other": "{{name}} ({{unit}}) added",
         "calculatingPromo": "Calculating promo…",
         "completeTransaction": "Complete Sale",
-        "paymentAmount": "Payment Amount"
+        "paymentAmount": "Payment Amount",
+        "outOfStock": "{{name}} is out of stock",
+        "productNotFoundNamed": "Product not found: {{barcode}}"
     },
     "receivables": {
         "title": "Receivables",
@@ -3239,6 +3257,21 @@
                 "awaitingApproval": "Awaiting Approval"
             },
             "headTitle": "Invoice {{invoice}}"
+        }
+    },
+    "pos": {
+        "addCustomer": {
+            "created": "Customer added successfully",
+            "debugError": "Add customer error:",
+            "title": "Add Customer",
+            "subtitle": "Register a new customer or activate one as a member",
+            "nameLabel": "Customer Name",
+            "phoneLabel": "Phone Number",
+            "memberRegistration": "Member Registration",
+            "memberRegistrationHint": "Enable when the customer should immediately receive member pricing and points.",
+            "memberCheckbox": "Member",
+            "initialTier": "Starting Tier",
+            "buttonTitle": "Add a new customer"
         }
     }
 }

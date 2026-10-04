@@ -113,7 +113,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                             }`}
                         >
                             <IconFilter size={18} />
-                            <span>Filter</span>
+                            <span>{t('common.buttons.filter')}</span>
                             {hasActiveFilters && (
                                 <span className="h-2 w-2 rounded-full bg-primary-500"></span>
                             )}
@@ -196,7 +196,7 @@ const History = ({ transactions, filters, warehouses = [] }) => {
                                         className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-primary-500 font-medium text-white transition-colors hover:bg-primary-600"
                                     >
                                         <IconSearch size={18} />
-                                        <span>Cari</span>
+                                        <span>{t('common.buttons.search')}</span>
                                     </button>
                                     {hasActiveFilters && (
                                         <button

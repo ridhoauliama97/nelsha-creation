@@ -50,7 +50,7 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
             const response = await axios.post(route('customers.storeAjax'), form);
 
             if (response.data.success) {
-                toast.success('Pelanggan berhasil ditambahkan');
+                toast.success(t('pos.addCustomer.created'));
                 setForm({
                     name: '',
                     no_telp: '',
@@ -67,7 +67,7 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
                 setIsSubmitting(false);
             }
         } catch (err) {
-            console.error('Add customer error:', err);
+            console.error(t('pos.addCustomer.debugError'), err);
             if (err.response?.data?.errors) {
                 setErrors(err.response.data.errors);
             }
@@ -100,10 +100,8 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
                             <IconUserPlus size={20} />
                         </div>
                         <div>
-                            <h3 className="text-lg font-semibold">Tambah Pelanggan</h3>
-                            <p className="text-sm text-white/80">
-                                Daftarkan pelanggan baru atau aktifkan sebagai member
-                            </p>
+                            <h3 className="text-lg font-semibold">{t('pos.addCustomer.title')}</h3>
+                            <p className="text-sm text-white/80">{t('pos.addCustomer.subtitle')}</p>
                         </div>
                     </div>
                     <button
@@ -119,7 +117,8 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
                     {/* Name */}
                     <div>
                         <label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Nama Pelanggan <span className="text-danger-500">*</span>
+                            {t('pos.addCustomer.nameLabel')}{' '}
+                            <span className="text-danger-500">*</span>
                         </label>
                         <input
                             type="text"
@@ -142,7 +141,8 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
                     {/* Phone */}
                     <div>
                         <label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                            No. Telepon <span className="text-danger-500">*</span>
+                            {t('pos.addCustomer.phoneLabel')}{' '}
+                            <span className="text-danger-500">*</span>
                         </label>
                         <input
                             type="tel"
@@ -191,11 +191,10 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
                                 </div>
                                 <div>
                                     <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                                        Registrasi Member
+                                        {t('pos.addCustomer.memberRegistration')}
                                     </p>
                                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                                        Aktifkan jika pelanggan perlu langsung menerima benefit
-                                        harga dan poin member.
+                                        {t('pos.addCustomer.memberRegistrationHint')}
                                     </p>
                                 </div>
                             </div>
@@ -211,14 +210,14 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
                                     }
                                     className="h-4 w-4 rounded border-slate-300 text-primary-500"
                                 />
-                                Member
+                                {t('pos.addCustomer.memberCheckbox')}
                             </label>
                         </div>
 
                         {form.is_loyalty_member ? (
                             <div className="mt-4">
                                 <label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Tier Awal
+                                    {t('pos.addCustomer.initialTier')}
                                 </label>
                                 <Select
                                     value={form.loyalty_tier}
@@ -255,7 +254,7 @@ export default function AddCustomerModal({ isOpen, onClose, onSuccess, tierOptio
                             {isSubmitting ? (
                                 <>
                                     <IconLoader2 size={18} className="animate-spin" />
-                                    Menyimpan...
+                                    {t('common.labels.processing')}
                                 </>
                             ) : (
                                 <>
@@ -282,10 +281,10 @@ export function AddCustomerButton({ onClick, className = '' }) {
             type="button"
             onClick={onClick}
             className={`flex h-12 items-center gap-2 rounded-xl border-2 border-dashed border-primary-300 px-4 font-medium text-primary-600 transition-colors hover:bg-primary-50 dark:border-primary-700 dark:text-primary-400 dark:hover:bg-primary-950/30 ${className}`}
-            title="Tambah pelanggan baru"
+            title={t('pos.addCustomer.buttonTitle')}
         >
             <IconUserPlus size={18} />
-            <span className="hidden sm:inline">Tambah</span>
+            <span className="hidden sm:inline">{t('common.buttons.add')}</span>
         </button>
     );
 }

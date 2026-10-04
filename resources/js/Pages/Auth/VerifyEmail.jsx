@@ -25,7 +25,7 @@ export default function VerifyEmail({ status, botGuard }) {
 
     return (
         <>
-            <Head title="Verifikasi Email" />
+            <Head title={t('auth.verifyEmail.headTitle')} />
 
             <div className="flex min-h-screen bg-slate-50 dark:bg-slate-950">
                 <div className="flex flex-1 items-center justify-center p-8">
@@ -36,7 +36,7 @@ export default function VerifyEmail({ status, botGuard }) {
                                     <IconShoppingCart size={24} className="text-white" />
                                 </div>
                                 <span className="text-2xl font-bold text-slate-900 dark:text-white">
-                                    Aplikasi Kasir
+                                    {t('auth.register.appName')}
                                 </span>
                             </Link>
 
@@ -48,25 +48,22 @@ export default function VerifyEmail({ status, botGuard }) {
                             </div>
 
                             <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
-                                Verifikasi Email Anda
+                                {t('auth.verifyEmail.title')}
                             </h1>
                             <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-400">
-                                Sebelum masuk ke dashboard, klik link verifikasi yang sudah kami
-                                kirim ke email Anda. Jika email belum diterima, kirim ulang dari
-                                halaman ini.
+                                {t('auth.verifyEmail.body')}
                             </p>
                         </div>
 
                         {status === 'verification-link-sent' && (
                             <div className="mb-6 rounded-xl bg-success-50 p-4 text-sm text-success-700 dark:bg-success-950/50 dark:text-success-400">
-                                Link verifikasi baru sudah dikirim ke email Anda.
+                                {t('auth.verifyEmail.resentNotice')}
                             </div>
                         )}
 
                         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                             <div className="mb-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-600 dark:bg-slate-800/80 dark:text-slate-300">
-                                Pastikan juga memeriksa folder spam atau promotion jika email belum
-                                terlihat di inbox.
+                                {t('auth.verifyEmail.spamHint')}
                             </div>
                             {errors.human && (
                                 <div className="mb-5 rounded-xl bg-danger-50 px-4 py-3 text-sm text-danger-600 dark:bg-danger-950/40 dark:text-danger-300">
@@ -88,12 +85,12 @@ export default function VerifyEmail({ status, botGuard }) {
                                     {processing ? (
                                         <>
                                             <IconLoader2 size={20} className="animate-spin" />
-                                            Mengirim ulang...
+                                            {t('auth.verifyEmail.resending')}
                                         </>
                                     ) : (
                                         <>
                                             <IconRefresh size={18} />
-                                            Kirim Ulang Email Verifikasi
+                                            {t('auth.verifyEmail.resendAction')}
                                         </>
                                     )}
                                 </button>
@@ -117,22 +114,23 @@ export default function VerifyEmail({ status, botGuard }) {
                         <div className="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-2xl bg-white/20">
                             <IconMailCheck size={48} />
                         </div>
-                        <h2 className="mb-4 text-3xl font-bold">Aktivasi Akun Lebih Aman</h2>
-                        <p className="text-lg opacity-90">
-                            Verifikasi email membantu memastikan hanya akun yang valid yang dapat
-                            mengakses dashboard dan data operasional toko.
-                        </p>
+                        <h2 className="mb-4 text-3xl font-bold">
+                            {t('auth.verifyEmail.safetyTitle')}
+                        </h2>
+                        <p className="text-lg opacity-90">{t('auth.verifyEmail.safetyBody')}</p>
                         <div className="mt-8 flex flex-wrap justify-center gap-3">
-                            {['Akses Terverifikasi', 'Perlindungan Akun', 'Dashboard Aman'].map(
-                                (item, index) => (
-                                    <span
-                                        key={index}
-                                        className="rounded-full bg-white/20 px-4 py-2 text-sm font-medium"
-                                    >
-                                        {item}
-                                    </span>
-                                )
-                            )}
+                            {[
+                                t('auth.verifyEmail.benefits.verifiedAccess'),
+                                t('auth.verifyEmail.benefits.accountProtection'),
+                                t('auth.verifyEmail.benefits.safeDashboard'),
+                            ].map((item, index) => (
+                                <span
+                                    key={index}
+                                    className="rounded-full bg-white/20 px-4 py-2 text-sm font-medium"
+                                >
+                                    {item}
+                                </span>
+                            ))}
                         </div>
                     </div>
                 </div>

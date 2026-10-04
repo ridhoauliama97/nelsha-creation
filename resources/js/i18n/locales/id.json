@@ -318,6 +318,22 @@
                 "secure": "Aman & Terpercaya",
                 "complete": "Fitur Lengkap"
             }
+        },
+        "verifyEmail": {
+            "headTitle": "Verifikasi Email",
+            "title": "Verifikasi Email Anda",
+            "body": "Sebelum masuk ke dashboard, klik link verifikasi yang sudah kami kirim ke email Anda. Jika email belum diterima, kirim ulang dari halaman ini.",
+            "resentNotice": "Link verifikasi baru sudah dikirim ke email Anda.",
+            "spamHint": "Pastikan juga memeriksa folder spam atau promotion jika email belum terlihat di inbox.",
+            "resending": "Mengirim ulang...",
+            "resendAction": "Kirim Ulang Email Verifikasi",
+            "safetyTitle": "Aktivasi Akun Lebih Aman",
+            "safetyBody": "Verifikasi email membantu memastikan hanya akun yang valid yang dapat mengakses dashboard dan data operasional toko.",
+            "benefits": {
+                "verifiedAccess": "Akses Terverifikasi",
+                "accountProtection": "Perlindungan Akun",
+                "safeDashboard": "Dashboard Aman"
+            }
         }
     },
     "sidebar": {
@@ -878,7 +894,9 @@
         "productAddedWithUnit_other": "{{name}} ({{unit}}) ditambahkan",
         "calculatingPromo": "Menghitung Promo...",
         "completeTransaction": "Selesaikan Transaksi",
-        "paymentAmount": "Jumlah Bayar"
+        "paymentAmount": "Jumlah Bayar",
+        "outOfStock": "{{name}} stok habis",
+        "productNotFoundNamed": "Produk tidak ditemukan: {{barcode}}"
     },
     "receivables": {
         "title": "Piutang",
@@ -3214,6 +3232,21 @@
                 "awaitingApproval": "Menunggu Approval"
             },
             "headTitle": "Invoice {{invoice}}"
+        }
+    },
+    "pos": {
+        "addCustomer": {
+            "created": "Pelanggan berhasil ditambahkan",
+            "debugError": "Add customer error:",
+            "title": "Tambah Pelanggan",
+            "subtitle": "Daftarkan pelanggan baru atau aktifkan sebagai member",
+            "nameLabel": "Nama Pelanggan",
+            "phoneLabel": "No. Telepon",
+            "memberRegistration": "Registrasi Member",
+            "memberRegistrationHint": "Aktifkan jika pelanggan perlu langsung menerima benefit harga dan poin member.",
+            "memberCheckbox": "Member",
+            "initialTier": "Tier Awal",
+            "buttonTitle": "Tambah pelanggan baru"
         }
     }
 }

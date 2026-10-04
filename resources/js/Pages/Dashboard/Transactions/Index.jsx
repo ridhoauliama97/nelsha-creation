@@ -133,10 +133,10 @@ export default function Index({
                     handleAddToCart(product);
                     toast.success(`${product.title} ditambahkan (barcode)`);
                 } else {
-                    toast.error(`${product.title} stok habis`);
+                    toast.error(t('transactions.outOfStock', { name: product.title }));
                 }
             } else {
-                toast.error(`Produk tidak ditemukan: ${barcode}`);
+                toast.error(t('transactions.productNotFoundNamed', { barcode }));
             }
         },
         [products]
