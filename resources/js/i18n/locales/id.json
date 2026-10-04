@@ -3118,5 +3118,26 @@
             "security": "Keamanan",
             "securityHint": "Percobaan login gagal ke sistem (khusus super-admin)."
         }
+    },
+    "receipt": {
+        "thermal": {
+            "yourStore": "TOKO ANDA",
+            "number": "No:",
+            "date": "Tgl:",
+            "cashier": "Kasir:",
+            "customer": "Pelanggan:",
+            "promo": "Promo",
+            "redeemPoints": "Redeem Poin",
+            "vat": "PPN",
+            "vatShort": "PPN",
+            "discountShort": "Disc",
+            "pointsShort": "Poin",
+            "total": "TOTAL",
+            "paid": "Bayar ({{method}})",
+            "paidShort": "Bayar",
+            "thanks": "Terima kasih",
+            "noExchangeOne": "Barang yang sudah dibeli",
+            "noExchangeTwo": "tidak dapat ditukar/dikembalikan"
+        }
     }
 }

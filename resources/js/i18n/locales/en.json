@@ -3143,5 +3143,26 @@
             "security": "Security",
             "securityHint": "Failed login attempts (super-admins only)."
         }
+    },
+    "receipt": {
+        "thermal": {
+            "yourStore": "YOUR STORE",
+            "number": "No:",
+            "date": "Date:",
+            "cashier": "Cashier:",
+            "customer": "Customer:",
+            "promo": "Promo",
+            "redeemPoints": "Points Redeemed",
+            "vat": "VAT",
+            "vatShort": "VAT",
+            "discountShort": "Disc",
+            "pointsShort": "Pts",
+            "total": "TOTAL",
+            "paid": "Paid ({{method}})",
+            "paidShort": "Paid",
+            "thanks": "Thank you",
+            "noExchangeOne": "Goods that have been bought",
+            "noExchangeTwo": "cannot be exchanged or returned"
+        }
     }
 }

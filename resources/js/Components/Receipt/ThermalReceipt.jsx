@@ -9,15 +9,17 @@
  * - Compact layout
  */
 import SimpleBarcode from '@/Components/Receipt/SimpleBarcode';
+import { useTranslation } from 'react-i18next';
 
 export default function ThermalReceipt({
     transaction,
-    storeName = 'TOKO ANDA',
+    storeName = '',
     storeAddress = '',
     storePhone = '',
     storeEmail = '',
     storeWebsite = '',
 }) {
+    const { t } = useTranslation();
     const formatPrice = (price = 0) => {
         return 'Rp ' + Number(price || 0).toLocaleString('id-ID');
     };
@@ -82,20 +84,20 @@ export default function ThermalReceipt({
             {/* Invoice Info */}
             <div className="my-1">
                 <div className="flex justify-between">
-                    <span>No:</span>
+                    <span>{t('receipt.thermal.number')}</span>
                     <span>{transaction?.invoice}</span>
                 </div>
                 <div className="flex justify-between">
-                    <span>Tgl:</span>
+                    <span>{t('receipt.thermal.date')}</span>
                     <span>{formatDate(transaction?.created_at)}</span>
                 </div>
                 <div className="flex justify-between">
-                    <span>Kasir:</span>
+                    <span>{t('receipt.thermal.cashier')}</span>
                     <span>{transaction?.cashier?.name || '-'}</span>
                 </div>
                 <div className="flex justify-between">
-                    <span>Pelanggan:</span>
-                    <span>{transaction?.customer?.name || 'Umum'}</span>
+                    <span>{t('receipt.thermal.customer')}</span>
+                    <span>{transaction?.customer?.name || t('transactions.generalCustomer')}</span>
                 </div>
             </div>
 
@@ -139,18 +141,18 @@ export default function ThermalReceipt({
             {/* Totals */}
             <div className="my-1">
                 <div className="flex justify-between">
-                    <span>Subtotal</span>
+                    <span>{t('transactions.subtotal')}</span>
                     <span>{formatPrice(subtotal)}</span>
                 </div>
                 {promoDiscount > 0 && (
                     <div className="flex justify-between">
-                        <span>Promo</span>
+                        <span>{t('receipt.thermal.promo')}</span>
                         <span>-{formatPrice(promoDiscount)}</span>
                     </div>
                 )}
                 {discount > 0 && (
                     <div className="flex justify-between">
-                        <span>Diskon Manual</span>
+                        <span>{t('transactions.manualDiscount')}</span>
                         <span>-{formatPrice(discount)}</span>
                     </div>
                 )}
@@ -162,24 +164,27 @@ export default function ThermalReceipt({
                 )}
                 {loyaltyDiscount > 0 && (
                     <div className="flex justify-between">
-                        <span>Redeem Poin</span>
+                        <span>{t('receipt.thermal.redeemPoints')}</span>
                         <span>-{formatPrice(loyaltyDiscount)}</span>
                     </div>
                 )}
                 {shipping > 0 && (
                     <div className="flex justify-between">
-                        <span>Ongkir</span>
+                        <span>{t('transactions.shippingCost')}</span>
                         <span>{formatPrice(shipping)}</span>
                     </div>
                 )}
                 {Number(transaction?.tax_total || 0) > 0 && (
                     <div className="flex justify-between">
-                        <span>PPN {Number(transaction?.tax_rate || 11).toFixed(0)}%</span>
+                        <span>
+                            {t('receipt.thermal.vat')}{' '}
+                            {Number(transaction?.tax_rate || 11).toFixed(0)}%
+                        </span>
                         <span>{formatPrice(transaction?.tax_total)}</span>
                     </div>
                 )}
                 <div className="flex justify-between text-sm font-bold">
-                    <span>TOTAL</span>
+                    <span>{t('receipt.thermal.total')}</span>
                     <span>{formatPrice(total)}</span>
                 </div>
             </div>
@@ -189,12 +194,12 @@ export default function ThermalReceipt({
             {/* Payment Info */}
             <div className="my-1">
                 <div className="flex justify-between">
-                    <span>Bayar ({paymentMethod})</span>
+                    <span>{t('receipt.thermal.paid', { method: paymentMethod })}</span>
                     <span>{formatPrice(cash)}</span>
                 </div>
                 {change > 0 && (
                     <div className="flex justify-between font-bold">
-                        <span>Kembali</span>
+                        <span>{t('transactions.change')}</span>
                         <span>{formatPrice(change)}</span>
                     </div>
                 )}
@@ -204,9 +209,9 @@ export default function ThermalReceipt({
 
             {/* Footer */}
             <div className="mt-2 text-center">
-                <p className="text-xs">Terima kasih</p>
-                <p className="text-xs">Barang yang sudah dibeli</p>
-                <p className="text-xs">tidak dapat ditukar/dikembalikan</p>
+                <p className="text-xs">{t('receipt.thermal.thanks')}</p>
+                <p className="text-xs">{t('receipt.thermal.noExchangeOne')}</p>
+                <p className="text-xs">{t('receipt.thermal.noExchangeTwo')}</p>
                 <p className="mt-1 text-xs">#{transaction?.invoice}</p>
                 <SimpleBarcode value={transaction?.invoice} />
             </div>
@@ -235,11 +240,16 @@ export default function ThermalReceipt({
  */
 export function ThermalReceipt58mm({
     transaction,
-    storeName = 'TOKO',
+    storeName = '',
     storePhone = '',
     storeEmail = '',
     storeWebsite = '',
 }) {
+    const { t } = useTranslation();
+
+    // Same fallback rule as the 80mm layout above.
+    const name = storeName || t('receipt.thermal.yourStore');
+
     const formatPrice = (price = 0) => {
         return 'Rp' + Number(price || 0).toLocaleString('id-ID');
     };
@@ -265,7 +275,7 @@ export function ThermalReceipt58mm({
             style={{ width: '58mm', padding: '2mm' }}
         >
             <div className="text-center">
-                <p className="font-bold">{storeName}</p>
+                <p className="font-bold">{name}</p>
                 {storePhone && <p>{storePhone}</p>}
                 {storeEmail && <p className="text-[10px]">{storeEmail}</p>}
                 {storeWebsite && <p className="text-[10px]">{storeWebsite}</p>}
@@ -286,7 +296,7 @@ export function ThermalReceipt58mm({
                         <p className="truncate">{item.product?.title}</p>
                         {Number(item.discount_total || 0) > 0 && baseUnitPrice > unitPrice && (
                             <div className="flex justify-between text-[9px] text-slate-500">
-                                <span>Promo</span>
+                                <span>{t('receipt.thermal.promo')}</span>
                                 <span>{formatPrice(baseUnitPrice)}</span>
                             </div>
                         )}
@@ -302,7 +312,7 @@ export function ThermalReceipt58mm({
 
             <pre>{line}</pre>
             <div className="flex justify-between">
-                <span>Subtotal</span>
+                <span>{t('transactions.subtotal')}</span>
                 <span>
                     {formatPrice(
                         (transaction?.grand_total || 0) +
@@ -317,13 +327,13 @@ export function ThermalReceipt58mm({
             </div>
             {promoDiscount > 0 && (
                 <div className="flex justify-between">
-                    <span>Promo</span>
+                    <span>{t('receipt.thermal.promo')}</span>
                     <span>-{formatPrice(promoDiscount)}</span>
                 </div>
             )}
             {Number(transaction?.discount || 0) > 0 && (
                 <div className="flex justify-between">
-                    <span>Disc</span>
+                    <span>{t('receipt.thermal.discountShort')}</span>
                     <span>-{formatPrice(transaction?.discount)}</span>
                 </div>
             )}
@@ -335,36 +345,36 @@ export function ThermalReceipt58mm({
             )}
             {loyaltyDiscount > 0 && (
                 <div className="flex justify-between">
-                    <span>Poin</span>
+                    <span>{t('receipt.thermal.pointsShort')}</span>
                     <span>-{formatPrice(loyaltyDiscount)}</span>
                 </div>
             )}
             {Number(transaction?.shipping_cost || 0) > 0 && (
                 <div className="flex justify-between">
-                    <span>Ongkir</span>
+                    <span>{t('transactions.shippingCost')}</span>
                     <span>{formatPrice(transaction?.shipping_cost)}</span>
                 </div>
             )}
             {Number(transaction?.tax_total || 0) > 0 && (
                 <div className="flex justify-between">
-                    <span>PPN</span>
+                    <span>{t('receipt.thermal.vatShort')}</span>
                     <span>{formatPrice(transaction?.tax_total)}</span>
                 </div>
             )}
             <div className="flex justify-between font-bold">
-                <span>TOTAL</span>
+                <span>{t('receipt.thermal.total')}</span>
                 <span>{formatPrice(transaction?.grand_total)}</span>
             </div>
             <div className="flex justify-between">
-                <span>Bayar</span>
+                <span>{t('receipt.thermal.paidShort')}</span>
                 <span>{formatPrice(transaction?.cash)}</span>
             </div>
             <div className="flex justify-between">
-                <span>Kembali</span>
+                <span>{t('transactions.change')}</span>
                 <span>{formatPrice(transaction?.change)}</span>
             </div>
             <pre>{line}</pre>
-            <p className="text-center">Terima kasih!</p>
+            <p className="text-center">{t('receipt.thermal.thanks')}</p>
             <SimpleBarcode value={transaction?.invoice} divisor={4} barClassName="h-8 bg-black" />
 
             <style>{`
