@@ -834,7 +834,40 @@
         "noData": "Belum ada data piutang.",
         "noInvoices": "Belum ada data nota barang.",
         "agingLoadFailed": "Gagal memuat data aging",
-        "searchPlaceholder": "Cari invoice / nomor nota"
+        "searchPlaceholder": "Cari invoice / nomor nota",
+        "show": {
+            "headTitle": "Nota {{invoice}}",
+            "dueDate": "Jatuh Tempo",
+            "paid": "Terbayar",
+            "remaining": "Sisa",
+            "paymentHistory": "Riwayat Pembayaran",
+            "addPayment": "Tambah Pembayaran",
+            "noPayments": "Belum ada pembayaran.",
+            "noteDetails": "Detail Nota",
+            "transactionId": "ID Transaksi",
+            "collectionNotes": "Catatan Penagihan",
+            "collectionNotesPlaceholder": "Catatan proses penagihan...",
+            "saveNotes": "Simpan Catatan",
+            "amount": "Nominal",
+            "paidAt": "Tanggal Bayar",
+            "bankOption": "{{name}} - {{number}}",
+            "pickBank": "Pilih rekening",
+            "paymentNotePlaceholder": "Catatan pembayaran",
+            "savePayment": "Simpan Pembayaran",
+            "previewPdf": "Preview / PDF",
+            "previewTitle": "Preview Nota Barang",
+            "pdfPrint": "PDF / Cetak",
+            "notesSaved": "Catatan penagihan berhasil disimpan",
+            "notesSaveFailed": "Gagal menyimpan catatan penagihan",
+            "shareMessage": "Invoice {{invoice}} - Total {{total}} - Sisa {{remaining}}",
+            "methodUnknown": "metode",
+            "status": {
+                "paid": "Lunas",
+                "partial": "Parsial",
+                "overdue": "Jatuh Tempo",
+                "unpaid": "Belum Lunas"
+            }
+        }
     },
     "salesReturns": {
         "title": "Retur Penjualan",
@@ -875,7 +908,41 @@
         "notOpenTitle": "Shift kasir belum dibuka",
         "notOpenDescription": "Buka shift terlebih dulu untuk mengaktifkan transaksi, keranjang, dan cash closing.",
         "openNow": "Buka Shift Sekarang",
-        "viewHistory": "Lihat Histori Shift"
+        "viewHistory": "Lihat Histori Shift",
+        "show": {
+            "headTitle": "Shift #{{id}}",
+            "backToHistory": "Kembali ke histori shift",
+            "printZReport": "Cetak Laporan Z",
+            "openingCash": "Modal Awal",
+            "expectedCash": "Expected Cash",
+            "cashSales": "Penjualan Tunai",
+            "cashRefunds": "Refund Tunai",
+            "warehouse": "Gudang / Cabang",
+            "openedBy": "Dibuka Oleh",
+            "closedAt": "Waktu Tutup",
+            "closedBy": "Ditutup Oleh",
+            "totalTransactions": "Total Transaksi",
+            "totalReturns": "Total Retur",
+            "nonCashSales": "Penjualan Non Tunai",
+            "nonCashRefunds": "Refund Non Tunai",
+            "shiftNotes": "Catatan Shift",
+            "closingNotes": "Catatan Closing",
+            "noOpeningNotes": "Tidak ada catatan pembukaan.",
+            "noClosingNotes": "Tidak ada catatan penutupan.",
+            "cashClosing": "Cash Closing",
+            "actualCash": "Actual Cash",
+            "closeShift": "Tutup Shift",
+            "closeShiftHint": "Input kas fisik akhir untuk finalisasi cash closing.",
+            "physicalCash": "Kas Fisik Aktual",
+            "closingDifference": "Selisih closing: {{amount}}",
+            "finaliseClosing": "Finalisasi Closing",
+            "status": {
+                "open": "Shift Aktif",
+                "forceClosed": "Force Closed",
+                "closed": "Shift Closed"
+            },
+            "summary": "Ringkasan Shift"
+        }
     },
     "stock": {
         "opname": {
@@ -979,7 +1046,30 @@
         "document": "Dokumen",
         "notePlaceholder": "Catatan tambahan (opsional)",
         "searchPlaceholder": "Cari nomor dokumen",
-        "noData": "Belum ada data hutang."
+        "noData": "Belum ada data hutang.",
+        "show": {
+            "headTitle": "Hutang {{number}}",
+            "dueDate": "Jatuh Tempo",
+            "paymentHistory": "Riwayat Pembayaran",
+            "addPayment": "Tambah Pembayaran",
+            "noPayments": "Belum ada pembayaran.",
+            "debtDetails": "Detail Hutang",
+            "paidAt": "Tanggal Bayar",
+            "bankOption": "{{name}} - {{number}}",
+            "pickBank": "Pilih rekening",
+            "paymentNotePlaceholder": "Catatan pembayaran",
+            "savePayment": "Simpan Pembayaran",
+            "previewPdf": "Preview / PDF",
+            "previewTitle": "Preview Hutang",
+            "pdfPrint": "PDF / Cetak",
+            "methodUnknown": "metode",
+            "status": {
+                "paid": "Lunas",
+                "partial": "Parsial",
+                "overdue": "Jatuh Tempo",
+                "unpaid": "Belum Lunas"
+            }
+        }
     },
     "pricingRules": {
         "title": "Aturan Harga",

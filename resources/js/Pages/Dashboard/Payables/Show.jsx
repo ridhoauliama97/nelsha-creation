@@ -1,30 +1,22 @@
 import { useEffect, useState, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Select from '@/Components/Dashboard/Select';
 import { IconArrowLeft, IconCreditCard, IconCash, IconPrinter } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
 import { useAuthorization } from '@/Utils/authorization';
-
-const formatCurrency = (value = 0) =>
-    new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(value);
+import { formatCurrency, formatDate as localeDate } from '@/Utils/format';
 
 const formatDate = (value) => {
     if (!value) return '-';
     const d = new Date(value);
     if (Number.isNaN(d.getTime())) return value;
-    return d.toLocaleDateString('id-ID', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-    });
+    return localeDate(d);
 };
 
 export default function PayableShow({ payable, bankAccounts = [] }) {
+    const { t } = useTranslation();
     const { flash, storeProfile } = usePage().props;
     const { can } = useAuthorization();
     const [showForm, setShowForm] = useState(false);
@@ -48,13 +40,29 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
         const base = 'px-2 py-1 text-xs font-semibold rounded-full';
         switch (value) {
             case 'paid':
-                return <span className={`${base} bg-success-100 text-success-700`}>Lunas</span>;
+                return (
+                    <span className={`${base} bg-success-100 text-success-700`}>
+                        {t('payables.show.status.paid')}
+                    </span>
+                );
             case 'partial':
-                return <span className={`${base} bg-primary-100 text-primary-700`}>Parsial</span>;
+                return (
+                    <span className={`${base} bg-primary-100 text-primary-700`}>
+                        {t('payables.show.status.partial')}
+                    </span>
+                );
             case 'overdue':
-                return <span className={`${base} bg-rose-100 text-rose-700`}>Jatuh Tempo</span>;
+                return (
+                    <span className={`${base} bg-rose-100 text-rose-700`}>
+                        {t('payables.show.status.overdue')}
+                    </span>
+                );
             default:
-                return <span className={`${base} bg-amber-100 text-amber-700`}>Belum Lunas</span>;
+                return (
+                    <span className={`${base} bg-amber-100 text-amber-700`}>
+                        {t('payables.show.status.unpaid')}
+                    </span>
+                );
         }
     };
 
@@ -71,7 +79,7 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
 
     return (
         <>
-            <Head title={`Hutang ${payable.document_number}`} />
+            <Head title={t('payables.show.headTitle', { number: payable.document_number })} />
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
@@ -112,7 +120,7 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                 )}
                             </div>
                             <div className="text-right">
-                                <p className="text-slate-500">Jatuh Tempo</p>
+                                <p className="text-slate-500">{t('payables.show.dueDate')}</p>
                                 <p className="font-semibold text-slate-800 dark:text-white">
                                     {formatDate(payable.due_date)}
                                 </p>
@@ -140,14 +148,15 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                         </div>
                         <div className="flex items-center justify-between">
                             <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                                Riwayat Pembayaran
+                                {t('payables.show.paymentHistory')}
                             </p>
                             {payable.status !== 'paid' && canPayPayable && (
                                 <button
+                                    type="button"
                                     onClick={() => setShowForm(!showForm)}
-                                    className="rounded-xl bg-primary-500 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-600"
+                                    className="h-11 rounded-xl bg-primary-500 px-3 text-sm font-semibold text-white transition-colors hover:bg-primary-600"
                                 >
-                                    Tambah Pembayaran
+                                    {t('payables.show.addPayment')}
                                 </button>
                             )}
                         </div>
@@ -164,7 +173,8 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                                 {formatCurrency(pay.amount)}
                                             </p>
                                             <p className="text-xs text-slate-500">
-                                                {formatDate(pay.paid_at)} • {pay.method || 'metode'}
+                                                {formatDate(pay.paid_at)} •{' '}
+                                                {pay.method || t('payables.show.methodUnknown')}
                                                 {pay.bank_account &&
                                                     ` • ${pay.bank_account.bank_name}`}
                                             </p>
@@ -180,14 +190,16 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                     </div>
                                 ))
                             ) : (
-                                <div className="text-sm text-slate-500">Belum ada pembayaran.</div>
+                                <div className="text-sm text-slate-500">
+                                    {t('payables.show.noPayments')}
+                                </div>
                             )}
                         </div>
                     </div>
 
                     <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 print:hidden">
                         <p className="mb-3 text-sm font-semibold text-slate-800 dark:text-white">
-                            Detail Hutang
+                            {t('payables.show.debtDetails')}
                         </p>
                         <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
                             <div className="flex justify-between">
@@ -197,7 +209,7 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                 </span>
                             </div>
                             <div className="flex justify-between">
-                                <span>Jatuh Tempo</span>
+                                <span>{t('payables.show.dueDate')}</span>
                                 <span>{formatDate(payable.due_date)}</span>
                             </div>
                             <div className="flex justify-between">
@@ -228,7 +240,7 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                 </div>
                                 <div>
                                     <label className="text-sm font-medium text-slate-700 dark:text-slate-200">
-                                        Tanggal Bayar
+                                        {t('payables.show.paidAt')}
                                     </label>
                                     <input
                                         type="date"
@@ -274,23 +286,26 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                             onChange={(value) => setData('bank_account_id', value)}
                                             options={bankAccounts.map((bank) => ({
                                                 value: bank.id,
-                                                label: `${bank.bank_name} - ${bank.account_number}`,
+                                                label: t('payables.show.bankOption', {
+                                                    name: bank.bank_name,
+                                                    number: bank.account_number,
+                                                }),
                                             }))}
-                                            placeholder="Pilih rekening"
+                                            placeholder={t('payables.show.pickBank')}
                                             className="w-full"
                                         />
                                     </div>
                                 )}
                                 <div>
                                     <label className="text-sm font-medium text-slate-700 dark:text-slate-200">
-                                        Catatan (opsional)
+                                        {t('common.labels.optional')}
                                     </label>
                                     <textarea
                                         rows={2}
                                         value={data.note}
                                         onChange={(e) => setData('note', e.target.value)}
                                         className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800"
-                                        placeholder="Catatan pembayaran"
+                                        placeholder={t('payables.show.paymentNotePlaceholder')}
                                     />
                                 </div>
                                 <button
@@ -298,18 +313,19 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                     disabled={processing}
                                     className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary-500 text-sm font-semibold text-white transition-colors hover:bg-primary-600 disabled:opacity-50"
                                 >
-                                    Simpan Pembayaran
+                                    {t('payables.show.savePayment')}
                                 </button>
                             </form>
                         )}
 
                         <div className="mt-4">
                             <button
+                                type="button"
                                 onClick={() => setShowPreview(true)}
                                 className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-800 text-sm font-semibold text-white hover:bg-slate-900"
                             >
                                 <IconPrinter size={18} />
-                                Preview / PDF
+                                {t('payables.show.previewPdf')}
                             </button>
                         </div>
                     </div>
@@ -321,7 +337,9 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                     <div className="relative w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900">
                         <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-800">
                             <div>
-                                <p className="text-xs text-slate-500">Preview Hutang</p>
+                                <p className="text-xs text-slate-500">
+                                    {t('payables.show.previewTitle')}
+                                </p>
                                 <p className="text-sm font-semibold text-slate-800 dark:text-white">
                                     {payable.document_number}
                                 </p>
@@ -334,7 +352,7 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                     className="inline-flex items-center gap-2 rounded-lg bg-primary-500 px-3 py-2 text-sm font-semibold text-white hover:bg-primary-600"
                                 >
                                     <IconPrinter size={16} />
-                                    PDF / Cetak
+                                    {t('payables.show.pdfPrint')}
                                 </a>
                                 <button
                                     onClick={() => setShowPreview(false)}
@@ -426,7 +444,7 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
 
                                 <div className="mt-4">
                                     <p className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
-                                        Riwayat Pembayaran
+                                        {t('payables.show.paymentHistory')}
                                     </p>
                                     <div className="space-y-2 text-sm">
                                         {payable.payments?.length ? (
@@ -441,7 +459,8 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                                         </p>
                                                         <p className="text-xs text-slate-500">
                                                             {formatDate(pay.paid_at)} •{' '}
-                                                            {pay.method || 'metode'}
+                                                            {pay.method ||
+                                                                t('payables.show.methodUnknown')}
                                                             {pay.bank_account &&
                                                                 ` • ${pay.bank_account.bank_name}`}
                                                         </p>
@@ -453,7 +472,7 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                             ))
                                         ) : (
                                             <div className="text-xs text-slate-500">
-                                                Belum ada pembayaran.
+                                                {t('payables.show.noPayments')}
                                             </div>
                                         )}
                                     </div>

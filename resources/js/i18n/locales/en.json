@@ -844,7 +844,40 @@
         "noData": "No receivable data yet.",
         "noInvoices": "No sales notes yet.",
         "agingLoadFailed": "Failed to load the aging data",
-        "searchPlaceholder": "Search invoice / note number"
+        "searchPlaceholder": "Search invoice / note number",
+        "show": {
+            "headTitle": "Note {{invoice}}",
+            "dueDate": "Due Date",
+            "paid": "Paid",
+            "remaining": "Remaining",
+            "paymentHistory": "Payment History",
+            "addPayment": "Add Payment",
+            "noPayments": "No payments yet.",
+            "noteDetails": "Note Details",
+            "transactionId": "Transaction ID",
+            "collectionNotes": "Collection Notes",
+            "collectionNotesPlaceholder": "Collection process notes...",
+            "saveNotes": "Save Notes",
+            "amount": "Amount",
+            "paidAt": "Payment Date",
+            "bankOption": "{{name}} - {{number}}",
+            "pickBank": "Pick an account",
+            "paymentNotePlaceholder": "Payment note",
+            "savePayment": "Save Payment",
+            "previewPdf": "Preview / PDF",
+            "previewTitle": "Sales Note Preview",
+            "pdfPrint": "PDF / Print",
+            "notesSaved": "Collection notes saved successfully",
+            "notesSaveFailed": "Failed to save the collection notes",
+            "shareMessage": "Invoice {{invoice}} - Total {{total}} - Remaining {{remaining}}",
+            "methodUnknown": "method",
+            "status": {
+                "paid": "Paid",
+                "partial": "Partial",
+                "overdue": "Overdue",
+                "unpaid": "Unpaid"
+            }
+        }
     },
     "salesReturns": {
         "title": "Sales Returns",
@@ -885,7 +918,41 @@
         "notOpenTitle": "The cashier shift has not been opened",
         "notOpenDescription": "Open a shift first to enable transactions, the cart and cash closing.",
         "openNow": "Open Shift Now",
-        "viewHistory": "View Shift History"
+        "viewHistory": "View Shift History",
+        "show": {
+            "headTitle": "Shift #{{id}}",
+            "backToHistory": "Back to shift history",
+            "printZReport": "Print Z-Report",
+            "openingCash": "Opening Cash",
+            "expectedCash": "Expected Cash",
+            "cashSales": "Cash Sales",
+            "cashRefunds": "Cash Refunds",
+            "warehouse": "Warehouse / Branch",
+            "openedBy": "Opened By",
+            "closedAt": "Closed At",
+            "closedBy": "Closed By",
+            "totalTransactions": "Total Transactions",
+            "totalReturns": "Total Returns",
+            "nonCashSales": "Non-Cash Sales",
+            "nonCashRefunds": "Non-Cash Refunds",
+            "shiftNotes": "Shift Notes",
+            "closingNotes": "Closing Notes",
+            "noOpeningNotes": "No opening notes.",
+            "noClosingNotes": "No closing notes.",
+            "cashClosing": "Cash Closing",
+            "actualCash": "Actual Cash",
+            "closeShift": "Close Shift",
+            "closeShiftHint": "Enter the final physical cash to finalise the cash closing.",
+            "physicalCash": "Actual Physical Cash",
+            "closingDifference": "Closing difference: {{amount}}",
+            "finaliseClosing": "Finalise Closing",
+            "status": {
+                "open": "Shift Active",
+                "forceClosed": "Force Closed",
+                "closed": "Shift Closed"
+            },
+            "summary": "Shift Summary"
+        }
     },
     "stock": {
         "opname": {
@@ -989,7 +1056,30 @@
         "document": "Document",
         "notePlaceholder": "Additional note (optional)",
         "searchPlaceholder": "Search document number",
-        "noData": "No payable data yet."
+        "noData": "No payable data yet.",
+        "show": {
+            "headTitle": "Debt {{number}}",
+            "dueDate": "Due Date",
+            "paymentHistory": "Payment History",
+            "addPayment": "Add Payment",
+            "noPayments": "No payments yet.",
+            "debtDetails": "Debt Details",
+            "paidAt": "Payment Date",
+            "bankOption": "{{name}} - {{number}}",
+            "pickBank": "Pick an account",
+            "paymentNotePlaceholder": "Payment note",
+            "savePayment": "Save Payment",
+            "previewPdf": "Preview / PDF",
+            "previewTitle": "Debt Preview",
+            "pdfPrint": "PDF / Print",
+            "methodUnknown": "method",
+            "status": {
+                "paid": "Paid",
+                "partial": "Partial",
+                "overdue": "Overdue",
+                "unpaid": "Unpaid"
+            }
+        }
     },
     "pricingRules": {
         "title": "Pricing Rules",
