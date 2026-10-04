@@ -1190,6 +1190,19 @@
             "place": "2. Order from the supplier to move the status to Ordered.",
             "receive": "3. Receive the goods from the Receive Goods menu.",
             "debt": "4. The supplier debt is recorded automatically."
+        },
+        "submitFailed": "Failed to create the purchase order",
+        "create": {
+            "headTitle": "Create Purchase Order",
+            "infoSection": "PO Information",
+            "pickSupplier": "Pick a Supplier",
+            "destinationWarehouse": "Destination Warehouse",
+            "documentNumber": "Document Number",
+            "documentPlaceholder": "Leave empty to auto-generate",
+            "notes": "PO Note",
+            "itemsTitle": "Purchase Items",
+            "emptyItems": "Search for a product above to add it to the PO.",
+            "save": "Save PO"
         }
     },
     "goodsReceivings": {
@@ -1202,7 +1215,24 @@
         "listCard": "Goods receipt list",
         "referencePO": "Reference PO",
         "receivedDate": "Received date",
-        "receivedBy": "Received by"
+        "receivedBy": "Received by",
+        "headTitle": "Receive Goods",
+        "backToList": "Back to the receiving list",
+        "pickPo": "Pick a Purchase Order",
+        "pickPoFirst": "Pick a purchase order first.",
+        "pickPoPlaceholder": "Pick an order that has been placed...",
+        "poOption": "{{number}} - {{supplier}}",
+        "poOptionNoSupplier": "{{number}} - No supplier",
+        "itemsTitle": "Received Items",
+        "qtyOrdered": "PO Qty",
+        "alreadyReceived": "Already Received",
+        "qtyReceived": "Qty Received",
+        "notesTitle": "Receiving Notes",
+        "notesPlaceholder": "Goods receiving notes (optional)",
+        "confirm": "Confirm Receiving",
+        "needAnItem": "Receive at least one item.",
+        "recordedSuccess": "Goods receiving recorded successfully",
+        "recordFailed": "Failed to record the receiving"
     },
     "supplierReturns": {
         "title": "Supplier Returns",
@@ -2865,5 +2895,41 @@
                 "receivableBehavior": "Receivable Behavior"
             }
         }
+    },
+    "errors": {
+        "401": {
+            "title": "Authentication Required",
+            "description": "Your session or access is no longer valid. Please sign in again to continue."
+        },
+        "403": {
+            "title": "Access Denied",
+            "description": "You do not have permission to open this page."
+        },
+        "404": {
+            "title": "Page Not Found",
+            "description": "The page you are looking for is unavailable, has moved, or the URL is incorrect."
+        },
+        "419": {
+            "title": "Session Expired",
+            "description": "The security session has ended. Reload the page and try again."
+        },
+        "429": {
+            "title": "Too Many Requests",
+            "description": "Your requests are temporarily rate limited. Wait a moment before trying again."
+        },
+        "500": {
+            "title": "Server Error",
+            "description": "Something went wrong on the system. Please try again in a few moments."
+        },
+        "503": {
+            "title": "Service Temporarily Unavailable",
+            "description": "The application is under maintenance or is not ready to serve this request yet."
+        },
+        "documentTitle": "{{status}} - {{title}}",
+        "errorWithStatus": "Error {{status}}",
+        "lightMode": "Light Mode",
+        "darkMode": "Dark Mode",
+        "stateBadge": "Error State",
+        "retryHint": "Make sure the URL, the access rights or the service status are correct before trying again."
     }
 }

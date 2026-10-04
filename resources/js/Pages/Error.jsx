@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 import {
     IconAlertTriangle,
     IconArrowLeft,
@@ -9,53 +10,61 @@ import {
 } from '@tabler/icons-react';
 import { useTheme } from '@/Context/ThemeSwitcherContext';
 
-const errorContent = {
+// A factory, not a constant: `t` is a hook and cannot be called at module scope. The
+// icon stays a module-scope value because it is a component reference, not copy.
+const errorContent = (t) => ({
     401: {
-        title: 'Autentikasi Dibutuhkan',
-        description: 'Sesi atau akses Anda tidak valid. Silakan masuk kembali untuk melanjutkan.',
+        title: t('errors.401.title'),
+        description: t('errors.401.description'),
         icon: IconLock,
     },
     403: {
-        title: 'Akses Ditolak',
-        description: 'Anda tidak memiliki izin untuk membuka halaman ini.',
+        title: t('errors.403.title'),
+        description: t('errors.403.description'),
         icon: IconLock,
     },
     404: {
-        title: 'Halaman Tidak Ditemukan',
-        description:
-            'Halaman yang Anda cari tidak tersedia, dipindahkan, atau URL yang dimasukkan tidak tepat.',
+        title: t('errors.404.title'),
+        description: t('errors.404.description'),
         icon: IconAlertTriangle,
     },
     419: {
-        title: 'Sesi Kedaluwarsa',
-        description: 'Sesi keamanan telah berakhir. Muat ulang halaman lalu coba kembali.',
+        title: t('errors.419.title'),
+        description: t('errors.419.description'),
         icon: IconRefresh,
     },
     429: {
-        title: 'Terlalu Banyak Permintaan',
-        description: 'Permintaan Anda dibatasi sementara. Tunggu sebentar sebelum mencoba lagi.',
+        title: t('errors.429.title'),
+        description: t('errors.429.description'),
         icon: IconAlertTriangle,
     },
     500: {
-        title: 'Terjadi Kesalahan Server',
-        description: 'Ada gangguan pada sistem. Silakan coba lagi dalam beberapa saat.',
+        title: t('errors.500.title'),
+        description: t('errors.500.description'),
         icon: IconServerOff,
     },
     503: {
-        title: 'Layanan Sementara Tidak Tersedia',
-        description: 'Aplikasi sedang dalam pemeliharaan atau belum siap melayani permintaan ini.',
+        title: t('errors.503.title'),
+        description: t('errors.503.description'),
         icon: IconServerOff,
     },
-};
+});
 
 export default function Error({ status, homeUrl, homeLabel }) {
+    const { t } = useTranslation();
     const { darkMode, themeSwitcher } = useTheme();
-    const content = errorContent[status] ?? errorContent[500];
+    const all = errorContent(t);
+    const content = all[status] ?? all[500];
     const Icon = content.icon;
 
     return (
         <>
-            <Head title={`${status} - ${content.title}`} />
+            <Head
+                title={t('errors.documentTitle', {
+                    status,
+                    title: content.title,
+                })}
+            />
 
             <div className="relative min-h-screen overflow-hidden bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-50">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18),transparent_45%),radial-gradient(circle_at_bottom_right,rgba(6,182,212,0.14),transparent_35%)] dark:bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.24),transparent_45%),radial-gradient(circle_at_bottom_right,rgba(6,182,212,0.16),transparent_35%)]" />
@@ -71,7 +80,7 @@ export default function Error({ status, homeUrl, homeLabel }) {
                                     Point of Sales
                                 </p>
                                 <p className="text-lg font-semibold text-slate-900 dark:text-white">
-                                    Error {status}
+                                    {t('errors.errorWithStatus', { status })}
                                 </p>
                             </div>
                         </Link>
@@ -82,7 +91,7 @@ export default function Error({ status, homeUrl, homeLabel }) {
                             className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-4 py-2 text-sm font-medium text-slate-600 backdrop-blur transition hover:border-primary-300 hover:text-primary-600 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-primary-700 dark:hover:text-primary-400"
                         >
                             <span className="h-2.5 w-2.5 rounded-full bg-primary-500" />
-                            {darkMode ? 'Mode Terang' : 'Mode Gelap'}
+                            {darkMode ? t('errors.lightMode') : t('errors.darkMode')}
                         </button>
                     </div>
 
@@ -125,7 +134,7 @@ export default function Error({ status, homeUrl, homeLabel }) {
 
                                 <div className="relative overflow-hidden rounded-[1.75rem] border border-slate-200 bg-gradient-to-br from-slate-100 via-white to-primary-50 p-8 dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-primary-950/40">
                                     <div className="absolute right-6 top-6 rounded-full border border-primary-200/60 bg-white/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.24em] text-primary-600 dark:border-primary-800 dark:bg-slate-900/80 dark:text-primary-400">
-                                        Error State
+                                        {t('errors.stateBadge')}
                                     </div>
 
                                     <div className="flex min-h-[260px] flex-col justify-between">
@@ -138,8 +147,7 @@ export default function Error({ status, homeUrl, homeLabel }) {
                                                 {status}
                                             </div>
                                             <div className="mt-4 rounded-2xl border border-slate-200 bg-white/80 p-4 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-400">
-                                                Pastikan URL, hak akses, atau status layanan sudah
-                                                sesuai sebelum mencoba lagi.
+                                                {t('errors.retryHint')}
                                             </div>
                                         </div>
                                     </div>

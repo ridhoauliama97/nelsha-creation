@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
@@ -20,6 +21,7 @@ const formatCurrency = (value = 0) =>
     }).format(value);
 
 export default function Create({ suppliers, products, warehouses = [] }) {
+    const { t } = useTranslation();
     const { data, setData, post, processing, errors } = useForm({
         supplier_id: '',
         warehouse_id: '',
@@ -37,7 +39,7 @@ export default function Create({ suppliers, products, warehouses = [] }) {
 
     const addItem = (product) => {
         if (data.items.some((i) => i.product_id === product.id)) {
-            toast.error('Produk sudah ada di daftar.');
+            toast.error(t('supplierReturns.create.duplicateProduct'));
             return;
         }
         setData('items', [
@@ -71,11 +73,11 @@ export default function Create({ suppliers, products, warehouses = [] }) {
     const submit = (e) => {
         e.preventDefault();
         if (data.items.length === 0) {
-            toast.error('Tambahkan minimal satu item.');
+            toast.error(t('supplierReturns.create.needAnItem'));
             return;
         }
         post(route('purchase-orders.store'), {
-            onError: () => toast.error('Gagal membuat purchase order'),
+            onError: () => toast.error(t('purchaseOrders.submitFailed')),
         });
     };
 
@@ -83,18 +85,18 @@ export default function Create({ suppliers, products, warehouses = [] }) {
 
     return (
         <>
-            <Head title="Buat Purchase Order" />
+            <Head title={t('purchaseOrders.create.headTitle')} />
             <div className="mb-6">
                 <Link
                     href={route('purchase-orders.index')}
                     className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
                 >
                     <IconArrowLeft size={16} />
-                    Kembali ke daftar PO
+                    {t('purchaseOrders.backToList')}
                 </Link>
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                     <IconShoppingCart size={28} className="text-primary-500" />
-                    Buat Purchase Order
+                    {t('purchaseOrders.create.headTitle')}
                 </h1>
             </div>
 
@@ -102,7 +104,7 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                 <div className="space-y-6">
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Informasi PO
+                            {t('purchaseOrders.create.infoSection')}
                         </h2>
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
                             <div>
@@ -113,32 +115,35 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                     value={data.supplier_id}
                                     onChange={(value) => setData('supplier_id', value)}
                                     options={suppliers.map((s) => ({ value: s.id, label: s.name }))}
-                                    placeholder="Pilih Supplier"
+                                    placeholder={t('purchaseOrders.create.pickSupplier')}
                                 />
                             </div>
                             <div>
                                 <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                                    Tujuan Gudang
+                                    {t('purchaseOrders.create.destinationWarehouse')}
                                 </label>
                                 <Select
                                     value={data.warehouse_id}
                                     onChange={(value) => setData('warehouse_id', value)}
                                     options={warehouses.map((w) => ({
                                         value: w.id,
-                                        label: `${w.code} — ${w.name}`,
+                                        label: t('transactions.history.warehouseOption', {
+                                            code: w.code,
+                                            name: w.name,
+                                        }),
                                     }))}
-                                    placeholder="Pilih Gudang"
+                                    placeholder={t('stock.transfer.pickWarehouse')}
                                 />
                             </div>
                             <div>
                                 <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                                    Nomor Dokumen
+                                    {t('purchaseOrders.create.documentNumber')}
                                 </label>
                                 <input
                                     type="text"
                                     value={data.document_number}
                                     onChange={(e) => setData('document_number', e.target.value)}
-                                    placeholder="Kosongkan untuk auto-generate"
+                                    placeholder={t('purchaseOrders.create.documentPlaceholder')}
                                     className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                                 />
                             </div>
@@ -150,7 +155,7 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                     type="text"
                                     value={data.notes}
                                     onChange={(e) => setData('notes', e.target.value)}
-                                    placeholder="Catatan PO"
+                                    placeholder={t('purchaseOrders.create.notes')}
                                     className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                                 />
                                 {errors.notes && (
@@ -162,14 +167,14 @@ export default function Create({ suppliers, products, warehouses = [] }) {
 
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Item Pembelian
+                            {t('purchaseOrders.create.itemsTitle')}
                         </h2>
                         <div className="mb-4 flex gap-3">
                             <input
                                 type="text"
                                 value={searchProduct}
                                 onChange={(e) => setSearchProduct(e.target.value)}
-                                placeholder="Cari produk untuk ditambahkan..."
+                                placeholder={t('supplierReturns.create.searchPlaceholder')}
                                 className="h-11 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                             />
                         </div>
@@ -302,7 +307,7 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                                     className="mx-auto text-slate-300 dark:text-slate-600"
                                 />
                                 <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                                    Cari produk di atas untuk ditambahkan ke PO.
+                                    {t('purchaseOrders.create.emptyItems')}
                                 </p>
                             </div>
                         )}
@@ -319,7 +324,11 @@ export default function Create({ suppliers, products, warehouses = [] }) {
                             type="submit"
                             icon={<IconPlus size={18} />}
                             className="bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600"
-                            label={processing ? 'Menyimpan...' : 'Simpan PO'}
+                            label={
+                                processing
+                                    ? t('common.labels.processing')
+                                    : t('purchaseOrders.create.save')
+                            }
                             disabled={processing}
                         />
                     </div>

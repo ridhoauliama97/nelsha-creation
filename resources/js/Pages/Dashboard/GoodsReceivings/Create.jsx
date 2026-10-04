@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
@@ -7,6 +8,7 @@ import { IconArrowLeft, IconTruckDelivery } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
 
 export default function Create({ orders }) {
+    const { t } = useTranslation();
     const { data, setData, post, processing, errors } = useForm({
         purchase_order_id: '',
         notes: '',
@@ -27,7 +29,11 @@ export default function Create({ orders }) {
                 })
                 .map((item) => ({
                     purchase_order_item_id: item.id,
-                    product_title: item.product?.title || 'Produk #' + item.product_id,
+                    product_title:
+                        item.product?.title ||
+                        t('supplierReturns.create.fallbackProduct', {
+                            id: item.product_id,
+                        }),
                     product_sku: item.product?.sku || '-',
                     qty_ordered: item.qty_ordered,
                     qty_received_already: item.qty_received || 0,
@@ -53,36 +59,36 @@ export default function Create({ orders }) {
     const submit = (e) => {
         e.preventDefault();
         if (!data.purchase_order_id) {
-            toast.error('Pilih purchase order terlebih dahulu.');
+            toast.error(t('goodsReceivings.pickPoFirst'));
             return;
         }
         const validItems = data.items.filter((item) => item.qty_received > 0);
         if (validItems.length === 0) {
-            toast.error('Terima minimal satu item.');
+            toast.error(t('goodsReceivings.needAnItem'));
             return;
         }
         setData('items', validItems);
         post(route('goods-receivings.store'), {
-            onSuccess: () => toast.success('Penerimaan barang berhasil dicatat'),
-            onError: () => toast.error('Gagal mencatat penerimaan'),
+            onSuccess: () => toast.success(t('goodsReceivings.recordedSuccess')),
+            onError: () => toast.error(t('goodsReceivings.recordFailed')),
             preserveScroll: true,
         });
     };
 
     return (
         <>
-            <Head title="Terima Barang" />
+            <Head title={t('goodsReceivings.headTitle')} />
             <div className="mb-6">
                 <Link
                     href={route('goods-receivings.index')}
                     className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
                 >
                     <IconArrowLeft size={16} />
-                    Kembali ke daftar penerimaan
+                    {t('goodsReceivings.backToList')}
                 </Link>
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                     <IconTruckDelivery size={28} className="text-primary-500" />
-                    Terima Barang
+                    {t('goodsReceivings.headTitle')}
                 </h1>
             </div>
 
@@ -90,16 +96,23 @@ export default function Create({ orders }) {
                 <div className="space-y-6">
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Pilih Purchase Order
+                            {t('goodsReceivings.pickPo')}
                         </h2>
                         <Select
                             value={selectedPoId}
                             onChange={(value) => selectPO(value)}
                             options={orders.map((order) => ({
                                 value: order.id,
-                                label: `${order.document_number} - ${order.supplier?.name || 'Tanpa Supplier'}`,
+                                label: order.supplier?.name
+                                    ? t('goodsReceivings.poOption', {
+                                          number: order.document_number,
+                                          supplier: order.supplier.name,
+                                      })
+                                    : t('goodsReceivings.poOptionNoSupplier', {
+                                          number: order.document_number,
+                                      }),
                             }))}
-                            placeholder="Pilih PO yang sudah dipesan..."
+                            placeholder={t('goodsReceivings.pickPoPlaceholder')}
                             error={errors.purchase_order_id}
                         />
                     </div>
@@ -107,26 +120,26 @@ export default function Create({ orders }) {
                     {selectedOrder && data.items.length > 0 && (
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                                Item Diterima
+                                {t('goodsReceivings.itemsTitle')}
                             </h2>
                             <div className="overflow-x-auto">
                                 <table className="w-full text-sm">
                                     <thead>
                                         <tr className="border-b border-slate-200 dark:border-slate-700">
                                             <th className="px-3 py-2 text-left font-semibold text-slate-700 dark:text-slate-200">
-                                                Produk
+                                                {t('products.title')}
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
-                                                Qty PO
+                                                {t('goodsReceivings.qtyOrdered')}
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
-                                                Sudah Diterima
+                                                {t('goodsReceivings.alreadyReceived')}
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
                                                 Sisa
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
-                                                Qty Diterima
+                                                {t('goodsReceivings.qtyReceived')}
                                             </th>
                                             <th className="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-200">
                                                 Catatan
@@ -195,14 +208,14 @@ export default function Create({ orders }) {
                     {selectedOrder && data.items.length > 0 && (
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                                Catatan Penerimaan
+                                {t('goodsReceivings.notesTitle')}
                             </h2>
                             <textarea
                                 value={data.notes}
                                 onChange={(e) => setData('notes', e.target.value)}
                                 rows={3}
                                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                                placeholder="Catatan penerimaan barang (opsional)"
+                                placeholder={t('goodsReceivings.notesPlaceholder')}
                             />
                         </div>
                     )}
@@ -212,14 +225,18 @@ export default function Create({ orders }) {
                             href={route('goods-receivings.index')}
                             className="flex h-11 items-center rounded-xl border border-slate-200 bg-white px-6 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                         >
-                            Batal
+                            {t('common.buttons.cancel')}
                         </Link>
                         {selectedOrder && data.items.length > 0 && (
                             <Button
                                 type="submit"
                                 icon={<IconTruckDelivery size={18} />}
                                 className="bg-success-500 text-white shadow-lg shadow-success-500/30 hover:bg-success-600"
-                                label={processing ? 'Menyimpan...' : 'Konfirmasi Penerimaan'}
+                                label={
+                                    processing
+                                        ? t('common.labels.processing')
+                                        : t('goodsReceivings.confirm')
+                                }
                                 disabled={processing}
                             />
                         )}
