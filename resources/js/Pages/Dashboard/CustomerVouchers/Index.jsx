@@ -22,10 +22,11 @@ const formatPrice = (value = 0) =>
         minimumFractionDigits: 0,
     });
 
-const statusBadge = (voucher) => {
+// Takes `t` because `t` is a hook and cannot be called at module scope.
+const statusBadge = (voucher, t) => {
     if (voucher.is_used) {
         return {
-            label: 'Sudah Dipakai',
+            label: t('customerVouchers.statuses.used'),
             className: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
         };
     }
@@ -36,27 +37,27 @@ const statusBadge = (voucher) => {
 
     if (!voucher.is_active) {
         return {
-            label: 'Nonaktif',
+            label: t('customerVouchers.statuses.inactive'),
             className: 'bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300',
         };
     }
 
     if (startsAt && startsAt > now) {
         return {
-            label: 'Terjadwal',
+            label: t('customerVouchers.statuses.scheduled'),
             className: 'bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300',
         };
     }
 
     if (expiresAt && expiresAt < now) {
         return {
-            label: 'Expired',
+            label: t('customerVouchers.statuses.expired'),
             className: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
         };
     }
 
     return {
-        label: 'Aktif',
+        label: t('customerVouchers.statuses.active'),
         className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300',
     };
 };
@@ -76,16 +77,16 @@ export default function Index({ vouchers, filters = {} }) {
 
     return (
         <>
-            <Head title="Voucher Customer" />
+            <Head title={t('customerVouchers.title')} />
 
             <div className="w-full">
                 <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                            Voucher Customer
+                            {t('customerVouchers.title')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Voucher personal untuk promosi retensi dan reward pelanggan.
+                            {t('customerVouchers.subtitle')}
                         </p>
                     </div>
                     {can('customer-vouchers-create') && (
@@ -94,7 +95,7 @@ export default function Index({ vouchers, filters = {} }) {
                             href={route('customer-vouchers.create')}
                             icon={<IconCirclePlus size={18} />}
                             className="bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600"
-                            label="Buat Voucher"
+                            label={t('customerVouchers.create')}
                         />
                     )}
                 </div>
@@ -111,12 +112,30 @@ export default function Index({ vouchers, filters = {} }) {
                             value={filters.status || ''}
                             onChange={(value) => handleFilterChange('status', value)}
                             options={[
-                                { value: '', label: 'Semua Status' },
-                                { value: 'active', label: 'Aktif' },
-                                { value: 'scheduled', label: 'Terjadwal' },
-                                { value: 'expired', label: 'Expired' },
-                                { value: 'used', label: 'Sudah Dipakai' },
-                                { value: 'inactive', label: 'Nonaktif' },
+                                {
+                                    value: '',
+                                    label: t('pricingRules.index.filters.allStatuses'),
+                                },
+                                {
+                                    value: 'active',
+                                    label: t('customerVouchers.statuses.active'),
+                                },
+                                {
+                                    value: 'scheduled',
+                                    label: t('customerVouchers.statuses.scheduled'),
+                                },
+                                {
+                                    value: 'expired',
+                                    label: t('customerVouchers.statuses.expired'),
+                                },
+                                {
+                                    value: 'used',
+                                    label: t('customerVouchers.statuses.used'),
+                                },
+                                {
+                                    value: 'inactive',
+                                    label: t('customerVouchers.statuses.inactive'),
+                                },
                             ]}
                         />
                     </div>
@@ -180,7 +199,7 @@ export default function Index({ vouchers, filters = {} }) {
                                         </Table.Td>
                                         <Table.Td>
                                             {(() => {
-                                                const badge = statusBadge(voucher);
+                                                const badge = statusBadge(voucher, t);
 
                                                 return (
                                                     <span

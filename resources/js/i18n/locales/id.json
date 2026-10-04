@@ -1572,6 +1572,12 @@
                 "hasActive": "Punya Voucher Aktif",
                 "noActive": "Tidak Punya Voucher Aktif"
             }
+        },
+        "indexSubtitle": "Kelola promo broadcast, reminder, dan share invoice berbasis audience CRM.",
+        "statuses": {
+            "draft": "Draft",
+            "ready": "Ready",
+            "processed": "Processed"
         }
     },
     "discountApprovals": {
@@ -2230,7 +2236,21 @@
     },
     "permissions": {
         "permissionList": "Data Hak Akses",
-        "searchPlaceholder": "Cari hak akses..."
+        "searchPlaceholder": "Cari hak akses...",
+        "modules": {
+            "transactions": "Transaksi",
+            "transactionsHint": "Mulai transaksi kasir",
+            "customers": "Pelanggan",
+            "customersHint": "Kelola data pelanggan",
+            "receivables": "Piutang",
+            "receivablesHint": "Nota barang pelanggan",
+            "payables": "Hutang",
+            "payablesHint": "Catat hutang supplier",
+            "suppliers": "Supplier",
+            "suppliersHint": "Kelola data supplier",
+            "reports": "Laporan",
+            "reportsHint": "Lihat laporan penjualan"
+        }
     },
     "members": {
         "listCard": "Daftar Member",
@@ -2903,6 +2923,16 @@
             "isActive": "Voucher aktif",
             "startsAt": "Mulai Berlaku",
             "endsAt": "Berakhir Pada"
+        },
+        "title": "Voucher Customer",
+        "subtitle": "Voucher personal untuk promosi retensi dan reward pelanggan.",
+        "create": "Buat Voucher",
+        "statuses": {
+            "active": "Aktif",
+            "scheduled": "Terjadwal",
+            "expired": "Expired",
+            "used": "Sudah Dipakai",
+            "inactive": "Nonaktif"
         }
     },
     "customerSegments": {
@@ -2970,5 +3000,10 @@
         "darkMode": "Mode Gelap",
         "stateBadge": "Error State",
         "retryHint": "Pastikan URL, hak akses, atau status layanan sudah sesuai sebelum mencoba lagi."
+    },
+    "access": {
+        "title": "Pilih Akses",
+        "subtitle": "Halaman ini muncul ketika Anda tidak memiliki akses dashboard.",
+        "empty": "Tidak ada akses tersedia. Hubungi admin."
     }
 }

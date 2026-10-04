@@ -1,4 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import {
     IconShoppingCart,
@@ -10,45 +11,45 @@ import {
 } from '@tabler/icons-react';
 import hasAnyPermission from '@/Utils/Permission';
 
-const cards = [
+const cards = (t) => [
     {
-        title: 'Transaksi',
-        desc: 'Mulai transaksi kasir',
+        title: t('permissions.modules.transactions'),
+        desc: t('permissions.modules.transactionsHint'),
         icon: <IconShoppingCart size={22} />,
         route: 'transactions.index',
         perms: ['transactions-access'],
     },
     {
-        title: 'Pelanggan',
-        desc: 'Kelola data pelanggan',
+        title: t('permissions.modules.customers'),
+        desc: t('permissions.modules.customersHint'),
         icon: <IconUsers size={22} />,
         route: 'customers.index',
         perms: ['customers-access'],
     },
     {
-        title: 'Piutang',
-        desc: 'Nota barang pelanggan',
+        title: t('permissions.modules.receivables'),
+        desc: t('permissions.modules.receivablesHint'),
         icon: <IconFileInvoice size={22} />,
         route: 'receivables.index',
         perms: ['receivables-access'],
     },
     {
-        title: 'Hutang',
-        desc: 'Catat hutang supplier',
+        title: t('permissions.modules.payables'),
+        desc: t('permissions.modules.payablesHint'),
         icon: <IconCurrencyDollar size={22} />,
         route: 'payables.index',
         perms: ['payables-access'],
     },
     {
-        title: 'Supplier',
-        desc: 'Kelola data supplier',
+        title: t('permissions.modules.suppliers'),
+        desc: t('permissions.modules.suppliersHint'),
         icon: <IconBuildingWarehouse size={22} />,
         route: 'suppliers.index',
         perms: ['suppliers-access'],
     },
     {
-        title: 'Laporan',
-        desc: 'Lihat laporan penjualan',
+        title: t('permissions.modules.reports'),
+        desc: t('permissions.modules.reportsHint'),
         icon: <IconChartArrowsVertical size={22} />,
         route: 'reports.sales.index',
         perms: ['reports-access'],
@@ -56,9 +57,10 @@ const cards = [
 ];
 
 function AccessPage() {
+    const { t } = useTranslation();
     const { auth } = usePage().props;
 
-    const visibleCards = cards.filter((card) => hasAnyPermission(card.perms, auth));
+    const visibleCards = cards(t).filter((card) => hasAnyPermission(card.perms, auth));
 
     return (
         <>
@@ -66,10 +68,10 @@ function AccessPage() {
             <div className="space-y-6">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                        Pilih Akses
+                        {t('access.title')}
                     </h1>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                        Halaman ini muncul ketika Anda tidak memiliki akses dashboard.
+                        {t('access.subtitle')}
                     </p>
                 </div>
 
@@ -96,7 +98,7 @@ function AccessPage() {
                         ))
                     ) : (
                         <div className="col-span-full text-slate-500 dark:text-slate-400">
-                            Tidak ada akses tersedia. Hubungi admin.
+                            {t('access.empty')}
                         </div>
                     )}
                 </div>

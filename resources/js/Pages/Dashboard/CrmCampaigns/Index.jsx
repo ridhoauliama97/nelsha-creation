@@ -38,16 +38,15 @@ export default function Index({ campaigns, filters }) {
 
     return (
         <>
-            <Head title="CRM Campaigns" />
+            <Head title={t('campaigns.listCard')} />
             <div className="w-full">
                 <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                            CRM Campaigns
+                            {t('campaigns.listCard')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Kelola promo broadcast, reminder, dan share invoice berbasis audience
-                            CRM.
+                            {t('campaigns.indexSubtitle')}
                         </p>
                     </div>
                     {can('crm-campaigns-create') && (
@@ -56,7 +55,7 @@ export default function Index({ campaigns, filters }) {
                             href={route('crm-campaigns.create')}
                             icon={<IconCirclePlus size={18} />}
                             className="bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600"
-                            label="Buat Campaign"
+                            label={t('campaigns.createCampaign')}
                         />
                     )}
                 </div>
@@ -68,22 +67,25 @@ export default function Index({ campaigns, filters }) {
                             value={filters.type || ''}
                             onChange={(value) => handleFilterChange('type', value)}
                             options={[
-                                { value: '', label: 'Semua Tipe' },
+                                {
+                                    value: '',
+                                    label: t('reports.insights.allCategories'),
+                                },
                                 {
                                     value: 'promo_broadcast',
-                                    label: 'Promo Broadcast',
+                                    label: t('campaigns.form.campaignTypes.promoBroadcast'),
                                 },
                                 {
                                     value: 'invoice_share',
-                                    label: 'Invoice Share',
+                                    label: t('campaigns.types.invoiceShare'),
                                 },
                                 {
                                     value: 'due_date_reminder',
-                                    label: 'Due Date Reminder',
+                                    label: t('campaigns.form.campaignTypes.dueDateReminder'),
                                 },
                                 {
                                     value: 'repeat_order_reminder',
-                                    label: 'Repeat Order Reminder',
+                                    label: t('campaigns.form.campaignTypes.repeatOrderReminder'),
                                 },
                             ]}
                         />
@@ -92,11 +94,26 @@ export default function Index({ campaigns, filters }) {
                             value={filters.status || ''}
                             onChange={(value) => handleFilterChange('status', value)}
                             options={[
-                                { value: '', label: 'Semua Status' },
-                                { value: 'draft', label: 'Draft' },
-                                { value: 'ready', label: 'Ready' },
-                                { value: 'processed', label: 'Processed' },
-                                { value: 'cancelled', label: 'Cancelled' },
+                                {
+                                    value: '',
+                                    label: t('pricingRules.index.filters.allStatuses'),
+                                },
+                                {
+                                    value: 'draft',
+                                    label: t('campaigns.statuses.draft'),
+                                },
+                                {
+                                    value: 'ready',
+                                    label: t('campaigns.statuses.ready'),
+                                },
+                                {
+                                    value: 'processed',
+                                    label: t('campaigns.statuses.processed'),
+                                },
+                                {
+                                    value: 'cancelled',
+                                    label: t('common.labels.inactive'),
+                                },
                             ]}
                         />
                     </div>

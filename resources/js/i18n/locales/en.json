@@ -1585,6 +1585,12 @@
                 "hasActive": "Has an Active Voucher",
                 "noActive": "No Active Voucher"
             }
+        },
+        "indexSubtitle": "Manage audience-based promo broadcasts, reminders and invoice shares.",
+        "statuses": {
+            "draft": "Draft",
+            "ready": "Ready",
+            "processed": "Processed"
         }
     },
     "discountApprovals": {
@@ -2252,7 +2258,21 @@
     },
     "permissions": {
         "permissionList": "Permission list",
-        "searchPlaceholder": "Search permissions..."
+        "searchPlaceholder": "Search permissions...",
+        "modules": {
+            "transactions": "Transactions",
+            "transactionsHint": "Start a register transaction",
+            "customers": "Customers",
+            "customersHint": "Manage customer records",
+            "receivables": "Receivables",
+            "receivablesHint": "Customer sales notes",
+            "payables": "Payables",
+            "payablesHint": "Record supplier debt",
+            "suppliers": "Suppliers",
+            "suppliersHint": "Manage supplier records",
+            "reports": "Reports",
+            "reportsHint": "View sales reports"
+        }
     },
     "members": {
         "listCard": "Member list",
@@ -2925,6 +2945,16 @@
             "isActive": "Voucher active",
             "startsAt": "Valid From",
             "endsAt": "Ends On"
+        },
+        "title": "Customer Vouchers",
+        "subtitle": "Personal vouchers for retention promotions and customer rewards.",
+        "create": "Create Voucher",
+        "statuses": {
+            "active": "Active",
+            "scheduled": "Scheduled",
+            "expired": "Expired",
+            "used": "Used",
+            "inactive": "Inactive"
         }
     },
     "customerSegments": {
@@ -2992,5 +3022,10 @@
         "darkMode": "Dark Mode",
         "stateBadge": "Error State",
         "retryHint": "Make sure the URL, the access rights or the service status are correct before trying again."
+    },
+    "access": {
+        "title": "Pick Access",
+        "subtitle": "This page appears when you have no dashboard access.",
+        "empty": "No access available. Contact an admin."
     }
 }
