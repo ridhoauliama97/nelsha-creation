@@ -267,7 +267,11 @@
             "registerLink": "Daftar Sekarang",
             "heroTitle": "Kelola Bisnis Anda dengan Mudah",
             "heroDescription": "Sistem Point of Sale modern yang membantu Anda mengelola transaksi, inventori, dan laporan keuangan dengan efisien.",
-            "features": ["Transaksi Cepat", "Laporan Real-time", "Multi User"]
+            "features": [
+                "Transaksi Cepat",
+                "Laporan Real-time",
+                "Multi User"
+            ]
         },
         "register": {
             "title": "Buat Akun Baru",
@@ -1170,7 +1174,27 @@
             "emptyItems": "Cari produk di atas untuk ditambahkan ke transfer.",
             "saveDraft": "Simpan Draft",
             "sameWarehouse": "Gudang asal dan tujuan harus berbeda.",
-            "submitFailed": "Gagal membuat transfer"
+            "submitFailed": "Gagal membuat transfer",
+            "detailsTitle": "Detail Transfer",
+            "createdBy": "Dibuat Oleh",
+            "createdAt": "Dibuat Pada",
+            "completedAt": "Selesai",
+            "sendGoods": "Kirim Barang",
+            "receiveGoods": "Terima Barang",
+            "cancelAndReturn": "Batalkan & Kembalikan",
+            "headTitleWithNumber": "Transfer {{number}}",
+            "confirmAction": "Yakin ingin {{verb}} transfer ini?",
+            "statuses": {
+                "draft": "Draft",
+                "inTransit": "In Transit",
+                "completed": "Selesai",
+                "cancelled": "Batal"
+            },
+            "verbs": {
+                "sending": "mengirim",
+                "receiving": "menerima",
+                "cancelling": "membatalkan"
+            }
         },
         "createdBy": "Dibuat Oleh"
     },
@@ -2450,6 +2474,31 @@
             "deleteConfirm": "Hapus area \"{{name}}\"?",
             "deleteSuccess": "Area berhasil dihapus.",
             "deleteFailed": "Gagal menghapus area."
+        },
+        "public": {
+            "tableLabel": "Meja {{name}}",
+            "yourOrder": "Pesanan Anda",
+            "addItem": "+ Tambah",
+            "notesPlaceholder": "Catatan pesanan (opsional)",
+            "orderPayAtCounter": "Pesan — Bayar di Kasir",
+            "orderDisabled": "Fitur pemesanan sementara nonaktif.",
+            "submitFailed": "Gagal mengirim pesanan.",
+            "breadcrumb": "PESANAN DINE-IN",
+            "noteLabel": "Catatan:",
+            "orderNumber": "No. Pesanan: {{id}}",
+            "pollFailed": "Status tidak dapat diperbarui. Muat ulang halaman untuk melihat status terbaru.",
+            "statuses": {
+                "submitted": "Menunggu Konfirmasi",
+                "submittedHint": "Pesanan Anda sedang menunggu konfirmasi dari staff.",
+                "accepted": "Diterima",
+                "acceptedHint": "Pesanan diterima. Silakan menuju kasir untuk pembayaran.",
+                "completed": "Selesai",
+                "completedHint": "Pesanan sudah selesai.",
+                "rejected": "Ditolak",
+                "rejectedHint": "Pesanan ditolak oleh staff.",
+                "cancelled": "Dibatalkan",
+                "cancelledHint": "Pesanan dibatalkan."
+            }
         }
     },
     "documentation": {

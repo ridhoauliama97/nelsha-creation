@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import {
     IconArrowLeft,
@@ -59,6 +60,7 @@ function KeyValueTable({ data }) {
 }
 
 export default function Show({ auditLog }) {
+    const { t } = useTranslation();
     return (
         <>
             <Head title={`Audit Log ${auditLog.id}`} />
@@ -95,7 +97,7 @@ export default function Show({ auditLog }) {
                     <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                             <IconUser size={14} />
-                            Aktor
+                            {t('common.columns.actor')}
                         </p>
                         <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
                             {auditLog.user?.name || 'System'}
@@ -106,7 +108,7 @@ export default function Show({ auditLog }) {
                     </div>
                     <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                            Target
+                            {t('pricingRules.targetLabel')}
                         </p>
                         <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
                             {auditLog.target_label || '-'}

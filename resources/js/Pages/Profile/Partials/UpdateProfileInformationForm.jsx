@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useForm, usePage } from '@inertiajs/react';
 import toast from 'react-hot-toast';
 import {
@@ -12,6 +13,7 @@ import ImageCropper from '@/Components/Dashboard/ImageCropper';
 import Input from '@/Components/Dashboard/Input';
 
 export default function UpdateProfileInformation({ mustVerifyEmail, status }) {
+    const { t } = useTranslation();
     const user = usePage().props.auth.user;
 
     const { data, setData, post, errors, processing, reset, clearErrors } = useForm({
@@ -223,7 +225,7 @@ export default function UpdateProfileInformation({ mustVerifyEmail, status }) {
                                 className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                             >
                                 <IconX size={16} />
-                                Batal
+                                {t('common.buttons.cancel')}
                             </button>
                             <button
                                 type="submit"

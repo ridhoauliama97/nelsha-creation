@@ -1,7 +1,9 @@
 import { IconMapPin, IconPhone, IconUser, IconPackage } from '@tabler/icons-react';
+import { useTranslation } from 'react-i18next';
 import SimpleBarcode from '@/Components/Receipt/SimpleBarcode';
 
 export default function ShippingLabel({ transaction, store = {} }) {
+    const { t } = useTranslation();
     const formatPrice = (price = 0) =>
         Number(price || 0).toLocaleString('id-ID', {
             style: 'currency',
@@ -115,7 +117,7 @@ export default function ShippingLabel({ transaction, store = {} }) {
                             <div className="flex items-center gap-2 text-primary-600">
                                 <IconUser size={18} />
                                 <span className="text-xs font-bold uppercase tracking-wider">
-                                    Penerima
+                                    {t('common.columns.receiver')}
                                 </span>
                             </div>
                             <div className="pl-1">

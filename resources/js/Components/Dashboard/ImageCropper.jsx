@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Modal from '@/Components/Dashboard/Modal';
 import { IconCrop, IconMinus, IconPlus, IconRefresh } from '@tabler/icons-react';
 
@@ -14,6 +15,7 @@ export default function ImageCropper({
     onUseOriginal = null,
     onCancel = () => {},
 }) {
+    const { t } = useTranslation();
     const [image, setImage] = useState(null);
     const [zoom, setZoom] = useState(1);
     const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -295,7 +297,7 @@ export default function ImageCropper({
                         onClick={onCancel}
                         className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                     >
-                        Batal
+                        {t('common.buttons.cancel')}
                     </button>
                     {isGif && onUseOriginal && (
                         <button

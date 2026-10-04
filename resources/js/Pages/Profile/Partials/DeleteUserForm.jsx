@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useForm } from '@inertiajs/react';
 import { IconAlertTriangle, IconTrash } from '@tabler/icons-react';
 import Input from '@/Components/Dashboard/Input';
 import Modal from '@/Components/Dashboard/Modal';
 
 export default function DeleteUserForm() {
+    const { t } = useTranslation();
     const [confirming, setConfirming] = useState(false);
 
     const {
@@ -80,7 +82,7 @@ export default function DeleteUserForm() {
                             onClick={closeModal}
                             className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                         >
-                            Batal
+                            {t('common.buttons.cancel')}
                         </button>
                         <button
                             type="submit"

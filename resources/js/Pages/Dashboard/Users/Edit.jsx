@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, usePage, useForm, Link } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { IconUserEdit, IconDeviceFloppy, IconArrowLeft, IconShield } from '@tabler/icons-react';
@@ -9,6 +10,7 @@ import Checkbox from '@/Components/Dashboard/Checkbox';
 import toast from 'react-hot-toast';
 
 export default function Edit() {
+    const { t } = useTranslation();
     const { roles, user } = usePage().props;
 
     const { data, setData, post, errors, processing } = useForm({
@@ -196,7 +198,7 @@ export default function Edit() {
                             href={route('users.index')}
                             className="rounded-xl border border-slate-200 px-5 py-2.5 font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                         >
-                            Batal
+                            {t('common.buttons.cancel')}
                         </Link>
                         <button
                             type="submit"

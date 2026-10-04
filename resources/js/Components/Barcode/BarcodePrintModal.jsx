@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import Select from '@/Components/Dashboard/Select';
 import { BarcodeLabelGrid } from './BarcodeLabel';
 import { IconX, IconPrinter, IconBarcode, IconTruck } from '@tabler/icons-react';
@@ -12,6 +13,7 @@ export default function BarcodePrintModal({
     products = [],
     singleProduct = null,
 }) {
+    const { t } = useTranslation();
     const [size, setSize] = useState('70x50');
     const [showPrice, setShowPrice] = useState(true);
     const [showOngkir, setShowOngkir] = useState(false);
@@ -226,14 +228,14 @@ export default function BarcodePrintModal({
                         onClick={onClose}
                         className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
                     >
-                        Batal
+                        {t('common.buttons.cancel')}
                     </button>
                     <button
                         onClick={handlePrint}
                         className="inline-flex items-center gap-2 rounded-lg bg-primary-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-600"
                     >
                         <IconPrinter size={18} />
-                        Cetak
+                        {t('common.buttons.print')}
                     </button>
                 </div>
             </div>

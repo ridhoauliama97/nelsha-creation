@@ -268,7 +268,11 @@
             "registerLink": "Register Now",
             "heroTitle": "Manage Your Business with Ease",
             "heroDescription": "A modern Point of Sale system that helps you manage transactions, inventory, and financial reports efficiently.",
-            "features": ["Fast Transactions", "Real-time Reports", "Multi User"]
+            "features": [
+                "Fast Transactions",
+                "Real-time Reports",
+                "Multi User"
+            ]
         },
         "register": {
             "title": "Create a New Account",
@@ -1184,7 +1188,27 @@
             "emptyItems": "Search for a product above to add it to the transfer.",
             "saveDraft": "Save Draft",
             "sameWarehouse": "The source and destination warehouses must be different.",
-            "submitFailed": "Failed to create the transfer"
+            "submitFailed": "Failed to create the transfer",
+            "detailsTitle": "Transfer Details",
+            "createdBy": "Created By",
+            "createdAt": "Created On",
+            "completedAt": "Completed On",
+            "sendGoods": "Send Goods",
+            "receiveGoods": "Receive Goods",
+            "cancelAndReturn": "Cancel & Return",
+            "headTitleWithNumber": "Transfer {{number}}",
+            "confirmAction": "Are you sure you want to {{verb}} this transfer?",
+            "statuses": {
+                "draft": "Draft",
+                "inTransit": "In Transit",
+                "completed": "Completed",
+                "cancelled": "Cancelled"
+            },
+            "verbs": {
+                "sending": "send",
+                "receiving": "receive",
+                "cancelling": "cancel"
+            }
         },
         "createdBy": "Created by"
     },
@@ -2474,6 +2498,31 @@
             "deleteConfirm": "Delete the area \"{{name}}\"?",
             "deleteSuccess": "Area deleted successfully.",
             "deleteFailed": "Failed to delete the area."
+        },
+        "public": {
+            "tableLabel": "Table {{name}}",
+            "yourOrder": "Your Order",
+            "addItem": "+ Add",
+            "notesPlaceholder": "Order notes (optional)",
+            "orderPayAtCounter": "Order — Pay at the register",
+            "orderDisabled": "Ordering is temporarily disabled.",
+            "submitFailed": "Failed to send the order.",
+            "breadcrumb": "DINE-IN ORDER",
+            "noteLabel": "Notes:",
+            "orderNumber": "Order No: {{id}}",
+            "pollFailed": "The status could not be updated. Reload the page to see the latest status.",
+            "statuses": {
+                "submitted": "Awaiting Confirmation",
+                "submittedHint": "Your order is waiting for confirmation from the staff.",
+                "accepted": "Accepted",
+                "acceptedHint": "Your order was accepted. Please go to the register to pay.",
+                "completed": "Completed",
+                "completedHint": "Your order is complete.",
+                "rejected": "Rejected",
+                "rejectedHint": "Your order was rejected by the staff.",
+                "cancelled": "Cancelled",
+                "cancelledHint": "Your order was cancelled."
+            }
         }
     },
     "documentation": {

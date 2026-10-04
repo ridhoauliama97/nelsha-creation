@@ -1,8 +1,10 @@
 import { Head, Link, useForm } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 import { IconShoppingCart, IconMail, IconLoader2, IconArrowLeft } from '@tabler/icons-react';
 import AuthBotGuardFields from '@/Components/AuthBotGuardFields';
 
 export default function ForgotPassword({ status, botGuard }) {
+    const { t } = useTranslation();
     const honeypotField = botGuard?.honeypot_field || 'company_website';
     const tokenField = botGuard?.token_field || 'bot_guard_token';
     const { data, setData, post, processing, errors } = useForm({
@@ -86,7 +88,7 @@ export default function ForgotPassword({ status, botGuard }) {
                                     className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white font-semibold text-slate-700 transition-all hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                                 >
                                     <IconArrowLeft size={18} />
-                                    Kembali
+                                    {t('common.buttons.back')}
                                 </Link>
                                 <button
                                     type="submit"
