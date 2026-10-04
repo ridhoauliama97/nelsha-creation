@@ -35,7 +35,7 @@ export default function Show({ segment, customers = [] }) {
                     className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
                 >
                     <IconArrowLeft size={16} />
-                    Kembali ke segment customer
+                    {t('customerSegments.form.backToList')}
                 </Link>
 
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
@@ -49,24 +49,30 @@ export default function Show({ segment, customers = [] }) {
                             </span>
                         </div>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            {segment.description || 'Segment CRM customer'}
+                            {segment.description || t('customerSegments.show.defaultDescription')}
                         </p>
                     </div>
                     <div className="grid gap-3 sm:grid-cols-3">
                         <div className="rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-                            <p className="text-xs uppercase tracking-wide text-slate-500">Total</p>
+                            <p className="text-xs uppercase tracking-wide text-slate-500">
+                                {t('common.labels.total')}
+                            </p>
                             <p className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
                                 {segment.stats.total_members}
                             </p>
                         </div>
                         <div className="rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-                            <p className="text-xs uppercase tracking-wide text-slate-500">Manual</p>
+                            <p className="text-xs uppercase tracking-wide text-slate-500">
+                                {t('customerSegments.form.types.manual')}
+                            </p>
                             <p className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
                                 {segment.stats.manual_members}
                             </p>
                         </div>
                         <div className="rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-                            <p className="text-xs uppercase tracking-wide text-slate-500">Auto</p>
+                            <p className="text-xs uppercase tracking-wide text-slate-500">
+                                {t('customerSegments.form.types.auto')}
+                            </p>
                             <p className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
                                 {segment.stats.auto_members}
                             </p>
@@ -78,7 +84,7 @@ export default function Show({ segment, customers = [] }) {
             <div className="grid gap-6 xl:grid-cols-[1.7fr_1fr]">
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                     <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                        Anggota Segment
+                        {t('customerSegments.show.members')}
                     </h2>
                     <Table>
                         <Table.Thead>
@@ -143,7 +149,7 @@ export default function Show({ segment, customers = [] }) {
                     {isManual && (
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                                Tambah Anggota Manual
+                                {t('customerSegments.show.addManualMember')}
                             </h2>
                             <form onSubmit={submit} className="space-y-4">
                                 <Select
@@ -158,14 +164,14 @@ export default function Show({ segment, customers = [] }) {
                                                 : 'non-member'
                                         }`,
                                     }))}
-                                    placeholder="Pilih customer"
+                                    placeholder={t('customerSegments.show.pickCustomer')}
                                 />
                                 <button
                                     type="submit"
                                     disabled={processing}
                                     className="w-full rounded-xl bg-primary-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-primary-600 disabled:opacity-50"
                                 >
-                                    Tambahkan ke Segment
+                                    {t('customerSegments.show.addToSegment')}
                                 </button>
                             </form>
                         </div>
@@ -175,26 +181,30 @@ export default function Show({ segment, customers = [] }) {
                         <div className="mb-4 flex items-center gap-2">
                             <IconUsersGroup size={18} className="text-primary-500" />
                             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                                Ringkasan Rule
+                                {t('customerSegments.show.ruleSummary')}
                             </h2>
                         </div>
                         <dl className="space-y-3 text-sm">
                             <div className="flex items-center justify-between gap-4">
-                                <dt className="text-slate-500">Slug</dt>
+                                <dt className="text-slate-500">{t('common.columns.slug')}</dt>
                                 <dd className="font-medium text-slate-800 dark:text-slate-200">
                                     {segment.slug}
                                 </dd>
                             </div>
                             <div className="flex items-center justify-between gap-4">
-                                <dt className="text-slate-500">Rule Type</dt>
+                                <dt className="text-slate-500">
+                                    {t('customerSegments.form.ruleType')}
+                                </dt>
                                 <dd className="font-medium text-slate-800 dark:text-slate-200">
                                     {segment.auto_rule_type || '-'}
                                 </dd>
                             </div>
                             <div className="flex items-center justify-between gap-4">
-                                <dt className="text-slate-500">Status</dt>
+                                <dt className="text-slate-500">{t('common.labels.status')}</dt>
                                 <dd className="font-medium text-slate-800 dark:text-slate-200">
-                                    {segment.is_active ? 'Aktif' : 'Nonaktif'}
+                                    {segment.is_active
+                                        ? t('common.labels.active')
+                                        : t('common.labels.inactive')}
                                 </dd>
                             </div>
                         </dl>

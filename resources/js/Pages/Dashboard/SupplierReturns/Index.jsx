@@ -47,14 +47,14 @@ export default function Index({ returns, filters, suppliers }) {
 
     return (
         <>
-            <Head title="Retur Supplier" />
+            <Head title={t('supplierReturns.title')} />
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                        Retur Supplier
+                        {t('supplierReturns.title')}
                     </h1>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                        Kelola retur barang ke supplier.
+                        {t('supplierReturns.indexSubtitle')}
                     </p>
                 </div>
                 {can('supplier-returns-create') && (
@@ -63,7 +63,7 @@ export default function Index({ returns, filters, suppliers }) {
                         href={route('supplier-returns.create')}
                         icon={<IconCirclePlus size={18} />}
                         className="bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600"
-                        label="Buat Retur"
+                        label={t('supplierReturns.createReturn')}
                     />
                 )}
             </div>
@@ -74,7 +74,7 @@ export default function Index({ returns, filters, suppliers }) {
                         type="text"
                         value={filters.search || ''}
                         onChange={(e) => handleFilterChange('search', e.target.value)}
-                        placeholder="Cari nomor dokumen..."
+                        placeholder={t('purchaseOrders.index.searchPlaceholder')}
                         className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 pr-11 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     />
                     <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400">
@@ -85,10 +85,22 @@ export default function Index({ returns, filters, suppliers }) {
                     value={filters.status || ''}
                     onChange={(value) => handleFilterChange('status', value)}
                     options={[
-                        { value: '', label: 'Semua Status' },
-                        { value: 'draft', label: 'Draft' },
-                        { value: 'completed', label: 'Selesai' },
-                        { value: 'cancelled', label: 'Dibatalkan' },
+                        {
+                            value: '',
+                            label: t('pricingRules.index.filters.allStatuses'),
+                        },
+                        {
+                            value: 'draft',
+                            label: t('purchaseOrders.statuses.draft'),
+                        },
+                        {
+                            value: 'completed',
+                            label: t('purchaseOrders.statuses.completed'),
+                        },
+                        {
+                            value: 'cancelled',
+                            label: t('purchaseOrders.statuses.cancelled'),
+                        },
                     ]}
                     size="sm"
                 />
@@ -96,7 +108,10 @@ export default function Index({ returns, filters, suppliers }) {
                     value={filters.supplier || ''}
                     onChange={(value) => handleFilterChange('supplier', value)}
                     options={[
-                        { value: '', label: 'Semua Supplier' },
+                        {
+                            value: '',
+                            label: t('purchaseOrders.index.allSuppliers'),
+                        },
                         ...suppliers.map((s) => ({ value: s.id, label: s.name })),
                     ]}
                     size="sm"
@@ -155,7 +170,7 @@ export default function Index({ returns, filters, suppliers }) {
                                 colSpan={7}
                                 message={
                                     <div className="text-slate-500 dark:text-slate-400">
-                                        Belum ada data retur supplier.
+                                        {t('supplierReturns.empty')}
                                     </div>
                                 }
                             >

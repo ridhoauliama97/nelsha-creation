@@ -162,7 +162,8 @@
             "voucher": "Voucher",
             "promo": "Promo",
             "receiver": "Penerima",
-            "difference": "Selisih"
+            "difference": "Selisih",
+            "slug": "Slug"
         }
     },
     "setup": {
@@ -1342,7 +1343,9 @@
             "completeFailed": "Gagal menyelesaikan retur",
             "cancelledToast": "Retur supplier dibatalkan",
             "cancelFailed": "Gagal membatalkan retur"
-        }
+        },
+        "indexSubtitle": "Kelola retur barang ke supplier.",
+        "empty": "Belum ada data retur supplier."
     },
     "payables": {
         "title": "Hutang Supplier",
@@ -3107,6 +3110,14 @@
                 "purchaseFrequency": "Purchase Frequency",
                 "receivableBehavior": "Receivable Behavior"
             }
+        },
+        "show": {
+            "defaultDescription": "Segment CRM customer",
+            "members": "Anggota Segment",
+            "pickCustomer": "Pilih customer",
+            "addToSegment": "Tambahkan ke Segment",
+            "addManualMember": "Tambah Anggota Manual",
+            "ruleSummary": "Ringkasan Rule"
         }
     },
     "errors": {

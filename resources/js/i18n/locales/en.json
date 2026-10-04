@@ -163,7 +163,8 @@
             "voucher": "Voucher",
             "promo": "Promo",
             "receiver": "Receiver",
-            "difference": "Difference"
+            "difference": "Difference",
+            "slug": "Slug"
         }
     },
     "setup": {
@@ -1356,7 +1357,9 @@
             "completeFailed": "Failed to complete the return",
             "cancelledToast": "Supplier return cancelled",
             "cancelFailed": "Failed to cancel the return"
-        }
+        },
+        "indexSubtitle": "Manage returned goods going back to suppliers.",
+        "empty": "No supplier return data yet."
     },
     "payables": {
         "title": "Supplier payables",
@@ -3131,6 +3134,14 @@
                 "purchaseFrequency": "Purchase Frequency",
                 "receivableBehavior": "Receivable Behavior"
             }
+        },
+        "show": {
+            "defaultDescription": "Customer CRM segment",
+            "members": "Segment Members",
+            "pickCustomer": "Pick a customer",
+            "addToSegment": "Add to Segment",
+            "addManualMember": "Add Manual Member",
+            "ruleSummary": "Rule Summary"
         }
     },
     "errors": {
