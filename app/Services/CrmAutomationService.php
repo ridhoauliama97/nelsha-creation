@@ -20,24 +20,33 @@ class CrmAutomationService
         private readonly ?WhatsAppService $whatsAppService = null
     ) {}
 
+    /**
+     * Audience filter options for the campaign form.
+     *
+     * `labelKey`, not `label`: these were Indonesian literals here, which put
+     * user-facing copy in the wrong layer — the locale catalogues live in
+     * resources/js/i18n/locales and PHP's lang/ holds only audit, messages, pdf and
+     * setup strings. `segment_options` keeps its `label` because those are segment
+     * names from the database, not copy.
+     */
     public function audienceOptions(): array
     {
         return [
             'customer_types' => [
-                ['value' => 'all', 'label' => 'Semua Customer'],
-                ['value' => 'member', 'label' => 'Loyalty Member'],
-                ['value' => 'non_member', 'label' => 'Non Member'],
+                ['value' => 'all', 'labelKey' => 'campaigns.form.customerTypes.all'],
+                ['value' => 'member', 'labelKey' => 'campaigns.form.customerTypes.member'],
+                ['value' => 'non_member', 'labelKey' => 'campaigns.form.customerTypes.nonMember'],
             ],
             'receivable_statuses' => [
-                ['value' => 'all', 'label' => 'Semua Status Piutang'],
-                ['value' => 'has_receivable', 'label' => 'Punya Piutang'],
-                ['value' => 'overdue', 'label' => 'Piutang Overdue'],
-                ['value' => 'due_soon', 'label' => 'Jatuh Tempo H-3'],
+                ['value' => 'all', 'labelKey' => 'campaigns.form.receivableStatuses.all'],
+                ['value' => 'has_receivable', 'labelKey' => 'campaigns.form.receivableStatuses.hasReceivable'],
+                ['value' => 'overdue', 'labelKey' => 'campaigns.form.receivableStatuses.overdue'],
+                ['value' => 'due_soon', 'labelKey' => 'campaigns.form.receivableStatuses.dueSoon'],
             ],
             'voucher_filters' => [
-                ['value' => 'all', 'label' => 'Semua Customer'],
-                ['value' => 'has_active_voucher', 'label' => 'Punya Voucher Aktif'],
-                ['value' => 'no_active_voucher', 'label' => 'Tidak Punya Voucher Aktif'],
+                ['value' => 'all', 'labelKey' => 'campaigns.form.voucherFilters.all'],
+                ['value' => 'has_active_voucher', 'labelKey' => 'campaigns.form.voucherFilters.hasActive'],
+                ['value' => 'no_active_voucher', 'labelKey' => 'campaigns.form.voucherFilters.noActive'],
             ],
             'segment_options' => $this->segmentationService->segmentOptions(),
         ];

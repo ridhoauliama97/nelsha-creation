@@ -1,4 +1,5 @@
 import { Head, useForm } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 import Button from '@/Components/Dashboard/Button';
 import Select from '@/Components/Dashboard/Select';
 import { IconArrowLeft, IconDeviceFloppy, IconUsersGroup } from '@tabler/icons-react';
@@ -10,6 +11,7 @@ function InputError({ message }) {
 }
 
 export default function Form({ mode = 'create', segment = null }) {
+    const { t } = useTranslation();
     const isEdit = mode === 'edit';
     const { data, setData, post, put, processing, errors } = useForm({
         name: segment?.name ?? '',
@@ -49,7 +51,13 @@ export default function Form({ mode = 'create', segment = null }) {
 
     return (
         <>
-            <Head title={isEdit ? 'Edit Segment Customer' : 'Buat Segment Customer'} />
+            <Head
+                title={
+                    isEdit
+                        ? t('customerSegments.form.editTitle')
+                        : t('customerSegments.form.createTitle')
+                }
+            />
 
             <div className="w-full">
                 <div className="mb-6">
@@ -58,14 +66,15 @@ export default function Form({ mode = 'create', segment = null }) {
                         href={route('customer-segments.index')}
                         icon={<IconArrowLeft size={18} />}
                         className="mb-3 border-none bg-transparent px-0 text-slate-500 shadow-none hover:bg-transparent hover:text-primary-600 dark:text-slate-400"
-                        label="Kembali ke segment customer"
+                        label={t('customerSegments.form.backToList')}
                     />
                     <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                        {isEdit ? 'Edit Segment Customer' : 'Buat Segment Customer'}
+                        {isEdit
+                            ? t('customerSegments.form.editTitle')
+                            : t('customerSegments.form.createTitle')}
                     </h1>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                        Kelompokkan customer secara manual atau otomatis berdasarkan perilaku
-                        bisnis.
+                        {t('customerSegments.form.subtitle')}
                     </p>
                 </div>
 
@@ -77,11 +86,10 @@ export default function Form({ mode = 'create', segment = null }) {
                             </div>
                             <div>
                                 <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                                    Informasi Segment
+                                    {t('customerSegments.form.infoSection')}
                                 </h2>
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Segment manual bisa diatur per customer, segment otomatis
-                                    dihitung oleh sistem.
+                                    {t('customerSegments.form.infoSectionHint')}
                                 </p>
                             </div>
                         </div>
@@ -89,7 +97,7 @@ export default function Form({ mode = 'create', segment = null }) {
                         <div className="grid gap-4 md:grid-cols-2">
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Nama Segment
+                                    {t('customerSegments.form.nameLabel')}
                                 </label>
                                 <input
                                     type="text"
@@ -101,17 +109,20 @@ export default function Form({ mode = 'create', segment = null }) {
                             </div>
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Tipe Segment
+                                    {t('customerSegments.form.typeLabel')}
                                 </label>
                                 <Select
                                     className="w-full"
                                     value={data.type}
                                     onChange={(value) => setData('type', value)}
                                     options={[
-                                        { value: 'manual', label: 'Manual Tag' },
+                                        {
+                                            value: 'manual',
+                                            label: t('customerSegments.form.types.manual'),
+                                        },
                                         {
                                             value: 'auto',
-                                            label: 'Auto Segment',
+                                            label: t('customerSegments.form.types.auto'),
                                         },
                                     ]}
                                 />
@@ -134,7 +145,7 @@ export default function Form({ mode = 'create', segment = null }) {
                                     onChange={(event) => setData('is_active', event.target.checked)}
                                 />
                                 <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Segment aktif
+                                    {t('customerSegments.form.isActive')}
                                 </span>
                             </label>
                         </div>
@@ -143,12 +154,12 @@ export default function Form({ mode = 'create', segment = null }) {
                     {data.type === 'auto' && (
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                             <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                                Rule Auto Segment
+                                {t('customerSegments.form.autoRuleSection')}
                             </h2>
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Rule Type
+                                        {t('customerSegments.form.ruleType')}
                                     </label>
                                     <Select
                                         className="w-full"
@@ -157,15 +168,21 @@ export default function Form({ mode = 'create', segment = null }) {
                                         options={[
                                             {
                                                 value: 'spending',
-                                                label: 'Spending',
+                                                label: t(
+                                                    'customerSegments.form.ruleTypes.spending'
+                                                ),
                                             },
                                             {
                                                 value: 'purchase_frequency',
-                                                label: 'Purchase Frequency',
+                                                label: t(
+                                                    'customerSegments.form.ruleTypes.purchaseFrequency'
+                                                ),
                                             },
                                             {
                                                 value: 'receivable_behavior',
-                                                label: 'Receivable Behavior',
+                                                label: t(
+                                                    'customerSegments.form.ruleTypes.receivableBehavior'
+                                                ),
                                             },
                                         ]}
                                     />
@@ -174,7 +191,7 @@ export default function Form({ mode = 'create', segment = null }) {
                                 {data.auto_rule_type === 'spending' && (
                                     <div>
                                         <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                            Minimum Total Belanja
+                                            {t('customerSegments.form.minTotalSpent')}
                                         </label>
                                         <input
                                             type="number"
@@ -192,7 +209,7 @@ export default function Form({ mode = 'create', segment = null }) {
                                     <>
                                         <div>
                                             <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                                Minimum Jumlah Transaksi
+                                                {t('customerSegments.form.minTransactionCount')}
                                             </label>
                                             <input
                                                 type="number"
@@ -209,7 +226,7 @@ export default function Form({ mode = 'create', segment = null }) {
                                         </div>
                                         <div>
                                             <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                                Recent Days / Inactivity Days
+                                                {t('customerSegments.form.recentDays')}
                                             </label>
                                             <input
                                                 type="number"
@@ -249,7 +266,7 @@ export default function Form({ mode = 'create', segment = null }) {
                                                 }
                                             />
                                             <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                                                Harus punya piutang outstanding
+                                                {t('customerSegments.form.needOutstanding')}
                                             </span>
                                         </label>
                                         <label className="inline-flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800">
@@ -264,7 +281,7 @@ export default function Form({ mode = 'create', segment = null }) {
                                                 }
                                             />
                                             <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                                                Hanya piutang overdue
+                                                {t('customerSegments.form.overdueOnly')}
                                             </span>
                                         </label>
                                     </div>
@@ -286,7 +303,9 @@ export default function Form({ mode = 'create', segment = null }) {
                             className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-500 px-5 py-2.5 font-medium text-white hover:bg-primary-600 disabled:opacity-50"
                         >
                             <IconDeviceFloppy size={18} />
-                            {processing ? 'Menyimpan...' : 'Simpan Segment'}
+                            {processing
+                                ? t('common.labels.processing')
+                                : t('customerSegments.form.save')}
                         </button>
                     </div>
                 </form>

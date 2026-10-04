@@ -1158,7 +1158,28 @@
         "complete": "Selesaikan",
         "reason": "Alasan",
         "listCard": "Daftar Retur Supplier",
-        "returnQty": "Qty Retur"
+        "returnQty": "Qty Retur",
+        "create": {
+            "headTitle": "Buat Retur Supplier",
+            "backToList": "Kembali ke daftar retur",
+            "infoSection": "Informasi Retur",
+            "goodsReceivingLabel": "Penerimaan Barang (Opsional)",
+            "grOption": "{{number}} ({{count}} item)",
+            "notLinkedToGr": "Tidak terkait GR",
+            "notesPlaceholder": "Catatan retur",
+            "itemsTitle": "Item Retur",
+            "addItem": "+ Tambah",
+            "searchPlaceholder": "Cari produk untuk ditambahkan...",
+            "priceLabel": "Harga",
+            "fallbackProduct": "Produk #{{id}}",
+            "emptyItems": "Pilih supplier, lalu tambahkan item dari GR atau cari produk di atas.",
+            "save": "Simpan Retur",
+            "duplicateProduct": "Produk sudah ada di daftar.",
+            "duplicateItem": "Item sudah ada di daftar.",
+            "needAnItem": "Tambahkan minimal satu item.",
+            "pickSupplier": "Pilih supplier.",
+            "submitFailed": "Gagal membuat retur supplier"
+        }
     },
     "payables": {
         "title": "Hutang Supplier",
@@ -1408,7 +1429,11 @@
         "types": {
             "reminder": "Pengingat",
             "promo": "Promo",
-            "broadcast": "Broadcast"
+            "broadcast": "Broadcast",
+            "promoBroadcast": "Promo Broadcast",
+            "invoiceShare": "Invoice Share",
+            "dueDateReminder": "Due Date Reminder",
+            "repeatOrderReminder": "Repeat Order Reminder"
         },
         "status": {
             "draft": "Draft",
@@ -1429,7 +1454,52 @@
             "campaign": "Campaign WA"
         },
         "quickActionsColumn": "Aksi Cepat",
-        "emptyQueue": "Belum ada reminder atau campaign queue."
+        "emptyQueue": "Belum ada reminder atau campaign queue.",
+        "form": {
+            "editTitle": "Edit CRM Campaign",
+            "createTitle": "Buat CRM Campaign",
+            "backToList": "Kembali ke CRM campaigns",
+            "subtitle": "Bangun audience dari segment dan siapkan campaign WhatsApp/manual follow-up.",
+            "infoSection": "Informasi Campaign",
+            "infoSectionHint": "Campaign disimpan sebagai draft dan dapat diproses menjadi audience nyata.",
+            "nameLabel": "Nama Campaign",
+            "typeLabel": "Tipe Campaign",
+            "channel": "Channel",
+            "saveAsDraft": "Simpan sebagai draft",
+            "audienceBuilder": "Audience Builder",
+            "segment": "Segment Customer",
+            "customerType": "Customer Type",
+            "receivableStatus": "Status Piutang",
+            "voucherFilter": "Voucher Filter",
+            "messageTemplate": "Template Pesan",
+            "save": "Simpan Campaign",
+            "defaultTemplate": "Halo {{name}}, ada promo spesial untuk Anda.",
+            "channels": {
+                "internal": "Internal",
+                "whatsappLink": "WhatsApp Link"
+            },
+            "campaignTypes": {
+                "promoBroadcast": "Promo Broadcast",
+                "dueDateReminder": "Due Date Reminder",
+                "repeatOrderReminder": "Repeat Order Reminder"
+            },
+            "customerTypes": {
+                "all": "Semua Customer",
+                "member": "Loyalty Member",
+                "nonMember": "Non Member"
+            },
+            "receivableStatuses": {
+                "all": "Semua Status Piutang",
+                "hasReceivable": "Punya Piutang",
+                "overdue": "Piutang Overdue",
+                "dueSoon": "Jatuh Tempo H-3"
+            },
+            "voucherFilters": {
+                "all": "Semua Customer",
+                "hasActive": "Punya Voucher Aktif",
+                "noActive": "Tidak Punya Voucher Aktif"
+            }
+        }
     },
     "discountApprovals": {
         "title": "Approval Diskon",
@@ -2667,6 +2737,36 @@
             "isActive": "Voucher aktif",
             "startsAt": "Mulai Berlaku",
             "endsAt": "Berakhir Pada"
+        }
+    },
+    "customerSegments": {
+        "form": {
+            "editTitle": "Edit Segment Customer",
+            "createTitle": "Buat Segment Customer",
+            "backToList": "Kembali ke segment customer",
+            "subtitle": "Kelompokkan customer secara manual atau otomatis berdasarkan perilaku bisnis.",
+            "infoSection": "Informasi Segment",
+            "infoSectionHint": "Segment manual bisa diatur per customer, segment otomatis dihitung oleh sistem.",
+            "nameLabel": "Nama Segment",
+            "typeLabel": "Tipe Segment",
+            "isActive": "Segment aktif",
+            "autoRuleSection": "Rule Auto Segment",
+            "ruleType": "Rule Type",
+            "minTotalSpent": "Minimum Total Belanja",
+            "minTransactionCount": "Minimum Jumlah Transaksi",
+            "recentDays": "Recent Days / Inactivity Days",
+            "needOutstanding": "Harus punya piutang outstanding",
+            "overdueOnly": "Hanya piutang overdue",
+            "save": "Simpan Segment",
+            "types": {
+                "manual": "Manual Tag",
+                "auto": "Auto Segment"
+            },
+            "ruleTypes": {
+                "spending": "Spending",
+                "purchaseFrequency": "Purchase Frequency",
+                "receivableBehavior": "Receivable Behavior"
+            }
         }
     }
 }

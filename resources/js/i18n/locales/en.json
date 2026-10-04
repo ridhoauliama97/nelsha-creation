@@ -1170,7 +1170,28 @@
         "complete": "Complete",
         "reason": "Reason",
         "listCard": "Supplier return list",
-        "returnQty": "Return qty"
+        "returnQty": "Return qty",
+        "create": {
+            "headTitle": "Create Supplier Return",
+            "backToList": "Back to the return list",
+            "infoSection": "Return Information",
+            "goodsReceivingLabel": "Goods Receiving (Optional)",
+            "grOption": "{{number}} ({{count}} items)",
+            "notLinkedToGr": "Not linked to a goods receiving",
+            "notesPlaceholder": "Return note",
+            "itemsTitle": "Return Items",
+            "addItem": "+ Add",
+            "searchPlaceholder": "Search products to add...",
+            "priceLabel": "Price",
+            "fallbackProduct": "Product #{{id}}",
+            "emptyItems": "Pick a supplier, then add items from a goods receiving or search for products above.",
+            "save": "Save Return",
+            "duplicateProduct": "The product is already in the list.",
+            "duplicateItem": "The item is already in the list.",
+            "needAnItem": "Add at least one item.",
+            "pickSupplier": "Pick a supplier.",
+            "submitFailed": "Failed to create the supplier return"
+        }
     },
     "payables": {
         "title": "Supplier payables",
@@ -1421,7 +1442,11 @@
         "types": {
             "reminder": "Reminder",
             "promo": "Promo",
-            "broadcast": "Broadcast"
+            "broadcast": "Broadcast",
+            "promoBroadcast": "Promo Broadcast",
+            "invoiceShare": "Invoice Share",
+            "dueDateReminder": "Due Date Reminder",
+            "repeatOrderReminder": "Repeat Order Reminder"
         },
         "status": {
             "draft": "Draft",
@@ -1442,7 +1467,52 @@
             "campaign": "WA Campaign"
         },
         "quickActionsColumn": "Quick actions",
-        "emptyQueue": "No reminder or campaign queue yet."
+        "emptyQueue": "No reminder or campaign queue yet.",
+        "form": {
+            "editTitle": "Edit CRM Campaign",
+            "createTitle": "Create CRM Campaign",
+            "backToList": "Back to CRM campaigns",
+            "subtitle": "Build an audience from segments and prepare a WhatsApp or manual follow-up campaign.",
+            "infoSection": "Campaign Information",
+            "infoSectionHint": "A campaign is saved as a draft and can be processed into a real audience at any time.",
+            "nameLabel": "Campaign Name",
+            "typeLabel": "Campaign Type",
+            "channel": "Channel",
+            "saveAsDraft": "Save as draft",
+            "audienceBuilder": "Audience Builder",
+            "segment": "Customer Segment",
+            "customerType": "Customer Type",
+            "receivableStatus": "Receivable Status",
+            "voucherFilter": "Voucher Filter",
+            "messageTemplate": "Message Template",
+            "save": "Save Campaign",
+            "defaultTemplate": "Hello {{name}}, there is a special offer for you.",
+            "channels": {
+                "internal": "Internal",
+                "whatsappLink": "WhatsApp Link"
+            },
+            "campaignTypes": {
+                "promoBroadcast": "Promo Broadcast",
+                "dueDateReminder": "Due Date Reminder",
+                "repeatOrderReminder": "Repeat Order Reminder"
+            },
+            "customerTypes": {
+                "all": "All Customers",
+                "member": "Loyalty Member",
+                "nonMember": "Non Member"
+            },
+            "receivableStatuses": {
+                "all": "All Receivable Statuses",
+                "hasReceivable": "Has Receivable",
+                "overdue": "Overdue Receivable",
+                "dueSoon": "Due in 3 Days"
+            },
+            "voucherFilters": {
+                "all": "All Customers",
+                "hasActive": "Has an Active Voucher",
+                "noActive": "No Active Voucher"
+            }
+        }
     },
     "discountApprovals": {
         "title": "Discount Approvals",
@@ -2687,6 +2757,36 @@
             "isActive": "Voucher active",
             "startsAt": "Valid From",
             "endsAt": "Ends On"
+        }
+    },
+    "customerSegments": {
+        "form": {
+            "editTitle": "Edit Customer Segment",
+            "createTitle": "Create Customer Segment",
+            "backToList": "Back to customer segments",
+            "subtitle": "Group customers manually or automatically based on their business behaviour.",
+            "infoSection": "Segment Information",
+            "infoSectionHint": "A manual segment is set per customer; an automatic one is calculated by the system.",
+            "nameLabel": "Segment Name",
+            "typeLabel": "Segment Type",
+            "isActive": "Segment active",
+            "autoRuleSection": "Automatic Segment Rule",
+            "ruleType": "Rule Type",
+            "minTotalSpent": "Minimum Total Spend",
+            "minTransactionCount": "Minimum Transaction Count",
+            "recentDays": "Recent Days / Inactivity Days",
+            "needOutstanding": "Must have an outstanding receivable",
+            "overdueOnly": "Overdue receivables only",
+            "save": "Save Segment",
+            "types": {
+                "manual": "Manual Tag",
+                "auto": "Auto Segment"
+            },
+            "ruleTypes": {
+                "spending": "Spending",
+                "purchaseFrequency": "Purchase Frequency",
+                "receivableBehavior": "Receivable Behavior"
+            }
         }
     }
 }

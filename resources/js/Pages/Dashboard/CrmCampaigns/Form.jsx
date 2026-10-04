@@ -1,16 +1,31 @@
 import { Head, useForm } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 import Button from '@/Components/Dashboard/Button';
 import Select from '@/Components/Dashboard/Select';
 import { IconArrowLeft, IconBroadcast, IconDeviceFloppy } from '@tabler/icons-react';
 
-export default function Form({ mode = 'create', campaign = null, audienceOptions }) {
+/**
+ * The controller sends `labelKey`; the wording lives in the locale catalogues.
+ * `label` is still honoured so a caller that does have copy keeps working.
+ */
+const resolveOptions = (options = [], t) =>
+    options.map((option) => ({
+        ...option,
+        label: option.labelKey ? t(option.labelKey) : (option.label ?? option.value),
+    }));
+
+export default function Form({
+    mode = 'create',
+    campaign = null,
+    audienceOptions = { segment_options: [] },
+}) {
+    const { t } = useTranslation();
     const isEdit = mode === 'edit';
     const { data, setData, post, put, processing } = useForm({
         name: campaign?.name ?? '',
         type: campaign?.type ?? 'promo_broadcast',
         channel: campaign?.channel ?? 'whatsapp_link',
-        message_template:
-            campaign?.message_template ?? 'Halo {{name}}, ada promo spesial untuk Anda.',
+        message_template: campaign?.message_template ?? t('campaigns.form.defaultTemplate'),
         save_as_draft: true,
         audience_filters: {
             segment_ids: campaign?.audience_filters?.segment_ids ?? [],
@@ -37,7 +52,9 @@ export default function Form({ mode = 'create', campaign = null, audienceOptions
 
     return (
         <>
-            <Head title={isEdit ? 'Edit CRM Campaign' : 'Buat CRM Campaign'} />
+            <Head
+                title={isEdit ? t('campaigns.form.editTitle') : t('campaigns.form.createTitle')}
+            />
             <div className="w-full">
                 <div className="mb-6">
                     <Button
@@ -45,13 +62,13 @@ export default function Form({ mode = 'create', campaign = null, audienceOptions
                         href={route('crm-campaigns.index')}
                         icon={<IconArrowLeft size={18} />}
                         className="mb-3 border-none bg-transparent px-0 text-slate-500 shadow-none hover:bg-transparent hover:text-primary-600 dark:text-slate-400"
-                        label="Kembali ke CRM campaigns"
+                        label={t('campaigns.form.backToList')}
                     />
                     <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                        {isEdit ? 'Edit CRM Campaign' : 'Buat CRM Campaign'}
+                        {isEdit ? t('campaigns.form.editTitle') : t('campaigns.form.createTitle')}
                     </h1>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                        Bangun audience dari segment dan siapkan campaign WhatsApp/manual follow-up.
+                        {t('campaigns.form.subtitle')}
                     </p>
                 </div>
 
@@ -63,18 +80,17 @@ export default function Form({ mode = 'create', campaign = null, audienceOptions
                             </div>
                             <div>
                                 <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                                    Informasi Campaign
+                                    {t('campaigns.form.infoSection')}
                                 </h2>
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Campaign disimpan sebagai draft dan dapat diproses menjadi
-                                    audience nyata.
+                                    {t('campaigns.form.infoSectionHint')}
                                 </p>
                             </div>
                         </div>
                         <div className="grid gap-4 md:grid-cols-2">
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Nama Campaign
+                                    {t('campaigns.form.nameLabel')}
                                 </label>
                                 <input
                                     type="text"
@@ -85,7 +101,7 @@ export default function Form({ mode = 'create', campaign = null, audienceOptions
                             </div>
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Tipe Campaign
+                                    {t('campaigns.form.typeLabel')}
                                 </label>
                                 <Select
                                     className="w-full"
@@ -94,32 +110,39 @@ export default function Form({ mode = 'create', campaign = null, audienceOptions
                                     options={[
                                         {
                                             value: 'promo_broadcast',
-                                            label: 'Promo Broadcast',
+                                            label: t('campaigns.form.campaignTypes.promoBroadcast'),
                                         },
                                         {
                                             value: 'due_date_reminder',
-                                            label: 'Due Date Reminder',
+                                            label: t(
+                                                'campaigns.form.campaignTypes.dueDateReminder'
+                                            ),
                                         },
                                         {
                                             value: 'repeat_order_reminder',
-                                            label: 'Repeat Order Reminder',
+                                            label: t(
+                                                'campaigns.form.campaignTypes.repeatOrderReminder'
+                                            ),
                                         },
                                     ]}
                                 />
                             </div>
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Channel
+                                    {t('campaigns.form.channel')}
                                 </label>
                                 <Select
                                     className="w-full"
                                     value={data.channel}
                                     onChange={(value) => setData('channel', value)}
                                     options={[
-                                        { value: 'internal', label: 'Internal' },
+                                        {
+                                            value: 'internal',
+                                            label: t('campaigns.form.channels.internal'),
+                                        },
                                         {
                                             value: 'whatsapp_link',
-                                            label: 'WhatsApp Link',
+                                            label: t('campaigns.form.channels.whatsappLink'),
                                         },
                                     ]}
                                 />
@@ -133,7 +156,7 @@ export default function Form({ mode = 'create', campaign = null, audienceOptions
                                     }
                                 />
                                 <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Simpan sebagai draft
+                                    {t('campaigns.form.saveAsDraft')}
                                 </span>
                             </label>
                         </div>
@@ -141,12 +164,12 @@ export default function Form({ mode = 'create', campaign = null, audienceOptions
 
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Audience Builder
+                            {t('campaigns.form.audienceBuilder')}
                         </h2>
                         <div className="grid gap-4 md:grid-cols-2">
                             <div className="md:col-span-2">
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Segment Customer
+                                    {t('campaigns.form.segment')}
                                 </label>
                                 <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                                     {audienceOptions.segment_options.map((segment) => {
@@ -186,18 +209,18 @@ export default function Form({ mode = 'create', campaign = null, audienceOptions
 
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Customer Type
+                                    {t('campaigns.form.customerType')}
                                 </label>
                                 <Select
                                     className="w-full"
                                     value={data.audience_filters.customer_type}
                                     onChange={(value) => setAudienceFilter('customer_type', value)}
-                                    options={audienceOptions.customer_types}
+                                    options={resolveOptions(audienceOptions.customer_types, t)}
                                 />
                             </div>
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Status Piutang
+                                    {t('campaigns.form.receivableStatus')}
                                 </label>
                                 <Select
                                     className="w-full"
@@ -205,18 +228,18 @@ export default function Form({ mode = 'create', campaign = null, audienceOptions
                                     onChange={(value) =>
                                         setAudienceFilter('receivable_status', value)
                                     }
-                                    options={audienceOptions.receivable_statuses}
+                                    options={resolveOptions(audienceOptions.receivable_statuses, t)}
                                 />
                             </div>
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Voucher Filter
+                                    {t('campaigns.form.voucherFilter')}
                                 </label>
                                 <Select
                                     className="w-full"
                                     value={data.audience_filters.voucher_filter}
                                     onChange={(value) => setAudienceFilter('voucher_filter', value)}
-                                    options={audienceOptions.voucher_filters}
+                                    options={resolveOptions(audienceOptions.voucher_filters, t)}
                                 />
                             </div>
                         </div>
@@ -224,7 +247,7 @@ export default function Form({ mode = 'create', campaign = null, audienceOptions
 
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Template Pesan
+                            {t('campaigns.form.messageTemplate')}
                         </h2>
                         <textarea
                             rows="5"
@@ -247,7 +270,7 @@ export default function Form({ mode = 'create', campaign = null, audienceOptions
                             className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-500 px-5 py-2.5 font-medium text-white hover:bg-primary-600 disabled:opacity-50"
                         >
                             <IconDeviceFloppy size={18} />
-                            {processing ? 'Menyimpan...' : 'Simpan Campaign'}
+                            {processing ? t('common.labels.processing') : t('campaigns.form.save')}
                         </button>
                     </div>
                 </form>

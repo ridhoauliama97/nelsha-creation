@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
@@ -14,6 +15,7 @@ const formatCurrency = (value = 0) =>
     }).format(value);
 
 export default function Create({ suppliers, goodsReceivings, products }) {
+    const { t } = useTranslation();
     const { data, setData, post, processing } = useForm({
         supplier_id: '',
         goods_receiving_id: '',
@@ -35,7 +37,7 @@ export default function Create({ suppliers, goodsReceivings, products }) {
 
     const addItemFromProduct = (product) => {
         if (data.items.some((i) => i.product_id === product.id)) {
-            toast.error('Produk sudah ada di daftar.');
+            toast.error(t('supplierReturns.create.duplicateProduct'));
             return;
         }
         setData('items', [
@@ -54,7 +56,7 @@ export default function Create({ suppliers, goodsReceivings, products }) {
 
     const addItemFromGr = (grItem) => {
         if (data.items.some((i) => i.goods_receiving_item_id === grItem.id)) {
-            toast.error('Item sudah ada di daftar.');
+            toast.error(t('supplierReturns.create.duplicateItem'));
             return;
         }
         setData('items', [
@@ -62,7 +64,11 @@ export default function Create({ suppliers, goodsReceivings, products }) {
             {
                 goods_receiving_item_id: grItem.id,
                 product_id: grItem.product_id,
-                product_title: grItem.product?.title || 'Produk #' + grItem.product_id,
+                product_title:
+                    grItem.product?.title ||
+                    t('supplierReturns.create.fallbackProduct', {
+                        id: grItem.product_id,
+                    }),
                 product_sku: grItem.product?.sku || '-',
                 qty_returned: 1,
                 unit_price: Number(grItem.purchase_order_item?.unit_price) || 0,
@@ -94,15 +100,15 @@ export default function Create({ suppliers, goodsReceivings, products }) {
     const submit = (e) => {
         e.preventDefault();
         if (data.items.length === 0) {
-            toast.error('Tambahkan minimal satu item.');
+            toast.error(t('supplierReturns.create.needAnItem'));
             return;
         }
         if (!data.supplier_id) {
-            toast.error('Pilih supplier.');
+            toast.error(t('supplierReturns.create.pickSupplier'));
             return;
         }
         post(route('supplier-returns.store'), {
-            onError: () => toast.error('Gagal membuat retur supplier'),
+            onError: () => toast.error(t('supplierReturns.create.submitFailed')),
         });
     };
 
@@ -110,18 +116,18 @@ export default function Create({ suppliers, goodsReceivings, products }) {
 
     return (
         <>
-            <Head title="Buat Retur Supplier" />
+            <Head title={t('supplierReturns.create.headTitle')} />
             <div className="mb-6">
                 <Link
                     href={route('supplier-returns.index')}
                     className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
                 >
                     <IconArrowLeft size={16} />
-                    Kembali ke daftar retur
+                    {t('supplierReturns.create.backToList')}
                 </Link>
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                     <IconTruckReturn size={28} className="text-primary-500" />
-                    Buat Retur Supplier
+                    {t('supplierReturns.create.headTitle')}
                 </h1>
             </div>
 
@@ -129,7 +135,7 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                 <div className="space-y-6">
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Informasi Retur
+                            {t('supplierReturns.create.infoSection')}
                         </h2>
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                             <div>
@@ -148,12 +154,12 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                         setSelectedGrId('');
                                     }}
                                     options={suppliers.map((s) => ({ value: s.id, label: s.name }))}
-                                    placeholder="Pilih Supplier"
+                                    placeholder={t('supplierReturns.create.pickSupplier')}
                                 />
                             </div>
                             <div>
                                 <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                                    Penerimaan Barang (Opsional)
+                                    {t('supplierReturns.create.goodsReceivingLabel')}
                                 </label>
                                 <Select
                                     value={selectedGrId}
@@ -163,21 +169,24 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                     }}
                                     options={goodsReceivings.map((gr) => ({
                                         value: gr.id,
-                                        label: `${gr.document_number} (${gr.items?.length || 0} item)`,
+                                        label: t('supplierReturns.create.grOption', {
+                                            number: gr.document_number,
+                                            count: gr.items?.length || 0,
+                                        }),
                                     }))}
-                                    placeholder="Tidak terkait GR"
+                                    placeholder={t('supplierReturns.create.notLinkedToGr')}
                                     disabled={!data.supplier_id}
                                 />
                             </div>
                             <div>
                                 <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                                    Catatan
+                                    {t('common.labels.note')}
                                 </label>
                                 <input
                                     type="text"
                                     value={data.notes}
                                     onChange={(e) => setData('notes', e.target.value)}
-                                    placeholder="Catatan retur"
+                                    placeholder={t('supplierReturns.create.notesPlaceholder')}
                                     className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                                 />
                             </div>
@@ -186,7 +195,7 @@ export default function Create({ suppliers, goodsReceivings, products }) {
 
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Item Retur
+                            {t('supplierReturns.create.itemsTitle')}
                         </h2>
 
                         {selectedGr && (
@@ -207,10 +216,14 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                                 <div>
                                                     <p className="font-medium text-slate-800 dark:text-slate-200">
                                                         {grItem.product?.title ||
-                                                            'Produk #' + grItem.product_id}
+                                                            t(
+                                                                'supplierReturns.create.fallbackProduct',
+                                                                { id: grItem.product_id }
+                                                            )}
                                                     </p>
                                                     <p className="text-xs text-slate-500">
-                                                        {grItem.product?.sku || '-'} &bull; Harga:{' '}
+                                                        {grItem.product?.sku || '-'} &bull;{' '}
+                                                        {t('supplierReturns.create.priceLabel')}:{' '}
                                                         {formatCurrency(
                                                             grItem.purchase_order_item
                                                                 ?.unit_price || 0
@@ -218,7 +231,7 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                                     </p>
                                                 </div>
                                                 <span className="text-xs text-primary-600">
-                                                    + Tambah
+                                                    {t('supplierReturns.create.addItem')}
                                                 </span>
                                             </button>
                                         ) : null;
@@ -232,7 +245,7 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                 type="text"
                                 value={searchProduct}
                                 onChange={(e) => setSearchProduct(e.target.value)}
-                                placeholder="Cari produk untuk ditambahkan..."
+                                placeholder={t('supplierReturns.create.searchPlaceholder')}
                                 className="h-11 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                             />
                         </div>
@@ -345,7 +358,9 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                                                                 e.target.value
                                                             )
                                                         }
-                                                        placeholder="Alasan retur"
+                                                        placeholder={t(
+                                                            'salesReturns.form.reasonPlaceholder'
+                                                        )}
                                                         className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                                                     />
                                                 </td>
@@ -380,8 +395,7 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                         ) : (
                             <div className="rounded-xl border border-dashed border-slate-200 p-8 text-center dark:border-slate-700">
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    Pilih supplier, lalu tambahkan item dari GR atau cari produk di
-                                    atas.
+                                    {t('supplierReturns.create.emptyItems')}
                                 </p>
                             </div>
                         )}
@@ -392,13 +406,17 @@ export default function Create({ suppliers, goodsReceivings, products }) {
                             href={route('supplier-returns.index')}
                             className="flex h-11 items-center rounded-xl border border-slate-200 bg-white px-6 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                         >
-                            Batal
+                            {t('common.buttons.cancel')}
                         </Link>
                         <Button
                             type="submit"
                             icon={<IconPlus size={18} />}
                             className="bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600"
-                            label={processing ? 'Menyimpan...' : 'Simpan Retur'}
+                            label={
+                                processing
+                                    ? t('common.labels.processing')
+                                    : t('supplierReturns.create.save')
+                            }
                             disabled={processing}
                         />
                     </div>
