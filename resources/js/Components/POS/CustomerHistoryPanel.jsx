@@ -47,10 +47,10 @@ export default function CustomerHistoryPanel({ customerId, customerName, onClose
                 if (result.success) {
                     setData(result);
                 } else {
-                    setError(result.message || 'Gagal memuat data');
+                    setError(result.message || t('customers.historyLoadFailed'));
                 }
             } catch (err) {
-                console.error('Customer history error:', err);
+                console.error(t('pos.customerHistory.debugError'), err);
                 setError(t('customers.historyLoadFailed'));
             } finally {
                 setLoading(false);
@@ -267,7 +267,7 @@ export default function CustomerHistoryPanel({ customerId, customerName, onClose
             {stats.total_transactions === 0 && (
                 <div className="px-4 py-6 text-center">
                     <IconHistory size={32} className="mx-auto mb-2 text-slate-300" />
-                    <p className="text-sm text-slate-500">Belum ada transaksi</p>
+                    <p className="text-sm text-slate-500">{t('customers.emptyHistory')}</p>
                 </div>
             )}
         </div>
@@ -278,6 +278,9 @@ export default function CustomerHistoryPanel({ customerId, customerName, onClose
  * CustomerHistoryButton - Small button to trigger history panel
  */
 export function CustomerHistoryButton({ customerId, customerName, className = '' }) {
+    // Its own hook: CustomerHistoryButton is a real component declared below the
+    // panel, so the panel's `t` is not in scope here.
+    const { t } = useTranslation();
     const [showHistory, setShowHistory] = useState(false);
 
     if (!customerId) return null;
@@ -287,7 +290,7 @@ export function CustomerHistoryButton({ customerId, customerName, className = ''
             <button
                 onClick={() => setShowHistory(true)}
                 className={`rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-primary-500 dark:hover:bg-slate-800 ${className}`}
-                title="Lihat riwayat"
+                title={t('customers.viewHistory')}
             >
                 <IconHistory size={16} />
             </button>

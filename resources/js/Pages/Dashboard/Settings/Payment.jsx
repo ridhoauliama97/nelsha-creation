@@ -63,7 +63,7 @@ export default function Payment({
         if (source.managed_by_environment) {
             return (
                 <p className="text-xs text-amber-600 dark:text-amber-400">
-                    Secret dikelola oleh environment dan tidak bisa diubah dari dashboard.
+                    {t('settings.payment.secretManagedByEnvironment')}
                 </p>
             );
         }
@@ -71,7 +71,10 @@ export default function Payment({
         if (source.configured) {
             return (
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Tersimpan: <span className="font-medium">{source.masked}</span>. {keepMessage}
+                    {t('settings.payment.savedAs', {
+                        masked: source.masked,
+                    })}{' '}
+                    {keepMessage}
                 </p>
             );
         }
@@ -170,7 +173,7 @@ export default function Payment({
                     <div className="mb-4 flex items-center justify-between">
                         <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
                             <IconBrandStripe size={18} />
-                            Midtrans Snap
+                            {t('settings.payment.midtransSnap')}
                         </h3>
                         <label
                             className={`flex cursor-pointer items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
@@ -244,7 +247,7 @@ export default function Payment({
                     <div className="mb-4 flex items-center justify-between">
                         <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
                             <IconCreditCard size={18} />
-                            Xendit Invoice
+                            {t('settings.payment.xenditInvoice')}
                         </h3>
                         <label
                             className={`flex cursor-pointer items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
@@ -355,7 +358,7 @@ export default function Payment({
                     <div className="space-y-3">
                         <div>
                             <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                                Midtrans Notification URL
+                                {t('settings.payment.midtransNotificationUrl')}
                             </label>
                             <div className="flex items-center gap-2">
                                 <input
@@ -377,7 +380,7 @@ export default function Payment({
                         </div>
                         <div>
                             <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
-                                Xendit Callback URL
+                                {t('settings.payment.xenditCallbackUrl')}
                             </label>
                             <div className="flex items-center gap-2">
                                 <input

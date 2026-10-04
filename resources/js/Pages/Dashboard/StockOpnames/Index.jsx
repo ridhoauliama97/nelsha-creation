@@ -38,15 +38,15 @@ export default function Index({ stockOpnames, filters, warehouses = [] }) {
 
     return (
         <>
-            <Head title="Stock Opname" />
+            <Head title={t('stock.opname.title')} />
 
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                        Stock Opname
+                        {t('stock.opname.title')}
                     </h1>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                        Kelola sesi audit stok fisik dan finalisasi adjustment stok.
+                        {t('stock.opname.indexSubtitle')}
                     </p>
                 </div>
                 {canCreateStockOpnames && (
@@ -55,7 +55,7 @@ export default function Index({ stockOpnames, filters, warehouses = [] }) {
                         href={route('stock-opnames.create')}
                         icon={<IconCirclePlus size={18} strokeWidth={1.5} />}
                         className="bg-primary-500 text-white shadow-lg shadow-primary-500/30 hover:bg-primary-600"
-                        label="Buat Sesi Opname"
+                        label={t('stock.opname.createSession')}
                     />
                 )}
             </div>
@@ -66,7 +66,7 @@ export default function Index({ stockOpnames, filters, warehouses = [] }) {
                         type="text"
                         value={filters.search || ''}
                         onChange={(event) => handleFilterChange('search', event.target.value)}
-                        placeholder="Cari kode sesi..."
+                        placeholder={t('stock.opname.index.searchPlaceholder')}
                         className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 pr-11 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     />
                     <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400">
@@ -78,9 +78,18 @@ export default function Index({ stockOpnames, filters, warehouses = [] }) {
                     value={filters.status || ''}
                     onChange={(value) => handleFilterChange('status', value)}
                     options={[
-                        { value: '', label: 'Semua Status' },
-                        { value: 'draft', label: 'Draft' },
-                        { value: 'finalized', label: 'Finalized' },
+                        {
+                            value: '',
+                            label: t('pricingRules.index.filters.allStatuses'),
+                        },
+                        {
+                            value: 'draft',
+                            label: t('stock.opname.statuses.draft'),
+                        },
+                        {
+                            value: 'finalized',
+                            label: t('stock.opname.statuses.finalized'),
+                        },
                     ]}
                     size="sm"
                 />
@@ -89,7 +98,10 @@ export default function Index({ stockOpnames, filters, warehouses = [] }) {
                     value={filters.warehouse_id || ''}
                     onChange={(value) => handleFilterChange('warehouse_id', value)}
                     options={[
-                        { value: '', label: 'Semua Gudang' },
+                        {
+                            value: '',
+                            label: t('transactions.history.allWarehouses'),
+                        },
                         ...warehouses.map((w) => ({
                             value: w.id,
                             label: `${w.code} — ${w.name}`,
@@ -144,7 +156,8 @@ export default function Index({ stockOpnames, filters, warehouses = [] }) {
                                                 {stockOpname.code}
                                             </p>
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                {stockOpname.notes || 'Tanpa catatan'}
+                                                {stockOpname.notes ||
+                                                    t('stock.opname.index.noNotes')}
                                             </p>
                                         </div>
                                     </Table.Td>

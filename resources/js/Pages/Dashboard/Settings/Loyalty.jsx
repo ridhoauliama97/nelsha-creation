@@ -55,10 +55,10 @@ export default function Loyalty({ settings }) {
                                 </div>
                                 <div>
                                     <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                                        Earn & Redeem
+                                        {t('settings.loyalty.earnRedeemTitle')}
                                     </h2>
                                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                                        Kontrol perolehan dan penggunaan poin.
+                                        {t('settings.loyalty.earnRedeemHint')}
                                     </p>
                                 </div>
                             </div>
@@ -66,7 +66,7 @@ export default function Loyalty({ settings }) {
                             <div className="space-y-4">
                                 <label className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-800">
                                     <span className="font-medium text-slate-700 dark:text-slate-200">
-                                        Aktifkan earn points
+                                        {t('settings.loyalty.enableEarn')}
                                     </span>
                                     <input
                                         type="checkbox"
@@ -79,7 +79,7 @@ export default function Loyalty({ settings }) {
                                 </label>
                                 <label className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-800">
                                     <span className="font-medium text-slate-700 dark:text-slate-200">
-                                        Aktifkan redeem points
+                                        {t('settings.loyalty.enableRedeem')}
                                     </span>
                                     <input
                                         type="checkbox"
@@ -93,7 +93,7 @@ export default function Loyalty({ settings }) {
 
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Nominal belanja untuk 1 poin
+                                        {t('settings.loyalty.earnThreshold')}
                                     </label>
                                     <input
                                         type="number"
@@ -113,7 +113,7 @@ export default function Loyalty({ settings }) {
 
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Nilai rupiah per 1 poin redeem
+                                        {t('settings.loyalty.redeemValue')}
                                     </label>
                                     <input
                                         type="number"
@@ -140,10 +140,10 @@ export default function Loyalty({ settings }) {
                                 </div>
                                 <div>
                                     <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                                        Threshold Tier
+                                        {t('settings.loyalty.tierThresholdTitle')}
                                     </h2>
                                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                                        Threshold ini akan menentukan upgrade dan downgrade tier.
+                                        {t('settings.loyalty.tierThresholdHint')}
                                     </p>
                                 </div>
                             </div>

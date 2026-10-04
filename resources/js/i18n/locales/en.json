@@ -730,7 +730,9 @@
         },
         "selectProvince": "Select a Province",
         "selectDistrict": "Select a District",
-        "selectVillage": "Select a Village"
+        "selectVillage": "Select a Village",
+        "emptyHistory": "No transactions yet",
+        "viewHistory": "View history"
     },
     "transactions": {
         "title": "Transactions",
@@ -1188,6 +1190,16 @@
                 "noSearchResults": "No products match the search keyword.",
                 "searchHint": "Type a keyword, then wait a moment for the search results to appear.",
                 "searchPlaceholder": "Search product name, barcode, or SKU..."
+            },
+            "createSession": "Create Opname Session",
+            "indexSubtitle": "Manage physical stock audit sessions and finalise stock adjustments.",
+            "index": {
+                "searchPlaceholder": "Search session code...",
+                "noNotes": "No notes"
+            },
+            "statuses": {
+                "draft": "Draft",
+                "finalized": "Finalized"
             }
         },
         "mutation": {
@@ -1845,7 +1857,13 @@
             "keepCurrentValue": "Leave empty to keep the current value",
             "refillSecretHint": "Only refill it if you want to replace the secret.",
             "refillTokenHint": "Only refill it if you want to replace the token.",
-            "save": "Save Configuration"
+            "save": "Save Configuration",
+            "secretManagedByEnvironment": "This secret is managed by the environment and cannot be changed from the dashboard.",
+            "savedAs": "Saved: {{masked}}.",
+            "midtransSnap": "Midtrans Snap",
+            "xenditInvoice": "Xendit Invoice",
+            "midtransNotificationUrl": "Midtrans Notification URL",
+            "xenditCallbackUrl": "Xendit Callback URL"
         },
         "bankAccounts": {
             "title": "Bank Accounts",
@@ -1916,7 +1934,15 @@
             "subtitle": "Set the earn rate, redeem value and member tier thresholds.",
             "save": "Save Settings",
             "saveSuccess": "Loyalty settings saved",
-            "saveFailed": "Failed to save the loyalty settings"
+            "saveFailed": "Failed to save the loyalty settings",
+            "earnRedeemTitle": "Earn & Redeem",
+            "earnRedeemHint": "Control how points are earned and spent.",
+            "enableEarn": "Enable earning points",
+            "enableRedeem": "Enable redeeming points",
+            "earnThreshold": "Spend amount for 1 point",
+            "redeemValue": "Rupe value per 1 redeemed point",
+            "tierThresholdTitle": "Tier Thresholds",
+            "tierThresholdHint": "These thresholds decide tier upgrades and downgrades."
         },
         "target": {
             "title": "Sales Target",
@@ -3340,6 +3366,9 @@
             "memberCheckbox": "Member",
             "initialTier": "Starting Tier",
             "buttonTitle": "Add a new customer"
+        },
+        "customerHistory": {
+            "debugError": "Customer history error:"
         }
     },
     "profile": {

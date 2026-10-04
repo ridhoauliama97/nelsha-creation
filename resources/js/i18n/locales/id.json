@@ -721,7 +721,9 @@
         },
         "selectProvince": "Pilih Provinsi",
         "selectDistrict": "Pilih Kecamatan",
-        "selectVillage": "Pilih Kelurahan"
+        "selectVillage": "Pilih Kelurahan",
+        "emptyHistory": "Belum ada transaksi",
+        "viewHistory": "Lihat riwayat"
     },
     "transactions": {
         "title": "Transaksi",
@@ -1174,6 +1176,16 @@
                 "noSearchResults": "Tidak ada produk yang cocok dengan kata kunci pencarian.",
                 "searchHint": "Ketik kata kunci, lalu tunggu sebentar untuk menampilkan hasil pencarian produk.",
                 "searchPlaceholder": "Cari nama produk, barcode, atau SKU..."
+            },
+            "createSession": "Buat Sesi Opname",
+            "indexSubtitle": "Kelola sesi audit stok fisik dan finalisasi adjustment stok.",
+            "index": {
+                "searchPlaceholder": "Cari kode sesi...",
+                "noNotes": "Tanpa catatan"
+            },
+            "statuses": {
+                "draft": "Draft",
+                "finalized": "Finalized"
             }
         },
         "mutation": {
@@ -1829,7 +1841,13 @@
             "keepCurrentValue": "Kosongkan untuk mempertahankan nilai saat ini",
             "refillSecretHint": "Isi ulang hanya jika ingin mengganti secret.",
             "refillTokenHint": "Isi ulang hanya jika ingin mengganti token.",
-            "save": "Simpan Konfigurasi"
+            "save": "Simpan Konfigurasi",
+            "secretManagedByEnvironment": "Secret dikelola oleh environment dan tidak bisa diubah dari dashboard.",
+            "savedAs": "Tersimpan: {{masked}}.",
+            "midtransSnap": "Midtrans Snap",
+            "xenditInvoice": "Xendit Invoice",
+            "midtransNotificationUrl": "Midtrans Notification URL",
+            "xenditCallbackUrl": "Xendit Callback URL"
         },
         "bankAccounts": {
             "title": "Rekening Bank",
@@ -1900,7 +1918,15 @@
             "subtitle": "Atur earn rate, redeem value, dan threshold tier member.",
             "save": "Simpan Pengaturan",
             "saveSuccess": "Pengaturan loyalty disimpan",
-            "saveFailed": "Gagal menyimpan pengaturan loyalty"
+            "saveFailed": "Gagal menyimpan pengaturan loyalty",
+            "earnRedeemTitle": "Earn & Redeem",
+            "earnRedeemHint": "Kontrol perolehan dan penggunaan poin.",
+            "enableEarn": "Aktifkan earn points",
+            "enableRedeem": "Aktifkan redeem points",
+            "earnThreshold": "Nominal belanja untuk 1 poin",
+            "redeemValue": "Nilai rupiah per 1 poin redeem",
+            "tierThresholdTitle": "Threshold Tier",
+            "tierThresholdHint": "Threshold ini akan menentukan upgrade dan downgrade tier."
         },
         "target": {
             "title": "Target Penjualan",
@@ -3314,6 +3340,9 @@
             "memberCheckbox": "Member",
             "initialTier": "Tier Awal",
             "buttonTitle": "Tambah pelanggan baru"
+        },
+        "customerHistory": {
+            "debugError": "Customer history error:"
         }
     },
     "profile": {
