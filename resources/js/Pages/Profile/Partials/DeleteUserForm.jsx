@@ -41,7 +41,7 @@ export default function DeleteUserForm() {
             <header className="mb-6">
                 <h2 className="flex items-center gap-2 text-sm font-semibold text-danger-600 dark:text-danger-400">
                     <IconAlertTriangle size={16} />
-                    Hapus Akun
+                    {t('profile.delete.title')}
                 </h2>
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     Menghapus akun akan menghapus seluruh data secara permanen. Pastikan data
@@ -58,7 +58,12 @@ export default function DeleteUserForm() {
                 Hapus Akun
             </button>
 
-            <Modal show={confirming} onClose={closeModal} title="Hapus akun?" maxWidth="md">
+            <Modal
+                show={confirming}
+                onClose={closeModal}
+                title={t('profile.delete.question')}
+                maxWidth="md"
+            >
                 <form onSubmit={deleteUser} className="space-y-4">
                     <p className="text-sm text-slate-600 dark:text-slate-400">
                         Semua data akun akan dihapus permanen. Masukkan kata sandi untuk
@@ -68,8 +73,8 @@ export default function DeleteUserForm() {
                     <Input
                         id="delete_password"
                         type="password"
-                        label="Kata Sandi"
-                        placeholder="Kata sandi"
+                        label={t('auth.confirmPassword.passwordLabel')}
+                        placeholder={t('profile.delete.passwordPlaceholder')}
                         value={data.password}
                         onChange={(e) => setData('password', e.target.value)}
                         errors={errors.password}
@@ -90,7 +95,9 @@ export default function DeleteUserForm() {
                             className="inline-flex items-center gap-2 rounded-xl bg-danger-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-danger-600 disabled:opacity-50"
                         >
                             <IconTrash size={16} />
-                            {processing ? 'Menghapus...' : 'Hapus Akun'}
+                            {processing
+                                ? t('common.labels.processing')
+                                : t('profile.delete.confirm')}
                         </button>
                     </div>
                 </form>

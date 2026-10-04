@@ -1,9 +1,11 @@
 import { useForm } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import { IconLock } from '@tabler/icons-react';
 import Input from '@/Components/Dashboard/Input';
 
 export default function UpdatePasswordForm() {
+    const { t } = useTranslation();
     const { data, setData, errors, put, reset, processing, recentlySuccessful } = useForm({
         current_password: '',
         password: '',
@@ -38,10 +40,10 @@ export default function UpdatePasswordForm() {
             <header className="mb-6">
                 <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
                     <IconLock size={16} />
-                    Ubah Kata Sandi
+                    {t('profile.password.title')}
                 </h2>
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Gunakan kata sandi yang panjang dan tidak dipakai di tempat lain.
+                    {t('profile.password.hint')}
                 </p>
             </header>
 
@@ -49,8 +51,8 @@ export default function UpdatePasswordForm() {
                 <Input
                     id="current_password"
                     type="password"
-                    label="Kata Sandi Saat Ini"
-                    placeholder="Kata sandi saat ini"
+                    label={t('profile.password.currentLabel')}
+                    placeholder={t('profile.password.currentPlaceholder')}
                     value={data.current_password}
                     onChange={(e) => setData('current_password', e.target.value)}
                     errors={errors.current_password}
@@ -59,8 +61,8 @@ export default function UpdatePasswordForm() {
                 <Input
                     id="new_password"
                     type="password"
-                    label="Kata Sandi Baru"
-                    placeholder="Kata sandi baru"
+                    label={t('profile.password.newLabel')}
+                    placeholder={t('profile.password.newPlaceholder')}
                     value={data.password}
                     onChange={(e) => setData('password', e.target.value)}
                     errors={errors.password}
@@ -69,8 +71,8 @@ export default function UpdatePasswordForm() {
                 <Input
                     id="password_confirmation"
                     type="password"
-                    label="Konfirmasi Kata Sandi Baru"
-                    placeholder="Ulangi kata sandi baru"
+                    label={t('profile.password.confirmLabel')}
+                    placeholder={t('profile.password.confirmPlaceholder')}
                     value={data.password_confirmation}
                     onChange={(e) => setData('password_confirmation', e.target.value)}
                     errors={errors.password_confirmation}
@@ -80,7 +82,7 @@ export default function UpdatePasswordForm() {
                 <div className="flex items-center justify-end gap-3 pt-2">
                     {recentlySuccessful && (
                         <span className="text-xs font-medium text-success-600 dark:text-success-400">
-                            Tersimpan.
+                            {t('profile.password.saved')}
                         </span>
                     )}
                     <button
@@ -88,7 +90,7 @@ export default function UpdatePasswordForm() {
                         disabled={processing}
                         className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-5 py-2.5 font-medium text-white transition-colors hover:bg-primary-600 disabled:opacity-50"
                     >
-                        {processing ? 'Menyimpan...' : 'Simpan Kata Sandi'}
+                        {processing ? t('common.labels.processing') : t('profile.password.submit')}
                     </button>
                 </div>
             </form>

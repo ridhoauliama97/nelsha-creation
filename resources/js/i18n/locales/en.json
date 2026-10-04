@@ -335,6 +335,18 @@
                 "accountProtection": "Account Protection",
                 "safeDashboard": "Safe Dashboard"
             }
+        },
+        "confirmPassword": {
+            "sensitiveAction": "a sensitive action",
+            "headTitle": "Confirm Password",
+            "title": "Confirm Password",
+            "body": "To continue with {{action}}, enter your account password again.",
+            "passwordLabel": "Password",
+            "passwordPlaceholder": "Enter your password",
+            "verifying": "Verifying...",
+            "submit": "Continue",
+            "safetyTitle": "Admin Action Protection",
+            "safetyBody": "Re-entering the password helps hold back sensitive actions once an admin session has been open for a long time."
         }
     },
     "sidebar": {
@@ -3272,6 +3284,37 @@
             "memberCheckbox": "Member",
             "initialTier": "Starting Tier",
             "buttonTitle": "Add a new customer"
+        }
+    },
+    "profile": {
+        "password": {
+            "updated": "Password updated",
+            "title": "Change Password",
+            "hint": "Use a long password that you do not use anywhere else.",
+            "currentLabel": "Current Password",
+            "currentPlaceholder": "Current password",
+            "newLabel": "New Password",
+            "newPlaceholder": "New password",
+            "confirmLabel": "Confirm New Password",
+            "confirmPlaceholder": "Repeat the new password",
+            "saved": "Saved.",
+            "submit": "Save Password"
+        },
+        "delete": {
+            "title": "Delete Account",
+            "question": "Delete account?",
+            "confirm": "Delete Account",
+            "passwordPlaceholder": "Password",
+            "warning": "Deleting your account permanently removes all of its data. Make sure you have what you need first.",
+            "confirmBody": "All account data will be deleted permanently. Enter your password to confirm."
+        },
+        "information": {
+            "updated": "Profile updated",
+            "title": "Profile Information",
+            "hint": "Update your personal details and profile photo.",
+            "edit": "Edit Profile",
+            "photo": "Profile Photo",
+            "changePhoto": "Change Photo"
         }
     }
 }

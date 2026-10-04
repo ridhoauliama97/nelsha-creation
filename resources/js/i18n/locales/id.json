@@ -334,6 +334,18 @@
                 "accountProtection": "Perlindungan Akun",
                 "safeDashboard": "Dashboard Aman"
             }
+        },
+        "confirmPassword": {
+            "sensitiveAction": "aksi sensitif",
+            "headTitle": "Konfirmasi Password",
+            "title": "Konfirmasi Password",
+            "body": "Untuk melanjutkan {action}, masukkan kembali password akun Anda.",
+            "passwordLabel": "Password",
+            "passwordPlaceholder": "Masukkan password Anda",
+            "verifying": "Memverifikasi...",
+            "submit": "Lanjutkan",
+            "safetyTitle": "Proteksi Aksi Admin",
+            "safetyBody": "Konfirmasi password ulang membantu menahan aksi sensitif saat sesi admin sudah lama aktif."
         }
     },
     "sidebar": {
@@ -3247,6 +3259,37 @@
             "memberCheckbox": "Member",
             "initialTier": "Tier Awal",
             "buttonTitle": "Tambah pelanggan baru"
+        }
+    },
+    "profile": {
+        "password": {
+            "updated": "Kata sandi diperbarui",
+            "title": "Ubah Kata Sandi",
+            "hint": "Gunakan kata sandi yang panjang dan tidak dipakai di tempat lain.",
+            "currentLabel": "Kata Sandi Saat Ini",
+            "currentPlaceholder": "Kata sandi saat ini",
+            "newLabel": "Kata Sandi Baru",
+            "newPlaceholder": "Kata sandi baru",
+            "confirmLabel": "Konfirmasi Kata Sandi Baru",
+            "confirmPlaceholder": "Ulangi kata sandi baru",
+            "saved": "Tersimpan.",
+            "submit": "Simpan Kata Sandi"
+        },
+        "delete": {
+            "title": "Hapus Akun",
+            "question": "Hapus akun?",
+            "confirm": "Hapus Akun",
+            "passwordPlaceholder": "Kata sandi",
+            "warning": "Menghapus akun akan menghapus seluruh data secara permanen. Pastikan data Anda sudah aman.",
+            "confirmBody": "Semua data akun akan dihapus permanen. Masukkan kata sandi untuk konfirmasi."
+        },
+        "information": {
+            "updated": "Profil diperbarui",
+            "title": "Informasi Profil",
+            "hint": "Perbarui data pribadi dan foto profil Anda.",
+            "edit": "Edit Profil",
+            "photo": "Foto Profil",
+            "changePhoto": "Ganti Foto"
         }
     }
 }

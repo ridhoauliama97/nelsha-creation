@@ -85,7 +85,7 @@ export default function UpdateProfileInformation({ mustVerifyEmail, status }) {
             onSuccess: () => {
                 reset('avatar');
                 setIsEditing(false);
-                toast.success('Profil diperbarui');
+                toast.success(t('profile.information.updated'));
             },
         });
     };
@@ -97,10 +97,10 @@ export default function UpdateProfileInformation({ mustVerifyEmail, status }) {
                     <div>
                         <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
                             <IconUserCircle size={16} />
-                            Informasi Profil
+                            {t('profile.information.title')}
                         </h2>
                         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                            Perbarui data pribadi dan foto profil Anda.
+                            {t('profile.information.hint')}
                         </p>
                     </div>
 
@@ -112,7 +112,7 @@ export default function UpdateProfileInformation({ mustVerifyEmail, status }) {
                                 className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-600"
                             >
                                 <IconPencilCog size={16} />
-                                Edit Profil
+                                {t('profile.information.edit')}
                             </button>
                         )}
                     </div>
@@ -136,7 +136,7 @@ export default function UpdateProfileInformation({ mustVerifyEmail, status }) {
                         </div>
                         <div className="min-w-0 flex-1">
                             <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
-                                Foto Profil
+                                {t('profile.information.photo')}
                             </p>
                             {/* <p className="text-xs text-slate-500 dark:text-slate-400">
                                 Ditampilkan di seluruh aplikasi.
@@ -148,7 +148,7 @@ export default function UpdateProfileInformation({ mustVerifyEmail, status }) {
                                     className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
                                 >
                                     <IconCamera size={14} />
-                                    Ganti Foto
+                                    {t('profile.information.changePhoto')}
                                 </button>
                             )}
                             {errors.avatar && (
@@ -176,8 +176,8 @@ export default function UpdateProfileInformation({ mustVerifyEmail, status }) {
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                         <Input
                             type="text"
-                            label="Nama Lengkap"
-                            placeholder="Nama pengguna"
+                            label={t('users.userName')}
+                            placeholder={t('users.namePlaceholder')}
                             value={data.name}
                             onChange={(e) => setData('name', e.target.value)}
                             errors={errors.name}
@@ -207,11 +207,11 @@ export default function UpdateProfileInformation({ mustVerifyEmail, status }) {
                                 as="button"
                                 className="font-semibold underline focus:outline-none focus-visible:ring-2 focus-visible:ring-warning-500/40"
                             >
-                                Kirim ulang tautan verifikasi
+                                {t('auth.verifyEmail.resendAction')}
                             </Link>
                             {status === 'verification-link-sent' && (
                                 <p className="mt-1 font-medium text-success-600 dark:text-success-400">
-                                    Tautan verifikasi baru sudah dikirim.
+                                    {t('auth.verifyEmail.resentNotice')}
                                 </p>
                             )}
                         </div>
