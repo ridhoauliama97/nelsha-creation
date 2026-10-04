@@ -62,12 +62,28 @@ class DuplicateTranslationImportsTest extends TestCase
      * scope. An indented `const` is a local closure, and a `t` it closes over comes
      * from an enclosing one.
      *
+     * The arrow branch also accepts a memo()/forwardRef() wrapper, because
+     * `const Row = memo((props) => …)` declares a component just as much as
+     * `function Row()` does.
+     *
      * @return array<int, array{0:int,1:string}> byte offset and the captured name
      */
     private function declarations(string $source): array
     {
         preg_match_all(
-            '/^(?:export\s+(?:default\s+)?)?(?:function\s+([A-Za-z_$][\w$]*)|const\s+([A-Za-z_$][\w$]*)\s*=\s*(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>)/m',
+            '/^(?:export\s+(?:default\s+)?)?(?:'
+            // function Name(…) {   /   export default function Name(…)
+            .'function\s+([A-Za-z_$][\w$]*)'
+            .'|const\s+([A-Za-z_$][\w$]*)\s*=\s*'
+            // An optional HOC wrapper, then either a function expression or an arrow.
+            // memo(function Row() {…}) declares a component just as much as a bare
+            // arrow does, and skipping it hid a real class of bug.
+            .'(?:(?:memo|forwardRef|useMemo|useCallback)\s*\(\s*)?'
+            .'(?:'
+            .'function\s+[A-Za-z_$][\w$]*\s*\('
+            .'|(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>'
+            .')'
+            .')/m',
             $source,
             $matches,
             PREG_OFFSET_CAPTURE | PREG_SET_ORDER
@@ -82,66 +98,123 @@ class DuplicateTranslationImportsTest extends TestCase
     }
 
     /**
-     * Does this segment of source have `t` bound to something?
+     * The parameter list of a declaration's signature, or null when there is none.
+     *
+     * Two things this has to get right, both learned the hard way:
+     *
+     * - Parens must balance. A `[^)]*` scan stops at the `)` belonging to a call in
+     *   an earlier default value — `const helper = (a = f(1), t) => …` — and never
+     *   reaches `t` at all.
+     * - A wrapper call must be unwrapped. Scanning `forwardRef((props, ref) => …`
+     *   as if it were a parameter list balances all the way out to the closing paren
+     *   of forwardRef, which swallows the whole function body — so a bare `t` inside
+     *   the body then looks like a parameter named `t` and the bug is missed.
+     *
+     * The list is only accepted when what follows it is `=>` or `{`. That is what
+     * distinguishes a signature from a call, and it is the check that makes the
+     * wrapper case work.
+     */
+    private function parameters(string $segment): ?string
+    {
+        $rest = ltrim($segment);
+
+        if (! preg_match(
+            '/^(?:export\s+(?:default\s+)?)?(?:function\s+[\w$]+|const\s+[\w$]+\s*=\s*)/',
+            $rest,
+            $head
+        )) {
+            return null;
+        }
+
+        $rest = ltrim(substr($rest, strlen($head[0])));
+
+        while (preg_match('/^(?:memo|forwardRef|useMemo|useCallback)\s*\(\s*/', $rest, $wrapper)) {
+            $rest = ltrim(substr($rest, strlen($wrapper[0])));
+        }
+
+        // A function expression's name sits between the wrapper and its parameters.
+        $rest = preg_replace('/^function\s+[\w$]*\s*/', '', $rest) ?? $rest;
+
+        $start = strpos($rest, '(');
+        if ($start === false) {
+            return null;
+        }
+
+        $depth = 0;
+        $close = null;
+        $length = strlen($rest);
+
+        for ($i = $start; $i < $length; $i++) {
+            $char = $rest[$i];
+
+            if ($char === '(' || $char === '[' || $char === '{') {
+                $depth++;
+            } elseif ($char === ')' || $char === ']' || $char === '}') {
+                $depth--;
+
+                if ($depth === 0) {
+                    $close = $i;
+                    break;
+                }
+            }
+        }
+
+        if ($close === null) {
+            return null;
+        }
+
+        $after = ltrim(substr($rest, $close + 1));
+
+        if (! preg_match('/^(?:=>|\{)/', $after)) {
+            return null;
+        }
+
+        return substr($rest, $start, $close - $start + 1);
+    }
+
+    /**
+     * Does this segment bind `t` to something?
      *
      * Two legitimate ways, and both are load-bearing in this repo:
      *
      *   const { t } = useTranslation()            the hook
      *   const { t, i18n } = useTranslation()      the hook, plus i18n
-     *   const label = (rule, t) => …               passed in, Utils/Menu.jsx style
+     *   const statusBadge = (status, t) => …      passed in, Utils/Menu.jsx style
      *
-     * The first two are the same statement with a wider binding list, so the
-     * pattern deliberately allows other names between the braces — matching only
-     * `{ t }` once flagged LanguageSwitcher and Setup/Wizard, which are the two
-     * files in the app doing this correctly, because they call i18n.changeLanguage
-     * and need it alongside t.
+     * The first two are one statement with different binding widths, so the pattern
+     * deliberately allows other names between the braces — matching only `{ t }` once
+     * flagged LanguageSwitcher and Setup/Wizard, which are the two files in the app
+     * doing this correctly, because they call i18n.changeLanguage as well as t.
      *
-     * The third is why a segment is allowed to pass without the hook at all: the
-     * whole batch of module-scope label helpers (discountLabel, statusBadge,
-     * agingBucketLabel and friends) takes `t` as an argument because a hook cannot
-     * be called outside a component. AGENTS.md documents that arrangement.
+     * The third is why a segment may pass without the hook at all: every
+     * module-scope label helper in this codebase (discountLabel, statusBadge,
+     * agingBucketLabel, …) takes `t` as an argument, because a hook cannot be called
+     * outside a component. AGENTS.md documents that arrangement.
      */
     private function bindsT(string $segment): bool
     {
-        // The hook, with any number of siblings destructured alongside t.
         if (preg_match('/const\s*\{[^}]*\bt\b[^}]*\}\s*=\s*useTranslation\(\)/', $segment)) {
             return true;
         }
 
-        // `t` as a parameter in the declaration's own signature, e.g.
-        // `const statusBadge = (status, t) => {` or `function Menu({ t }) {`.
-        // Anchored to the header so a `t` inside the body cannot satisfy this.
-        if (preg_match('/^\s*(?:const\s+[\w$]+\s*=\s*|\w+\s*=\s*)?\([^)]*\bt\b[^)]*\)\s*=>/m', $segment)) {
-            return true;
-        }
+        $parameters = $this->parameters($segment);
 
-        return (bool) preg_match('/^\s*function\s+\w+\s*\([^)]*\bt\b[^)]*\)/m', $segment);
+        return $parameters !== null
+            && (bool) preg_match('/(?<![\w$])\bt\b(?![\w$])/', $parameters);
     }
 
     /**
-     * Calls to `t(` in a segment, skipping comments.
+     * Byte ranges of comments, so prose like "call t('x') here" in a comment is not
+     * mistaken for a call.
      *
-     * @return array<int> byte offsets
-     */
-    private function callsToT(string $segment): array
-    {
-        $stripped = '';
-        $offset = 0;
-        foreach ($this->comments($segment) as [$start, $end]) {
-            $stripped .= substr($segment, $offset, $start - $offset);
-            $stripped .= str_repeat(' ', $end - $start);
-            $offset = $end;
-        }
-        $stripped .= substr($segment, $offset);
-
-        preg_match_all('/(?<![\w$.\'"`])t\s*\(/', $stripped, $matches, PREG_OFFSET_CAPTURE);
-
-        return array_map(static fn ($m) => $m[1], $matches[0]);
-    }
-
-    /**
-     * Byte ranges of /* *\/ and // comments, so prose like "call t('x')" in a
-     * comment cannot be mistaken for a call.
+     * String-aware on purpose. A naive scan of `//` finds the one in
+     * `'https://wa.me/?text=' + t('share')` and blanks the rest of the line — hiding
+     * a real call, which is the direction that misses bugs rather than reporting
+     * them. Tracked literals: ', ", `.
+     *
+     * Regex literals are not tracked, so a regex containing // could still be
+     * misread. The `://` guard covers the common case, and the remaining error
+     * direction is a false positive on a commented-out call, which is safe.
      *
      * @return array<int, array{0:int,1:int}>
      */
@@ -149,40 +222,116 @@ class DuplicateTranslationImportsTest extends TestCase
     {
         $ranges = [];
         $length = strlen($source);
-        $offset = 0;
+        $i = 0;
 
-        while ($offset < $length) {
-            $block = strpos($source, '/*', $offset);
-            $line = strpos($source, '//', $offset);
+        while ($i < $length) {
+            $char = $source[$i];
 
-            if ($block === false && $line === false) {
-                break;
+            // A string literal: skip to its closing quote, honouring backslash escapes
+            // and, in a template literal, ${…} interpolation which may itself hold a
+            // call like t('x').
+            if ($char === "'" || $char === '"' || $char === '`') {
+                $i = $this->skipString($source, $i);
+
+                continue;
             }
 
-            // Ignore a "//" that is inside a string or a URL, and a "/*" that opens
-            // after a "*", which is the tail of a block comment we already found.
-            $start = false;
-            if ($block !== false && $block < ($line === false ? PHP_INT_MAX : $line)) {
-                if ($block === 0 || ! in_array($source[$block - 1], ['*', ':', '/'], true)) {
-                    $end = strpos($source, '*/', $block + 2);
-                    $end = $end === false ? $length : $end + 2;
-                    $ranges[] = [$block, $end];
-                    $offset = $end;
-
-                    continue;
-                }
-            }
-            $start = $line;
-
-            if ($start !== false) {
-                $end = strpos($source, "\n", $start);
+            // `://` is a URL, not the start of a comment. Without this a JSX text
+            // node or attribute would look like a line comment.
+            if ($char === '/' && ($source[$i + 1] ?? '') === '/' && ($source[$i - 1] ?? '') !== ':') {
+                $end = strpos($source, "\n", $i);
                 $end = $end === false ? $length : $end;
-                $ranges[] = [$start, $end];
-                $offset = $end;
+                $ranges[] = [$i, $end];
+                $i = $end;
+
+                continue;
             }
+
+            if ($char === '/' && ($source[$i + 1] ?? '') === '*') {
+                $end = strpos($source, '*/', $i + 2);
+                $end = $end === false ? $length : $end + 2;
+                $ranges[] = [$i, $end];
+                $i = $end;
+
+                continue;
+            }
+
+            $i++;
         }
 
         return $ranges;
+    }
+
+    /**
+     * Index just past the string literal starting at $start.
+     */
+    private function skipString(string $source, int $start): int
+    {
+        $quote = $source[$start];
+        $length = strlen($source);
+        $i = $start + 1;
+
+        while ($i < $length) {
+            $char = $source[$i];
+
+            if ($char === '\\') {
+                $i += 2;
+
+                continue;
+            }
+
+            // A template literal's ${…} can contain a call. Recurse into it so the
+            // braces' contents are scanned as code rather than swallowed as string.
+            if ($quote === '`' && $char === '$' && ($source[$i + 1] ?? '') === '{') {
+                $depth = 0;
+                for (; $i < $length; $i++) {
+                    if ($source[$i] === '{') {
+                        $depth++;
+                    } elseif ($source[$i] === '}') {
+                        $depth--;
+                        if ($depth === 0) {
+                            break;
+                        }
+                    } elseif ($source[$i] === "'" || $source[$i] === '"' || $source[$i] === '`') {
+                        $i = $this->skipString($source, $i) - 1;
+                    }
+                }
+                $i++;
+
+                continue;
+            }
+
+            if ($char === $quote) {
+                return $i + 1;
+            }
+
+            $i++;
+        }
+
+        return $length;
+    }
+
+    /**
+     * Offsets of real `t(` calls in a segment, with comments blanked out.
+     *
+     * @return array<int> byte offsets
+     */
+    private function callsToT(string $segment): array
+    {
+        $stripped = '';
+        $cursor = 0;
+
+        foreach ($this->comments($segment) as [$start, $end]) {
+            $stripped .= substr($segment, $cursor, $start - $cursor);
+            $stripped .= str_repeat(' ', $end - $start);
+            $cursor = $end;
+        }
+        $stripped .= substr($segment, $cursor);
+
+        // A leading dot, quote or backtick means a property or a string, not the hook.
+        preg_match_all('/(?<![\w$.\'"`])t\s*\(/', $stripped, $matches, PREG_OFFSET_CAPTURE);
+
+        return array_map(static fn ($hit) => $hit[1], $matches[0]);
     }
 
     public function test_no_jsx_file_imports_use_translation_twice(): void
@@ -228,12 +377,12 @@ class DuplicateTranslationImportsTest extends TestCase
      * Every declaration that calls t() must bind it in its own scope.
      *
      * Per declaration, not per file. A file-level check cannot see the bug that
-     * actually happened four times during this work: a sub-component declared
-     * above the page — ChartCard in Insights, RoleCard and PermissionPicker in
-     * Roles, UserCard in Users, KeyValueTable in AuditLogs — calling t() while
-     * only the page component destructured it. Each of those is a runtime
-     * ReferenceError, and a file-global check passes all of them because the page
-     * component somewhere in the same file binds the name.
+     * actually happened four times during this work: a sub-component declared above
+     * the page — ChartCard in Insights, RoleCard and PermissionPicker in Roles,
+     * UserCard in Users, KeyValueTable in AuditLogs, CustomerHistoryButton in the POS
+     * history panel — calling t() while only the page component destructured it. Each
+     * is a runtime ReferenceError, and a file-global check passes every one of them
+     * because the page component somewhere in the same file binds the name.
      */
     public function test_every_declaration_using_t_binds_it_in_its_own_scope(): void
     {
@@ -248,11 +397,8 @@ class DuplicateTranslationImportsTest extends TestCase
                 $segment = substr($source, $offset, $end - $offset);
 
                 $calls = $this->callsToT($segment);
-                if ($calls === []) {
-                    continue;
-                }
 
-                if ($this->bindsT($segment)) {
+                if ($calls === [] || $this->bindsT($segment)) {
                     continue;
                 }
 
@@ -283,7 +429,7 @@ class DuplicateTranslationImportsTest extends TestCase
      * file, which is how LanguageSwitcher and Setup/Wizard were nearly broken by a
      * version of this test that matched only `{ t }`.
      *
-     * Each case is a shape that actually occurs in this repo, or a bug that actually
+     * Every case is a shape that occurs in this repo, or a bug that actually
      * happened while doing this work.
      *
      * @return array<string, array{0:string,1:bool}>
@@ -327,9 +473,7 @@ class DuplicateTranslationImportsTest extends TestCase
             ],
 
             't passed as the only parameter' => [
-                <<<'JSX'
-                const label = (t) => t('a.b');
-                JSX,
+                "const label = (t) => t('a.b');",
                 true,
             ],
 
@@ -342,14 +486,67 @@ class DuplicateTranslationImportsTest extends TestCase
                 true,
             ],
 
+            // A parameter list whose earlier default holds a call: a `[^)]*` scan
+            // stops at f()'s own paren and never reaches t.
+            't parameter after a default whose value is a call' => [
+                "const helper = (a = f(1), t) => t('a.b');",
+                true,
+            ],
+
+            // '//' inside a string is a URL, not a comment. Treating it as one blanks
+            // the rest of the line and hides a real call.
+            'url in a string, call later on the same line, hook present' => [
+                <<<'JSX'
+                export default function Page() {
+                    const { t } = useTranslation();
+                    const url = 'https://wa.me/?text=' + t('share');
+                    return <a href={url}>x</a>;
+                }
+                JSX,
+                true,
+            ],
+
+            'a string containing a block-comment opener' => [
+                <<<'JSX'
+                export default function Page() {
+                    const { t } = useTranslation();
+                    const re = '/* not a comment */';
+                    return <p>{t('a')}{re}</p>;
+                }
+                JSX,
+                true,
+            ],
+
+            'export const arrow component' => [
+                <<<'JSX'
+                export const Row = ({ id }) => {
+                    const { t } = useTranslation();
+                    return <p>{t('a.b')}</p>;
+                };
+                JSX,
+                true,
+            ],
+
+            // A helper declared after its caller, which is how this repo orders them.
+            'menu-style helper taking t, declared after its caller' => [
+                <<<'JSX'
+                export default function Menu() {
+                    const { t } = useTranslation();
+                    return <ul>{[1, 2].map((k) => renderRow(k, t))}</ul>;
+                }
+                const renderRow = (key, t) => <li>{t(`nav.${key}`)}</li>;
+                JSX,
+                true,
+            ],
+
             // --- must fail: the bugs ---
 
             // A sub-component reaching for the page's hook. This is the one that
-            // happened four times and that a file-global check cannot see.
+            // happened five times and that a file-global check cannot see.
             'sub-component borrows the page hook' => [
                 <<<'JSX'
                 function ChartCard({ title }) {
-                    return <div>{title}<EmptyState message={t('x')} /></div>;
+                    return <div>{title}{t('x')}</div>;
                 }
                 export default function Insights() {
                     const { t } = useTranslation();
@@ -391,6 +588,45 @@ class DuplicateTranslationImportsTest extends TestCase
                 JSX,
                 true,
             ],
+
+            // The '//'-in-a-string case, in the direction that matters: a real call
+            // must still be found, or the bug is missed.
+            'url in a string, call later on the same line, no hook' => [
+                <<<'JSX'
+                export default function Page() {
+                    const url = 'https://wa.me/?text=' + t('share');
+                    return <a href={url}>x</a>;
+                }
+                JSX,
+                false,
+            ],
+
+            // Declaration shapes a column-zero scan used to skip.
+            'component wrapped in memo()' => [
+                <<<'JSX'
+                const Row = memo(function Row({ id }) {
+                    return <p>{t('a.b')}</p>;
+                });
+                export default function Page() {
+                    const { t } = useTranslation();
+                    return <Row id={1} />;
+                }
+                JSX,
+                false,
+            ],
+
+            'component wrapped in forwardRef()' => [
+                <<<'JSX'
+                const Row = forwardRef((props, ref) => {
+                    return <p>{t('a.b')}</p>;
+                });
+                export default function Page() {
+                    const { t } = useTranslation();
+                    return <Row />;
+                }
+                JSX,
+                false,
+            ],
         ];
     }
 
@@ -404,9 +640,9 @@ class DuplicateTranslationImportsTest extends TestCase
         bool $expectClean
     ): void {
         $failures = [];
+        $declarations = $this->declarations($source);
 
-        foreach ($this->declarations($source) as $index => [$offset, $name]) {
-            $declarations = $this->declarations($source);
+        foreach ($declarations as $index => [$offset, $name]) {
             $end = $declarations[$index + 1][0] ?? strlen($source);
             $segment = substr($source, $offset, $end - $offset);
 
