@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import DocsCatalog from '@/Components/Documentation/DocsCatalog';
@@ -14,6 +14,15 @@ import { IconBook2 } from '@tabler/icons-react';
  */
 function DocumentationIndex({ categories, availableLocales, untranslated }) {
     const { t } = useTranslation();
+
+    // The untranslated-notice sentence names the language the reader asked for,
+    // which is not the one t() knows about: it needs the display name from the
+    // shared `locale` prop ({current, available, names}). Read defensively for the
+    // same reason DocsLanguageSwitcher does — a page sending its own top-level
+    // `locale` would make locale.current undefined here.
+    const locale = usePage().props.locale ?? {};
+    const current = typeof locale === 'string' ? locale : locale.current;
+    const names = typeof locale === 'string' ? {} : (locale.names ?? {});
 
     return (
         <div className="mx-auto max-w-5xl">
@@ -48,6 +57,7 @@ function DocumentationIndex({ categories, availableLocales, untranslated }) {
                         empty: t('documentation.empty'),
                         emptyHint: t('documentation.emptyHint'),
                         untranslatedIndexNotice: t('documentation.untranslatedIndexNotice'),
+                        untranslatedLanguage: names[current] ?? current,
                     }}
                 />
             </div>

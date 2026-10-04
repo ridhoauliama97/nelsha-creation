@@ -145,7 +145,7 @@ export default function Create() {
                             <Input
                                 type="password"
                                 label={t('users.confirmPassword')}
-                                placeholder={t('users.confirmPasswordPlaceholder')}
+                                placeholder={t('users.confirmPasswordNewPlaceholder')}
                                 value={data.password_confirmation}
                                 onChange={(e) => setData('password_confirmation', e.target.value)}
                                 errors={errors.password_confirmation}

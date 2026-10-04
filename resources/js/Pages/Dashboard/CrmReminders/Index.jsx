@@ -78,7 +78,7 @@ export default function Index({ campaigns, filters }) {
                                 <Table.Th>{t('campaigns.title')}</Table.Th>
                                 <Table.Th>{t('common.labels.status')}</Table.Th>
                                 <Table.Th>{t('campaigns.target')}</Table.Th>
-                                <Table.Th>{t('campaigns.quickActions')}</Table.Th>
+                                <Table.Th>{t('campaigns.quickActionsColumn')}</Table.Th>
                             </tr>
                         </Table.Thead>
                         <Table.Tbody>

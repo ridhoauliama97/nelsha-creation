@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import { useTranslation } from 'react-i18next';
 import PublicLayout from '@/Layouts/PublicLayout';
 import DocsCatalog from '@/Components/Documentation/DocsCatalog';
@@ -18,6 +18,12 @@ export default function Documentation({
     untranslated,
 }) {
     const { t } = useTranslation();
+
+    // See Pages/Documentation/Index.jsx: the notice names the reader's language,
+    // so it needs the display name off the shared `locale` prop, read defensively.
+    const locale = usePage().props.locale ?? {};
+    const current = typeof locale === 'string' ? locale : locale.current;
+    const names = typeof locale === 'string' ? {} : (locale.names ?? {});
 
     return (
         <PublicLayout active="/dokumentasi">
@@ -54,6 +60,7 @@ export default function Documentation({
                             empty: t('documentation.empty'),
                             emptyHint: t('documentation.emptyHint'),
                             untranslatedIndexNotice: t('documentation.untranslatedIndexNotice'),
+                            untranslatedLanguage: names[current] ?? current,
                         }}
                     />
                 </div>

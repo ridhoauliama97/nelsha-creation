@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { Head } from '@inertiajs/react';
 import { IconBell, IconLock, IconUserCircle } from '@tabler/icons-react';
@@ -7,18 +8,22 @@ import UpdateNotificationPreferencesForm from './Partials/UpdateNotificationPref
 import UpdatePasswordForm from './Partials/UpdatePasswordForm';
 import UpdateProfileInformationForm from './Partials/UpdateProfileInformationForm';
 
-const TABS = [
-    { key: 'profile', label: 'Profil', icon: IconUserCircle },
-    { key: 'security', label: 'Keamanan', icon: IconLock },
-    { key: 'notifications', label: 'Notifikasi', icon: IconBell },
+// A factory, not a constant: the labels are translated, and a hook cannot be
+// called at module scope. Same arrangement as Utils/Menu.jsx.
+const buildTabs = (t) => [
+    { key: 'profile', label: t('profile.tabs.profile'), icon: IconUserCircle },
+    { key: 'security', label: t('profile.tabs.security'), icon: IconLock },
+    { key: 'notifications', label: t('profile.tabs.notifications'), icon: IconBell },
 ];
 
 export default function Edit({ mustVerifyEmail, status, notificationPreferences }) {
+    const { t } = useTranslation();
     const [active, setActive] = useState('profile');
     const tabRefs = useRef({});
+    const tabs = buildTabs(t);
 
     const focusTab = (index) => {
-        const next = TABS[(index + TABS.length) % TABS.length];
+        const next = tabs[(index + tabs.length) % tabs.length];
         setActive(next.key);
         tabRefs.current[next.key]?.focus();
     };
@@ -35,30 +40,30 @@ export default function Edit({ mustVerifyEmail, status, notificationPreferences 
             focusTab(0);
         } else if (event.key === 'End') {
             event.preventDefault();
-            focusTab(TABS.length - 1);
+            focusTab(tabs.length - 1);
         }
     };
 
     return (
         <>
-            <Head title="Profil" />
+            <Head title={t('profile.title')} />
 
             <div className="mb-6">
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                     <IconUserCircle size={28} className="text-primary-500" />
-                    Profil Saya
+                    {t('profile.myProfile')}
                 </h1>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    Kelola informasi akun, keamanan, dan preferensi Anda.
+                    {t('profile.subtitle')}
                 </p>
             </div>
 
             <div
                 role="tablist"
-                aria-label="Pengaturan profil"
+                aria-label={t('profile.settings')}
                 className="mb-6 grid w-full grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800 lg:w-[400px]"
             >
-                {TABS.map((tab, index) => {
+                {tabs.map((tab, index) => {
                     const Icon = tab.icon;
                     const isActive = active === tab.key;
 

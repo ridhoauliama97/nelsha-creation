@@ -274,7 +274,8 @@ export default function SuppliersIndex({ suppliers }) {
                                 ? 'bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400'
                                 : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
-                        title="Grid View"
+                        title={t('common.ui.gridView')}
+                        aria-label={t('common.ui.gridView')}
                     >
                         <IconLayoutGrid size={20} />
                     </button>
@@ -285,7 +286,8 @@ export default function SuppliersIndex({ suppliers }) {
                                 ? 'bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400'
                                 : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
-                        title="List View"
+                        title={t('common.ui.listView')}
+                        aria-label={t('common.ui.listView')}
                     >
                         <IconList size={20} />
                     </button>

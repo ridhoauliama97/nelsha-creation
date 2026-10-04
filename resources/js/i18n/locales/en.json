@@ -269,11 +269,7 @@
             "registerLink": "Register Now",
             "heroTitle": "Manage Your Business with Ease",
             "heroDescription": "A modern Point of Sale system that helps you manage transactions, inventory, and financial reports efficiently.",
-            "features": [
-                "Fast Transactions",
-                "Real-time Reports",
-                "Multi User"
-            ]
+            "features": ["Fast Transactions", "Real-time Reports", "Multi User"]
         },
         "register": {
             "title": "Create a New Account",
@@ -2279,7 +2275,8 @@
         "createSuccess": "User added successfully",
         "updateSuccess": "User updated successfully",
         "createFailed": "Failed to save the user",
-        "updateFailed": "Failed to update the user"
+        "updateFailed": "Failed to update the user",
+        "groupAccess": "Group Access"
     },
     "roles": {
         "title": "Roles",
@@ -2293,8 +2290,6 @@
         "deleteTitle": "Delete Access Group?",
         "deleteText": "A deleted group cannot be restored!",
         "confirmDelete": "Yes, Delete!",
-        "gridView": "Grid View",
-        "listView": "List View",
         "emptyTitle": "No Groups Yet",
         "emptyHint": "Add your first access group.",
         "noPermissions": "No permissions yet",
@@ -2308,6 +2303,10 @@
             "empty": "No permissions found.",
             "selectedCount_one": "{{count}} selected",
             "selectedCount_other": "{{count}} selected"
+        },
+        "actions": {
+            "edit": "Edit",
+            "delete": "Delete"
         }
     },
     "pdf": {
@@ -2501,7 +2500,9 @@
             "suppliersHint": "Manage supplier records",
             "reports": "Reports",
             "reportsHint": "View sales reports"
-        }
+        },
+        "headTitle": "Access Rights",
+        "title": "Permission"
     },
     "members": {
         "listCard": "Member list",
@@ -3400,6 +3401,15 @@
             "edit": "Edit Profile",
             "photo": "Profile Photo",
             "changePhoto": "Change Photo"
+        },
+        "title": "Profile",
+        "myProfile": "My Profile",
+        "subtitle": "Manage your account information, security, and preferences.",
+        "settings": "Profile settings",
+        "tabs": {
+            "profile": "Profile",
+            "security": "Security",
+            "notifications": "Notifications"
         }
     }
 }

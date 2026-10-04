@@ -73,14 +73,14 @@ export default function Edit() {
     const submit = (e) => {
         e.preventDefault();
         post(route('users.update', user.id), {
-            onSuccess: () => toast.success('Pengguna berhasil diperbarui'),
-            onError: () => toast.error('Gagal memperbarui pengguna'),
+            onSuccess: () => toast.success(t('users.updateSuccess')),
+            onError: () => toast.error(t('users.updateFailed')),
         });
     };
 
     return (
         <>
-            <Head title="Edit Pengguna" />
+            <Head title={t('users.editTitle')} />
 
             <div className="mb-6">
                 <Link
@@ -88,11 +88,11 @@ export default function Edit() {
                     className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
                 >
                     <IconArrowLeft size={16} />
-                    Kembali ke Pengguna
+                    {t('users.backToList')}
                 </Link>
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                     <IconUserEdit size={28} className="text-primary-500" />
-                    Edit Pengguna
+                    {t('users.editTitle')}
                 </h1>
                 <p className="mt-1 text-sm text-slate-500">
                     {user.name} • {user.email}
@@ -104,12 +104,12 @@ export default function Edit() {
                     {/* Account Info */}
                     <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                         <h3 className="mb-4 text-sm font-semibold text-slate-700 dark:text-slate-300">
-                            Informasi Akun
+                            {t('users.accountInfo')}
                         </h3>
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                             <div className="md:col-span-2">
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Avatar
+                                    {t('users.avatar')}
                                 </label>
                                 <div className="max-w-[168px]">
                                     <ImageDropzone
@@ -126,8 +126,8 @@ export default function Edit() {
                             </div>
                             <Input
                                 type="text"
-                                label="Nama Lengkap"
-                                placeholder="Nama pengguna"
+                                label={t('users.userName')}
+                                placeholder={t('users.namePlaceholder')}
                                 value={data.name}
                                 onChange={(e) => setData('name', e.target.value)}
                                 errors={errors.name}
@@ -143,16 +143,16 @@ export default function Edit() {
                             />
                             <Input
                                 type="password"
-                                label="Kata Sandi Baru"
-                                placeholder="Kosongkan jika tidak diubah"
+                                label={t('users.newPassword')}
+                                placeholder={t('users.passwordKeepPlaceholder')}
                                 value={data.password}
                                 onChange={(e) => setData('password', e.target.value)}
                                 errors={errors.password}
                             />
                             <Input
                                 type="password"
-                                label="Konfirmasi Kata Sandi"
-                                placeholder="Ulangi kata sandi baru"
+                                label={t('users.confirmPassword')}
+                                placeholder={t('users.confirmPasswordNewPlaceholder')}
                                 value={data.password_confirmation}
                                 onChange={(e) => setData('password_confirmation', e.target.value)}
                                 errors={errors.password_confirmation}
@@ -164,7 +164,7 @@ export default function Edit() {
                     <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                         <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
                             <IconShield size={16} />
-                            Akses Group
+                            {t('users.groupAccess')}
                         </h3>
                         <div className="flex flex-wrap gap-4">
                             {roles.map((role, i) => (

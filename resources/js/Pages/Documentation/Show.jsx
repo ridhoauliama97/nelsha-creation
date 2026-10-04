@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import DocsArticle from '@/Components/Documentation/DocsArticle';
@@ -21,6 +21,11 @@ function DocumentationShow({
 }) {
     const { t } = useTranslation();
 
+    // The fallback banner names the reader's language; see Index.jsx.
+    const locale = usePage().props.locale ?? {};
+    const current = typeof locale === 'string' ? locale : locale.current;
+    const names = typeof locale === 'string' ? {} : (locale.names ?? {});
+
     return (
         <div className="mx-auto max-w-5xl">
             <Head title={`${doc.title} — Larapos`} />
@@ -42,7 +47,9 @@ function DocumentationShow({
                         backToIndex: t('documentation.backToIndex'),
                         onThisPage: t('documentation.onThisPage'),
                         viewSource: t('documentation.viewSource'),
-                        untranslatedFallback: t('documentation.untranslatedFallback'),
+                        untranslatedFallback: t('documentation.untranslatedNotice', {
+                            language: names[current] ?? current,
+                        }),
                         pagination: t('documentation.pagination'),
                         previous: t('documentation.previous'),
                         next: t('documentation.next'),

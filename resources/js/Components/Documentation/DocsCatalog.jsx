@@ -17,6 +17,23 @@ const normalize = (value) =>
         .toLowerCase();
 
 /**
+ * Substitute {{placeholders}} in a translated sentence.
+ *
+ * The banner used to be a hand-written .replace() chain that filled {{count}} and
+ * {{total}} and quietly left {{language}} alone — so the catalogue notice shipped
+ * a literal `{{language}}` to every reader who had not switched away from the
+ * source language. Filling every key that was asked for means a placeholder added
+ * to the locale files later cannot slip through the same way.
+ *
+ * The counts live here rather than at the call site because `total` is computed
+ * from `categories` in this component, so the page cannot pass them.
+ */
+const fill = (template, values) =>
+    String(template ?? '').replace(/\{\{(\w+)\}\}/g, (whole, key) =>
+        values[key] !== undefined ? String(values[key]) : whole
+    );
+
+/**
  * The documentation index, shared by the public reader and the dashboard one.
  *
  * Every entry already carries a server-rendered `url`, which is what lets one
@@ -77,7 +94,7 @@ export default function DocsCatalog({
                     aria-live="polite"
                     className="text-xs font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500"
                 >
-                    {labels.results.replace('{{count}}', String(shown))}
+                    {fill(labels.results, { count: shown })}
                 </p>
             </div>
 
@@ -104,12 +121,14 @@ export default function DocsCatalog({
                 the cards are already in the source language, so marking each one
                 would be the same sentence repeated dozens of times. */}
             {untranslated > 0 && (
-                <p className="mb-8 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
+                <p className="dark:bg:amber-950/30 mb-8 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:text-amber-200">
                     <IconLanguage size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
                     <span>
-                        {labels.untranslatedIndexNotice
-                            .replace('{{count}}', String(untranslated))
-                            .replace('{{total}}', String(total))}
+                        {fill(labels.untranslatedIndexNotice, {
+                            count: untranslated,
+                            total,
+                            language: labels.untranslatedLanguage,
+                        })}
                     </span>
                 </p>
             )}

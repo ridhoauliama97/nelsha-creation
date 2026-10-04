@@ -268,11 +268,7 @@
             "registerLink": "Daftar Sekarang",
             "heroTitle": "Kelola Bisnis Anda dengan Mudah",
             "heroDescription": "Sistem Point of Sale modern yang membantu Anda mengelola transaksi, inventori, dan laporan keuangan dengan efisien.",
-            "features": [
-                "Transaksi Cepat",
-                "Laporan Real-time",
-                "Multi User"
-            ]
+            "features": ["Transaksi Cepat", "Laporan Real-time", "Multi User"]
         },
         "register": {
             "title": "Buat Akun Baru",
@@ -2257,7 +2253,8 @@
         "createSuccess": "Pengguna berhasil ditambahkan",
         "updateSuccess": "Pengguna berhasil diperbarui",
         "createFailed": "Gagal menyimpan pengguna",
-        "updateFailed": "Gagal memperbarui pengguna"
+        "updateFailed": "Gagal memperbarui pengguna",
+        "groupAccess": "Akses Group"
     },
     "roles": {
         "title": "Role",
@@ -2271,8 +2268,6 @@
         "deleteTitle": "Hapus Akses Group?",
         "deleteText": "Group yang dihapus tidak dapat dikembalikan!",
         "confirmDelete": "Ya, Hapus!",
-        "gridView": "Grid View",
-        "listView": "List View",
         "emptyTitle": "Belum Ada Group",
         "emptyHint": "Tambahkan group akses pertama.",
         "noPermissions": "Belum ada hak akses",
@@ -2284,6 +2279,10 @@
             "selectAll": "Pilih semua",
             "empty": "Hak akses tidak ditemukan.",
             "selectedCount_other": "{{count}} dipilih"
+        },
+        "actions": {
+            "edit": "Edit",
+            "delete": "Hapus"
         }
     },
     "pdf": {
@@ -2476,7 +2475,9 @@
             "suppliersHint": "Kelola data supplier",
             "reports": "Laporan",
             "reportsHint": "Lihat laporan penjualan"
-        }
+        },
+        "headTitle": "Hak Akses",
+        "title": "Izin"
     },
     "members": {
         "listCard": "Daftar Member",
@@ -3374,6 +3375,15 @@
             "edit": "Edit Profil",
             "photo": "Foto Profil",
             "changePhoto": "Ganti Foto"
+        },
+        "title": "Profil",
+        "myProfile": "Profil Saya",
+        "subtitle": "Kelola informasi akun, keamanan, dan preferensi Anda.",
+        "settings": "Pengaturan profil",
+        "tabs": {
+            "profile": "Profil",
+            "security": "Keamanan",
+            "notifications": "Notifikasi"
         }
     }
 }

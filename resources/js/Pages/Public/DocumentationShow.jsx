@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import { useTranslation } from 'react-i18next';
 import PublicLayout from '@/Layouts/PublicLayout';
 import DocsArticle from '@/Components/Documentation/DocsArticle';
@@ -14,6 +14,12 @@ export default function DocumentationShow({
     availableLocales,
 }) {
     const { t } = useTranslation();
+
+    // See Pages/Documentation/Show.jsx: the fallback banner names the reader's
+    // language, which needs the display name off the shared `locale` prop.
+    const locale = usePage().props.locale ?? {};
+    const current = typeof locale === 'string' ? locale : locale.current;
+    const names = typeof locale === 'string' ? {} : (locale.names ?? {});
 
     return (
         <PublicLayout active="/dokumentasi">
@@ -37,7 +43,9 @@ export default function DocumentationShow({
                             backToIndex: t('documentation.backToIndex'),
                             onThisPage: t('documentation.onThisPage'),
                             viewSource: t('documentation.viewSource'),
-                            untranslatedFallback: t('documentation.untranslatedFallback'),
+                            untranslatedFallback: t('documentation.untranslatedNotice', {
+                                language: names[current] ?? current,
+                            }),
                             pagination: t('documentation.pagination'),
                             previous: t('documentation.previous'),
                             next: t('documentation.next'),

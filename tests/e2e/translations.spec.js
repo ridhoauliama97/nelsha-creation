@@ -321,6 +321,124 @@ test.describe('translation + component consistency', () => {
         await expect(page.getByRole('button', { name: /^filter$/i }).first()).toHaveCount(1);
     });
 
+    test('view toggle is labelled and translated on every list page', async ({ page }) => {
+        // Seven pages carry the same grid/list toggle, copy-pasted. Four hardcoded
+        // title="Grid View", one (Roles) had its own key pair whose id value was
+        // still the English "Grid View", and Users had neither a title nor an
+        // aria-label at all — an icon-only button a screen reader announces as
+        // just "button". Now one key pair everywhere, and every toggle carries the
+        // same accessible name.
+        const pages = [
+            'roles',
+            'users',
+            'products',
+            'categories',
+            'customers',
+            'suppliers',
+            'permissions',
+        ];
+
+        await useLocale(page, 'id');
+
+        for (const slug of pages) {
+            await gotoRendered(page, `/dashboard/${slug}`, 'h1');
+
+            // Scoped to the toggles by their title so a genuinely unlabelled
+            // button elsewhere on the page cannot make this pass or fail falsely.
+            const toggles = page.locator('button[title]').filter({
+                has: page.locator('svg'),
+            });
+
+            await expect
+                .poll(
+                    async () =>
+                        toggles.evaluateAll(
+                            (nodes) =>
+                                nodes
+                                    .map((n) => n.getAttribute('title'))
+                                    .filter((t) => t && /tampilan/i.test(t)).length
+                        ),
+                    { timeout: 10_000 }
+                )
+                .toBe(2);
+
+            // title alone is not an accessible name on touch, and it is not exposed
+            // consistently; aria-label is what makes the control nameable.
+            const names = await toggles.evaluateAll((nodes) =>
+                nodes
+                    .map((n) => ({
+                        title: n.getAttribute('title'),
+                        aria: n.getAttribute('aria-label'),
+                    }))
+                    .filter((n) => n.title && /tampilan/i.test(n.title))
+            );
+
+            expect(names, `${slug}: both toggles need title and aria-label`).toHaveLength(2);
+            for (const n of names) {
+                expect(n.aria, `${slug}: aria-label must match the title`).toBe(n.title);
+            }
+        }
+
+        await switchTo(page, 'English');
+
+        for (const slug of pages) {
+            await gotoRendered(page, `/dashboard/${slug}`, 'h1');
+
+            const titles = await page.$$eval('button[title]', (nodes) =>
+                nodes.map((n) => n.getAttribute('title')).filter((t) => t && /view/i.test(t))
+            );
+
+            expect(
+                titles,
+                `${slug}: both toggles should read as English in the English shell`
+            ).toHaveLength(2);
+        }
+    });
+
+    test('documentation notice never leaks an unresolved placeholder', async ({ page }) => {
+        // documentation.untranslatedNotice carries {{language}}, and the catalogue
+        // banner used to be built by a hand-written .replace() chain that filled
+        // {{count}} and {{total}} and left {{language}} alone — so every reader who
+        // had switched away from the source language saw a literal "{{language}}"
+        // in the notice. Nothing in CI could see it.
+        //
+        // Asserted on the whole page, not on a banner element. Adding role="status"
+        // to the notice was the obvious way to target it and it was wrong twice
+        // over: DocsCatalog already uses role="status" for the results counter, so
+        // the locator matched "38 DOCUMENTS" instead; and the notice is static, so
+        // a live region would claim it changes when it does not. The positive
+        // assertion is therefore the full rendered sentence, which only the notice
+        // can produce — "English" on its own also matches the language switcher.
+        await gotoRendered(page, '/dashboard/roles', 'h1');
+
+        for (const locale of ['en', 'id']) {
+            await useLocale(page, locale);
+
+            await page.goto('/dokumentasi');
+            await expect(page.locator('h1').first()).toBeVisible({ timeout: 20_000 });
+
+            const body = await page.innerText('body');
+
+            for (const placeholder of ['{{language}}', '{{count}}', '{{total}}']) {
+                expect(body, `"${placeholder}" reached the reader`).not.toContain(placeholder);
+            }
+
+            expect(body, 'an unresolved placeholder shape is still visible').not.toMatch(
+                /\{\{|\}\}/
+            );
+
+            if (locale === 'id') {
+                // In the source language every document is translated by definition —
+                // docs/en mirrors docs/ — so there is nothing to warn about and the
+                // notice is correctly absent.
+                await expect(page.getByText(/not yet available in/i)).toHaveCount(0);
+                continue;
+            }
+
+            expect(body).toMatch(/\d+ of \d+ documents are not yet available in English/);
+        }
+    });
+
     test('pagination chrome is translated', async ({ page }) => {
         await useLocale(page, 'id');
         await gotoRendered(page, '/dashboard/products', 'form[role="search"] input');
