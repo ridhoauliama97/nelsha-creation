@@ -50,8 +50,8 @@ export default function Show({ return: ret }) {
             {},
             {
                 preserveScroll: true,
-                onSuccess: () => toast.success('Retur supplier berhasil diselesaikan'),
-                onError: () => toast.error('Gagal menyelesaikan retur'),
+                onSuccess: () => toast.success(t('supplierReturns.show.completedToast')),
+                onError: () => toast.error(t('supplierReturns.show.completeFailed')),
             }
         );
     };
@@ -62,8 +62,8 @@ export default function Show({ return: ret }) {
             {},
             {
                 preserveScroll: true,
-                onSuccess: () => toast.success('Retur supplier dibatalkan'),
-                onError: () => toast.error('Gagal membatalkan retur'),
+                onSuccess: () => toast.success(t('supplierReturns.show.cancelledToast')),
+                onError: () => toast.error(t('supplierReturns.show.cancelFailed')),
             }
         );
     };
@@ -80,7 +80,7 @@ export default function Show({ return: ret }) {
                     className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600"
                 >
                     <IconArrowLeft size={16} />
-                    Kembali ke daftar retur
+                    {t('supplierReturns.create.backToList')}
                 </Link>
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div>
@@ -108,7 +108,7 @@ export default function Show({ return: ret }) {
                                     type="button"
                                     icon={<IconCheck size={18} />}
                                     className="bg-success-500 text-white hover:bg-success-600"
-                                    label="Selesaikan Retur"
+                                    label={t('salesReturns.form.complete')}
                                     onClick={completeReturn}
                                 />
                                 <Button
@@ -128,7 +128,7 @@ export default function Show({ return: ret }) {
                 <div className="space-y-6">
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
-                            Item Retur
+                            {t('salesReturns.form.returnItems')}
                         </h2>
                         <Table>
                             <Table.Thead>
@@ -150,7 +150,12 @@ export default function Show({ return: ret }) {
                                             <Table.Td>
                                                 <p className="font-medium text-slate-800 dark:text-slate-200">
                                                     {item.product?.title ||
-                                                        'Produk #' + item.product_id}
+                                                        t(
+                                                            'supplierReturns.create.fallbackProduct',
+                                                            {
+                                                                id: item.product_id,
+                                                            }
+                                                        )}
                                                 </p>
                                                 <p className="text-xs text-slate-500">
                                                     {item.product?.sku || '-'}
@@ -175,7 +180,7 @@ export default function Show({ return: ret }) {
                                         colSpan={5}
                                         message={
                                             <div className="text-slate-500 dark:text-slate-400">
-                                                Tidak ada item.
+                                                {t('supplierReturns.show.noItems')}
                                             </div>
                                         }
                                     >
@@ -190,7 +195,7 @@ export default function Show({ return: ret }) {
                             <div className="mt-4 flex justify-end border-t border-slate-100 pt-4 dark:border-slate-800">
                                 <div className="text-right">
                                     <p className="text-sm font-semibold text-slate-500">
-                                        Total Retur
+                                        {t('supplierReturns.show.totalReturn')}
                                     </p>
                                     <p className="text-xl font-bold text-danger-600">
                                         {formatCurrency(total)}
@@ -219,14 +224,18 @@ export default function Show({ return: ret }) {
                         </h2>
                         <div className="space-y-2 text-sm">
                             <div className="flex justify-between">
-                                <span className="text-slate-500">Dokumen</span>
+                                <span className="text-slate-500">
+                                    {t('common.columns.document')}
+                                </span>
                                 <span className="font-semibold text-slate-800 dark:text-white">
                                     {ret.document_number}
                                 </span>
                             </div>
                             {ret.goodsReceiving && (
                                 <div className="flex justify-between">
-                                    <span className="text-slate-500">GR Referensi</span>
+                                    <span className="text-slate-500">
+                                        {t('supplierReturns.show.referenceGr')}
+                                    </span>
                                     <Link
                                         href={route('goods-receivings.show', ret.goodsReceiving.id)}
                                         className="font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400"
@@ -237,31 +246,38 @@ export default function Show({ return: ret }) {
                             )}
                             {ret.payable && (
                                 <div className="flex justify-between">
-                                    <span className="text-slate-500">Hutang Supplier</span>
+                                    <span className="text-slate-500">
+                                        {t('purchaseOrders.supplierDebt')}
+                                    </span>
                                     <Link
                                         href={route('payables.show', ret.payable.id)}
                                         className="font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400"
                                     >
-                                        {formatCurrency(ret.payable.total)} (Sisa:{' '}
+                                        {formatCurrency(ret.payable.total)} (
+                                        {t('common.labels.remaining')}:{' '}
                                         {formatCurrency(ret.payable.total - ret.payable.paid)})
                                     </Link>
                                 </div>
                             )}
                             <div className="flex justify-between">
-                                <span className="text-slate-500">Supplier</span>
+                                <span className="text-slate-500">{t('suppliers.title')}</span>
                                 <span className="font-semibold text-slate-800 dark:text-white">
                                     {ret.supplier?.name || '-'}
                                 </span>
                             </div>
                             <div className="flex justify-between">
-                                <span className="text-slate-500">Tanggal Dibuat</span>
+                                <span className="text-slate-500">
+                                    {t('supplierReturns.show.createdAt')}
+                                </span>
                                 <span className="text-slate-800 dark:text-white">
                                     {formatDateTime(ret.created_at)}
                                 </span>
                             </div>
                             {ret.returned_at && (
                                 <div className="flex justify-between">
-                                    <span className="text-slate-500">Tanggal Selesai</span>
+                                    <span className="text-slate-500">
+                                        {t('supplierReturns.show.completedAt')}
+                                    </span>
                                     <span className="text-slate-800 dark:text-white">
                                         {formatDateTime(ret.returned_at)}
                                     </span>

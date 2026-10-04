@@ -228,7 +228,7 @@ export default function Form({
                             </div>
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Priority
+                                    {t('pricingRules.priority')}
                                 </label>
                                 <input
                                     type="number"
@@ -240,7 +240,7 @@ export default function Form({
                             </div>
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Qty Preview POS
+                                    {t('pricingRules.previewQty')}
                                 </label>
                                 <input
                                     type="number"
@@ -273,7 +273,7 @@ export default function Form({
                             </div>
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Scope Pelanggan
+                                    {t('pricingRules.scopeLabel')}
                                 </label>
                                 <Select
                                     value={data.customer_scope}
@@ -318,7 +318,7 @@ export default function Form({
                             {data.customer_scope === 'member' && (
                                 <div className="md:col-span-2">
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Tier Member yang Berhak
+                                        {t('pricingRules.eligibleTiers')}
                                     </label>
                                     <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
                                         {tierOptions.map((tier) => {
@@ -366,7 +366,7 @@ export default function Form({
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Tipe Diskon
+                                        {t('pricingRules.form.discountTypeLabel')}
                                     </label>
                                     <Select
                                         value={data.discount_type}
@@ -377,7 +377,7 @@ export default function Form({
                                 </div>
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Nilai Diskon
+                                        {t('pricingRules.form.discountValue')}
                                     </label>
                                     <input
                                         type="number"
@@ -471,7 +471,7 @@ export default function Form({
                                     className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 dark:border-slate-700 dark:text-slate-200"
                                 >
                                     <IconPlus size={16} />
-                                    Tambah Break
+                                    {t('pricingRules.addBreak')}
                                 </button>
                                 <InputError message={errors.qty_breaks} />
                             </div>
@@ -552,7 +552,7 @@ export default function Form({
                                     className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 dark:border-slate-700 dark:text-slate-200"
                                 >
                                     <IconPlus size={16} />
-                                    Tambah Item Bundle
+                                    {t('pricingRules.addBundleItem')}
                                 </button>
                             </div>
                         </CardSection>
@@ -630,7 +630,7 @@ export default function Form({
                                     className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 dark:border-slate-700 dark:text-slate-200"
                                 >
                                     <IconPlus size={16} />
-                                    Tambah Item Buy/Get
+                                    {t('pricingRules.addBuyGetItem')}
                                 </button>
                             </div>
                         </CardSection>
@@ -680,7 +680,7 @@ export default function Form({
                                     checked={data.is_active}
                                     onChange={(event) => setData('is_active', event.target.checked)}
                                 />
-                                Aktifkan rule ini
+                                {t('pricingRules.enableThisRule')}
                             </label>
                         </div>
                     </CardSection>
@@ -707,7 +707,7 @@ export default function Form({
                                 <div className="grid gap-3 md:grid-cols-3">
                                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
                                         <p className="text-xs uppercase tracking-wide text-slate-500">
-                                            Base subtotal
+                                            {t('pricingRules.preview.baseSubtotal')}
                                         </p>
                                         <p className="mt-1 text-lg font-semibold text-slate-900 dark:text-white">
                                             Rp{' '}
@@ -718,7 +718,7 @@ export default function Form({
                                     </div>
                                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
                                         <p className="text-xs uppercase tracking-wide text-slate-500">
-                                            Promo discount
+                                            {t('pricingRules.preview.promoDiscount')}
                                         </p>
                                         <p className="mt-1 text-lg font-semibold text-rose-600 dark:text-rose-300">
                                             Rp{' '}
@@ -729,7 +729,7 @@ export default function Form({
                                     </div>
                                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
                                         <p className="text-xs uppercase tracking-wide text-slate-500">
-                                            After promo
+                                            {t('pricingRules.preview.afterPromo')}
                                         </p>
                                         <p className="mt-1 text-lg font-semibold text-slate-900 dark:text-white">
                                             Rp{' '}
@@ -743,7 +743,7 @@ export default function Form({
                                 {previewGroups.length > 0 && (
                                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
                                         <h3 className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">
-                                            Applied Groups
+                                            {t('pricingRules.preview.appliedGroups')}
                                         </h3>
                                         <div className="space-y-2">
                                             {previewGroups.map((group) => (

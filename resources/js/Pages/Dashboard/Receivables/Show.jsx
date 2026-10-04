@@ -62,7 +62,9 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
         return localeDate(d);
     };
 
-    const statusBadge = (value) => {
+    // A plain local function inside the component, not a module-scope one, but it
+    // is called from three places and returns translated text — so `t` comes in.
+    const statusBadge = (value, t) => {
         const base = 'px-2 py-1 text-xs font-semibold rounded-full';
         switch (value) {
             case 'paid':
@@ -126,7 +128,7 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                             {t('common.buttons.back')}
                         </Link>
                         <div>
-                            <p className="text-xs text-slate-500">Invoice</p>
+                            <p className="text-xs text-slate-500">{t('transactions.invoice')}</p>
                             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
                                 {receivable.invoice}
                             </h1>
@@ -153,7 +155,7 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                             <IconBrandWhatsapp size={18} />
                             {t('transactions.shareTransaction')}
                         </a>
-                        <div>{statusBadge(receivable.status)}</div>
+                        <div>{statusBadge(receivable.status, t)}</div>
                     </div>
                 </div>
 
@@ -164,9 +166,9 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                     >
                         <div className="grid grid-cols-2 gap-4 text-sm">
                             <div>
-                                <p className="text-slate-500">Pelanggan</p>
+                                <p className="text-slate-500">{t('common.columns.customer')}</p>
                                 <p className="font-semibold text-slate-800 dark:text-white">
-                                    {receivable.customer?.name || 'Umum'}
+                                    {receivable.customer?.name || t('transactions.generalCustomer')}
                                 </p>
                                 {receivable.customer?.phone && (
                                     <p className="text-xs text-slate-500">
@@ -262,7 +264,7 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                         </p>
                         <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
                             <div className="flex justify-between">
-                                <span>Invoice</span>
+                                <span>{t('transactions.invoice')}</span>
                                 <span className="font-semibold text-slate-800 dark:text-white">
                                     {receivable.invoice}
                                 </span>
@@ -272,8 +274,8 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                                 <span>{formatDate(receivable.due_date)}</span>
                             </div>
                             <div className="flex justify-between">
-                                <span>Status</span>
-                                <span>{statusBadge(receivable.status)}</span>
+                                <span>{t('common.labels.status')}</span>
+                                <span>{statusBadge(receivable.status, t)}</span>
                             </div>
                             {receivable.transaction_id && (
                                 <div className="flex justify-between">
@@ -496,7 +498,9 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                                         </div>
                                     </div>
                                     <div className="text-right">
-                                        <p className="text-xs text-slate-500">Invoice</p>
+                                        <p className="text-xs text-slate-500">
+                                            {t('transactions.invoice')}
+                                        </p>
                                         <p className="text-lg font-bold text-slate-900 dark:text-white">
                                             {receivable.invoice}
                                         </p>
@@ -508,9 +512,12 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
 
                                 <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
                                     <div>
-                                        <p className="text-slate-500">Pelanggan</p>
+                                        <p className="text-slate-500">
+                                            {t('common.columns.customer')}
+                                        </p>
                                         <p className="font-semibold text-slate-800 dark:text-white">
-                                            {receivable.customer?.name || 'Umum'}
+                                            {receivable.customer?.name ||
+                                                t('transactions.generalCustomer')}
                                         </p>
                                         {receivable.customer?.phone && (
                                             <p className="text-xs text-slate-500">
@@ -519,9 +526,11 @@ export default function ReceivableShow({ receivable, bankAccounts = [] }) {
                                         )}
                                     </div>
                                     <div className="text-right">
-                                        <p className="text-slate-500">Status</p>
+                                        <p className="text-slate-500">
+                                            {t('common.labels.status')}
+                                        </p>
                                         <p className="font-semibold text-slate-800 dark:text-white">
-                                            {statusBadge(receivable.status)}
+                                            {statusBadge(receivable.status, t)}
                                         </p>
                                     </div>
                                 </div>

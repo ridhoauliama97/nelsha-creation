@@ -1345,6 +1345,17 @@
             "needAnItem": "Add at least one item.",
             "pickSupplier": "Pick a supplier.",
             "submitFailed": "Failed to create the supplier return"
+        },
+        "show": {
+            "noItems": "No items.",
+            "totalReturn": "Total Return",
+            "referenceGr": "Reference GR",
+            "createdAt": "Created On",
+            "completedAt": "Completed On",
+            "completedToast": "Supplier return completed successfully",
+            "completeFailed": "Failed to complete the return",
+            "cancelledToast": "Supplier return cancelled",
+            "cancelFailed": "Failed to cancel the return"
         }
     },
     "payables": {
@@ -1407,7 +1418,12 @@
             "bundlePrice": "Bundle Price",
             "buyXGetY": "Buy X Get Y"
         },
-        "preview": "Preview",
+        "preview": {
+            "baseSubtotal": "Base subtotal",
+            "promoDiscount": "Promo discount",
+            "afterPromo": "After promo",
+            "appliedGroups": "Applied Groups"
+        },
         "listCard": "Pricing rule list",
         "targetLabel": "Target",
         "empty": "No pricing rules yet.",
@@ -1499,6 +1515,17 @@
                 "fixedPrice": "Price {{amount}}",
                 "fixedAmount": "Off {{amount}}"
             }
+        },
+        "previewQty": "POS Preview Qty",
+        "scopeLabel": "Customer Scope",
+        "eligibleTiers": "Eligible Member Tiers",
+        "addBreak": "Add Breakpoint",
+        "addBundleItem": "Add Bundle Item",
+        "addBuyGetItem": "Add Buy/Get Item",
+        "enableThisRule": "Enable this rule",
+        "form": {
+            "discountTypeLabel": "Discount Type",
+            "discountValue": "Discount Value"
         }
     },
     "priceLists": {

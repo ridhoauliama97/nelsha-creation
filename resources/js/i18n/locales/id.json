@@ -1331,6 +1331,17 @@
             "needAnItem": "Tambahkan minimal satu item.",
             "pickSupplier": "Pilih supplier.",
             "submitFailed": "Gagal membuat retur supplier"
+        },
+        "show": {
+            "noItems": "Tidak ada item.",
+            "totalReturn": "Total Retur",
+            "referenceGr": "GR Referensi",
+            "createdAt": "Tanggal Dibuat",
+            "completedAt": "Tanggal Selesai",
+            "completedToast": "Retur supplier berhasil diselesaikan",
+            "completeFailed": "Gagal menyelesaikan retur",
+            "cancelledToast": "Retur supplier dibatalkan",
+            "cancelFailed": "Gagal membatalkan retur"
         }
     },
     "payables": {
@@ -1385,7 +1396,7 @@
         "scopeMember": "Member",
         "startDate": "Tanggal Mulai",
         "endDate": "Tanggal Selesai",
-        "priority": "Prioritas",
+        "priority": "Priority",
         "isActive": "Aktif",
         "types": {
             "standardDiscount": "Diskon Standar",
@@ -1393,7 +1404,12 @@
             "bundlePrice": "Harga Bundle",
             "buyXGetY": "Buy X Get Y"
         },
-        "preview": "Preview",
+        "preview": {
+            "baseSubtotal": "Base subtotal",
+            "promoDiscount": "Promo discount",
+            "afterPromo": "After promo",
+            "appliedGroups": "Applied Groups"
+        },
         "listCard": "Daftar Rule Pricing",
         "targetLabel": "Target",
         "empty": "Belum ada rule promo harga.",
@@ -1484,6 +1500,17 @@
                 "fixedPrice": "Harga {{amount}}",
                 "fixedAmount": "Potong {{amount}}"
             }
+        },
+        "previewQty": "Qty Preview POS",
+        "scopeLabel": "Scope Pelanggan",
+        "eligibleTiers": "Tier Member yang Berhak",
+        "addBreak": "Tambah Break",
+        "addBundleItem": "Tambah Item Bundle",
+        "addBuyGetItem": "Tambah Item Buy/Get",
+        "enableThisRule": "Aktifkan rule ini",
+        "form": {
+            "discountTypeLabel": "Tipe Diskon",
+            "discountValue": "Nilai Diskon"
         }
     },
     "priceLists": {
