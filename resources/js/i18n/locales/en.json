@@ -1007,6 +1007,13 @@
             "productCount_other": "{{count}} products",
             "itemCount_one": "{{count}} item",
             "itemCount_other": "{{count}} items"
+        },
+        "indexSubtitle": "Sales return history, grouped by its originating transaction.",
+        "empty": "No sales returns yet.",
+        "index": {
+            "searchCode": "Return code",
+            "searchInvoice": "Transaction invoice",
+            "allMethods": "All methods"
         }
     },
     "cashierShifts": {
@@ -3163,6 +3170,18 @@
             "thanks": "Thank you",
             "noExchangeOne": "Goods that have been bought",
             "noExchangeTwo": "cannot be exchanged or returned"
+        },
+        "public": {
+            "sessionExpired": "Your session has expired. Please reload the page.",
+            "remainingDue": "Remaining Due",
+            "payNow": "Pay Now",
+            "statuses": {
+                "paid": "Paid",
+                "pending": "Pending",
+                "unpaid": "Unpaid",
+                "awaitingApproval": "Awaiting Approval"
+            },
+            "headTitle": "Invoice {{invoice}}"
         }
     }
 }

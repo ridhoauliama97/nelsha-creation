@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, router } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import Pagination from '@/Components/Dashboard/Pagination';
@@ -19,6 +20,7 @@ const formatDate = (value) =>
         : '-';
 
 export default function Index({ salesReturns, filters }) {
+    const { t } = useTranslation();
     const [form, setForm] = useState({
         code: filters.code || '',
         invoice: filters.invoice || '',
@@ -49,15 +51,15 @@ export default function Index({ salesReturns, filters }) {
 
     return (
         <>
-            <Head title="Retur Penjualan" />
+            <Head title={t('salesReturns.title')} />
 
             <div className="space-y-6">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                        Retur Penjualan
+                        {t('salesReturns.title')}
                     </h1>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                        Histori retur penjualan berdasarkan transaksi asal.
+                        {t('salesReturns.indexSubtitle')}
                     </p>
                 </div>
 
@@ -74,7 +76,7 @@ export default function Index({ salesReturns, filters }) {
                                 code: event.target.value,
                             }))
                         }
-                        placeholder="Kode retur"
+                        placeholder={t('salesReturns.index.searchCode')}
                         className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm dark:border-slate-700 dark:bg-slate-800"
                     />
                     <input
@@ -86,7 +88,7 @@ export default function Index({ salesReturns, filters }) {
                                 invoice: event.target.value,
                             }))
                         }
-                        placeholder="Invoice transaksi"
+                        placeholder={t('salesReturns.index.searchInvoice')}
                         className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm dark:border-slate-700 dark:bg-slate-800"
                     />
                     <input
@@ -121,9 +123,18 @@ export default function Index({ salesReturns, filters }) {
                                 }))
                             }
                             options={[
-                                { value: '', label: 'Semua metode' },
-                                { value: 'refund_cash', label: 'Refund Tunai' },
-                                { value: 'store_credit', label: 'Saldo Toko' },
+                                {
+                                    value: '',
+                                    label: t('salesReturns.index.allMethods'),
+                                },
+                                {
+                                    value: 'refund_cash',
+                                    label: t('salesReturns.form.refundCash'),
+                                },
+                                {
+                                    value: 'store_credit',
+                                    label: t('salesReturns.form.storeCredit'),
+                                },
                             ]}
                             size="sm"
                             className="flex-1"
@@ -132,7 +143,7 @@ export default function Index({ salesReturns, filters }) {
                             type="submit"
                             className="inline-flex h-11 items-center justify-center rounded-xl bg-primary-500 px-4 text-sm font-medium text-white hover:bg-primary-600"
                         >
-                            Filter
+                            {t('common.buttons.filter')}
                         </button>
                     </div>
                 </form>
@@ -141,14 +152,24 @@ export default function Index({ salesReturns, filters }) {
                     <table className="w-full text-sm">
                         <thead className="border-b border-slate-100 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
                             <tr>
-                                <th className="px-4 py-3 text-left">Kode</th>
-                                <th className="px-4 py-3 text-left">Invoice</th>
-                                <th className="px-4 py-3 text-left">Tanggal</th>
-                                <th className="px-4 py-3 text-left">Pelanggan</th>
-                                <th className="px-4 py-3 text-left">Metode</th>
-                                <th className="px-4 py-3 text-right">Nominal</th>
-                                <th className="px-4 py-3 text-center">Status</th>
-                                <th className="px-4 py-3 text-center">Aksi</th>
+                                <th className="px-4 py-3 text-left">{t('common.labels.code')}</th>
+                                <th className="px-4 py-3 text-left">{t('transactions.invoice')}</th>
+                                <th className="px-4 py-3 text-left">{t('common.labels.date')}</th>
+                                <th className="px-4 py-3 text-left">
+                                    {t('common.columns.customer')}
+                                </th>
+                                <th className="px-4 py-3 text-left">
+                                    {t('common.labels.paymentMethod')}
+                                </th>
+                                <th className="px-4 py-3 text-right">
+                                    {t('common.labels.amount')}
+                                </th>
+                                <th className="px-4 py-3 text-center">
+                                    {t('common.labels.status')}
+                                </th>
+                                <th className="px-4 py-3 text-center">
+                                    {t('common.labels.action')}
+                                </th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -167,8 +188,8 @@ export default function Index({ salesReturns, filters }) {
                                         </td>
                                         <td className="px-4 py-4">
                                             {item.return_type === 'store_credit'
-                                                ? 'Saldo Toko'
-                                                : 'Refund Tunai'}
+                                                ? t('salesReturns.form.storeCredit')
+                                                : t('salesReturns.form.refundCash')}
                                         </td>
                                         <td className="px-4 py-4 text-right font-medium text-slate-900 dark:text-white">
                                             {formatCurrency(item.total_return_amount)}
@@ -191,7 +212,7 @@ export default function Index({ salesReturns, filters }) {
                                                 href={route('sales-returns.show', item.id)}
                                                 className="inline-flex rounded-lg bg-primary-50 px-3 py-2 text-xs font-semibold text-primary-700 hover:bg-primary-100 dark:bg-primary-950/40 dark:text-primary-300"
                                             >
-                                                Lihat
+                                                {t('common.buttons.view')}
                                             </Link>
                                         </td>
                                     </tr>
@@ -202,7 +223,7 @@ export default function Index({ salesReturns, filters }) {
                                         colSpan={8}
                                         className="px-4 py-16 text-center text-slate-500 dark:text-slate-400"
                                     >
-                                        Belum ada retur penjualan.
+                                        {t('salesReturns.empty')}
                                     </td>
                                 </tr>
                             )}

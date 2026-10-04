@@ -993,6 +993,13 @@
             "saveDraftFirst": "Simpan draft terlebih dulu sebelum menyelesaikan retur.",
             "productCount_other": "{{count}} produk",
             "itemCount_other": "{{count}} item"
+        },
+        "indexSubtitle": "Histori retur penjualan berdasarkan transaksi asal.",
+        "empty": "Belum ada retur penjualan.",
+        "index": {
+            "searchCode": "Kode retur",
+            "searchInvoice": "Invoice transaksi",
+            "allMethods": "Semua metode"
         }
     },
     "cashierShifts": {
@@ -3138,6 +3145,18 @@
             "thanks": "Terima kasih",
             "noExchangeOne": "Barang yang sudah dibeli",
             "noExchangeTwo": "tidak dapat ditukar/dikembalikan"
+        },
+        "public": {
+            "sessionExpired": "Sesi kedaluwarsa. Silakan muat ulang halaman.",
+            "remainingDue": "Sisa Pembayaran",
+            "payNow": "Bayar Sekarang",
+            "statuses": {
+                "paid": "Lunas",
+                "pending": "Menunggu",
+                "unpaid": "Belum Lunas",
+                "awaitingApproval": "Menunggu Approval"
+            },
+            "headTitle": "Invoice {{invoice}}"
         }
     }
 }
