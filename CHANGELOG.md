@@ -3,54 +3,53 @@
 All notable application releases are listed here. Git tags using the same
 `vMAJOR.MINOR.PATCH` version are the authoritative release identifiers.
 
-## [Unreleased]
+## [v2.12.0] - 2026-10-04
 
-### Fixed
-
-- Fixed the WhatsApp gateway not coming back after a container restart. `createClient()` was reachable only from `POST /start`, so the container answered `connected:false` until a human pressed Start in the settings page, and invoice and CRM messages silently stopped. It now starts on boot and restores the WhatsApp login from the `wa-session` volume with no QR scan.
-- Fixed the WhatsApp gateway crashing its own container. Chromium refuses to start against a profile another process has locked (exit code 21), and its `Singleton*` lock files live in the volume, so any recreate left a lock naming a hostname that no longer existed. `client.initialize()` had no `.catch()`, so that unhandled rejection killed the Node process, docker restarted the container, and it failed again on the next boot — a loop that presented only as `RestartCount` climbing and messages quietly not sending. The stale locks are now cleared before launch and the rejection is caught and retried.
-- Fixed both documentation readers rendering an empty catalogue in production. `.dockerignore` excluded the `docs/` tree twice over — once as a bare `docs`, once through `*.md` — so the image shipped without a single markdown file, and `DocsRepository` returns `[]` for a missing directory rather than throwing. `/dokumentasi` and `/dashboard/documentation` both answered 200 with no documents and nothing in the logs to explain it.
-- Fixed the WhatsApp gateway being unusable under Docker. `wa_service_url` pointed at `http://localhost:3001`, which inside the app container is the app container itself, so every `/status` call was a connection refusal. It now points at the compose service name.
-- Fixed the WhatsApp session volume pointing at `.wwebjs_auth`, a directory `server.js` never writes to (`LocalAuth({ dataPath: './session' })`), inside the app container rather than the gateway. The WhatsApp login was therefore lost on every restart.
-- Fixed `WA_SERVICE_URL` sitting in `.env.production*` as if it configured anything. `WhatsAppService` reads the `wa_service_url` settings row; the env var was never read, and its `host.docker.internal:3001` value was not reachable from the app container either.
-- Fixed a high-severity denial of service in `league/commonmark` (2.10.1 → 2.10.3): a quadratic-time scan in the GitHub Flavored Markdown table extension. `/dokumentasi` and `/dashboard/documentation` render `docs/` on a public route and most of that tree is tables. `composer audit` now reports no advisories at all.
-- Fixed a fresh production install locking its owner out. `UserSeeder` creates no accounts in production, so `./deploy.sh --seed` leaves an empty user table and `/setup` is the only way in — but the wizard created its user without `email_verified_at` and then set `app_setup_completed`, which closes `/setup` for good. Since every dashboard route requires `verified` and `MAIL_MAILER=log` means no verification email ever arrives, the wizard finished by telling the user to log in when login was impossible, with no second account and no second visit available. The wizard now marks its user verified.
-- Fixed `./deploy.sh` conflating seeding with data migration. `--seed` runs the seeders, which only create permissions, roles, settings and the PUSAT warehouse, and never read `database/database.sqlite` — so it silently does nothing about local products, customers and transactions no matter how often it is run. The two commands now say so on screen, and `./deploy.sh --help` prints the usage block, which previously existed only as a comment in the script.
-- Fixed `./deploy.sh` telling an already-installed system to seed itself. "Database was not seeded. First install? Run: ./deploy.sh --seed" printed on every single deploy regardless of state; it now counts accounts and only speaks up when there are genuinely none.
-- Fixed `deploy.sh` refusing to notice a wrong database driver. `docker-compose.yml` runs postgres:17 while `.env.example` defaults `DB_CONNECTION` to mysql, so settings carried over from development produced a container that booted, answered `/up`, and then failed every query. It is now rejected before the build starts.
-- Fixed `deploy.sh` letting a wrong `GOTENBERG_URL` through. The check matched only a literal `gotenberg:`, so a wrong port passed silently and broke PDF rendering at runtime instead of at deploy time. It now warns on any value other than the bundled `http://localhost:3000`.
-- Fixed `./deploy.sh --seed` reporting "create the first user via /setup or the admin dashboard" after seeding. On a first install there is no admin dashboard to create anyone from, and the message never said that zero accounts had been created. It now counts users and states which situation you are in.
-- Fixed the production stack being unreachable from anything except `localhost`. `SESSION_SECURE_COOKIE=true` alongside an `http://` `APP_URL` makes browsers refuse to store the session cookie at all, so `XSRF-TOKEN` never came back and every Inertia POST — login included — answered 419. `http://localhost` hid it completely, because Chrome treats localhost as a secure context: on one build `/dashboard` returned 200 from localhost and redirected back to `/login` from the LAN address. A tablet on the LAN is the real client.
-- Fixed `APP_URL` defaulting to `http://0.0.0.0:8080`. `0.0.0.0` is the address the server binds to, not one a browser can reach, and Laravel builds every absolute URL from it — password-reset emails, the callback URLs handed to Midtrans/Xendit, and the public share-invoice link all carried it.
-- Fixed the queue worker never coming back. `queue:work` runs with `--max-time=3600`, which Laravel treats as a clean stop, so the worker exited an hour after boot and nothing restarted it. `crond` and Gotenberg are now supervised by the same pattern, and every command inside those loops ends in `|| true` — under `set -e` a non-zero exit otherwise tears down the subshell before it reaches its restart sleep.
-- Fixed `deploy.sh` reading `KEY=value  # note` three different ways. Docker Compose's `--env-file` drops the comment, Laravel's Dotenv keeps it, and a bare `cut -d= -f2-` keeps it too, which is how `GOTENBERG_URL` reached the container with the trailing sentence attached.
-- Fixed the production deploy pipeline shipping code that had never passed Pint, Prettier, ESLint or the test suite. The `ci` job in `deploy.yml` only ran `composer validate` and a frontend build, so a green run of that workflow proved nothing about the release it was about to put on the server.
-- Fixed the deploy running `artisan migrate` before `npm run build`. Vite fingerprints every bundle, so the freshly checked-out code requests an asset filename that does not exist until the build finishes, leaving roughly two minutes of blank screen on every deploy. The build now runs first and the migration second.
-- Fixed the deploy health check curling the site a single time, three seconds after reloading PHP-FPM. An opcache reset is not that fast, so a healthy release could be reported as failed. It now retries ten times, and a failure prints a rollback command naming the previous commit.
-- Fixed `API_RATE_LIMIT_PER_MINUTE` being ignored in production. It was read with `env()` inside `AppServiceProvider`, which returns null once `config:cache` is warm — and `docker/entrypoint.sh` has cached config on every boot since the image was written. The limit was silently pinned to 120 in every Docker deployment regardless of the configured value. It now lives in `config/app.php`.
-- Fixed `APP_VERSION` in `.env.production.example` reporting `v2.10.5` while the shipped tag was `v2.11.0`.
-- Fixed two concurrent pushes interleaving their checkouts, migrations and builds on the same web root. Deploys are now serialised by a concurrency group that queues rather than cancels.
+The release that makes the Docker stack actually deployable: the production
+path had drifted from development in ways that were invisible until they were
+compared against a running container.
 
 ### Added
 
-- Added the WhatsApp gateway to the Docker stack as a first-class `whatsapp` service, built from `whatsapp-service/Dockerfile` with `context: ./whatsapp-service`, so `./deploy.sh` brings it up alongside the app. It had no image at all before and was expected to run separately on the host.
+- Rendered the documentation in-app, in two languages: openly at `/dokumentasi` for guests and at `/dashboard/documentation` for admins and cashiers, from one controller so the two copies cannot drift. All 38 documents have an English counterpart, matched by a parallel `docs/en/` tree rather than front matter. Reachable from the dashboard without a permission check — a cashier who cannot read how the till works cannot do their job.
+- Added a browser e2e suite (Playwright) for translation work. It is run by hand, not in CI.
+- Added the WhatsApp gateway to the Docker stack as a first-class `whatsapp` service, with a healthcheck and its session on a named volume. `./deploy.sh` now brings it up with everything else.
+- Added Resend as a supported mail provider, along with the `resend/resend-php` client `MailManager` requires.
+- Added `./deploy.sh --help`, and separated the `--seed` and `migrate-sqlite` output so it is clear which one carries your data across.
 
-- Added mail validation to `deploy.sh`. `MAIL_MAILER=resend` without a `RESEND_KEY` now stops the deploy, `smtp` without a host or username warns, and `MAIL_MAILER=log` warns with its consequence spelled out rather than staying silent. It warns instead of dying on `log` on purpose: that is the default in `.env.production.example`, and refusing it would make a first deploy on a fresh clone impossible.
-- Added a production-configuration block to the end of every deploy — app url, database, mailer, from address, PDF engine and account count — with an explicit note when `APP_URL` is localhost, since that decides whether a password-reset link is openable anywhere but the host.
+### Security
 
-- Added Resend as a supported mail provider, via `resend/resend-php`. `MailManager::createResendTransport()` calls `Resend::client()`, so the `resend` mailer was a fatal `Class "Resend" not found` with the package absent. No application code changed: `MailManager` falls back to `config('services.resend.key')` when the mailer config carries no `key`, so setting `RESEND_KEY` is the whole configuration. `.env.production.example` documents it and keeps `MAIL_MAILER=log`, which stays the right default until a provider is chosen.
+- Fixed the service worker answering page requests from the cache. Every branch matches by substring, so `/dashboard/products` looked like master data and `cache.put()` wrote authenticated HTML into a per-device store — the next person to open the app on a shared till could be served the previous user's dashboard. Page requests are now short-circuited before any branch runs.
+- Fixed a high-severity denial of service in `league/commonmark` (2.10.1 → 2.10.3): a quadratic-time scan in the GitHub Flavored Markdown table extension. The documentation routes render markdown publicly and most of `docs/` is tables. `composer audit` now reports no advisories.
+- The WhatsApp gateway's port is no longer published to the host. The service has no authentication at all, so exposing it would let anyone on the network send WhatsApp as the business.
 
-- Added cached configuration and compiled views to the production deploy. Production previously ran with no cached config and no compiled views, so every request re-read every config file and recompiled every blade template it touched.
-- Added a check that the deploy actually deployed the commit the workflow pushed, rather than trusting the checkout to have landed on the right SHA.
-- Added a guard that refuses to deploy an `http://` `APP_URL` with `SESSION_SECURE_COOKIE=true`, and another that rejects `0.0.0.0` as an `APP_URL`.
-- Added `queue:restart` to the deploy so long-lived workers stop serving the previous release's code.
-- Added `ConfigCacheSafetyTest`, which fails on any `env()` call outside `config/` and reports it as a `file:line`.
+### Fixed
+
+- Fixed the production stack being unreachable from anywhere except the machine running it. A `Secure` session cookie on an `http://` `APP_URL` means browsers refuse to store the cookie at all, so the CSRF token never returns and every form submission answers 419 — while `http://localhost` looks perfectly healthy, because Chrome treats localhost as a secure context.
+- Fixed a fresh production install locking its owner out. The seeder creates no accounts in production and the setup wizard closed itself after one visit, so the account it made could not sign in and no second account or visit was possible.
+- Fixed `API_RATE_LIMIT_PER_MINUTE` being silently ignored. It was read with `env()` outside `config/`, which returns null once the cached configuration is warm — and the container has cached its configuration on every boot. The limit was pinned to 120 in every deployment regardless of what was configured.
+- Fixed the WhatsApp gateway not working under Docker at all: the stored URL pointed at `localhost`, which inside the app container is the app container; the session volume was mounted on a path the code never writes to, inside the wrong container; and an environment variable sat in `.env.production` looking authoritative while the application read a database setting instead.
+- Fixed the WhatsApp gateway crash-looping and never reconnecting on its own. Chromium locks its profile directory, that directory is the volume, and the rejection from a failed launch was unhandled — so a restart killed the process, Docker restarted it, and it failed identically, while invoice and CRM messages quietly stopped sending. It now starts on boot, clears the stale lock, and retries.
+- Fixed both documentation readers listing nothing in production. The `docs/` tree was excluded from the build twice over, and a missing directory returns an empty catalogue rather than an error, so both pages rendered empty with nothing in the logs.
+- Fixed GFM tables rendering as literal pipe characters. The table extension was never registered, which affected 52 tables across the catalogue.
+- Fixed the documentation reader on a phone: table scroll regions, touch targets below 24px, lazy image loading, keyboard focus after a table-of-contents jump, and a language switcher that kept reporting the old untranslated count after switching.
+- Fixed the heading permalink sitting flush against the heading text, and the documentation language button never marking a language as selected because a controller prop shadowed the shared one.
+- Fixed the sidebar storing its collapsed sections under the translated section title, so switching language expanded everything.
+- Fixed nine icon-only buttons that submitted their surrounding form when clicked, because a bare `<button>` defaults to `type="submit"`.
+- Fixed the production deploy shipping code that had never passed Pint, Prettier, ESLint or the tests, building assets after migrating so every deploy served a blank screen for about two minutes, curling the site once immediately after reloading PHP-FPM, and running `deploy.sh` seeds an already-seeded install.
+- Fixed `deploy.sh` reading a trailing ` # comment` as part of the value, and failing to notice a wrong database driver, a wildcard `APP_URL`, or a secure cookie over plain HTTP — each of which produced a container that booted and then failed at runtime instead of at deploy time.
+
+### Changed
+
+- The welcome page and the example environment now say PostgreSQL. Every deployment of this project runs `postgres:17`, and the compose file has no MySQL service to talk to.
+- Production deploys now cache configuration and compiled views, which they were not doing at all.
+- The queue worker, the scheduler and the PDF engine are each supervised and restarted if they exit, rather than being started once and left to fail quietly.
 
 ### Improved
 
-- Hardened the deployment script against a partial release: the previous commit is captured before checkout and every deliberate failure now prints a ready-to-run rollback command. `exit 1` does not fire an `ERR` trap, so a trap alone would have stayed silent on every path that fails on purpose.
-- Bumped `appleboy/ssh-action` from `v1.0.3` to `v1.2.5`, and pinned the workflow to a read-only token.
-- Dropped the vestigial `PUPPETEER_SKIP_DOWNLOAD=true` prefix from both CI workflows, now that `puppeteer` is no longer a dependency.
+- Both CI workflows now run the same gate, so a green pipeline means Pint, Prettier, ESLint, the build and the tests all passed. Deploys are serialised, verify which commit they deployed, and print a rollback command naming the previous one when a step fails.
+- Every successful deploy now ends with the configuration it produced — application URL, database, mailer, PDF engine, WhatsApp state, account count — and says explicitly when the application URL is localhost, because that decides whether a password-reset email's link opens anywhere but the host.
+- Added four guard tests that fail on `file:line`: translations cannot silently fall out of parity, the API rate limiter cannot drift back to reading the environment, the documentation tree cannot leave the image again, and unrelated markdown cannot start shipping in it.
 
 ## [v2.11.0] - 2026-09-27
 

@@ -8,7 +8,40 @@ Open-source POS. Laravel 13 + Inertia 3.0 + React 19. Current version `v2.11.0` 
 
 **Branches:** `main` (production, protected, PR-only from `development`) · `development` (integration) · `feature/*` and `fix/*` branch off `development` · `release/X.Y.Z` cut from `development`, merged to `main` + tagged, then merged back to `development`. Never push directly to `main`.
 
-Conventional Commits are required (`CONTRIBUTING.md`). Pre-PR gate: `vendor/bin/pint` + `php artisan test` + `npm run build` all green.
+Conventional Commits are required (`CONTRIBUTING.md`). CI gate, in this exact order: `vendor/bin/pint --test` → `npm run format:check` → `npm run build` → `npm run lint` → `php artisan test`. `npm run build` runs *before* the tests on purpose — the Vite manifest has to exist for `php artisan test`.
+
+### Standing instruction — "commit this and merge to `main`" means deploy
+
+**When the owner asks to commit and merge to `main`, run the whole sequence below without pausing to re-confirm each step.** This is a standing, explicit exception to "never push directly to `main`" above — every other request still follows the normal branch rules.
+
+```bash
+# 1. Pre-flight: the same gate CI runs, in the same order
+vendor/bin/pint && vendor/bin/pint --test
+npm run format:check && npm run lint && npm run build
+php artisan test
+
+# 2. Commit + push development
+git checkout development
+git add -A
+git commit -m "type(scope): imperative summary"   # Conventional Commits, enforced
+git push larapos development
+
+# 3. Merge into main + push main (this is what fires the CI/VPS deploy job)
+git checkout main
+git merge development            # plain merge: fast-forwards when not diverged, merge commit when they are. No --no-ff, no squash, no rebase
+git push larapos main
+git checkout development          # leave the branch where the session started
+
+# 4. Docker production build + deploy
+./deploy.sh                       # validates .env.production, builds, up, waits healthy
+./deploy.sh status                # confirm; `./deploy.sh ps` is NOT a valid subcommand
+```
+
+Always push `larapos`, never `origin`. Then report back: the commit SHA now on `larapos/main`, whether `./deploy.sh` passed its four hard config checks (`DB_CONNECTION=pgsql`, no `http://` `APP_URL` with `SESSION_SECURE_COOKIE=true`, no `0.0.0.0` `APP_URL`, non-empty `POSTGRES_PASSWORD`) and reached a healthy `/up`, and whether `deploy.yml`'s `Deploy to VPS` job ran — it **skips silently** when `secrets.VPS_HOST` is empty, so "CI is green" is not proof of a deploy.
+
+It is *not* the same thing as the VPS deploy: pushing to `main` deploys `/var/www/Larapos.web.id` over SSH, while `./deploy.sh` builds the container stack on whatever machine runs it (needs a live Docker daemon). A request for "deploy production" means `./deploy.sh`; a request for "commit and merge to main" means both. If `.env.production` is missing, `deploy.sh` copies it from `.env.production.example`, may generate `APP_KEY`, and then **dies asking for `POSTGRES_PASSWORD` + `APP_URL`** — it does not deploy half-configured, so fill those in and re-run rather than working around it.
+
+If `git push larapos main` is rejected by branch protection, do not force it — push a branch and open a PR `development` → `main` instead, and say so.
 
 ## Stack
 
@@ -43,6 +76,11 @@ php artisan test
 php artisan test --filter=FooTest        # one class
 php artisan test --filter=test_name      # one method
 php artisan test tests/Feature/Foo.php   # one file
+
+# Browser e2e — NOT in CI, run by hand. Needs a seeded DB and a server on :8123
+npm run build && php artisan migrate --seed
+php artisan serve --port=8123 &
+npm run test:e2e                          # tests/e2e/translations.spec.js
 
 # Format (PHP only — no pint.json, so the default `laravel` preset with no excludes)
 vendor/bin/pint
@@ -133,7 +171,7 @@ Conventions:
 - Open a shift: `app(CashierShiftService::class)->openShift($cashier, $cashier, $openingCash, null, $warehouse->id)`
 - PHPUnit 12: **no `$faker` property** — use `static int $seq` counters or `uniqid()`
 - API tests: `Sanctum::actingAs($user, ['*'])` or a real token. `TransientToken` does **not** bypass the `abilities` middleware
-- There is **no JS test runner**. Frontend correctness is checked by `npm run build` + ESLint only
+- **No JS unit test runner, and CI never runs the one e2e suite.** Playwright exists (`playwright.config.js`, `npm run test:e2e`) but is used only by hand: `tests/e2e/translations.spec.js` needs `php artisan migrate --seed` + `npm run build` + `php artisan serve --port=8123` and logs in as `admin.nelsha@gmail.com`. It is in no workflow, no npm script CI calls, and no doc. Everything else is `npm run build` + ESLint only
 
 Because there is no JS test runner, several classes are instead **guard tests over the source tree** — pure `PHPUnit\Framework\TestCase`, no `RefreshDatabase`, no HTTP. They fail with a `file:line` you can act on, which is the whole point: `TranslationCatalogTest` (locale parity), `PublicPageTranslationsTest` (key parity + dynamic item counts + locale-independent anchor ids), and `ConfigCacheSafetyTest`. The last one scans `app/`, `bootstrap/`, `database/` and `routes/` for an `env(` call — legal in `config/`, and a silent production-only bug anywhere else, because production runs `config:cache`. Its regex uses a `(?<![\w$])` lookbehind so `getenv(` does not match.
 
@@ -155,7 +193,7 @@ npm run format:check    # verify only
 - `no-unused-vars` is a `warn` with `^_` escape hatches. Cleared to **1** in Sept 2026 (was 65): dead imports, dead `catch (e)` bindings, write-only `useState` in-flight trackers (`updatingCartId`, `removingItemId`, `pendingSyncCount` in `Transactions/Index`), and an entirely dead `refreshPendingCount` chain were removed. The one holdout is `handlePrintSingleBarcode` in `Products/Index` — real groundwork, no button ever wired to it.
 - **Two `static-components` warnings were real bugs, not noise.** `NotificationList` was defined *inside* `Notification.jsx`'s render, so it was a fresh component type every pass and React remounted the list (losing scroll position) on each parent render. Fixed by calling it as a plain function — the same convention `Utils/Menu.jsx` already uses.
 - Prettier ran once (Sept 2026, 169 files) as a dedicated formatting-only commit. `format:check` is clean and enforced in CI — run `npm run format` before pushing.
-- **CI runs `npm run lint`, not `lint:strict`.** As of Sept 2026: **0 errors, 74 warnings** (from 141). Every remaining warning is a React Compiler-era rule across 27 files — 37 `set-state-in-effect`, 32 `exhaustive-deps`, 4 `immutability`, 1 `no-unused-vars`. These need real refactors, not config, and **this repo has no JS test runner**, so `npm run build` proves only that the code compiles — a behaviour refactor here is unverifiable by CI. Flip to `lint:strict` only once those are genuinely fixed and manually exercised.
+- **CI runs `npm run lint`, not `lint:strict`.** As of Sept 2026: **0 errors, 74 warnings** (from 141). Every remaining warning is a React Compiler-era rule across 27 files — 37 `set-state-in-effect`, 32 `exhaustive-deps`, 4 `immutability`, 1 `no-unused-vars`. These need real refactors, not config, and **CI has no JS test runner**, so `npm run build` proves only that the code compiles — a behaviour refactor here is unverifiable by CI unless you run the Playwright suite by hand. Flip to `lint:strict` only once those are genuinely fixed and manually exercised.
 
 ### Traps ESLint surfaced in this repo
 
@@ -298,7 +336,7 @@ Exception rendering (`bootstrap/app.php`): `AuthenticationException` → JSON 40
 - **Where a list has variable length, the JSX carries the count and the JSON carries the strings.** `FEATURE_COUNT`, `RELEASE_KEYS[].items`, and `CHECKLIST_COUNT` decide how many `item1..itemN` keys get read. A count that drifts from the JSON is invisible at build time — i18next renders the key name, or the extra bullet silently disappears. `PublicPageTranslationsTest::dynamic_item_counts_agree_with_the_locale_files` expands both directions.
 - **Never derive an id, slug, or route from translated text.** `Public/Features` used to call `slugFor(m.title)`, which after translation meant an English visitor got `#modul-laporan--insight` where the Indonesian page had linked to `#modul-laporan-insight` — every shared anchor, bookmark and back entry died on the language switch. It is `slugFor(mod.key)` now, and `MarketingPagesTest::test_anchor_ids_do_not_depend_on_the_display_language` fails if that regresses.
 
-`PublicPageTranslationsTest` is the substitute for rendering these pages: there is no JS test runner, so `npm run build` proves only that the JSX compiles. It checks id/en key parity, no empty or whitespace-padded values, every literal `t('public.*')` call site resolving in both locales, every dynamic key expanding to a real string, no hardcoded Indonesian prose surviving in the five files, and that the public navbar carries the theme toggle left of the Star button. It found two real key-path bugs (`welcome.features.*` vs `welcome.feature.*`, `checklist.items.*` vs `checklist.*`) that would both have shipped raw key names onto the page.
+`PublicPageTranslationsTest` is the substitute for rendering these pages: CI has no JS test runner, so `npm run build` proves only that the JSX compiles. It checks id/en key parity, no empty or whitespace-padded values, every literal `t('public.*')` call site resolving in both locales, every dynamic key expanding to a real string, no hardcoded Indonesian prose surviving in the five files, and that the public navbar carries the theme toggle left of the Star button. It found two real key-path bugs (`welcome.features.*` vs `welcome.feature.*`, `checklist.items.*` vs `checklist.*`) that would both have shipped raw key names onto the page.
 
 **Service worker** — `public/sw.js` registers unconditionally from `app.jsx`. `isPageRequest()` short-circuits the whole handler for anything that wants rendered HTML (`mode: navigate`, `destination: document`, or an `X-Inertia` header), because every branch below matches by substring and would otherwise cache pages like `/dashboard/products` — authenticated HTML in a device-wide store. Remaining strategy: network-first-then-cache for `/products`, `/customers`, `/pricing`, `/categories`, `/warehouses` (still matched by **substring**); network-only with a synthetic `503 {offline:true}` for anything under `/transactions/`; cache-first for everything else. Bump `CACHE_NAME` when cached responses change — the activate handler deletes every other cache (and that is the only way to purge entries already on disk). Nothing in `resources/js` actually reads the Cache API: offline POS uses IndexedDB (`Utils/offlineDb.js`), so the master-data branch is currently unused by the app itself.
 

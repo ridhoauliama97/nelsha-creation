@@ -2027,9 +2027,26 @@
                 },
                 "v2_10_4": {
                     "date": "Sep 2026",
-                    "tag": "Current release",
+                    "tag": "Maintenance",
                     "item1": "Reuse the warehouse seeded by the setup wizard",
                     "item2": "Setup-wizard form submission fixes"
+                },
+                "v2_11_0": {
+                    "tag": "Drawer & POS",
+                    "date": "Sep 2026",
+                    "item1": "Add and edit forms moved into a Drawer, so they no longer leave the list",
+                    "item2": "Dashboard sidebar sections collapse, and remember it between sessions",
+                    "item3": "Thermal ESC/POS, POS, and offline transaction sync fixes",
+                    "item4": "ESLint 9 and Prettier enforced on pull requests"
+                },
+                "v2_12_0": {
+                    "tag": "Production Hardening",
+                    "date": "Oct 2026",
+                    "item1": "In-app documentation in two languages, for guests and the dashboard",
+                    "item2": "WhatsApp gateway as a Docker service, reconnecting on its own after a restart",
+                    "item3": "Email through Resend for password reset and address verification",
+                    "item4": "Sign-in from the local network — previously 419 anywhere but localhost",
+                    "item5": "A fresh production install no longer locks you out after the setup wizard"
                 }
             },
             "direction": {

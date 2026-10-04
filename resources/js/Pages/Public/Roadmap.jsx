@@ -40,6 +40,8 @@ const RELEASE_KEYS = [
     { version: "v2.10.2", slug: "v2_10_2", items: 1 },
     { version: "v2.10.3", slug: "v2_10_3", items: 1 },
     { version: "v2.10.4", slug: "v2_10_4", items: 2 },
+    { version: "v2.11.0", slug: "v2_11_0", items: 4 },
+    { version: "v2.12.0", slug: "v2_12_0", items: 5 },
 ];
 
 const DIRECTION_KEYS = [
