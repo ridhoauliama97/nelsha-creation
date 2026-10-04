@@ -2,6 +2,7 @@
     "common": {
         "buttons": {
             "add": "Tambah",
+            "createFromPos": "Buat dari POS",
             "edit": "Edit",
             "delete": "Hapus",
             "save": "Simpan",
@@ -16,6 +17,7 @@
             "print": "Cetak",
             "search": "Cari",
             "filter": "Filter",
+            "apply": "Terapkan",
             "reset": "Reset",
             "selectAll": "Pilih Semua",
             "view": "Lihat",
@@ -623,7 +625,31 @@
         "recentTransactions": "Transaksi Terakhir",
         "loyaltyActivity": "Aktivitas Loyalty",
         "historyLoadFailed": "Gagal memuat data pelanggan",
-        "tierPoints": "{{tier}} • {{points}} poin"
+        "tierPoints": "{{tier}} • {{points}} poin",
+        "show": {
+            "headTitle": "Pelanggan - {{name}}",
+            "backToList": "Kembali ke Pelanggan",
+            "becomeMember": "Jadikan Member",
+            "summary": "Ringkasan Pelanggan",
+            "totalTransactions": "Total Transaksi",
+            "totalSpent": "Total Belanja",
+            "memberSince": "Member Sejak",
+            "lastVisit": "Kunjungan Terakhir",
+            "segment": "Segment Customer",
+            "noSegment": "Customer belum memiliki segment.",
+            "recentTransactions": "Transaksi Terakhir",
+            "emptyTransactions": "Belum ada transaksi pelanggan.",
+            "rewardHistory": "Histori Reward",
+            "emptyRewards": "Belum ada histori reward.",
+            "totalTransactionValue": "Total Nilai Transaksi",
+            "manualTags": "Tag Manual",
+            "saveSegment": "Simpan Segment",
+            "noManualSegments": "Belum ada segment manual yang tersedia.",
+            "notAMember": "Belum menjadi member",
+            "favouriteProducts": "Produk Favorit",
+            "emptyFavourites": "Belum ada data produk favorit.",
+            "emptyVouchers": "Belum ada voucher untuk pelanggan ini."
+        }
     },
     "transactions": {
         "title": "Transaksi",
@@ -975,6 +1001,27 @@
                 "closed": "Shift Closed"
             },
             "summary": "Ringkasan Shift"
+        },
+        "subtitle": "Buka shift, pantau shift aktif, dan review cash closing.",
+        "viewActiveShift": "Lihat Shift Aktif",
+        "openNewShift": "Buka Shift Baru",
+        "openNewShiftHint": "Shift aktif diperlukan sebelum kasir dapat memproses transaksi.",
+        "printXReport": "Cetak Laporan X",
+        "cashIn": "Kas Masuk",
+        "cashOut": "Kas Keluar",
+        "recordCashIn": "Catat Kas Masuk",
+        "recordCashOut": "Catat Kas Keluar",
+        "cashInPlaceholder": "Misal: setoran tambahan modal",
+        "cashOutPlaceholder": "Misal: beli galon, kirim uang ke kasir pusat",
+        "note": "Keterangan (opsional)",
+        "allCashiers": "Semua Kasir",
+        "statuses": {
+            "open": "Open",
+            "closed": "Closed",
+            "forceClosed": "Force Closed"
+        },
+        "index": {
+            "totalTransactions": "Total Transaksi"
         }
     },
     "stock": {
@@ -1374,6 +1421,7 @@
             "share": "Buat campaign share",
             "campaign": "Campaign WA"
         },
+        "quickActionsColumn": "Aksi Cepat",
         "emptyQueue": "Belum ada reminder atau campaign queue."
     },
     "discountApprovals": {
@@ -1982,7 +2030,29 @@
         "transactions": "Transaksi",
         "lastPurchase": "Terakhir Belanja",
         "emptyFiltered": "Belum ada member yang sesuai dengan filter.",
-        "loyaltyTier": "Tier"
+        "loyaltyTier": "Tier",
+        "pointsBalance": "Saldo Poin",
+        "show": {
+            "headTitle": "Member - {{name}}",
+            "backToList": "Kembali ke Member",
+            "summary": "Ringkasan Member",
+            "totalTransactions": "Total Transaksi",
+            "totalSpent": "Total Belanja",
+            "memberSince": "Member Sejak",
+            "lastVisit": "Kunjungan Terakhir",
+            "transactions": "Transaksi Member",
+            "emptyTransactions": "Belum ada transaksi member.",
+            "rewardHistory": "Histori Reward",
+            "emptyRewards": "Belum ada histori reward.",
+            "info": "Informasi Member",
+            "totalTransactionValue": "Total Nilai Transaksi",
+            "relatedSegments": "Segment Terkait",
+            "emptySegments": "Belum ada segment untuk member ini.",
+            "favouriteProducts": "Produk Favorit",
+            "emptyFavourites": "Belum ada data produk favorit.",
+            "vouchers": "Voucher Member",
+            "emptyVouchers": "Belum ada voucher untuk member ini."
+        }
     },
     "dineIn": {
         "areaList": "Data Area",

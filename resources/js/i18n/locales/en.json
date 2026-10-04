@@ -2,6 +2,7 @@
     "common": {
         "buttons": {
             "add": "Add",
+            "createFromPos": "Create from POS",
             "edit": "Edit",
             "delete": "Delete",
             "save": "Save",
@@ -16,6 +17,7 @@
             "print": "Print",
             "search": "Search",
             "filter": "Filter",
+            "apply": "Apply",
             "reset": "Reset",
             "selectAll": "Select All",
             "view": "View",
@@ -632,7 +634,31 @@
         "recentTransactions": "Recent transactions",
         "loyaltyActivity": "Loyalty activity",
         "historyLoadFailed": "Failed to load the customer history",
-        "tierPoints": "{{tier}} • {{points}} points"
+        "tierPoints": "{{tier}} • {{points}} points",
+        "show": {
+            "headTitle": "Customer - {{name}}",
+            "backToList": "Back to Customers",
+            "becomeMember": "Make a Member",
+            "summary": "Customer Summary",
+            "totalTransactions": "Total Transactions",
+            "totalSpent": "Total Spent",
+            "memberSince": "Member Since",
+            "lastVisit": "Last Visit",
+            "segment": "Customer Segment",
+            "noSegment": "This customer has no segment yet.",
+            "recentTransactions": "Recent Transactions",
+            "emptyTransactions": "No customer transactions yet.",
+            "rewardHistory": "Reward History",
+            "emptyRewards": "No reward history yet.",
+            "totalTransactionValue": "Total Transaction Value",
+            "manualTags": "Manual Tags",
+            "saveSegment": "Save Segment",
+            "noManualSegments": "No manual segments available.",
+            "notAMember": "Not a member yet",
+            "favouriteProducts": "Favourite Products",
+            "emptyFavourites": "No favourite product data yet.",
+            "emptyVouchers": "No vouchers for this customer."
+        }
     },
     "transactions": {
         "title": "Transactions",
@@ -987,6 +1013,27 @@
                 "closed": "Shift Closed"
             },
             "summary": "Shift Summary"
+        },
+        "subtitle": "Open a shift, watch the active one and review the cash closing.",
+        "viewActiveShift": "View Active Shift",
+        "openNewShift": "Open a New Shift",
+        "openNewShiftHint": "An active shift is required before a cashier can process transactions.",
+        "printXReport": "Print X-Report",
+        "cashIn": "Cash In",
+        "cashOut": "Cash Out",
+        "recordCashIn": "Record Cash In",
+        "recordCashOut": "Record Cash Out",
+        "cashInPlaceholder": "e.g. an extra top-up of capital",
+        "cashOutPlaceholder": "e.g. buying a water jug, sending cash to the head cashier",
+        "note": "Note (optional)",
+        "allCashiers": "All cashiers",
+        "statuses": {
+            "open": "Open",
+            "closed": "Closed",
+            "forceClosed": "Force Closed"
+        },
+        "index": {
+            "totalTransactions": "Total Transactions"
         }
     },
     "stock": {
@@ -1387,6 +1434,7 @@
             "share": "Create a share campaign",
             "campaign": "WA Campaign"
         },
+        "quickActionsColumn": "Quick actions",
         "emptyQueue": "No reminder or campaign queue yet."
     },
     "discountApprovals": {
@@ -2000,7 +2048,29 @@
         "transactions": "Transactions",
         "lastPurchase": "Last purchase",
         "emptyFiltered": "No members match the filter.",
-        "loyaltyTier": "Tier"
+        "loyaltyTier": "Tier",
+        "pointsBalance": "Points Balance",
+        "show": {
+            "headTitle": "Member - {{name}}",
+            "backToList": "Back to Members",
+            "summary": "Member Summary",
+            "totalTransactions": "Total Transactions",
+            "totalSpent": "Total Spent",
+            "memberSince": "Member Since",
+            "lastVisit": "Last Visit",
+            "transactions": "Member Transactions",
+            "emptyTransactions": "No member transactions yet.",
+            "rewardHistory": "Reward History",
+            "emptyRewards": "No reward history yet.",
+            "info": "Member Information",
+            "totalTransactionValue": "Total Transaction Value",
+            "relatedSegments": "Related Segments",
+            "emptySegments": "No segments for this member yet.",
+            "favouriteProducts": "Favourite Products",
+            "emptyFavourites": "No favourite product data yet.",
+            "vouchers": "Member Vouchers",
+            "emptyVouchers": "No vouchers for this member yet."
+        }
     },
     "dineIn": {
         "areaList": "Area list",

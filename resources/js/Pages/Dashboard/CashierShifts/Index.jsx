@@ -109,7 +109,7 @@ export default function Index({
 
     return (
         <>
-            <Head title="Shift Kasir" />
+            <Head title={t('cashierShifts.title')} />
 
             <div className="space-y-6">
                 <div
@@ -119,10 +119,10 @@ export default function Index({
                     <div>
                         <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                             <IconHistory size={28} className="text-primary-500" />
-                            Shift Kasir
+                            {t('cashierShifts.title')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Buka shift, pantau shift aktif, dan review cash closing.
+                            {t('cashierShifts.subtitle')}
                         </p>
                     </div>
                     {activeShift && (
@@ -131,7 +131,7 @@ export default function Index({
                             className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-primary-500/30 transition-colors hover:bg-primary-600"
                         >
                             <IconEye size={18} />
-                            <span>Lihat Shift Aktif</span>
+                            <span>{t('cashierShifts.viewActiveShift')}</span>
                         </Link>
                     )}
                 </div>
@@ -143,17 +143,17 @@ export default function Index({
                     >
                         <div className="mb-4">
                             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                                Buka Shift Baru
+                                {t('cashierShifts.openNewShift')}
                             </h2>
                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                                Shift aktif diperlukan sebelum kasir dapat memproses transaksi.
+                                {t('cashierShifts.openNewShiftHint')}
                             </p>
                         </div>
 
                         <form onSubmit={handleOpenShift} className="grid gap-4 md:grid-cols-4">
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Modal Awal
+                                    {t('cashierShifts.openingBalance')}
                                 </label>
                                 <input
                                     type="number"
@@ -171,14 +171,17 @@ export default function Index({
                             </div>
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Gudang / Cabang
+                                    {t('transactions.history.warehouseLabel')}
                                 </label>
                                 <Select
                                     value={warehouseId}
                                     onChange={(value) => setWarehouseId(value)}
                                     options={warehouses.map((w) => ({
                                         value: w.id,
-                                        label: `${w.code} — ${w.name}`,
+                                        label: t('transactions.history.warehouseOption', {
+                                            code: w.code,
+                                            name: w.name,
+                                        }),
                                     }))}
                                     className="w-full"
                                 />
@@ -201,7 +204,7 @@ export default function Index({
                                     className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-600"
                                 >
                                     <IconCashBanknote size={18} />
-                                    <span>Buka Shift</span>
+                                    <span>{t('cashierShifts.openShift')}</span>
                                 </button>
                             </div>
                         </form>
@@ -212,7 +215,7 @@ export default function Index({
                     <div data-tour="shifts-active" className="grid gap-4 md:grid-cols-4">
                         <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/30">
                             <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
-                                Shift Aktif
+                                {t('cashierShifts.show.status.open')}
                             </p>
                             <p className="mt-2 text-lg font-semibold text-emerald-900 dark:text-emerald-100">
                                 {activeShift.user?.name}
@@ -229,7 +232,7 @@ export default function Index({
                         </div>
                         <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                Modal Awal
+                                {t('cashierShifts.openingBalance')}
                             </p>
                             <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
                                 {formatCurrency(activeShift.opening_cash)}
@@ -237,7 +240,7 @@ export default function Index({
                         </div>
                         <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                Expected Cash
+                                {t('cashierShifts.expectedCash')}
                             </p>
                             <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
                                 {formatCurrency(activeShift.expected_cash)}
@@ -245,7 +248,7 @@ export default function Index({
                         </div>
                         <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                Total Transaksi
+                                {t('cashierShifts.index.totalTransactions')}
                             </p>
                             <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">
                                 {activeShift.transactions_count}
@@ -266,7 +269,7 @@ export default function Index({
                                 className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                             >
                                 <IconPrinter size={18} />
-                                <span>Cetak Laporan X</span>
+                                <span>{t('cashierShifts.printXReport')}</span>
                             </button>
                             <button
                                 type="button"
@@ -274,7 +277,7 @@ export default function Index({
                                 className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 px-4 py-2.5 text-sm font-medium text-emerald-700 transition-colors hover:bg-emerald-50 dark:border-emerald-900/50 dark:text-emerald-300 dark:hover:bg-emerald-950/30"
                             >
                                 <IconCashBanknote size={18} />
-                                <span>Kas Masuk</span>
+                                <span>{t('cashierShifts.cashIn')}</span>
                             </button>
                             <button
                                 type="button"
@@ -282,7 +285,7 @@ export default function Index({
                                 className="inline-flex items-center gap-2 rounded-xl border border-rose-200 px-4 py-2.5 text-sm font-medium text-rose-700 transition-colors hover:bg-rose-50 dark:border-rose-900/50 dark:text-rose-300 dark:hover:bg-rose-950/30"
                             >
                                 <IconCashBanknote size={18} />
-                                <span>Kas Keluar</span>
+                                <span>{t('cashierShifts.cashOut')}</span>
                             </button>
                         </div>
                     </div>
@@ -299,7 +302,9 @@ export default function Index({
                             className="relative w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl dark:bg-slate-900"
                         >
                             <h3 className="text-lg font-bold text-slate-800 dark:text-white">
-                                {cashModal === 'in' ? 'Catat Kas Masuk' : 'Catat Kas Keluar'}
+                                {cashModal === 'in'
+                                    ? t('cashierShifts.recordCashIn')
+                                    : t('cashierShifts.recordCashOut')}
                             </h3>
                             <div className="mt-4 space-y-3">
                                 <div>
@@ -319,7 +324,7 @@ export default function Index({
                                 </div>
                                 <div>
                                     <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                                        Keterangan (opsional)
+                                        {t('cashierShifts.note')}
                                     </label>
                                     <input
                                         type="text"
@@ -328,8 +333,8 @@ export default function Index({
                                         className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                                         placeholder={
                                             cashModal === 'in'
-                                                ? 'Misal: setoran tambahan modal'
-                                                : 'Misal: beli galon, kirim uang ke kasir pusat'
+                                                ? t('cashierShifts.cashInPlaceholder')
+                                                : t('cashierShifts.cashOutPlaceholder')
                                         }
                                         maxLength={255}
                                     />
@@ -367,7 +372,10 @@ export default function Index({
                             value={currentFilters.cashier_id}
                             onChange={(value) => handleFilterChange('cashier_id', value)}
                             options={[
-                                { value: '', label: 'Semua Kasir' },
+                                {
+                                    value: '',
+                                    label: t('cashierShifts.allCashiers'),
+                                },
                                 ...cashiers.map((cashier) => ({
                                     value: cashier.id,
                                     label: cashier.name,
@@ -385,10 +393,22 @@ export default function Index({
                         value={currentFilters.status}
                         onChange={(value) => handleFilterChange('status', value)}
                         options={[
-                            { value: '', label: 'Semua Status' },
-                            { value: 'open', label: 'Open' },
-                            { value: 'closed', label: 'Closed' },
-                            { value: 'force_closed', label: 'Force Closed' },
+                            {
+                                value: '',
+                                label: t('pricingRules.index.filters.allStatuses'),
+                            },
+                            {
+                                value: 'open',
+                                label: t('cashierShifts.statuses.open'),
+                            },
+                            {
+                                value: 'closed',
+                                label: t('cashierShifts.statuses.closed'),
+                            },
+                            {
+                                value: 'force_closed',
+                                label: t('cashierShifts.statuses.forceClosed'),
+                            },
                         ]}
                         size="sm"
                     />
@@ -450,10 +470,10 @@ export default function Index({
                                                     }`}
                                                 >
                                                     {shift.status === 'open'
-                                                        ? 'Open'
+                                                        ? t('cashierShifts.statuses.open')
                                                         : shift.status === 'force_closed'
-                                                          ? 'Force Closed'
-                                                          : 'Closed'}
+                                                          ? t('cashierShifts.statuses.forceClosed')
+                                                          : t('cashierShifts.statuses.closed')}
                                                 </span>
                                             </Table.Td>
                                             <Table.Td>{formatDateTime(shift.opened_at)}</Table.Td>
