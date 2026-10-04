@@ -318,12 +318,29 @@ class PublicPageTranslationsTest extends TestCase
     public function no_indonesian_prose_is_hardcoded_in_the_public_pages(): void
     {
         $allowed = [
-            'Larapos', 'Larapos.web.id', 'Arya Dwi Putra', 'Ridho Aulia Mahqoma Angkat',
-            'php artisan test', 'vendor/bin/pint', 'migrate --seed',
-            'admin.nelsha@gmail.com', 'cashier.nelsha@gmail.com',
-            'bash', 'main', 'development', 'feature/*', 'fix/*', 'release/*',
-            'noopener noreferrer', 'Laravel 13', 'Inertia.js 3', 'React 19',
-            'Tailwind CSS', 'MySQL', 'PWA', 'MIT',
+            'Larapos',
+            'Larapos.web.id',
+            'Arya Dwi Putra',
+            'Ridho Aulia Mahqoma Angkat',
+            'php artisan test',
+            'vendor/bin/pint',
+            'migrate --seed',
+            'admin.nelsha@gmail.com',
+            'cashier.nelsha@gmail.com',
+            'bash',
+            'main',
+            'development',
+            'feature/*',
+            'fix/*',
+            'release/*',
+            'noopener noreferrer',
+            'Laravel 13',
+            'Inertia.js 3',
+            'React 19',
+            'Tailwind CSS',
+            'PostgreSQL',
+            'PWA',
+            'MIT',
         ];
 
         // Indonesian words split by how unambiguous they are.
@@ -334,8 +351,16 @@ class PublicPageTranslationsTest extends TestCase
         // category label) and would otherwise fire on every build.
         $functionWords = ['dan', 'yang', 'untuk', 'dengan', 'dari', 'pada', 'adalah', 'atau', 'ini'];
         $nouns = [
-            'fitur', 'halaman', 'dokumentasi', 'kontribusi', 'laporan',
-            'transaksi', 'pengguna', 'pengaturan', 'stok', 'produk',
+            'fitur',
+            'halaman',
+            'dokumentasi',
+            'kontribusi',
+            'laporan',
+            'transaksi',
+            'pengguna',
+            'pengaturan',
+            'stok',
+            'produk',
         ];
 
         $suspects = [];
@@ -463,8 +488,8 @@ class PublicPageTranslationsTest extends TestCase
             ['Components/Shared/LanguageSwitcher.jsx'],
             $found,
             'The switcher must live in one place. Two copies of setLanguage + the '
-                .'language.switch POST is how the public pages ended up swapping the '
-                .'client language while the server-rendered page stayed in the old one.'
+            .'language.switch POST is how the public pages ended up swapping the '
+            .'client language while the server-rendered page stayed in the old one.'
         );
     }
 

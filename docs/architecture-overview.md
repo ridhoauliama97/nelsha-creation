@@ -47,7 +47,7 @@ dan `FeatureDemoSeeder` bersifat opt-in untuk demo atau pengujian.
 ## Middleware
 
 | Alias | Class | Fungsi |
-|-------|-------|--------|
+| ------- | ------- | -------- |
 | `permission` | Spatie PermissionMiddleware | Proteksi route berbasis permission string |
 | `active_shift` | EnsureActiveCashierShift | Wajibkan shift aktif untuk operasi POS (cart, hold, checkout) |
 | `step_up` | EnsureRecentPasswordConfirmation | Minta konfirmasi password untuk aksi sensitif (role/user CRUD, payment settings, bank accounts, payment confirmation) |
@@ -59,7 +59,7 @@ dan `FeatureDemoSeeder` bersifat opt-in untuk demo atau pengujian.
 ## Service Layer
 
 | Service | Fungsi |
-|---------|--------|
+| --------- | -------- |
 | `AuditLogService` | Catat perubahan penting dengan before/after snapshot |
 | `CashierShiftService` | Lifecycle shift: open, close, force-close, summary |
 | `StockMutationService` | Catat semua perubahan stok dengan audit trail |
@@ -91,7 +91,7 @@ dan `FeatureDemoSeeder` bersifat opt-in untuk demo atau pengujian.
 
 ## Alur Data Multi-Warehouse
 
-```
+```text
 Cashier buka shift → pilih warehouse
     ↓
 POS cek stok di product_warehouse (product_id + warehouse_id)
@@ -107,7 +107,7 @@ Stock Opname → pilih warehouse, baca stok dari pivot
 
 ## WhatsApp Gateway Architecture
 
-```
+```text
 ┌─────────────────────────┐     HTTP      ┌──────────────────────┐
 │  Laravel App            │  ──────────→  │  whatsapp-service    │
 │                         │  ←──────────  │  (Node.js :3001)     │

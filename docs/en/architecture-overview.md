@@ -45,7 +45,7 @@
 ## Middleware
 
 | Alias | Class | Purpose |
-|-------|-------|--------|
+| ------- | ------- | -------- |
 | `permission` | Spatie PermissionMiddleware | Route protection based on a permission string |
 | `active_shift` | EnsureActiveCashierShift | Require an active shift for POS operations (cart, hold, checkout) |
 | `step_up` | EnsureRecentPasswordConfirmation | Ask for a password confirmation on sensitive actions (role/user CRUD, payment settings, bank accounts, payment confirmation) |
@@ -57,7 +57,7 @@
 ## Service Layer
 
 | Service | Purpose |
-|---------|--------|
+| --------- | -------- |
 | `AuditLogService` | Record important changes with before/after snapshots |
 | `CashierShiftService` | Shift lifecycle: open, close, force-close, summary |
 | `StockMutationService` | Record every stock change with an audit trail |
@@ -89,7 +89,7 @@
 
 ## Multi-Warehouse Data Flow
 
-```
+```text
 Cashier opens shift → choose warehouse
     ↓
 POS checks stock in product_warehouse (product_id + warehouse_id)
@@ -105,7 +105,7 @@ Stock Opname → choose warehouse, read stock from the pivot
 
 ## WhatsApp Gateway Architecture
 
-```
+```text
 ┌─────────────────────────┐     HTTP      ┌──────────────────────┐
 │  Laravel App            │  ──────────→  │  whatsapp-service    │
 │                         │  ←──────────  │  (Node.js :3001)     │

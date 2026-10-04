@@ -3,7 +3,7 @@
 ## POS & Transaksi
 
 | Modul | File | Status |
-|-------|------|--------|
+| ------- | ------ | -------- |
 | POS / Checkout | `docs/features/pos-transactions.md` | ✅ |
 | Cashier Shifts (buka/tutup kas) | `docs/features/cashier-shifts.md` | ✅ |
 | Dine-In (QR Menu) | `docs/features/dine-in.md` | ✅ |
@@ -14,7 +14,7 @@
 ## Inventory & Warehouse
 
 | Modul | File | Status |
-|-------|------|--------|
+| ------- | ------ | -------- |
 | Produk & Kategori | `docs/features/inventory-stock.md` | ✅ |
 | Stock Opname | `docs/features/inventory-stock.md` | ✅ |
 | Stock Mutation | `docs/features/inventory-stock.md` | ✅ |
@@ -27,7 +27,7 @@
 ## Purchasing & Finance
 
 | Modul | File | Status |
-|-------|------|--------|
+| ------- | ------ | -------- |
 | Purchase Orders | `docs/features/purchasing-chain.md` | ✅ |
 | Goods Receiving | `docs/features/purchasing-chain.md` | ✅ |
 | Supplier Returns | `docs/features/purchasing-chain.md` | ✅ |
@@ -38,7 +38,7 @@
 ## Pricing & Promo
 
 | Modul | File | Status |
-|-------|------|--------|
+| ------- | ------ | -------- |
 | Pricing Rules | `docs/features/promotions-loyalty.md` | ✅ |
 | Customer Vouchers | `docs/features/promotions-loyalty.md` | ✅ |
 | Loyalty (tiers, points) | `docs/features/promotions-loyalty.md` | ✅ |
@@ -48,7 +48,7 @@
 ## CRM
 
 | Modul | File | Status |
-|-------|------|--------|
+| ------- | ------ | -------- |
 | Member Management | `docs/features/member-management.md` | ✅ |
 | Customers & Regions (provinsi/kota) | `docs/features/customers-regions.md` | ✅ |
 | Customer Segments | `docs/features/crm-segments.md` | ✅ |
@@ -57,7 +57,7 @@
 ## Settings & Admin
 
 | Modul | File | Status |
-|-------|------|--------|
+| ------- | ------ | -------- |
 | Payment Gateways | `docs/features/settings-payments.md` | ✅ |
 | Bank Accounts | `docs/features/settings-payments.md` | ✅ |
 | Store Profile | `docs/features/settings-payments.md` | ✅ |
@@ -71,7 +71,7 @@
 ## Reports & Documents
 
 | Modul | File | Status |
-|-------|------|--------|
+| ------- | ------ | -------- |
 | Sales Report | `docs/features/reports-documents.md` | ✅ |
 | Profit Report | `docs/features/reports-documents.md` | ✅ |
 | Advanced Sales Insights | `docs/features/reports-documents.md` | ✅ |
@@ -81,7 +81,7 @@
 ## Tools & Integrations
 
 | Modul | File | Status |
-|-------|------|--------|
+| ------- | ------ | -------- |
 | Import/Export CSV+Excel | `docs/features/import-export.md` | ✅ |
 | REST API v1 | `docs/features/api-integration.md` | ✅ (Sanctum + abilities) |
 | Mobile POS / PWA | `docs/features/mobile-pos.md` | ✅ |
@@ -91,9 +91,9 @@
 
 ## App Versioning
 
-| Modul | File | Status |
-|-------|------|--------|
-| Versioning (APP_VERSION) | `docs/features/app-versioning.md` | ✅ |
+| Modul                    | File                               | Status |
+| ------------------------ | ---------------------------------- | ------ |
+| Versioning (APP_VERSION) | `docs/features/app-versioning.md`  |   ✅   |
 
 ## Release & Roadmap
 

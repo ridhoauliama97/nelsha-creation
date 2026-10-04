@@ -33,7 +33,7 @@ const techStack = [
     { name: 'Inertia.js 3', color: 'bg-purple-500' },
     { name: 'React 19', color: 'bg-cyan-500' },
     { name: 'Tailwind CSS', color: 'bg-sky-500' },
-    { name: 'MySQL', color: 'bg-orange-500' },
+    { name: 'PostgreSQL', color: 'bg-orange-500' },
     { name: 'PWA', color: 'bg-emerald-500' },
 ];
 
