@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import Button from '@/Components/Dashboard/Button';
 import Select from '@/Components/Dashboard/Select';
 import {
     IconHistory,
@@ -309,12 +310,17 @@ export default function ReceivablesIndex({ receivables, filters = {} }) {
                                 icon={<IconCalendar size={18} />}
                                 className="w-full"
                             />
-                            <button
+                            {/* Was a raw <button> in bg-slate-900: a dark neutral on the one
+                                screen whose whole job is applying a filter, so the
+                                primary action read as secondary. The indigo below is
+                                the recipe the other filter forms use, and Button
+                                brings the 44px height that matches the h-11 controls
+                                it sits in line with. */}
+                            <Button
                                 type="submit"
-                                className="inline-flex w-full items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white sm:w-auto"
-                            >
-                                {t('common.buttons.apply')}
-                            </button>
+                                className="w-full bg-primary-500 text-white hover:bg-primary-600 sm:w-auto"
+                                label={t('common.buttons.apply')}
+                            />
                         </form>
 
                         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">

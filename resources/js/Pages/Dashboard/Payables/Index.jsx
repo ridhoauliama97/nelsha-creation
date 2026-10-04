@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Head, Link, router, usePage, useForm } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import Button from '@/Components/Dashboard/Button';
 import Select from '@/Components/Dashboard/Select';
 import {
     IconClockHour6,
@@ -222,12 +223,15 @@ export default function PayablesIndex({ payables, filters = {}, suppliers = [] }
                         icon={<IconCalendar size={18} />}
                         className="w-full"
                     />
-                    <button
+                    {/* Same fix as Receivables/Index: this was a raw <button>
+                    in bg-slate-900, so the primary action of a filter
+                    form read as a dark neutral instead of the indigo the
+                    other filter forms use. */}
+                    <Button
                         type="submit"
-                        className="w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white sm:w-auto"
-                    >
-                        {t('common.buttons.apply')}
-                    </button>
+                        className="w-full bg-primary-500 text-white hover:bg-primary-600 sm:w-auto"
+                        label={t('common.buttons.apply')}
+                    />
                 </form>
 
                 {/* Table + Cards */}
