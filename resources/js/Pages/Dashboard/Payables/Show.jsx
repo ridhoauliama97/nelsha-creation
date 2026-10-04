@@ -36,7 +36,9 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
         if (flash?.error) toast.error(flash.error);
     }, [flash]);
 
-    const statusBadge = (value) => {
+    // Plain local function inside the component, called from three places and
+    // returning translated text — so `t` comes in as an argument.
+    const statusBadge = (value, t) => {
         const base = 'px-2 py-1 text-xs font-semibold rounded-full';
         switch (value) {
             case 'paid':
@@ -91,14 +93,14 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                             {t('common.buttons.back')}
                         </Link>
                         <div>
-                            <p className="text-xs text-slate-500">Dokumen</p>
+                            <p className="text-xs text-slate-500">{t('common.columns.document')}</p>
                             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
                                 {payable.document_number}
                             </h1>
                         </div>
                     </div>
                     <div className="flex items-center gap-2">
-                        <div>{statusBadge(payable.status)}</div>
+                        <div>{statusBadge(payable.status, t)}</div>
                     </div>
                 </div>
 
@@ -109,7 +111,7 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                     >
                         <div className="grid grid-cols-2 gap-4 text-sm">
                             <div>
-                                <p className="text-slate-500">Supplier</p>
+                                <p className="text-slate-500">{t('suppliers.title')}</p>
                                 <p className="font-semibold text-slate-800 dark:text-white">
                                     {payable.supplier?.name || '-'}
                                 </p>
@@ -128,19 +130,21 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                         </div>
                         <div className="grid grid-cols-3 gap-3">
                             <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800">
-                                <p className="text-xs text-slate-500">Total</p>
+                                <p className="text-xs text-slate-500">{t('common.labels.total')}</p>
                                 <p className="text-lg font-bold text-slate-900 dark:text-white">
                                     {formatCurrency(payable.total)}
                                 </p>
                             </div>
                             <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800">
-                                <p className="text-xs text-slate-500">Terbayar</p>
+                                <p className="text-xs text-slate-500">{t('common.labels.paid')}</p>
                                 <p className="text-lg font-bold text-success-600">
                                     {formatCurrency(payable.paid)}
                                 </p>
                             </div>
                             <div className="rounded-xl border border-amber-100 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-900/20">
-                                <p className="text-xs text-amber-700">Sisa</p>
+                                <p className="text-xs text-amber-700">
+                                    {t('common.labels.remaining')}
+                                </p>
                                 <p className="text-lg font-bold text-amber-700">
                                     {formatCurrency(payable.remaining)}
                                 </p>
@@ -203,7 +207,7 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                         </p>
                         <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
                             <div className="flex justify-between">
-                                <span>Nomor</span>
+                                <span>{t('common.columns.number')}</span>
                                 <span className="font-semibold text-slate-800 dark:text-white">
                                     {payable.document_number}
                                 </span>
@@ -213,8 +217,8 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                 <span>{formatDate(payable.due_date)}</span>
                             </div>
                             <div className="flex justify-between">
-                                <span>Status</span>
-                                <span>{statusBadge(payable.status)}</span>
+                                <span>{t('common.labels.status')}</span>
+                                <span>{statusBadge(payable.status, t)}</span>
                             </div>
                         </div>
 
@@ -391,7 +395,9 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                         </div>
                                     </div>
                                     <div className="text-right">
-                                        <p className="text-xs text-slate-500">Dokumen</p>
+                                        <p className="text-xs text-slate-500">
+                                            {t('common.columns.document')}
+                                        </p>
                                         <p className="text-lg font-bold text-slate-900 dark:text-white">
                                             {payable.document_number}
                                         </p>
@@ -403,7 +409,7 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
 
                                 <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
                                     <div>
-                                        <p className="text-slate-500">Supplier</p>
+                                        <p className="text-slate-500">{t('suppliers.title')}</p>
                                         <p className="font-semibold text-slate-800 dark:text-white">
                                             {payable.supplier?.name || '-'}
                                         </p>
@@ -414,28 +420,36 @@ export default function PayableShow({ payable, bankAccounts = [] }) {
                                         )}
                                     </div>
                                     <div className="text-right">
-                                        <p className="text-slate-500">Status</p>
+                                        <p className="text-slate-500">
+                                            {t('common.labels.status')}
+                                        </p>
                                         <p className="font-semibold text-slate-800 dark:text-white">
-                                            {statusBadge(payable.status)}
+                                            {statusBadge(payable.status, t)}
                                         </p>
                                     </div>
                                 </div>
 
                                 <div className="mt-4 grid grid-cols-3 gap-3">
                                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800">
-                                        <p className="text-xs text-slate-500">Total</p>
+                                        <p className="text-xs text-slate-500">
+                                            {t('common.labels.total')}
+                                        </p>
                                         <p className="text-lg font-bold text-slate-900 dark:text-white">
                                             {formatCurrency(payable.total)}
                                         </p>
                                     </div>
                                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800">
-                                        <p className="text-xs text-slate-500">Terbayar</p>
+                                        <p className="text-xs text-slate-500">
+                                            {t('common.labels.paid')}
+                                        </p>
                                         <p className="text-lg font-bold text-success-600">
                                             {formatCurrency(payable.paid)}
                                         </p>
                                     </div>
                                     <div className="rounded-xl border border-amber-100 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-900/20">
-                                        <p className="text-xs text-amber-700">Sisa</p>
+                                        <p className="text-xs text-amber-700">
+                                            {t('common.labels.remaining')}
+                                        </p>
                                         <p className="text-lg font-bold text-amber-700">
                                             {formatCurrency(payable.remaining)}
                                         </p>

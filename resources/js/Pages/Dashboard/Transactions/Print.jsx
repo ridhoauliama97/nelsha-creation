@@ -304,7 +304,7 @@ export default function Print({ transaction }) {
                                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 sm:w-auto"
                             >
                                 <IconPrinter size={18} />
-                                Thermal
+                                {t('transactions.print.receipt80')}
                             </button>
 
                             {showPaymentLink && (
@@ -351,7 +351,7 @@ export default function Print({ transaction }) {
                                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 sm:w-auto"
                             >
                                 <IconShare size={18} />
-                                Share
+                                {t('transactions.shareTransaction')}
                             </button>
 
                             {/* Confirm Payment Button - Only for pending bank_transfer */}
@@ -493,7 +493,7 @@ export default function Print({ transaction }) {
                                             <div className="mb-1 flex items-center justify-center gap-2 sm:justify-end">
                                                 <IconReceipt size={20} className="sm:h-6 sm:w-6" />
                                                 <span className="text-xs font-medium opacity-90 sm:text-sm print:opacity-100">
-                                                    INVOICE
+                                                    {t('transactions.invoice').toUpperCase()}
                                                 </span>
                                             </div>
                                             <p className="text-lg font-bold leading-tight sm:text-2xl">
@@ -603,7 +603,7 @@ export default function Print({ transaction }) {
                                                     {t('common.labels.price')}
                                                 </th>
                                                 <th className="pb-3 text-center text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                                                    Qty
+                                                    {t('common.labels.quantity')}
                                                 </th>
                                                 <th className="pb-3 text-right text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                                                     {t('transactions.subtotal')}
@@ -679,7 +679,7 @@ export default function Print({ transaction }) {
                             <div className="bg-slate-50 px-6 py-6 dark:bg-slate-800/50">
                                 <div className="ml-auto max-w-xs space-y-2 text-sm">
                                     <div className="flex justify-between text-slate-600 dark:text-slate-400">
-                                        <span>Subtotal</span>
+                                        <span>{t('transactions.subtotal')}</span>
                                         <span>{formatPrice(baseSubtotal)}</span>
                                     </div>
                                     {promoDiscountTotal > 0 && (
@@ -711,17 +711,19 @@ export default function Print({ transaction }) {
                                         </div>
                                     )}
                                     <div className="flex justify-between border-t border-slate-200 pt-2 text-lg font-bold text-slate-900 dark:border-slate-700 dark:text-white">
-                                        <span>Total</span>
+                                        <span>{t('common.labels.total')}</span>
                                         <span>{formatPrice(transaction.grand_total)}</span>
                                     </div>
                                     {paymentMethodKey === 'cash' && (
                                         <>
                                             <div className="flex justify-between pt-2 text-slate-600 dark:text-slate-400">
-                                                <span>Tunai</span>
+                                                <span>
+                                                    {t('transactions.print.paymentMethods.cash')}
+                                                </span>
                                                 <span>{formatPrice(transaction.cash)}</span>
                                             </div>
                                             <div className="flex justify-between font-medium text-success-600 dark:text-success-400">
-                                                <span>Kembali</span>
+                                                <span>{t('transactions.change')}</span>
                                                 <span>{formatPrice(transaction.change)}</span>
                                             </div>
                                         </>
