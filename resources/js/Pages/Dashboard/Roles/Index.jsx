@@ -23,6 +23,9 @@ import {
 import Swal from 'sweetalert2';
 
 function PermissionPicker({ permissions, selected, onChange, error }) {
+    // Its own hook: PermissionPicker is a real component, not part of Index's body.
+    const { t } = useTranslation();
+
     const [search, setSearch] = useState('');
 
     const selectedIds = useMemo(
@@ -72,10 +75,10 @@ function PermissionPicker({ permissions, selected, onChange, error }) {
         <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-3">
                 <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                    Pilih hak akses
+                    {t('roles.picker.title')}
                 </label>
                 <span className="text-xs text-slate-400 dark:text-slate-500">
-                    {selected.length} dipilih
+                    {t('roles.picker.selectedCount', { count: selected.length })}
                 </span>
             </div>
 
@@ -83,7 +86,7 @@ function PermissionPicker({ permissions, selected, onChange, error }) {
                 type="text"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Cari hak akses..."
+                placeholder={t('roles.picker.searchPlaceholder')}
                 className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 placeholder-slate-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder-slate-500"
             />
 
@@ -103,7 +106,9 @@ function PermissionPicker({ permissions, selected, onChange, error }) {
                                         onClick={() => toggleGroup(items)}
                                         className="text-xs font-medium text-primary-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 dark:text-primary-400"
                                     >
-                                        {allSelected ? 'Batal pilih' : 'Pilih semua'}
+                                        {allSelected
+                                            ? t('roles.picker.clearGroup')
+                                            : t('roles.picker.selectAll')}
                                     </button>
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2">
@@ -127,7 +132,7 @@ function PermissionPicker({ permissions, selected, onChange, error }) {
                     })
                 ) : (
                     <p className="px-3 py-6 text-center text-sm text-slate-400">
-                        Hak akses tidak ditemukan.
+                        {t('roles.picker.empty')}
                     </p>
                 )}
             </div>
@@ -138,6 +143,8 @@ function PermissionPicker({ permissions, selected, onChange, error }) {
 }
 
 function RoleCard({ role, onEdit, onDelete, canUpdate, canDelete }) {
+    // Its own hook: RoleCard is a real component, not part of Index's body.
+    const { t } = useTranslation();
     const modules = Array.from(
         new Set(role.permissions.map((permission) => permissionModule(permission.name)))
     );
@@ -171,12 +178,14 @@ function RoleCard({ role, onEdit, onDelete, canUpdate, canDelete }) {
                     ))}
                     {modules.length > shown.length && (
                         <span className="px-2 py-0.5 text-[11px] font-medium text-slate-400 dark:text-slate-500">
-                            +{modules.length - shown.length} modul
+                            {t('roles.moreModules', {
+                                count: modules.length - shown.length,
+                            })}
                         </span>
                     )}
                     {!modules.length && (
                         <span className="text-xs text-slate-400 dark:text-slate-500">
-                            Belum ada hak akses
+                            {t('roles.noPermissions')}
                         </span>
                     )}
                 </div>
@@ -277,14 +286,14 @@ export default function Index() {
 
     const handleDelete = (roleId) => {
         Swal.fire({
-            title: 'Hapus Akses Group?',
-            text: 'Group yang dihapus tidak dapat dikembalikan!',
+            title: t('roles.deleteTitle'),
+            text: t('roles.deleteText'),
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#6366f1',
             cancelButtonColor: '#64748b',
-            confirmButtonText: 'Ya, Hapus!',
-            cancelButtonText: 'Batal',
+            confirmButtonText: t('roles.confirmDelete'),
+            cancelButtonText: t('common.buttons.cancel'),
         }).then((result) => {
             if (result.isConfirmed) {
                 destroy(route('roles.destroy', roleId));
@@ -294,7 +303,7 @@ export default function Index() {
 
     return (
         <>
-            <Head title="Akses Group" />
+            <Head title={t('roles.title')} />
 
             {/* Header */}
             <div className="mb-6">
@@ -302,7 +311,7 @@ export default function Index() {
                     <div>
                         <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                             <IconUserShield size={28} className="text-primary-500" />
-                            Akses Group
+                            {t('roles.title')}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
                             {roles.total || roles.data?.length || 0} group terdaftar
@@ -335,7 +344,7 @@ export default function Index() {
                                 ? 'bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400'
                                 : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
-                        title="Grid View"
+                        title={t('roles.gridView')}
                     >
                         <IconLayoutGrid size={20} />
                     </button>
@@ -346,7 +355,7 @@ export default function Index() {
                                 ? 'bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400'
                                 : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
-                        title="List View"
+                        title={t('roles.listView')}
                     >
                         <IconList size={20} />
                     </button>
@@ -391,7 +400,11 @@ export default function Index() {
                             type={'submit'}
                             icon={<IconPencilCheck size={18} />}
                             className={'bg-primary-500 text-white hover:bg-primary-600'}
-                            label={data.isUpdate ? 'Simpan Perubahan' : 'Simpan'}
+                            label={
+                                data.isUpdate
+                                    ? t('common.buttons.update')
+                                    : t('common.buttons.save')
+                            }
                         />
                     </div>
                 </form>
@@ -516,10 +529,10 @@ export default function Index() {
                         <IconDatabaseOff size={32} className="text-slate-400" strokeWidth={1.5} />
                     </div>
                     <h3 className="mb-1 text-lg font-medium text-slate-800 dark:text-slate-200">
-                        Belum Ada Group
+                        {t('roles.emptyTitle')}
                     </h3>
                     <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-                        Tambahkan group akses pertama.
+                        {t('roles.emptyHint')}
                     </p>
                     <Button
                         type={'button'}

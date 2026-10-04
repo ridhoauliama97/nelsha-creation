@@ -649,7 +649,10 @@
             "favouriteProducts": "Produk Favorit",
             "emptyFavourites": "Belum ada data produk favorit.",
             "emptyVouchers": "Belum ada voucher untuk pelanggan ini."
-        }
+        },
+        "selectProvince": "Pilih Provinsi",
+        "selectDistrict": "Pilih Kecamatan",
+        "selectVillage": "Pilih Kelurahan"
     },
     "transactions": {
         "title": "Transaksi",
@@ -843,10 +846,14 @@
         "payAmount": "Jumlah Bayar",
         "collectionNotes": "Catatan Penagihan",
         "agingBuckets": {
-            "current": "0-30 Hari",
+            "current": "Belum Jatuh Tempo",
             "days31to60": "31-60 Hari",
             "days61to90": "61-90 Hari",
-            "over90": ">90 Hari"
+            "over90": ">90 Hari",
+            "days30": "1-30 Hari",
+            "days60": "31-60 Hari",
+            "days90": "61-90 Hari",
+            "days90Plus": "90+ Hari"
         },
         "heading": "Nota Barang (Piutang)",
         "subtitle": "Pantau piutang pelanggan dan pembayaran parsialnya.",
@@ -1803,6 +1810,18 @@
             "promo": "Belum ada promo aktif atau terjadwal.",
             "loyalty": "Belum ada member loyalty.",
             "crm": "Belum ada campaign CRM terbaru."
+        },
+        "aging": {
+            "headTitle": "Aging & Pengingat",
+            "subtitle": "Ringkasan piutang dan hutang berdasarkan aging bucket, plus pengingat jatuh tempo.",
+            "totalPayables": "Total Hutang",
+            "totalReceivables": "Total Piutang",
+            "payablesOverdue": "Hutang Overdue",
+            "receivablesOverdue": "Piutang Overdue",
+            "days61Plus": "61+ hari",
+            "payableAging": "Aging Hutang Supplier",
+            "receivableAging": "Aging Piutang Pelanggan",
+            "dueSoon": "Akan Jatuh Tempo"
         }
     },
     "auditLogs": {
@@ -1843,7 +1862,24 @@
         "permissions": "Permissions",
         "roleList": "Data Akses Group",
         "searchPlaceholder": "Cari akses group...",
-        "namePlaceholder": "Masukan nama group"
+        "namePlaceholder": "Masukan nama group",
+        "deleteTitle": "Hapus Akses Group?",
+        "deleteText": "Group yang dihapus tidak dapat dikembalikan!",
+        "confirmDelete": "Ya, Hapus!",
+        "gridView": "Grid View",
+        "listView": "List View",
+        "emptyTitle": "Belum Ada Group",
+        "emptyHint": "Tambahkan group akses pertama.",
+        "noPermissions": "Belum ada hak akses",
+        "moreModules_other": "+{{count}} modul",
+        "picker": {
+            "title": "Pilih hak akses",
+            "searchPlaceholder": "Cari hak akses...",
+            "clearGroup": "Batal pilih",
+            "selectAll": "Pilih semua",
+            "empty": "Hak akses tidak ditemukan.",
+            "selectedCount_other": "{{count}} dipilih"
+        }
     },
     "pdf": {
         "invoice": "Invoice",
@@ -2052,6 +2088,32 @@
             "emptyFavourites": "Belum ada data produk favorit.",
             "vouchers": "Voucher Member",
             "emptyVouchers": "Belum ada voucher untuk member ini."
+        },
+        "form": {
+            "editTitle": "Edit Member",
+            "createTitle": "Daftar Member Baru",
+            "registerTitle": "Daftarkan Member Baru",
+            "subtitleEdit": "Kelola status, tier, dan data dasar member tanpa memutus histori transaksi maupun reward.",
+            "subtitleCreate": "Daftarkan pelanggan sebagai member agar langsung mendapatkan poin, benefit harga member, dan voucher personal.",
+            "howItWorks": "Cara kerja member",
+            "howItWorksBody": "Member otomatis memakai pricing khusus member, earn/redeem poin dari loyalty settings, dan bisa menerima voucher personal di CRM.",
+            "profile": "Profil Member",
+            "profileHint": "Lengkapi identitas dasar member untuk pencarian dan histori CRM.",
+            "nameLabel": "Nama Member",
+            "namePlaceholder": "Masukkan nama lengkap",
+            "phoneLabel": "No. Handphone",
+            "statusTitle": "Status Member",
+            "statusHint": "Nonaktifkan member jika benefit member perlu dihentikan tanpa menghapus histori.",
+            "tier": "Tier Member",
+            "regionSection": "Wilayah & Alamat",
+            "addressLabel": "Alamat Detail",
+            "addressPlaceholder": "Alamat lengkap member",
+            "saveChanges": "Simpan Perubahan",
+            "register": "Daftarkan Member",
+            "updateSuccess": "Data member berhasil diperbarui",
+            "createSuccess": "Member baru berhasil didaftarkan",
+            "updateFailed": "Gagal memperbarui data member",
+            "createFailed": "Gagal mendaftarkan member"
         }
     },
     "dineIn": {
@@ -2581,6 +2643,30 @@
                 "findIssue": "Cari Good First Issue",
                 "readContributing": "Baca CONTRIBUTING.md"
             }
+        }
+    },
+    "customerVouchers": {
+        "form": {
+            "editTitle": "Edit Voucher Customer",
+            "createTitle": "Buat Voucher Customer",
+            "backToList": "Kembali ke voucher customer",
+            "subtitle": "Distribusikan voucher promosi untuk pelanggan tertentu.",
+            "infoSection": "Informasi Voucher",
+            "infoSectionHint": "Tentukan pelanggan, kode, dan identitas voucher personal.",
+            "customerOptionMember": "{{name}} | {{phone}} | {{tier}} / {{points}} poin",
+            "customerOptionPlain": "{{name}} | {{phone}} | non-member",
+            "pickCustomer": "Pilih pelanggan",
+            "code": "Kode Voucher",
+            "codePlaceholder": "Kosongkan untuk generate otomatis",
+            "name": "Nama Voucher",
+            "namePlaceholder": "Contoh: Voucher Member Mei",
+            "benefitSection": "Benefit & Periode",
+            "discountType": "Tipe Diskon",
+            "discountValue": "Nilai Diskon",
+            "minimumPurchase": "Minimum Belanja",
+            "isActive": "Voucher aktif",
+            "startsAt": "Mulai Berlaku",
+            "endsAt": "Berakhir Pada"
         }
     }
 }

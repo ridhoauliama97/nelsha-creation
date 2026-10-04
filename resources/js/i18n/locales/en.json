@@ -658,7 +658,10 @@
             "favouriteProducts": "Favourite Products",
             "emptyFavourites": "No favourite product data yet.",
             "emptyVouchers": "No vouchers for this customer."
-        }
+        },
+        "selectProvince": "Select a Province",
+        "selectDistrict": "Select a District",
+        "selectVillage": "Select a Village"
     },
     "transactions": {
         "title": "Transactions",
@@ -853,10 +856,14 @@
         "payAmount": "Payment Amount",
         "collectionNotes": "Collection Notes",
         "agingBuckets": {
-            "current": "0-30 Days",
+            "current": "Not due yet",
             "days31to60": "31-60 Days",
             "days61to90": "61-90 Days",
-            "over90": ">90 Days"
+            "over90": ">90 Days",
+            "days30": "1-30 Days",
+            "days60": "31-60 Days",
+            "days90": "61-90 Days",
+            "days90Plus": "90+ Days"
         },
         "heading": "Sales Notes (Receivables)",
         "subtitle": "Track customer receivables and their partial payments.",
@@ -1820,6 +1827,18 @@
             "promo": "No active or scheduled promos.",
             "loyalty": "No loyalty members yet.",
             "crm": "No recent CRM campaigns yet."
+        },
+        "aging": {
+            "headTitle": "Aging & Reminders",
+            "subtitle": "A summary of receivables and payables by aging bucket, plus due-date reminders.",
+            "totalPayables": "Total Payables",
+            "totalReceivables": "Total Receivables",
+            "payablesOverdue": "Payables Overdue",
+            "receivablesOverdue": "Receivables Overdue",
+            "days61Plus": "61+ days",
+            "payableAging": "Supplier Payables Aging",
+            "receivableAging": "Customer Receivables Aging",
+            "dueSoon": "Due Soon"
         }
     },
     "auditLogs": {
@@ -1860,7 +1879,26 @@
         "permissions": "Permissions",
         "roleList": "Access group list",
         "searchPlaceholder": "Search access groups...",
-        "namePlaceholder": "Enter a group name"
+        "namePlaceholder": "Enter a group name",
+        "deleteTitle": "Delete Access Group?",
+        "deleteText": "A deleted group cannot be restored!",
+        "confirmDelete": "Yes, Delete!",
+        "gridView": "Grid View",
+        "listView": "List View",
+        "emptyTitle": "No Groups Yet",
+        "emptyHint": "Add your first access group.",
+        "noPermissions": "No permissions yet",
+        "moreModules_one": "+{{count}} module",
+        "moreModules_other": "+{{count}} modules",
+        "picker": {
+            "title": "Pick permissions",
+            "searchPlaceholder": "Search permissions...",
+            "clearGroup": "Clear selection",
+            "selectAll": "Select all",
+            "empty": "No permissions found.",
+            "selectedCount_one": "{{count}} selected",
+            "selectedCount_other": "{{count}} selected"
+        }
     },
     "pdf": {
         "invoice": "Invoice",
@@ -2070,6 +2108,32 @@
             "emptyFavourites": "No favourite product data yet.",
             "vouchers": "Member Vouchers",
             "emptyVouchers": "No vouchers for this member yet."
+        },
+        "form": {
+            "editTitle": "Edit Member",
+            "createTitle": "Register a New Member",
+            "registerTitle": "Register a New Member",
+            "subtitleEdit": "Manage a member's status, tier and basic data without breaking their transaction or reward history.",
+            "subtitleCreate": "Register a customer as a member so they immediately get points, member pricing and personal vouchers.",
+            "howItWorks": "How membership works",
+            "howItWorksBody": "A member automatically gets member-specific pricing, earns and redeems points per the loyalty settings, and can receive personal vouchers in the CRM.",
+            "profile": "Member Profile",
+            "profileHint": "Complete the member's basic identity for search and CRM history.",
+            "nameLabel": "Member Name",
+            "namePlaceholder": "Enter the full name",
+            "phoneLabel": "Mobile Number",
+            "statusTitle": "Member Status",
+            "statusHint": "Deactivate a member when their benefits should stop without deleting their history.",
+            "tier": "Member Tier",
+            "regionSection": "Region & Address",
+            "addressLabel": "Address Details",
+            "addressPlaceholder": "The member's full address",
+            "saveChanges": "Save Changes",
+            "register": "Register Member",
+            "updateSuccess": "Member data updated successfully",
+            "createSuccess": "New member registered successfully",
+            "updateFailed": "Failed to update the member data",
+            "createFailed": "Failed to register the member"
         }
     },
     "dineIn": {
@@ -2599,6 +2663,30 @@
                 "findIssue": "Find a Good First Issue",
                 "readContributing": "Read CONTRIBUTING.md"
             }
+        }
+    },
+    "customerVouchers": {
+        "form": {
+            "editTitle": "Edit Customer Voucher",
+            "createTitle": "Create Customer Voucher",
+            "backToList": "Back to customer vouchers",
+            "subtitle": "Distribute promotional vouchers to specific customers.",
+            "infoSection": "Voucher Information",
+            "infoSectionHint": "Set the customer, code and personal voucher identity.",
+            "customerOptionMember": "{{name}} | {{phone}} | {{tier}} / {{points}} points",
+            "customerOptionPlain": "{{name}} | {{phone}} | non-member",
+            "pickCustomer": "Pick a customer",
+            "code": "Voucher Code",
+            "codePlaceholder": "Leave empty to generate one automatically",
+            "name": "Voucher Name",
+            "namePlaceholder": "e.g. Member Voucher for Mei",
+            "benefitSection": "Benefit & Period",
+            "discountType": "Discount Type",
+            "discountValue": "Discount Value",
+            "minimumPurchase": "Minimum Purchase",
+            "isActive": "Voucher active",
+            "startsAt": "Valid From",
+            "endsAt": "Ends On"
         }
     }
 }

@@ -1,4 +1,5 @@
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import { useTranslation } from 'react-i18next';
 import { Head, Link, usePage } from '@inertiajs/react';
 import {
     IconAlertTriangle,
@@ -15,14 +16,15 @@ const formatCurrency = (value = 0) =>
         minimumFractionDigits: 0,
     }).format(value);
 
-const agingBucketLabel = (bucket) => {
+// Takes `t` because `t` is a hook and cannot be called at module scope.
+const agingBucketLabel = (bucket, t) => {
     const map = {
-        current: 'Belum Jatuh Tempo',
-        '0-30': '1-30 Hari',
-        '31-60': '31-60 Hari',
-        '61-90': '61-90 Hari',
-        '90+': '90+ Hari',
-        paid: 'Lunas',
+        current: t('receivables.agingBuckets.current'),
+        '0-30': t('receivables.agingBuckets.days30'),
+        '31-60': t('receivables.agingBuckets.days60'),
+        '61-90': t('receivables.agingBuckets.days90'),
+        '90+': t('receivables.agingBuckets.days90Plus'),
+        paid: t('receivables.show.status.paid'),
     };
     return map[bucket] || bucket;
 };
@@ -40,6 +42,7 @@ const agingBucketColor = (bucket) => {
 };
 
 export default function AgingIndex() {
+    const { t } = useTranslation();
     const {
         payableAgingSummary,
         receivableAgingSummary,
@@ -57,16 +60,15 @@ export default function AgingIndex() {
 
     return (
         <>
-            <Head title="Aging & Pengingat" />
+            <Head title={t('reports.aging.headTitle')} />
             <div className="space-y-6">
                 <div>
                     <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-white">
                         <IconChartBar size={28} className="text-primary-500" />
-                        Aging & Pengingat
+                        {t('reports.aging.headTitle')}
                     </h1>
                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                        Ringkasan piutang dan hutang berdasarkan aging bucket, plus pengingat jatuh
-                        tempo.
+                        {t('reports.aging.subtitle')}
                     </p>
                 </div>
 
@@ -78,7 +80,7 @@ export default function AgingIndex() {
                                 <IconTruck size={20} className="text-rose-500" />
                             </div>
                             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                                Total Hutang
+                                {t('reports.aging.totalPayables')}
                             </p>
                         </div>
                         <p className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -95,7 +97,7 @@ export default function AgingIndex() {
                                 <IconReceipt size={20} className="text-primary-500" />
                             </div>
                             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                                Total Piutang
+                                {t('reports.aging.totalReceivables')}
                             </p>
                         </div>
                         <p className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -112,7 +114,7 @@ export default function AgingIndex() {
                                 <IconAlertTriangle size={20} className="text-amber-500" />
                             </div>
                             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                                Hutang Overdue
+                                {t('reports.aging.payablesOverdue')}
                             </p>
                         </div>
                         <p className="text-2xl font-bold text-amber-600">
@@ -123,7 +125,9 @@ export default function AgingIndex() {
                                         ?.remaining || 0)
                             )}
                         </p>
-                        <p className="mt-1 text-xs text-slate-500">61+ hari</p>
+                        <p className="mt-1 text-xs text-slate-500">
+                            {t('reports.aging.days61Plus')}
+                        </p>
                     </div>
 
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
@@ -132,7 +136,7 @@ export default function AgingIndex() {
                                 <IconReceipt size={20} className="text-rose-500" />
                             </div>
                             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                                Piutang Overdue
+                                {t('reports.aging.receivablesOverdue')}
                             </p>
                         </div>
                         <p className="text-2xl font-bold text-rose-600">
@@ -143,7 +147,9 @@ export default function AgingIndex() {
                                         ?.remaining || 0)
                             )}
                         </p>
-                        <p className="mt-1 text-xs text-slate-500">61+ hari</p>
+                        <p className="mt-1 text-xs text-slate-500">
+                            {t('reports.aging.days61Plus')}
+                        </p>
                     </div>
                 </div>
 
@@ -153,7 +159,7 @@ export default function AgingIndex() {
                         <div className="border-b border-slate-100 px-5 py-4 dark:border-slate-800">
                             <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-white">
                                 <IconTruck size={20} className="text-rose-500" />
-                                Aging Hutang Supplier
+                                {t('reports.aging.payableAging')}
                             </h2>
                         </div>
                         <div className="p-5">
@@ -166,7 +172,7 @@ export default function AgingIndex() {
                                         <span
                                             className={`rounded-full px-2.5 py-1 text-xs font-semibold ${agingBucketColor(bucket.bucket)}`}
                                         >
-                                            {agingBucketLabel(bucket.bucket)}
+                                            {agingBucketLabel(bucket.bucket, t)}
                                         </span>
                                         <div className="text-right">
                                             <p className="text-sm font-bold text-slate-800 dark:text-white">
@@ -184,7 +190,7 @@ export default function AgingIndex() {
                                 <div>
                                     <h3 className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
                                         <IconClock size={16} className="text-warning-500" />
-                                        Akan Jatuh Tempo
+                                        {t('reports.aging.dueSoon')}
                                     </h3>
                                     <div className="space-y-2">
                                         {payableNotifications.map((item) => (
@@ -219,7 +225,7 @@ export default function AgingIndex() {
                         <div className="border-b border-slate-100 px-5 py-4 dark:border-slate-800">
                             <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-white">
                                 <IconReceipt size={20} className="text-primary-500" />
-                                Aging Piutang Pelanggan
+                                {t('reports.aging.receivableAging')}
                             </h2>
                         </div>
                         <div className="p-5">
@@ -232,7 +238,7 @@ export default function AgingIndex() {
                                         <span
                                             className={`rounded-full px-2.5 py-1 text-xs font-semibold ${agingBucketColor(bucket.bucket)}`}
                                         >
-                                            {agingBucketLabel(bucket.bucket)}
+                                            {agingBucketLabel(bucket.bucket, t)}
                                         </span>
                                         <div className="text-right">
                                             <p className="text-sm font-bold text-slate-800 dark:text-white">
@@ -250,7 +256,7 @@ export default function AgingIndex() {
                                 <div>
                                     <h3 className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
                                         <IconClock size={16} className="text-warning-500" />
-                                        Akan Jatuh Tempo
+                                        {t('reports.aging.dueSoon')}
                                     </h3>
                                     <div className="space-y-2">
                                         {receivableNotifications.map((item) => (
