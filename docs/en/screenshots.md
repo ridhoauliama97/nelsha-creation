@@ -1,6 +1,6 @@
 # Screenshots Gallery
 
-Every screenshot of the Point of Sales features.
+Every screenshot of the Nelsha Creations features.
 
 ---
 
@@ -20,7 +20,7 @@ Every screenshot of the Point of Sales features.
 ## Inventory
 
 | Screenshot | Description |
-|------------|-------------|
+| ------------ | ------------- |
 | ![Products](screenshots/04-products.png) | Product management — grid view with categories |
 | ![Stock Mutations](screenshots/05-stock-mutations.png) | Stock mutation history per product |
 | ![Stock Opname](screenshots/06-stock-opnames.png) | A stock opname session — compare system stock against physical stock |
@@ -30,7 +30,7 @@ Every screenshot of the Point of Sales features.
 ## Purchasing
 
 | Screenshot | Description |
-|------------|-------------|
+| ------------ | ------------- |
 | ![Purchase Orders](screenshots/09-purchase-orders.png) | The purchase order list with status |
 | ![Goods Receiving](screenshots/10-goods-receivings.png) | Receiving goods against a PO |
 | ![Supplier Return](screenshots/11-supplier-returns.png) | Returning goods to a supplier |
@@ -38,7 +38,7 @@ Every screenshot of the Point of Sales features.
 ## Finance
 
 | Screenshot | Description |
-|------------|-------------|
+| ------------ | ------------- |
 | ![Receivables](screenshots/12-receivables.png) | Customer receivables with aging |
 | ![Payables](screenshots/13-payables.png) | Supplier payables |
 | ![Aging](screenshots/14-aging.png) | Aging analysis for receivables and payables |
@@ -46,7 +46,7 @@ Every screenshot of the Point of Sales features.
 ## Reports
 
 | Screenshot | Description |
-|------------|-------------|
+| ------------ | ------------- |
 | ![Sales Report](screenshots/15-sales-report.png) | The sales report with summary cards |
 | ![Profit Report](screenshots/16-profit-report.png) | The profit report with margin analysis |
 | ![Insights](screenshots/17-insights.png) | Advanced sales insights — hourly, cashier performance |
@@ -54,7 +54,7 @@ Every screenshot of the Point of Sales features.
 ## CRM
 
 | Screenshot | Description |
-|------------|-------------|
+| ------------ | ------------- |
 | ![Customers](screenshots/18-customers.png) | Customer management |
 | ![Members](screenshots/19-members.png) | Member loyalty management |
 | ![Customer Segments](screenshots/20-customer-segments.png) | Customer segmentation |
@@ -69,7 +69,7 @@ Every screenshot of the Point of Sales features.
 ## Settings
 
 | Screenshot | Description |
-|------------|-------------|
+| ------------ | ------------- |
 | ![Store Profile](screenshots/23-store-profile.png) | The store profile — NPWP, NIB, VAT rate |
 | ![Payment Settings](screenshots/24-payment-settings.png) | Payment gateway configuration |
 | ![Bank Accounts](screenshots/25-bank-accounts.png) | Bank accounts for transfers |
@@ -79,7 +79,7 @@ Every screenshot of the Point of Sales features.
 ## Admin
 
 | Screenshot | Description |
-|------------|-------------|
+| ------------ | ------------- |
 | ![Users](screenshots/28-users.png) | User management |
 | ![Roles](screenshots/29-roles.png) | Role management with a permission matrix |
 | ![Permissions](screenshots/30-permissions.png) | The permission list |

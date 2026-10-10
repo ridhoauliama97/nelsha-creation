@@ -21,7 +21,7 @@ import {
     IconDeviceMobile,
 } from '@tabler/icons-react';
 
-const GITHUB_URL = 'https://github.com/ridhoauliama97/larapos';
+const GITHUB_URL = 'https://github.com/ridhoauliama97/Nelsha Creations';
 // Both point at the in-app reader rather than raw markdown on GitHub: a guest who
 // lands here should be able to read the docs without leaving the site.
 const DOCS_URL = '/dokumentasi';
@@ -186,7 +186,7 @@ export default function Welcome() {
                                     <div className="h-3 w-3 rounded-full bg-green-400" />
                                 </div>
                                 <div className="flex-1 text-center text-xs text-slate-500">
-                                    Larapos.web.id
+                                    Nelsha Creations.web.id
                                 </div>
                             </div>
                             <img
@@ -359,7 +359,7 @@ export default function Welcome() {
                         {/* The commands are identical in both languages; only the two
                             comments inside the block are copy, so they interpolate. */}
                         <pre className="overflow-x-auto font-mono text-sm leading-relaxed text-slate-300">
-                            {`git clone https://github.com/ridhoauliama97/larapos
+                            {`git clone https://github.com/ridhoauliama97/Nelsha Creations
 cd point-of-sales
 composer install
 PUPPETEER_SKIP_DOWNLOAD=true npm install

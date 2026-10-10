@@ -2682,7 +2682,7 @@
         "ctaGithub": "Lihat semua docs di GitHub",
         "ctaDiscussions": "Tanya di Discussions",
         "dashboardHeading": "Dokumentasi",
-        "dashboardIntro": "Panduan penggunaan dan referensi teknis Larapos, tersedia di dalam dashboard.",
+        "dashboardIntro": "Panduan penggunaan dan referensi teknis Nelsha Creations, tersedia di dalam dashboard.",
         "categories": {
             "gettingStarted": "Mulai Cepat",
             "pos": "POS & Transaksi",
@@ -2719,15 +2719,15 @@
             "updatedBy": "Updated & Maintained by"
         },
         "welcome": {
-            "meta": "Larapos — Sistem Kasir Open Source untuk UMKM",
+            "meta": "Nelsha Creations — Sistem Kasir Open Source untuk UMKM",
             "hero": {
                 "badge": "Open Source · Lisensi MIT",
                 "title": "Sistem Kasir Modern",
                 "titleAccent": "Gratis & Open Source",
-                "lead": "Larapos adalah aplikasi point of sale lengkap untuk warung, toko, dan UMKM Indonesia — multi-warehouse, PPN, loyalty & CRM, WhatsApp gateway, hingga offline mode. Self-hosted, data 100% milik Anda.",
+                "lead": "Nelsha Creations adalah aplikasi point of sale lengkap untuk warung, toko, dan UMKM Indonesia — multi-warehouse, PPN, loyalty & CRM, WhatsApp gateway, hingga offline mode. Self-hosted, data 100% milik Anda.",
                 "starCta": "Star di GitHub",
                 "tryDemo": "Coba Demo",
-                "previewAlt": "Pratinjau POS Larapos"
+                "previewAlt": "Pratinjau POS Nelsha Creations"
             },
             "stats": {
                 "stars": "GitHub Stars",
@@ -2821,12 +2821,12 @@
             "faq": {
                 "title": "Pertanyaan Umum",
                 "free": {
-                    "q": "Apakah Larapos benar-benar gratis?",
-                    "a": "Ya. Larapos dirilis di bawah lisensi MIT, sehingga bebas digunakan, dimodifikasi, dan didistribusikan. Hosting, hardware, biaya payment gateway, dan layanan pihak ketiga tetap menjadi tanggung jawab pengguna."
+                    "q": "Apakah Nelsha Creations benar-benar gratis?",
+                    "a": "Ya. Nelsha Creations dirilis di bawah lisensi MIT, sehingga bebas digunakan, dimodifikasi, dan didistribusikan. Hosting, hardware, biaya payment gateway, dan layanan pihak ketiga tetap menjadi tanggung jawab pengguna."
                 },
                 "multiBranch": {
                     "q": "Bisakah dipakai untuk bisnis multi-cabang?",
-                    "a": "Bisa. Larapos mendukung multi-warehouse dengan stok terpisah per gudang/cabang, transfer stok antar gudang, dan laporan per gudang."
+                    "a": "Bisa. Nelsha Creations mendukung multi-warehouse dengan stok terpisah per gudang/cabang, transfer stok antar gudang, dan laporan per gudang."
                 },
                 "offline": {
                     "q": "Bagaimana kalau internet di toko mati?",
@@ -2842,12 +2842,12 @@
                 }
             },
             "cta": {
-                "title": "Siap Kelola Bisnis dengan Larapos?",
+                "title": "Siap Kelola Bisnis dengan Nelsha Creations?",
                 "lead": "Gratis digunakan dan dimodifikasi di bawah lisensi MIT, dengan data tetap berada di infrastruktur Anda."
             }
         },
         "features": {
-            "meta": "Fitur Lengkap — Larapos",
+            "meta": "Fitur Lengkap — Nelsha Creations",
             "title": "Fitur Lengkap untuk Bisnis Nyata",
             "lead": "Fitur terintegrasi dari kasir harian sampai analitik lanjutan, gratis digunakan dan open source di bawah lisensi MIT.",
             "pillNavLabel": "Daftar fitur",
@@ -2860,7 +2860,7 @@
             "module": {
                 "pos": {
                     "title": "POS & Transaksi",
-                    "desc": "Inti dari Larapos — kasir yang cepat, fleksibel, dan bisa diandalkan setiap hari.",
+                    "desc": "Inti dari Nelsha Creations — kasir yang cepat, fleksibel, dan bisa diandalkan setiap hari.",
                     "item1": "Pencarian produk via barcode / keyword",
                     "item2": "Scan barcode dengan kamera (PWA)",
                     "item3": "Cart multi-item dengan hold & resume",
@@ -2965,9 +2965,9 @@
             }
         },
         "roadmap": {
-            "meta": "Roadmap — Larapos",
+            "meta": "Roadmap — Nelsha Creations",
             "badge": "Roadmap",
-            "title": "Perjalanan Larapos",
+            "title": "Perjalanan Nelsha Creations",
             "lead": "Dari kasir sederhana menjadi ekosistem POS lengkap — dan masih terus berkembang bersama komunitas.",
             "directionsTitle": "Arah ke Depan",
             "directionsLead": "Prioritas dibentuk bersama komunitas — dari feedback pengguna dan kontributor.",
@@ -3107,9 +3107,9 @@
             }
         },
         "contributing": {
-            "meta": "Kontribusi — Larapos",
+            "meta": "Kontribusi — Nelsha Creations",
             "badge": "Kontribusi",
-            "title": "Bantu Larapos Tumbuh",
+            "title": "Bantu Nelsha Creations Tumbuh",
             "lead": "Open source hidup dari kontributor — laporan bug, perbaikan kode, dokumentasi, atau sekadar ide. Semua disambut!",
             "gitWorkflow": {
                 "title": "Git Workflow",

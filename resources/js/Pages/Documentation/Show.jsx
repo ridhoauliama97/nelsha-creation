@@ -28,7 +28,7 @@ function DocumentationShow({
 
     return (
         <div className="mx-auto max-w-5xl">
-            <Head title={`${doc.title} — Larapos`} />
+            <Head title={`${doc.title} — Nelsha Creations`} />
 
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800/50 md:p-8">
                 <DocsArticle

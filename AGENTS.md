@@ -1,10 +1,10 @@
-# AGENTS.md — Point of Sales (Larapos fork)
+# AGENTS.md — Nelsha Creations (Nelsha Creations fork)
 
 Open-source POS. Laravel 13 + Inertia 3.0 + React 19. Current version `v2.11.0` (`APP_VERSION` in `.env`/`.env.example`/`.env.production*` must match the git tag).
 
 ## Repo & Git
 
-**Only push to the fork `larapos`** (`git@github.com:ridhoauliama97/larapos.git`). Remote `origin` (`aryadwiputra/point-of-sales`) is read-only upstream — the registered account gets 403. Don't waste time trying to push to `origin`.
+**Only push to the fork `Nelsha Creations`** (`git@github.com:ridhoauliama97/Nelsha Creations.git`). Remote `origin` (`aryadwiputra/point-of-sales`) is read-only upstream — the registered account gets 403. Don't waste time trying to push to `origin`.
 
 **Branches:** `main` (production, protected, PR-only from `development`) · `development` (integration) · `feature/*` and `fix/*` branch off `development` · `release/X.Y.Z` cut from `development`, merged to `main` + tagged, then merged back to `development`. Never push directly to `main`.
 
@@ -24,12 +24,12 @@ php artisan test
 git checkout development
 git add -A
 git commit -m "type(scope): imperative summary"   # Conventional Commits, enforced
-git push larapos development
+git push Nelsha Creations development
 
 # 3. Merge into main + push main (this is what fires the CI/VPS deploy job)
 git checkout main
 git merge development            # plain merge: fast-forwards when not diverged, merge commit when they are. No --no-ff, no squash, no rebase
-git push larapos main
+git push Nelsha Creations main
 git checkout development          # leave the branch where the session started
 
 # 4. Docker production build + deploy
@@ -37,11 +37,11 @@ git checkout development          # leave the branch where the session started
 ./deploy.sh status                # confirm; `./deploy.sh ps` is NOT a valid subcommand
 ```
 
-Always push `larapos`, never `origin`. Then report back: the commit SHA now on `larapos/main`, whether `./deploy.sh` passed its four hard config checks (`DB_CONNECTION=pgsql`, no `http://` `APP_URL` with `SESSION_SECURE_COOKIE=true`, no `0.0.0.0` `APP_URL`, non-empty `POSTGRES_PASSWORD`) and reached a healthy `/up`, and whether `deploy.yml`'s `Deploy to VPS` job ran — it **skips silently** when `secrets.VPS_HOST` is empty, so "CI is green" is not proof of a deploy.
+Always push `Nelsha Creations`, never `origin`. Then report back: the commit SHA now on `Nelsha Creations/main`, whether `./deploy.sh` passed its four hard config checks (`DB_CONNECTION=pgsql`, no `http://` `APP_URL` with `SESSION_SECURE_COOKIE=true`, no `0.0.0.0` `APP_URL`, non-empty `POSTGRES_PASSWORD`) and reached a healthy `/up`, and whether `deploy.yml`'s `Deploy to VPS` job ran — it **skips silently** when `secrets.VPS_HOST` is empty, so "CI is green" is not proof of a deploy.
 
-It is *not* the same thing as the VPS deploy: pushing to `main` deploys `/var/www/Larapos.web.id` over SSH, while `./deploy.sh` builds the container stack on whatever machine runs it (needs a live Docker daemon). A request for "deploy production" means `./deploy.sh`; a request for "commit and merge to main" means both. If `.env.production` is missing, `deploy.sh` copies it from `.env.production.example`, may generate `APP_KEY`, and then **dies asking for `POSTGRES_PASSWORD` + `APP_URL`** — it does not deploy half-configured, so fill those in and re-run rather than working around it.
+It is *not* the same thing as the VPS deploy: pushing to `main` deploys `/var/www/Nelsha Creations.web.id` over SSH, while `./deploy.sh` builds the container stack on whatever machine runs it (needs a live Docker daemon). A request for "deploy production" means `./deploy.sh`; a request for "commit and merge to main" means both. If `.env.production` is missing, `deploy.sh` copies it from `.env.production.example`, may generate `APP_KEY`, and then **dies asking for `POSTGRES_PASSWORD` + `APP_URL`** — it does not deploy half-configured, so fill those in and re-run rather than working around it.
 
-If `git push larapos main` is rejected by branch protection, do not force it — push a branch and open a PR `development` → `main` instead, and say so.
+If `git push Nelsha Creations main` is rejected by branch protection, do not force it — push a branch and open a PR `development` → `main` instead, and say so.
 
 ## Stack
 
@@ -147,7 +147,7 @@ Two workflows. They cover the same ground on purpose:
 
 - **`.github/workflows/build.yml`** — push to `main`/`development` + all PRs. PHP 8.4, Node 22, `pdo_sqlite`. Order: `composer install` → `npm ci` → `cp .env.example .env && key:generate` → **`vendor/bin/pint --test`** → **`npm run format:check`** → **`npm run build`** (before tests, so the Vite manifest exists) → **`npm run lint`** → **`php artisan test`**. This is the workflow that gates a PR. A second parallel job builds the Docker image with `push: false`.
 - **`.github/workflows/deploy.yml`** — push/PR to `main`. Its `ci` job is now **the same gate as `build.yml`**: `composer validate` → `composer install` → `npm ci` → `cp .env.example .env && key:generate` → `vendor/bin/pint --test` → `npm run format:check` → `npm run build` → `npm run lint` → `php artisan test`. Before Oct 2026 it ran only `composer validate` + installs + `npm run build`, so a green `deploy.yml` did not mean tests passed. **Keep the two files' step lists identical** — that divergence is the whole bug.
-- The `deploy` job is gated on `push` to `main` **and** a guard step that skips gracefully when `secrets.VPS_HOST` is empty. It SSHes to `/var/www/Larapos.web.id` (Node 24.15.0 via nvm, `php8.4 artisan migrate --force`) and fails the job unless `https://Larapos.web.id/` returns 200.
+- The `deploy` job is gated on `push` to `main` **and** a guard step that skips gracefully when `secrets.VPS_HOST` is empty. It SSHes to `/var/www/Nelsha Creations.web.id` (Node 24.15.0 via nvm, `php8.4 artisan migrate --force`) and fails the job unless `https://Nelsha Creations.web.id/` returns 200.
 - **Deployment order is load-bearing: build assets *before* `migrate`.** Vite fingerprints every bundle, so freshly-checked-out code asks for a filename that does not exist until `npm run build` finishes. The old order (`migrate` first, build second) left a ~2-minute window where a normal page load returned a blank screen. Sequence is now checkout → composer → `npm ci && npm run build` → `migrate --force` → caches → `queue:restart` → reload php-fpm.
 - **Deploys are serialised by a job-level `concurrency: {group: deploy-production, cancel-in-progress: false}`.** Job-level, not workflow-level — a workflow-level group would also put pull-request CI behind a production deploy. Two pushes arriving mid-deploy queue instead of interleaving two checkouts on one web root.
 - **The deploy verifies which commit it deployed.** `TARGET_SHA` is forwarded as a step-level env var (`env:` + `envs:`, *not* an input, and not interpolated into the script body), the server compares `git rev-parse HEAD` against it, and the success line prints the SHA. The health check retries 10× over 30s instead of curling once — `systemctl reload php8.4-fpm` plus an opcache reset is not instant, and the single curl was a coin flip. An `ERR` trap prints a rollback command naming the previous SHA.
@@ -320,7 +320,7 @@ Exception rendering (`bootstrap/app.php`): `AuthenticationException` → JSON 40
 - **A controller must never send a top-level `locale` prop.** `HandleInertiaRequests` shares `locale` as `{current, available, names}` and `PropsResolver::resolve` is `array_merge($shared, $props)` — page props win, so a page-level `locale` string replaces the object and every reader of `locale.current` sees `undefined`. The docs controller shipped exactly that, which is why the language button never marked a language as selected. Use `app()->getLocale()` server-side only. (`DocumentController` also passes a `locale`, but that is a PDF *view* variable, not an Inertia prop.)
 - TOC links are `min-h-touch` below `lg` and compact in the desktop rail. A bare `py-0.5` link is ~24px — WCAG 2.2's bare minimum, and a miss on a phone. Same for the language buttons and the search field.
 
-**Tailwind / theming**
+## Tailwind / theming
 
 - The content globs cover `./resources/js/**/*.jsx` **only**. Tailwind classes written in a `.js`/`.ts` file are silently not generated — keep JSX in `.jsx`.
 - `darkMode: "class"`, but the `dark`/`light` class is written to **`document.body`**, not `<html>`, by both `ThemeSwitcherContext` and an inline `onload` script in `app.blade.php` (which also sets `user-scalable=no`, blocking pinch-zoom — relevant for the touch-heavy POS/dine-in flows).
@@ -340,7 +340,7 @@ Exception rendering (`bootstrap/app.php`): `AuthenticationException` → JSON 40
 
 **Service worker** — `public/sw.js` registers unconditionally from `app.jsx`. `isPageRequest()` short-circuits the whole handler for anything that wants rendered HTML (`mode: navigate`, `destination: document`, or an `X-Inertia` header), because every branch below matches by substring and would otherwise cache pages like `/dashboard/products` — authenticated HTML in a device-wide store. Remaining strategy: network-first-then-cache for `/products`, `/customers`, `/pricing`, `/categories`, `/warehouses` (still matched by **substring**); network-only with a synthetic `503 {offline:true}` for anything under `/transactions/`; cache-first for everything else. Bump `CACHE_NAME` when cached responses change — the activate handler deletes every other cache (and that is the only way to purge entries already on disk). Nothing in `resources/js` actually reads the Cache API: offline POS uses IndexedDB (`Utils/offlineDb.js`), so the master-data branch is currently unused by the app itself.
 
-**Barcode / QR / printing**
+## Barcode / QR / printing
 
 - No client-side QR generation. The QRIS QR is an `<img>` from `route('transactions.qr', invoice)`; dine-table QR from `dine-tables.qr`.
 - Live POS scanning is the **keyboard-wedge** hook `Hooks/useBarcodeScanner.js` (50 ms inter-key gap + Enter). There is no camera scanner — `html5-qrcode` and its `BarcodeScanner` component were removed as dead code in Sept 2026. Re-adding camera scanning needs `npm i html5-qrcode` and HTTPS/localhost.

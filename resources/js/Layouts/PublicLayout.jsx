@@ -4,7 +4,7 @@ import { IconShoppingCart, IconStar } from '@tabler/icons-react';
 import LanguageSwitcher from '@/Components/Shared/LanguageSwitcher';
 import ThemeToggle from '@/Components/Shared/ThemeToggle';
 
-const GITHUB_URL = 'https://github.com/ridhoauliama97/larapos';
+const GITHUB_URL = 'https://github.com/ridhoauliama97/Nelsha Creations';
 
 export const NAV_LINKS = [
     { key: 'features', href: '/fitur' },
@@ -26,7 +26,7 @@ export default function PublicLayout({ children, active = '' }) {
                             <IconShoppingCart size={20} className="text-white" />
                         </div>
                         <span className="text-lg font-bold text-slate-900 dark:text-white">
-                            Larapos
+                            Nelsha Creations
                         </span>
                     </Link>
 
@@ -90,7 +90,7 @@ export default function PublicLayout({ children, active = '' }) {
                         </div>
                         <div>
                             <div className="font-semibold text-slate-700 dark:text-slate-300">
-                                Larapos
+                                Nelsha Creations
                             </div>
                             <div className="text-xs text-slate-500">
                                 {t('public.footer.tagline')}

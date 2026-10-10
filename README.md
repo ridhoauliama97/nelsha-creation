@@ -1,4 +1,4 @@
-# Point of Sales
+# Nelsha Creations
 
 Sistem kasir berbasis Laravel + Inertia + React untuk transaksi penjualan, inventory audit, purchasing, finance, CRM, loyalty, dan observability operasional — dengan dukungan multi-warehouse, PPN, dan offline mode.
 
@@ -96,7 +96,7 @@ Sistem kasir berbasis Laravel + Inertia + React untuk transaksi penjualan, inven
 ## Quick Start
 
 ```bash
-git clone https://github.com/ridhoauliama97/larapos.git
+git clone https://github.com/ridhoauliama97/Nelsha Creations.git
 cd point-of-sales
 cp .env.example .env
 composer install && PUPPETEER_SKIP_DOWNLOAD=true npm install
@@ -155,7 +155,7 @@ Untuk **dev lokal** di `:8000` tidak ada engine PDF di dalamnya, jadi jalankan G
 
 ## REST API (OpenAPI)
 
-Larapos menyediakan REST API untuk integrasi mobile app / pihak ketiga. Dokumentasi interaktif otomatis (Scramble) tersedia di:
+Nelsha Creations menyediakan REST API untuk integrasi mobile app / pihak ketiga. Dokumentasi interaktif otomatis (Scramble) tersedia di:
 
 - **UI docs:** `/docs/api` — coba endpoint langsung dari browser (Try It)
 - **OpenAPI spec:** `/docs/api.json` — untuk generate client (Postman, OpenAPI Generator, Swagger Codegen)
@@ -164,13 +164,13 @@ Semua endpoint (kecuali `auth/login`, `auth/register`, webhooks) memerlukan **Be
 
 ```bash
 # 1. Login → dapat token
-curl -X POST https://Larapos.web.id/api/v1/auth/login \
+curl -X POST https://Nelsha Creations.web.id/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"admin@example.com","password":"password"}'
 # → {"token": "1|abc123...", "user": {...}}
 
 # 2. Panggil API dengan token
-curl https://Larapos.web.id/api/v1/products \
+curl https://Nelsha Creations.web.id/api/v1/products \
   -H "Authorization: Bearer 1|abc123..."
 ```
 
@@ -186,7 +186,7 @@ curl https://Larapos.web.id/api/v1/products \
 | Supplier | `suppliers` | CRUD |
 | POS | `pos/shift`, `pos/products`, `pos/cart`, `pos/hold`, `pos/checkout`, `pos/transactions` | Alur kasir lengkap (mobile) |
 
-Base URL: `https://Larapos.web.id/api/v1` (dev: `http://localhost:8000/api/v1`)
+Base URL: `https://Nelsha Creations.web.id/api/v1` (dev: `http://localhost:8000/api/v1`)
 
 ### Per Modul
 

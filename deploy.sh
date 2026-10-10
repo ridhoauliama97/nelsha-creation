@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# deploy.sh — build & run the dockerized Point of Sales stack
+# deploy.sh — build & run the dockerized Nelsha Creations stack
 # Usage:
 #   ./deploy.sh               full deploy: validate env, build, up, wait healthy
 #   ./deploy.sh --seed        same, plus db:seed --force. Runs the SEEDERS (permissions,

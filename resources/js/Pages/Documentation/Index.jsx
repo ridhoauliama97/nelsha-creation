@@ -26,7 +26,7 @@ function DocumentationIndex({ categories, availableLocales, untranslated }) {
 
     return (
         <div className="mx-auto max-w-5xl">
-            <Head title={`${t('documentation.dashboardHeading')} — Larapos`} />
+            <Head title={`${t('documentation.dashboardHeading')} — Nelsha Creations`} />
 
             <div className="mb-6 flex items-start gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-600">

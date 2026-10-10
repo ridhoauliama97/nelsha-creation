@@ -27,7 +27,7 @@ export default function Documentation({
 
     return (
         <PublicLayout active="/dokumentasi">
-            <Head title={`${t('documentation.heading')} — Larapos`} />
+            <Head title={`${t('documentation.heading')} — Nelsha Creations`} />
 
             <section className="bg-gradient-to-b from-primary-50 px-6 pb-14 pt-20 dark:from-primary-950/40">
                 <div className="mx-auto max-w-4xl text-center">

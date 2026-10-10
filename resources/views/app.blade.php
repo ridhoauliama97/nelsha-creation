@@ -5,14 +5,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
     {{-- Required for any native form POST built in JS (see Public/TransactionDetail.jsx).
-         The XSRF-TOKEN cookie holds an encrypted blob, not the plain token, so it
-         cannot be reused as _token. --}}
+    The XSRF-TOKEN cookie holds an encrypted blob, not the plain token, so it
+    cannot be reused as _token. --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#4f46e5">
     <meta name="description"
-        content="Larapos — sistem kasir (POS) open source untuk UMKM Indonesia. Multi-warehouse, PPN, loyalty & CRM, WhatsApp gateway, offline mode. Gratis, MIT License.">
-    <meta property="og:site_name" content="Larapos">
-    <meta property="og:title" content="Larapos — Sistem Kasir Open Source untuk UMKM">
+        content="Nelsha Creations — sistem kasir (POS) open source untuk UMKM Indonesia. Multi-warehouse, PPN, loyalty & CRM, WhatsApp gateway, offline mode. Gratis, MIT License.">
+    <meta property="og:site_name" content="Nelsha Creations">
+    <meta property="og:title" content="Nelsha Creations — Sistem Kasir Open Source untuk UMKM">
     <meta property="og:description"
         content="POS gratis & open source: multi-warehouse, PPN, loyalty & CRM, WhatsApp gateway, offline mode. Laravel 13 + React 19.">
     <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Larapos — Sistem Kasir Open Source untuk UMKM">
+    <meta name="twitter:title" content="Nelsha Creations — Sistem Kasir Open Source untuk UMKM">
     <meta name="twitter:description"
         content="POS gratis & open source: multi-warehouse, PPN, loyalty & CRM, WhatsApp gateway, offline mode.">
     <meta name="twitter:image" content="{{ config('app.url') }}/images/og-image.png">

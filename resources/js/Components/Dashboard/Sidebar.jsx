@@ -210,7 +210,7 @@ export default function Sidebar({ sidebarOpen }) {
             {sidebarOpen && (
                 <div className="border-t border-slate-100 p-4 dark:border-slate-800">
                     <p className="text-center text-[10px] text-slate-400 dark:text-slate-600">
-                        Point of Sales {appVersion}
+                        Nelsha Creations {appVersion}
                     </p>
                 </div>
             )}

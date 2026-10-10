@@ -1,4 +1,4 @@
-# Contributing to Point of Sales
+# Contributing to Nelsha Creations
 
 Terima kasih sudah tertarik untuk berkontribusi! 🎉
 
@@ -19,7 +19,7 @@ Repo ini menggunakan **Git Flow** dengan branch sebagai berikut:
 ### 1. Clone & Setup
 
 ```bash
-git clone https://github.com/ridhoauliama97/larapos.git
+git clone https://github.com/ridhoauliama97/Nelsha Creations.git
 cd point-of-sales
 cp .env.example .env
 composer install && PUPPETEER_SKIP_DOWNLOAD=true npm install

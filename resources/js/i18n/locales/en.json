@@ -2707,7 +2707,7 @@
         "ctaGithub": "See all docs on GitHub",
         "ctaDiscussions": "Ask on Discussions",
         "dashboardHeading": "Documentation",
-        "dashboardIntro": "Operating guides and technical reference for Larapos, available from inside the dashboard.",
+        "dashboardIntro": "Operating guides and technical reference for Nelsha Creations, available from inside the dashboard.",
         "categories": {
             "gettingStarted": "Getting Started",
             "pos": "POS & Transactions",
@@ -2744,15 +2744,15 @@
             "updatedBy": "Updated & Maintained by"
         },
         "welcome": {
-            "meta": "Larapos — Open Source POS for Small Businesses",
+            "meta": "Nelsha Creations — Open Source POS for Small Businesses",
             "hero": {
                 "badge": "Open Source · MIT License",
                 "title": "A Modern POS System",
                 "titleAccent": "Free & Open Source",
-                "lead": "Larapos is a complete point-of-sale application for Indonesian shops and small businesses — multi-warehouse, VAT, loyalty & CRM, a WhatsApp gateway, and offline mode. Self-hosted, with your data staying yours.",
+                "lead": "Nelsha Creations is a complete point-of-sale application for Indonesian shops and small businesses — multi-warehouse, VAT, loyalty & CRM, a WhatsApp gateway, and offline mode. Self-hosted, with your data staying yours.",
                 "starCta": "Star on GitHub",
                 "tryDemo": "Try the Demo",
-                "previewAlt": "Larapos POS preview"
+                "previewAlt": "Nelsha Creations POS preview"
             },
             "stats": {
                 "stars": "GitHub Stars",
@@ -2846,12 +2846,12 @@
             "faq": {
                 "title": "Frequently Asked Questions",
                 "free": {
-                    "q": "Is Larapos really free?",
-                    "a": "Yes. Larapos is released under the MIT licence, so you are free to use, modify, and redistribute it. Hosting, hardware, payment gateway fees, and third-party services remain your responsibility."
+                    "q": "Is Nelsha Creations really free?",
+                    "a": "Yes. Nelsha Creations is released under the MIT licence, so you are free to use, modify, and redistribute it. Hosting, hardware, payment gateway fees, and third-party services remain your responsibility."
                 },
                 "multiBranch": {
                     "q": "Can it be used for a multi-branch business?",
-                    "a": "Yes. Larapos supports multi-warehouse with stock split per warehouse or branch, transfers between warehouses, and per-warehouse reports."
+                    "a": "Yes. Nelsha Creations supports multi-warehouse with stock split per warehouse or branch, transfers between warehouses, and per-warehouse reports."
                 },
                 "offline": {
                     "q": "What if the shop loses internet?",
@@ -2867,12 +2867,12 @@
                 }
             },
             "cta": {
-                "title": "Ready to Run Your Business on Larapos?",
+                "title": "Ready to Run Your Business on Nelsha Creations?",
                 "lead": "Free to use and modify under the MIT licence, with your data staying on your own infrastructure."
             }
         },
         "features": {
-            "meta": "Complete Features — Larapos",
+            "meta": "Complete Features — Nelsha Creations",
             "title": "Complete Features for a Real Business",
             "lead": "Integrated features from the daily till through advanced analytics, free to use and open source under the MIT licence.",
             "pillNavLabel": "Feature list",
@@ -2885,7 +2885,7 @@
             "module": {
                 "pos": {
                     "title": "POS & Transactions",
-                    "desc": "The heart of Larapos — a till that is fast, flexible, and dependable every day.",
+                    "desc": "The heart of Nelsha Creations — a till that is fast, flexible, and dependable every day.",
                     "item1": "Product search by barcode or keyword",
                     "item2": "Scan barcodes with the camera (PWA)",
                     "item3": "Multi-item cart with hold and resume",
@@ -2990,9 +2990,9 @@
             }
         },
         "roadmap": {
-            "meta": "Roadmap — Larapos",
+            "meta": "Roadmap — Nelsha Creations",
             "badge": "Roadmap",
-            "title": "The Larapos Journey",
+            "title": "The Nelsha Creations Journey",
             "lead": "From a simple till into a complete POS ecosystem — and still growing with the community.",
             "directionsTitle": "Where It Goes Next",
             "directionsLead": "Priorities are set with the community, from user and contributor feedback.",
@@ -3132,9 +3132,9 @@
             }
         },
         "contributing": {
-            "meta": "Contributing — Larapos",
+            "meta": "Contributing — Nelsha Creations",
             "badge": "Contributing",
-            "title": "Help Larapos Grow",
+            "title": "Help Nelsha Creations Grow",
             "lead": "Open source lives off contributors — bug reports, code fixes, documentation, or just an idea. All of it is welcome!",
             "gitWorkflow": {
                 "title": "Git Workflow",

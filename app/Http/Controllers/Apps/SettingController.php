@@ -273,7 +273,7 @@ class SettingController extends Controller
 
         $sent = $this->whatsAppService->send(
             $request->target,
-            'Test pesan dari Point of Sales — '.config('app.url')
+            'Test pesan dari Nelsha Creations — '.config('app.url')
         );
 
         return response()->json(['status' => $sent]);

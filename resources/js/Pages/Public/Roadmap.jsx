@@ -11,7 +11,7 @@ import {
     IconBulb,
 } from "@tabler/icons-react";
 
-const GITHUB_URL = "https://github.com/ridhoauliama97/larapos";
+const GITHUB_URL = "https://github.com/ridhoauliama97/Nelsha Creations";
 
 /**
  * Release history, as identifiers plus translation keys.

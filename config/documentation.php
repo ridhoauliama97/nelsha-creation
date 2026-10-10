@@ -31,7 +31,7 @@ return [
      * Source repository, used for the "view on GitHub" links and to resolve
      * anything a doc points at that is not in docs/ itself.
      */
-    'repository_url' => env('DOCS_REPOSITORY_URL', 'https://github.com/ridhoauliama97/larapos'),
+    'repository_url' => env('DOCS_REPOSITORY_URL', 'https://github.com/ridhoauliama97/Nelsha Creations'),
 
     /*
      * Document subtrees that are not operator documentation. specs/ under

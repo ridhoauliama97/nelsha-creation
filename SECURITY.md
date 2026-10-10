@@ -2,15 +2,16 @@
 
 ## Reporting a Vulnerability
 
-Jika Anda menemukan kerentanan keamanan di Point of Sales, **jangan buat issue publik**. Kirim laporan langsung ke:
+Jika Anda menemukan kerentanan keamanan di Nelsha Creations, **jangan buat issue publik**. Kirim laporan langsung ke:
 
-**Email:** aryadptr.developer@gmail.com
+**Email:** <aryadptr.developer@gmail.com>
 
 Laporan akan ditanggapi dalam **maksimal 48 jam**. Kami akan merilis patch sesegera mungkin setelah konfirmasi.
 
 ## Apa yang Dilaporkan
 
 Kami menerima laporan untuk:
+
 - XSS (Cross-Site Scripting)
 - CSRF
 - SQL Injection
@@ -22,6 +23,7 @@ Kami menerima laporan untuk:
 ## Informasi yang Dibutuhkan
 
 Sertakan dalam laporan:
+
 - Versi aplikasi (commit hash atau tag)
 - Langkah-langkah untuk mereproduksi
 - Dampak potensial
@@ -30,7 +32,7 @@ Sertakan dalam laporan:
 ## Security Practices di Repo Ini
 
 | Area | Praktik |
-|------|---------|
+| ------ | --------- |
 | Password | Bcrypt hashing |
 | Session | Regenerate after login, absolute lifetime timeout |
 | CSRF | Laravel CSRF protection on all routes |

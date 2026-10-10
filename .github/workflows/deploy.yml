@@ -105,7 +105,7 @@ jobs:
           script_stop: true
           script: |
             set -e
-            cd /var/www/Larapos.web.id
+            cd /var/www/Nelsha Creations.web.id
             export GIT_SSH_COMMAND="ssh -o ConnectTimeout=20 -o BatchMode=yes"
 
             # What is live right now, kept so a failure below can name the
@@ -119,10 +119,10 @@ jobs:
               if [ -n "$PREV_SHA" ]; then
                 echo "   Last known-good commit: $PREV_SHA"
                 echo "   To roll back:"
-                echo "     cd /var/www/Larapos.web.id"
+                echo "     cd /var/www/Nelsha Creations.web.id"
                 echo "     sudo -u deploy git checkout -f $PREV_SHA"
                 echo "     sudo -u deploy /usr/local/bin/composer install --no-dev --optimize-autoloader --no-interaction"
-                echo "     sudo -u deploy bash -lc 'cd /var/www/Larapos.web.id && npm ci && npm run build'"
+                echo "     sudo -u deploy bash -lc 'cd /var/www/Nelsha Creations.web.id && npm ci && npm run build'"
                 echo "     sudo -u deploy php8.4 artisan config:clear && sudo -u deploy php8.4 artisan config:cache"
                 echo "     sudo systemctl reload php8.4-fpm"
               else
@@ -183,7 +183,7 @@ jobs:
             echo "==> Frontend dependencies + build"
             NPM_OK=0
             for i in 1 2 3; do
-              if sudo -u deploy bash -lc 'export PATH=/home/deploy/.nvm/versions/node/v24.15.0/bin:$PATH; cd /var/www/Larapos.web.id && npm ci --no-audit --no-fund && npm run build'; then NPM_OK=1; break; fi
+              if sudo -u deploy bash -lc 'export PATH=/home/deploy/.nvm/versions/node/v24.15.0/bin:$PATH; cd /var/www/Nelsha Creations.web.id && npm ci --no-audit --no-fund && npm run build'; then NPM_OK=1; break; fi
               echo "npm ci/build failed (attempt $i/3), retrying in 8s..."
               sleep 8
             done
@@ -226,7 +226,7 @@ jobs:
             # after it was a coin flip. Retry before calling the deploy failed.
             HTTP_CODE=""
             for i in 1 2 3 4 5 6 7 8 9 10; do
-              HTTP_CODE="$(curl -s -o /dev/null -w "%{http_code}" https://Larapos.web.id/ || true)"
+              HTTP_CODE="$(curl -s -o /dev/null -w "%{http_code}" https://Nelsha Creations.web.id/ || true)"
               [ "$HTTP_CODE" = "200" ] && break
               echo "    attempt $i/10 returned '${HTTP_CODE:-no response}', retrying in 3s..."
               sleep 3

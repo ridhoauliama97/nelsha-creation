@@ -23,7 +23,7 @@ export default function DocumentationShow({
 
     return (
         <PublicLayout active="/dokumentasi">
-            <Head title={`${doc.title} — Larapos`} />
+            <Head title={`${doc.title} — Nelsha Creations`} />
 
             <section className="px-6 py-14">
                 <div className="mx-auto max-w-5xl">
