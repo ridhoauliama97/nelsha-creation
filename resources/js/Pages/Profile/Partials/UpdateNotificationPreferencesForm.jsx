@@ -16,50 +16,50 @@ import {
 const NOTIFICATION_TYPES = [
     {
         key: 'transaction',
-        label: 'Transaksi Penjualan',
-        description: 'Saat ada transaksi baru masuk.',
+        titleKey: 'transaction',
+        hintKey: 'transactionHint',
         icon: IconShoppingCart,
         tint: 'bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-400',
     },
     {
         key: 'low_stock',
-        label: 'Stok Menipis',
-        description: 'Saat stok produk menyentuh batas minimum.',
+        titleKey: 'lowStock',
+        hintKey: 'lowStockHint',
         icon: IconAlertTriangle,
         tint: 'bg-warning-50 text-warning-600 dark:bg-warning-500/10 dark:text-warning-400',
     },
     {
         key: 'stock_mutation',
-        label: 'Mutasi Stok',
-        description: 'Setiap ada pencatatan keluar-masuk stok.',
+        titleKey: 'stockMutation',
+        hintKey: 'stockMutationHint',
         icon: IconPackage,
         tint: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
     },
     {
         key: 'stock_transfer',
-        label: 'Transfer Stok',
-        description: 'Saat transfer antar gudang dikirim, diterima, atau dibatalkan.',
+        titleKey: 'stockTransfer',
+        hintKey: 'stockTransferHint',
         icon: IconArrowsExchange,
         tint: 'bg-accent-50 text-accent-600 dark:bg-accent-500/10 dark:text-accent-400',
     },
     {
         key: 'receivable',
-        label: 'Piutang',
-        description: 'Saat muncul piutang baru dari transaksi tempo.',
+        titleKey: 'receivable',
+        hintKey: 'receivableHint',
         icon: IconReceipt,
         tint: 'bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400',
     },
     {
         key: 'payable',
-        label: 'Hutang',
-        description: 'Saat muncul hutang baru ke supplier.',
+        titleKey: 'payable',
+        hintKey: 'payableHint',
         icon: IconCurrencyDollar,
         tint: 'bg-success-50 text-success-600 dark:bg-success-500/10 dark:text-success-400',
     },
     {
         key: 'security',
-        label: 'Keamanan',
-        description: 'Percobaan login gagal ke sistem (khusus super-admin).',
+        titleKey: 'security',
+        hintKey: 'securityHint',
         icon: IconShieldLock,
         tint: 'bg-danger-50 text-danger-600 dark:bg-danger-500/10 dark:text-danger-400',
     },
@@ -91,7 +91,13 @@ export default function UpdateNotificationPreferences({ preferences }) {
     const { data, setData, patch, processing, errors } = useForm({ preferences });
 
     // Built here rather than at module scope, because the labels need `t`.
-    const types = NOTIFICATION_TYPES(t);
+    // The form keys stay snake_case (`low_stock`); the translation keys are
+    // camelCase (`lowStock`), so each entry carries its own key pair.
+    const types = NOTIFICATION_TYPES.map((type) => ({
+        ...type,
+        label: t(`notifications.types.${type.titleKey}`),
+        description: t(`notifications.types.${type.hintKey}`),
+    }));
 
     const toggle = (key) =>
         setData('preferences', {

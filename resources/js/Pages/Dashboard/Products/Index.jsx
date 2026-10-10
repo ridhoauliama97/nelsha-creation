@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import DashboardLayout from '@/Layouts/DashboardLayout';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import Button from '@/Components/Dashboard/Button';
+import toast from 'react-hot-toast';
 import {
     IconCirclePlus,
     IconDatabaseOff,
@@ -16,6 +17,8 @@ import {
     IconPrinter,
     IconUpload,
     IconDownload,
+    IconEye,
+    IconEyeOff,
 } from '@tabler/icons-react';
 import Search from '@/Components/Dashboard/Search';
 import Table from '@/Components/Dashboard/Table';
@@ -27,11 +30,12 @@ import { useAuthorization } from '@/Utils/authorization';
 import { router } from '@inertiajs/react';
 
 // Product Card for Grid View
-function ProductCard({ product, isSelected, onToggle, canUpdate, canDelete }) {
+function ProductCard({ product, isSelected, onToggle, canUpdate, canDelete, onTogglePublish }) {
     const { t } = useTranslation();
     const lowStock = product.stock > 0 && product.stock <= 5;
     const outOfStock = product.stock === 0;
     const isComposite = product.is_composite;
+    const isPublished = product.is_published;
 
     return (
         <div
@@ -118,10 +122,24 @@ function ProductCard({ product, isSelected, onToggle, canUpdate, canDelete }) {
 
             {/* Product Info */}
             <div className="p-3 sm:p-4">
-                <div className="mb-2 flex items-start justify-between gap-2">
+                <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
                     <span className="truncate rounded-md bg-primary-100 px-2 py-0.5 text-xs font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-400">
                         {product.category?.name || t('products.category')}
                     </span>
+                    {canUpdate && (
+                        <button
+                            onClick={() => onTogglePublish(product)}
+                            className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium transition-colors ${
+                                isPublished
+                                    ? 'bg-success-100 text-success-700 hover:bg-success-200 dark:bg-success-900/50 dark:text-success-400 dark:hover:bg-success-800/60'
+                                    : 'bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700'
+                            }`}
+                            title={isPublished ? t('products.unpublish') : t('products.publish')}
+                        >
+                            {isPublished ? <IconEye size={14} /> : <IconEyeOff size={14} />}
+                            {isPublished ? t('products.publishedBadge') : t('products.publishCTA')}
+                        </button>
+                    )}
                 </div>
                 <h3 className="mb-1 line-clamp-2 text-sm font-semibold text-slate-800 dark:text-slate-200">
                     {product.title}
@@ -168,6 +186,7 @@ function ProductCard({ product, isSelected, onToggle, canUpdate, canDelete }) {
 export default function Index({ products }) {
     const { t } = useTranslation();
     const { can } = useAuthorization();
+    const { flash } = usePage().props;
     const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'list'
     const [showBarcodeModal, setShowBarcodeModal] = useState(false);
     const [singleProductBarcode, setSingleProductBarcode] = useState(null);
@@ -175,6 +194,50 @@ export default function Index({ products }) {
     const canCreateProducts = can('products-create');
     const canEditProducts = can('products-edit');
     const canDeleteProducts = can('products-delete');
+
+    // Server flash → toast. Covers save/redirect flows (create/edit via GET)
+    // and the bulk publish action; the single toggle toasts locally below.
+    useEffect(() => {
+        if (flash?.success) toast.success(flash.success);
+        if (flash?.error) toast.error(flash.error);
+    }, [flash?.success, flash?.error]);
+
+    const bulkPublish = (published) => {
+        router.patch(
+            route('products.bulk-publish'),
+            {
+                ids: selectedProducts.map((p) => p.id),
+                published,
+            },
+            {
+                preserveScroll: true,
+                onSuccess: () => {
+                    setSelectedProducts([]);
+                    toast.success(
+                        published
+                            ? t('products.bulkPublishedToast')
+                            : t('products.bulkUnpublishedToast')
+                    );
+                },
+            }
+        );
+    };
+
+    const togglePublish = (product) => {
+        router.patch(
+            route('products.toggle-publish', product.id),
+            {},
+            {
+                preserveScroll: true,
+                onSuccess: () =>
+                    toast.success(
+                        product.is_published
+                            ? t('products.unpublishedToast')
+                            : t('products.publishedToast')
+                    ),
+            }
+        );
+    };
 
     const handlePrintSingleBarcode = (product) => {
         setSingleProductBarcode(product);
@@ -318,15 +381,35 @@ export default function Index({ products }) {
                 <div data-tour="products-view" className="flex items-center gap-2">
                     {/* Show selection count and print selected button */}
                     {selectedProducts.length > 0 && (
-                        <button
-                            onClick={handlePrintSelected}
-                            className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-600"
-                        >
-                            <IconPrinter size={18} />
-                            {t('products.actions.printSelected', {
-                                count: selectedProducts.length,
-                            })}
-                        </button>
+                        <>
+                            {canEditProducts && (
+                                <>
+                                    <button
+                                        onClick={() => bulkPublish(true)}
+                                        className="inline-flex items-center gap-2 rounded-xl bg-success-500 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-success-600"
+                                    >
+                                        <IconEye size={18} />
+                                        {t('products.bulkPublish')}
+                                    </button>
+                                    <button
+                                        onClick={() => bulkPublish(false)}
+                                        className="inline-flex items-center gap-2 rounded-xl bg-slate-500 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-600"
+                                    >
+                                        <IconEyeOff size={18} />
+                                        {t('products.bulkUnpublish')}
+                                    </button>
+                                </>
+                            )}
+                            <button
+                                onClick={handlePrintSelected}
+                                className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-600"
+                            >
+                                <IconPrinter size={18} />
+                                {t('products.actions.printSelected', {
+                                    count: selectedProducts.length,
+                                })}
+                            </button>
+                        </>
                     )}
                     <button
                         onClick={() => setViewMode('grid')}
@@ -369,6 +452,7 @@ export default function Index({ products }) {
                                     onToggle={toggleProductSelection}
                                     canUpdate={canEditProducts}
                                     canDelete={canDeleteProducts}
+                                    onTogglePublish={togglePublish}
                                 />
                             ))}
                         </div>
@@ -444,6 +528,11 @@ export default function Index({ products }) {
                                                 <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">
                                                     {product.category?.name}
                                                 </span>
+                                                {product.is_published && (
+                                                    <span className="ml-1.5 rounded bg-success-100 px-2 py-0.5 text-xs font-medium text-success-700 dark:bg-success-900/50 dark:text-success-400">
+                                                        {t('products.publishedBadge')}
+                                                    </span>
+                                                )}
                                             </Table.Td>
                                             <Table.Td>{formatCurrency(product.buy_price)}</Table.Td>
                                             <Table.Td className="font-semibold text-primary-600 dark:text-primary-400">
@@ -463,7 +552,31 @@ export default function Index({ products }) {
                                                 </span>
                                             </Table.Td>
                                             <Table.Td>
-                                                <div className="flex gap-2">
+                                                <div className="flex items-center gap-2">
+                                                    {canEditProducts && (
+                                                        <button
+                                                            onClick={() => togglePublish(product)}
+                                                            className={`inline-flex items-center gap-1 rounded-lg py-1.5 pl-2 pr-2.5 text-xs font-medium transition-colors ${
+                                                                product.is_published
+                                                                    ? 'bg-success-100 text-success-700 hover:bg-success-200 dark:bg-success-900/50 dark:text-success-400 dark:hover:bg-success-800/60'
+                                                                    : 'bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700'
+                                                            }`}
+                                                            title={
+                                                                product.is_published
+                                                                    ? t('products.unpublish')
+                                                                    : t('products.publish')
+                                                            }
+                                                        >
+                                                            {product.is_published ? (
+                                                                <IconEye size={14} />
+                                                            ) : (
+                                                                <IconEyeOff size={14} />
+                                                            )}
+                                                            {product.is_published
+                                                                ? t('products.publishedBadge')
+                                                                : t('products.publishCTA')}
+                                                        </button>
+                                                    )}
                                                     {canEditProducts && (
                                                         <Button
                                                             type={'edit'}

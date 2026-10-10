@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Customer\CustomerDashboardController;
 use App\Models\CashierShift;
 use App\Models\Category;
 use App\Models\Customer;
@@ -19,6 +20,14 @@ class DashboardController extends Controller
 {
     public function index(CashierShiftService $cashierShiftService)
     {
+        $user = auth()->user();
+
+        // Customer-role users land on their own dashboard, not the business
+        // analytics view — their data lives in the customer dashboard pages.
+        if ($user && $user->hasRole('customer')) {
+            return app(CustomerDashboardController::class)->dashboard();
+        }
+
         $totalCategories = Category::count();
         $totalProducts = Product::count();
         $totalTransactions = Transaction::count();

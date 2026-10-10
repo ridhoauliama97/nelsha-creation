@@ -173,6 +173,14 @@ class PermissionSeeder extends Seeder
         $create('dine-orders-access');
         $create('dine-orders-process');
 
+        // online store orders (admin fulfillment)
+        $create('store-orders-access');
+        $create('store-orders-update');
+
+        // customer-facing portal (own orders, own bank accounts)
+        $create('orders-own-access');
+        $create('customer-bank-accounts-manage');
+
         app(PermissionRegistrar::class)->forgetCachedPermissions();
     }
 }

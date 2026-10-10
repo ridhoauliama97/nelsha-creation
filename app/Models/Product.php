@@ -23,6 +23,8 @@ class Product extends Model
         'min_stock' => 'integer',
         'max_stock' => 'integer',
         'is_composite' => 'boolean',
+        'is_published' => 'boolean',
+        'sold_count' => 'integer',
     ];
 
     protected $fillable = [
@@ -40,6 +42,8 @@ class Product extends Model
         'min_stock',
         'max_stock',
         'is_composite',
+        'is_published',
+        'sold_count',
     ];
 
     public function category()
@@ -112,6 +116,26 @@ class Product extends Model
     public function pricingRules()
     {
         return $this->hasMany(PricingRule::class);
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(ProductReview::class);
+    }
+
+    public function averageRating(): float
+    {
+        return (float) $this->reviews()->avg('rating');
+    }
+
+    public function reviewCount(): int
+    {
+        return (int) $this->reviews()->count();
+    }
+
+    public function scopePublished($query)
+    {
+        return $query->where('is_published', true);
     }
 
     public function stockTotal(): int

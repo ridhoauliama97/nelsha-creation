@@ -41,6 +41,7 @@ class Transaction extends Model
         'payment_url',
         'qr_string',
         'order_type',
+        'status',
         'note',
         'bank_account_id',
         'tax_rate',
@@ -73,6 +74,41 @@ class Transaction extends Model
         'tax_total' => 'integer',
         'discount_approved_at' => 'datetime',
     ];
+
+    public const STATUS_PENDING = 'pending';
+
+    public const STATUS_PROCESSING = 'processing';
+
+    public const STATUS_SHIPPED = 'shipped';
+
+    public const STATUS_COMPLETED = 'completed';
+
+    public const STATUS_CANCELLED = 'cancelled';
+
+    public function scopeOnline($query)
+    {
+        return $query->where('order_type', 'online');
+    }
+
+    public function scopeUnpaid($query)
+    {
+        return $query->where('payment_status', '!=', 'paid');
+    }
+
+    public function scopeWithStatus($query, array $statuses)
+    {
+        return $query->whereIn('status', $statuses);
+    }
+
+    public function isConfirmed(): bool
+    {
+        return in_array($this->status, [self::STATUS_PROCESSING, self::STATUS_SHIPPED, self::STATUS_COMPLETED]);
+    }
+
+    public function canBeReviewed(): bool
+    {
+        return $this->order_type === 'online' && $this->isConfirmed();
+    }
 
     public function details()
     {

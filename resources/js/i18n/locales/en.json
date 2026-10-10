@@ -343,6 +343,34 @@
             "submit": "Continue",
             "safetyTitle": "Admin Action Protection",
             "safetyBody": "Re-entering the password helps hold back sensitive actions once an admin session has been open for a long time."
+        },
+        "customerRegister": {
+            "meta": "Sign Up - Nelsha Creations Store",
+            "joinTitle": "Easier Shopping",
+            "joinBody": "One account for checkout, order tracking, and sending transfer proofs.",
+            "feature1": "Checkout with your own account",
+            "feature2": "Track your order status",
+            "feature3": "Manage your bank accounts",
+            "backToStore": "Back to store",
+            "title": "Create Buyer Account",
+            "subtitle": "Fill in your details to start shopping at our store.",
+            "avatarLabel": "Profile Photo (optional)",
+            "avatarAlt": "Profile photo preview",
+            "avatarChoose": "Choose Photo",
+            "nameLabel": "Full Name",
+            "namePlaceholder": "Name as on your ID",
+            "phoneLabel": "Phone / WhatsApp Number",
+            "phonePlaceholder": "08xxxxxxxxxx",
+            "addressLabel": "Shipping Address",
+            "addressPlaceholder": "Complete home address",
+            "passwordLabel": "Password",
+            "passwordPlaceholder": "Minimum 8 characters",
+            "confirmPasswordLabel": "Confirm Password",
+            "confirmPasswordPlaceholder": "Repeat password",
+            "submit": "Sign Up",
+            "processing": "Processing...",
+            "haveAccount": "Already have an account?",
+            "signIn": "Sign In"
         }
     },
     "sidebar": {
@@ -359,7 +387,8 @@
             "operations": "Operations & Control",
             "userManagement": "User Management",
             "settings": "Settings",
-            "help": "Help"
+            "help": "Help",
+            "customer": "My Account"
         },
         "items": {
             "dashboard": "Dashboard",
@@ -372,6 +401,7 @@
             "salesReturns": "Sales Returns",
             "receivables": "Receivables",
             "agingReminders": "Aging & Reminders",
+            "storeOrders": "Online Orders",
             "discountApproval": "Discount Approval",
             "stockOpname": "Stock Opname",
             "stockMutations": "Stock Mutations",
@@ -408,7 +438,12 @@
             "warehouses": "Warehouses / Branches",
             "units": "Units",
             "whatsApp": "WhatsApp",
-            "documentation": "Documentation"
+            "documentation": "Documentation",
+            "customerHome": "Home",
+            "customerOrders": "My Orders",
+            "customerBank": "My Bank Accounts",
+            "customerProfile": "Profile",
+            "customerNotifications": "Notifications"
         }
     },
     "components": {
@@ -527,6 +562,18 @@
     "products": {
         "title": "Products",
         "addProduct": "Add Product",
+        "publish": "Publish to store",
+        "publishCTA": "To Store",
+        "unpublish": "Unpublish from store",
+        "publishedBadge": "In store",
+        "publishedToast": "Product published to the store.",
+        "unpublishedToast": "Product pulled from the store.",
+        "bulkPublishedToast": "Selected products published.",
+        "bulkUnpublishedToast": "Publishing cancelled for selected products.",
+        "isPublishedLabel": "Show on the online store",
+        "isPublishedHint": "Published products appear on the store homepage (/toko) and can be purchased by online buyers.",
+        "bulkPublish": "Publish ([count] selected)",
+        "bulkUnpublish": "Unpublish ([count] selected)",
         "editProduct": "Edit Product",
         "productList": "Product List",
         "barcode": "Barcode",
@@ -2019,7 +2066,9 @@
             "save": "Save Settings",
             "testSendTitle": "Test Message",
             "targetNumber": "Target phone number",
-            "send": "Send"
+            "send": "Send",
+            "storeWhatsappNumber": "Store WhatsApp Number",
+            "storeWhatsappNumberHint": "WhatsApp number for customer payment proof (format: 08xxxxxxxxxx)"
         },
         "units": {
             "headTitle": "Unit Settings",
@@ -2728,6 +2777,7 @@
     },
     "public": {
         "nav": {
+            "store": "Store",
             "features": "Features",
             "documentation": "Documentation",
             "roadmap": "Roadmap",
@@ -2740,7 +2790,7 @@
             "tagline": "Open source POS for small businesses",
             "github": "GitHub",
             "license": "MIT License",
-            "madeBy": "Created by",
+            "madeBy": "Copyright",
             "updatedBy": "Updated & Maintained by"
         },
         "welcome": {
@@ -3410,6 +3460,260 @@
             "profile": "Profile",
             "security": "Security",
             "notifications": "Notifications"
+        }
+    },
+    "store": {
+        "title": "Store",
+        "hero": {
+            "title": "Welcome to Our Store",
+            "subtitle": "Discover curated products at the best prices"
+        },
+        "search": {
+            "placeholder": "Search products..."
+        },
+        "filter": {
+            "allCategories": "All Categories"
+        },
+        "sort": {
+            "latest": "Latest",
+            "priceLow": "Price: Low to High",
+            "priceHigh": "Price: High to Low",
+            "bestSelling": "Best Selling",
+            "topRated": "Top Rated"
+        },
+        "nav": {
+            "cart": "Cart",
+            "myOrders": "My Orders",
+            "login": "Sign In"
+        },
+        "empty": {
+            "noProducts": "No products have been published yet."
+        },
+        "product": {
+            "sold": "{{count}} sold",
+            "reviews": "reviews",
+            "noDescription": "No product description.",
+            "shippingInfo": "Shipping across Indonesia",
+            "addToCart": "Add to Cart",
+            "loginToBuy": "Sign in to purchase this product",
+            "inStock": "in stock {{stock}}",
+            "soldOut": "Out of stock",
+            "soldOutBadge": "Sold out",
+            "soldOutHint": "This product is currently unavailable."
+        },
+        "breadcrumb": {
+            "home": "Store",
+            "myOrders": "My Orders"
+        },
+        "reviews": {
+            "title": "Product Reviews",
+            "yourReview": "Your Review",
+            "noReviews": "No reviews for this product yet.",
+            "anonymous": "Anonymous",
+            "writeReview": "Write a Review",
+            "rating": "Rating",
+            "comment": "Comment",
+            "commentPlaceholder": "Share your experience with this product...",
+            "submitting": "Submitting...",
+            "submit": "Submit Review"
+        },
+        "related": {
+            "title": "Related Products"
+        },
+        "checkout": {
+            "title": "Checkout",
+            "personalData": "Personal Information",
+            "name": "Full Name",
+            "email": "Email",
+            "phone": "Phone Number",
+            "address": "Shipping Address",
+            "paymentMethod": "Payment Method",
+            "note": "Note",
+            "notePlaceholder": "Note for the seller (optional)",
+            "orderSummary": "Order Summary",
+            "total": "Total",
+            "processing": "Processing...",
+            "placeOrder": "Place Order",
+            "continueShopping": "Continue Shopping",
+            "paymentProofHint": "After placing the order, payment proof is sent manually via WhatsApp."
+        },
+        "success": {
+            "title": "Order Placed Successfully!",
+            "subtitle": "Please complete your payment and send the proof via WhatsApp",
+            "orderDetails": "Order Details",
+            "invoiceNumber": "Invoice Number",
+            "copy": "Copy",
+            "copied": "Copied!",
+            "total": "Total",
+            "paymentMethod": "Payment Method",
+            "status": "Status",
+            "statusPending": "Awaiting Payment",
+            "items": "Order Items",
+            "paymentProofTitle": "Send Payment Proof",
+            "paymentProofDesc": "Click the button below to send your payment proof via WhatsApp",
+            "sendViaWhatsApp": "Send via WhatsApp",
+            "noWhatsApp": "WhatsApp number not configured. Please contact the seller directly.",
+            "waNumber": "WhatsApp",
+            "viewOrders": "View Orders",
+            "continueShopping": "Continue Shopping"
+        },
+        "orders": {
+            "title": "My Orders",
+            "items": "items",
+            "empty": "No orders yet.",
+            "startShopping": "Start Shopping",
+            "status": {
+                "pending": "Pending",
+                "processing": "Processing",
+                "shipped": "Shipped",
+                "completed": "Completed",
+                "cancelled": "Cancelled"
+            }
+        },
+        "orderDetail": {
+            "title": "Order {{invoice}}",
+            "items": "Order Items",
+            "total": "Total",
+            "writeReview": "Write a Review",
+            "reviewDesc": "Share your experience with the products in this processed order.",
+            "info": "Order Information",
+            "status": "Status",
+            "orderDate": "Order Date",
+            "paymentMethod": "Payment Method",
+            "note": "Note"
+        },
+        "cart": {
+            "pageTitle": "Cart",
+            "empty": "Your cart is still empty.",
+            "remove": "Remove item",
+            "clearAll": "Empty cart",
+            "toCheckout": "Continue to Checkout",
+            "increase": "Increase quantity",
+            "decrease": "Decrease quantity",
+            "overStockHint": "Some cart items exceed the available stock. Reduce the quantity or check the product pages.",
+            "exceedsStock": "Exceeds stock — only {{stock}} available.",
+            "soldOut": "The product is sold out or no longer available.",
+            "stockCapped": "Only {{stock}} left in stock for \"{{title}}\".",
+            "stockPartial": "Only {{qty}} units of \"{{title}}\" were available to add.",
+            "added": "\"{{title}}\" added to cart.",
+            "emptyCart": "Your shopping cart is empty."
+        },
+        "waOrderIntro": "Hello, I have just placed an order and will send the transfer proof.",
+        "waOrderInvoice": "Invoice: {{invoice}}",
+        "waOrderItemLine": "- {{title}} x{{qty}} = Rp {{total}}",
+        "waOrderTotal": "Total: Rp {{total}}",
+        "waOrderBank": "Transfer to {{bank}} {{number}} on {{name}}.",
+        "waOrderClosing": "The transfer proof is attached in the next message. Please confirm. Thank you!"
+    },
+    "storeOrders": {
+        "title": "Online Orders",
+        "subtitle": "Manage orders coming in from the online store: process, ship, complete, or cancel.",
+        "searchPlaceholder": "Search invoice or customer name...",
+        "orderList": "Order List",
+        "empty": "No online orders yet.",
+        "tabs": {
+            "all": "All",
+            "pending": "Pending",
+            "processing": "Processing",
+            "shipped": "Shipped",
+            "completed": "Completed",
+            "cancelled": "Cancelled",
+            "unpaid": "Unpaid"
+        },
+        "table": {
+            "invoice": "Invoice",
+            "customer": "Customer",
+            "items": "Items",
+            "total": "Total",
+            "payment": "Payment",
+            "status": "Status",
+            "address": "Address",
+            "note": "Note",
+            "detail": "Order detail"
+        },
+        "payment": {
+            "paid": "Paid",
+            "unpaid": "Unpaid"
+        },
+        "statuses": {
+            "pending": "Pending",
+            "processing": "Processing",
+            "shipped": "Shipped",
+            "completed": "Completed",
+            "cancelled": "Cancelled"
+        },
+        "actions": {
+            "processing": "Process",
+            "shipped": "Ship",
+            "completed": "Complete",
+            "cancel": "Cancel",
+            "confirmPayment": "Confirm Payment"
+        },
+        "unpaidBanner": {
+            "title": "Value of orders awaiting payment"
+        },
+        "cancelTitle": "Cancel this order?",
+        "cancelHint": "Product stock will be restored and the store's sold count will decrease.",
+        "wa": {
+            "intro": "Hello, the status of your online store order has changed.",
+            "statusLine": "Order {{invoice}} is now: {{status}}.",
+            "orderLine": "Order value: Rp {{total}}. Thank you for shopping with us!"
+        }
+    },
+    "customerDashboard": {
+        "title": "My Orders",
+        "subtitle": "Hi {{name}}, here is the summary of your online store orders.",
+        "cards": {
+            "total": "Total Orders",
+            "pending": "Pending",
+            "processing": "Processing",
+            "shipped": "Shipped",
+            "completed": "Completed",
+            "cancelled": "Cancelled"
+        },
+        "totalSpent": "Total spent (excluding cancelled)",
+        "recentOrders": "Recent Orders",
+        "itemsSuffix": "items",
+        "emptyOrders": "No orders yet.",
+        "noBankAccounts": "No bank accounts yet.",
+        "quickLinks": "My Menu",
+        "bankAccounts": "My Bank Accounts",
+        "orders": {
+            "title": "My Orders",
+            "subtitle": "All online store orders belonging to your account.",
+            "empty": "No orders yet.",
+            "startShopping": "Start Shopping"
+        },
+        "orderDetail": {
+            "title": "Order {{invoice}}",
+            "subtitle": "Order details and shipping status.",
+            "items": "Order Items",
+            "total": "Total",
+            "info": "Order Information",
+            "bank": "Target Account",
+            "reviewTitle": "Write a Review",
+            "reviewHint": "Reviews become available after the admin processes your order.",
+            "pendingHint": "Your order is still awaiting admin confirmation. Send the transfer proof via WhatsApp after transferring."
+        },
+        "bank": {
+            "title": "My Bank Accounts",
+            "subtitle": "Your payment accounts for transfer proofs.",
+            "add": "Add Account",
+            "addTitle": "Add Bank Account",
+            "editTitle": "Edit Bank Account",
+            "default": "Default",
+            "empty": "No bank accounts registered yet.",
+            "deleteTitle": "Delete this account?",
+            "setDefault": "Make default account",
+            "fields": {
+                "bankName": "Bank Name",
+                "accountNumber": "Account Number",
+                "accountName": "Account Holder"
+            }
+        },
+        "notifications": {
+            "title": "Notifications",
+            "subtitle": "Manage the notification types you receive."
         }
     }
 }

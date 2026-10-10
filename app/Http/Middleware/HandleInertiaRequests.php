@@ -215,6 +215,7 @@ class HandleInertiaRequests extends Middleware
                 'user' => $request->user(),
                 'permissions' => $request->user() ? $request->user()->getPermissions() : [],
                 'super' => $request->user() ? $request->user()->isSuperAdmin() : false,
+                'roles' => $request->user() ? $request->user()->getRoleNames()->values()->all() : [],
                 'completedTours' => $request->user()?->completed_tours ?? [],
             ],
             'locale' => [

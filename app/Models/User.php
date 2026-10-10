@@ -141,4 +141,39 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(AuditLog::class);
     }
+
+    public function customer()
+    {
+        return $this->hasOne(Customer::class, 'user_id');
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(ProductReview::class);
+    }
+
+    /**
+     * Whether the user has purchased the product on a confirmed online order
+     * (processing / shipped / completed) — the gate for writing a review.
+     */
+    public function hasPurchasedProduct(int $productId): bool
+    {
+        return Transaction::query()
+            ->where('customer_id', $this->customer?->id)
+            ->where('order_type', 'online')
+            ->whereIn('status', [
+                Transaction::STATUS_PROCESSING,
+                Transaction::STATUS_SHIPPED,
+                Transaction::STATUS_COMPLETED,
+            ])
+            ->whereHas('details', function ($query) use ($productId) {
+                $query->where('product_id', $productId);
+            })
+            ->exists();
+    }
+
+    public function hasReviewedProduct(int $productId): bool
+    {
+        return $this->reviews()->where('product_id', $productId)->exists();
+    }
 }

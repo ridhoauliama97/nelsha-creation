@@ -33,6 +33,7 @@ use App\Http\Controllers\Apps\SupplierReturnController;
 use App\Http\Controllers\Apps\TransactionController;
 use App\Http\Controllers\Apps\UnitController;
 use App\Http\Controllers\Apps\WarehouseController;
+use App\Http\Controllers\Customer\CustomerDashboardController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DineMenuController;
 use App\Http\Controllers\DineOrderController;
@@ -49,10 +50,13 @@ use App\Http\Controllers\Reports\ProfitReportController;
 use App\Http\Controllers\Reports\SalesReportController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SetupController;
+use App\Http\Controllers\StoreCheckoutController;
+use App\Http\Controllers\StoreController;
+use App\Http\Controllers\StoreOrderController;
+use App\Http\Controllers\StoreReviewController;
 use App\Http\Controllers\TourController;
 use App\Http\Controllers\UserController;
 use App\Models\Setting;
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -61,12 +65,7 @@ Route::get('/', function () {
         return redirect()->route('setup.index');
     }
 
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => config('security.auth.public_registration'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
+    return redirect()->route('store.index');
 });
 
 // First-install setup wizard (locked out once app_setup_completed = true)
@@ -79,6 +78,33 @@ Route::middleware('setup.notinstalled')->group(function () {
 Route::get('/fitur', fn () => Inertia::render('Public/Features'))->name('features.index');
 Route::get('/roadmap', fn () => Inertia::render('Public/Roadmap'))->name('roadmap.index');
 Route::get('/kontribusi', fn () => Inertia::render('Public/Contributing'))->name('contributing.index');
+
+// Public store routes
+Route::prefix('toko')->name('store.')->group(function () {
+    // Store homepage & product detail (guest accessible)
+    Route::get('/', [StoreController::class, 'index'])->name('index');
+    Route::get('/produk/{product}', [StoreController::class, 'show'])->name('product');
+
+    // Cart (guest accessible)
+    Route::get('/keranjang', [StoreCheckoutController::class, 'cartIndex'])->name('cart.index');
+    Route::post('/keranjang/tambah', [StoreCheckoutController::class, 'addToCart'])->name('cart.add');
+    Route::patch('/keranjang/qty', [StoreCheckoutController::class, 'updateCart'])->name('cart.update');
+    Route::delete('/keranjang/hapus/{product}', [StoreCheckoutController::class, 'removeFromCart'])->name('cart.remove');
+    Route::delete('/keranjang/kosongkan', [StoreCheckoutController::class, 'clearCart'])->name('cart.clear');
+
+    // Checkout & orders (auth required)
+    Route::middleware(['auth', 'verified'])->group(function () {
+        Route::get('/checkout', [StoreCheckoutController::class, 'index'])->name('checkout');
+        Route::post('/checkout', [StoreCheckoutController::class, 'store'])->name('checkout.store');
+        Route::get('/pesanan/sukses/{invoice}', [StoreCheckoutController::class, 'success'])->name('order.success');
+
+        Route::get('/pesanan', [StoreOrderController::class, 'index'])->name('orders');
+        Route::get('/pesanan/{invoice}', [StoreOrderController::class, 'show'])->name('order.show');
+
+        // Reviews
+        Route::post('/produk/{product}/ulasan', [StoreReviewController::class, 'store'])->name('review.store');
+    });
+});
 
 // Documentation reader — open to guests, and mirrored inside the dashboard as
 // `docs.*` so an authenticated reader stays inside the dashboard chrome.
@@ -149,11 +175,54 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'verified']], fu
         ->middlewareFor('store', 'permission:categories-create')
         ->middlewareFor('update', 'permission:categories-edit')
         ->middlewareFor('destroy', 'permission:categories-delete');
+
+    // Bulk publish/unpublish must be registered before the product resource
+    // so PATCH /dashboard/products/bulk-publish is not swallowed by the
+    // wildcard `products.update` route.
+    Route::patch('/products/bulk-publish', [ProductController::class, 'bulkPublish'])
+        ->middleware('permission:products-edit')
+        ->name('products.bulk-publish');
+
     Route::resource('products', ProductController::class)
         ->middlewareFor(['index', 'show'], 'permission:products-access')
         ->middlewareFor(['create', 'store'], 'permission:products-create')
         ->middlewareFor(['edit', 'update'], 'permission:products-edit')
         ->middlewareFor('destroy', 'permission:products-delete');
+    Route::patch('/products/{product}/toggle-publish', [ProductController::class, 'togglePublish'])
+        ->middleware('permission:products-edit')
+        ->name('products.toggle-publish');
+
+    // Dashboard order management for the online store
+    Route::get('/store-orders', [App\Http\Controllers\Apps\StoreOrderController::class, 'index'])
+        ->middleware('permission:store-orders-access')
+        ->name('store-orders.index');
+    Route::patch('/store-orders/{transaction}/status', [App\Http\Controllers\Apps\StoreOrderController::class, 'updateStatus'])
+        ->middleware(['permission:store-orders-update', 'step_up'])
+        ->name('store-orders.updateStatus');
+
+    // Customer-facing dashboard: their own orders, bank accounts, profile,
+    // notifications. Scoped exclusively to the authenticated customer.
+    Route::get('/pesanan-saya/{invoice}', [CustomerDashboardController::class, 'orderShow'])
+        ->middleware('permission:orders-own-access')
+        ->name('customer-orders.show');
+    Route::get('/pesanan-saya', [CustomerDashboardController::class, 'orders'])
+        ->middleware('permission:orders-own-access')
+        ->name('customer-orders.index');
+    Route::get('/rekening', [CustomerDashboardController::class, 'bankAccounts'])
+        ->middleware('permission:customer-bank-accounts-manage')
+        ->name('customer.bank-accounts');
+    Route::post('/rekening', [CustomerDashboardController::class, 'storeBankAccount'])
+        ->middleware('permission:customer-bank-accounts-manage')
+        ->name('customer.bank-accounts.store');
+    Route::put('/rekening/{account}', [CustomerDashboardController::class, 'updateBankAccount'])
+        ->middleware(['permission:customer-bank-accounts-manage', 'step_up'])
+        ->name('customer.bank-accounts.update');
+    Route::delete('/rekening/{account}', [CustomerDashboardController::class, 'destroyBankAccount'])
+        ->middleware('permission:customer-bank-accounts-manage')
+        ->name('customer.bank-accounts.destroy');
+    Route::get('/notifikasi', [CustomerDashboardController::class, 'notifications'])
+        ->middleware('permission:orders-own-access')
+        ->name('customer.notifications');
 
     // import/export
     Route::get('/export/products', [ImportExportController::class, 'exportProducts'])->middleware('permission:products-export')->name('export.products');

@@ -15,6 +15,7 @@ class Customer extends Model
      * @var array
      */
     protected $fillable = [
+        'user_id',
         'name',
         'no_telp',
         'address',
@@ -78,6 +79,11 @@ class Customer extends Model
     public function segmentMemberships()
     {
         return $this->hasMany(CustomerSegmentMembership::class);
+    }
+
+    public function bankAccounts()
+    {
+        return $this->hasMany(CustomerBankAccount::class)->ordered();
     }
 
     public function segments()

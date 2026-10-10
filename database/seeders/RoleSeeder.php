@@ -61,6 +61,8 @@ class RoleSeeder extends Seeder
         $this->createRoleWithPermissions('dine-tables-access', '%dine-tables%');
         $this->createRoleWithPermissions('dine-orders-access', '%dine-orders%');
 
+        $this->createRoleWithPermissions('store-orders-access', '%store-orders%');
+
         $superAdminRole = Role::firstOrCreate(['name' => 'super-admin']);
         $superAdminRole->syncPermissions(Permission::all());
 
@@ -83,6 +85,16 @@ class RoleSeeder extends Seeder
             'dine-orders-process',
         ])->get();
         $cashierRole->syncPermissions($cashierPermissions);
+
+        // Create customer role for public store registration (no dashboard permissions)
+        $customerRole = Role::firstOrCreate(['name' => 'customer']);
+        $customerRole->syncPermissions(
+            Permission::whereIn('name', [
+                'dashboard-access',
+                'orders-own-access',
+                'customer-bank-accounts-manage',
+            ])->get()
+        );
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
     }

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
+use App\Http\Controllers\Auth\CustomerRegisterController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\EmailVerificationPromptController;
 use App\Http\Controllers\Auth\NewPasswordController;
@@ -17,6 +18,15 @@ Route::middleware('guest')->group(function () {
         ->name('register');
 
     Route::post('register', [RegisteredUserController::class, 'store'])
+        ->middleware(['registration.enabled', 'bot.guard', 'throttle:'.config('security.auth.register_throttle')]);
+
+    // Storefront (buyer) registration — richer customer form; keeps the
+    // public-registration switch and throttle consistent with /register.
+    Route::get('daftar', [CustomerRegisterController::class, 'create'])
+        ->middleware('registration.enabled')
+        ->name('customer-register');
+
+    Route::post('daftar', [CustomerRegisterController::class, 'store'])
         ->middleware(['registration.enabled', 'bot.guard', 'throttle:'.config('security.auth.register_throttle')]);
 
     Route::get('login', [AuthenticatedSessionController::class, 'create'])

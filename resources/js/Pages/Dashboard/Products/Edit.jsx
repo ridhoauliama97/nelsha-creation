@@ -6,6 +6,7 @@ import ImageDropzone from '@/Components/Dashboard/ImageDropzone';
 import Input from '@/Components/Dashboard/Input';
 import Textarea from '@/Components/Dashboard/TextArea';
 import InputSelect from '@/Components/Dashboard/InputSelect';
+import Checkbox from '@/Components/Dashboard/Checkbox';
 import toast from 'react-hot-toast';
 import {
     IconPackage,
@@ -39,6 +40,7 @@ export default function Edit({ categories, product, products = [], units = [] })
         tax_type: product.tax_type ?? 'exclusive',
         tax_rate: product.tax_rate ?? '11',
         is_composite: product.is_composite ?? false,
+        is_published: product.is_published ?? false,
         components: (product.components ?? []).map((c) => ({
             component_product_id: c.id,
             qty: c.pivot?.qty ?? 1,
@@ -283,6 +285,17 @@ export default function Edit({ categories, product, products = [], units = [] })
                                         value={data.description}
                                         rows={3}
                                     />
+                                </div>
+                                <div className="md:col-span-2">
+                                    <Checkbox
+                                        checked={data.is_published}
+                                        onChange={(e) => setData('is_published', e.target.checked)}
+                                        label={t('products.isPublishedLabel')}
+                                        errors={errors.is_published}
+                                    />
+                                    <p className="mt-1.5 text-xs text-slate-400 dark:text-slate-500">
+                                        {t('products.isPublishedHint')}
+                                    </p>
                                 </div>
                             </div>
                         </div>

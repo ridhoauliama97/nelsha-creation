@@ -245,6 +245,7 @@ class SettingController extends Controller
                 'wa_enabled' => Setting::getBool('wa_enabled', false),
                 'wa_auto_reminder' => Setting::getBool('wa_auto_reminder', false),
                 'wa_auto_invoice' => Setting::getBool('wa_auto_invoice', false),
+                'store_whatsapp_number' => Setting::get('store_whatsapp_number', ''),
             ],
             'waStatus' => $waStatus,
         ]);
@@ -257,12 +258,14 @@ class SettingController extends Controller
             'wa_enabled' => ['boolean'],
             'wa_auto_reminder' => ['boolean'],
             'wa_auto_invoice' => ['boolean'],
+            'store_whatsapp_number' => ['nullable', 'string', 'max:20'],
         ]);
 
         Setting::set('wa_service_url', $validated['wa_service_url'] ?? '', 'URL service WhatsApp');
         Setting::set('wa_enabled', ($validated['wa_enabled'] ?? false) ? '1' : '0', 'WhatsApp gateway aktif');
         Setting::set('wa_auto_reminder', ($validated['wa_auto_reminder'] ?? false) ? '1' : '0', 'Auto-kirim reminder via WA');
         Setting::set('wa_auto_invoice', ($validated['wa_auto_invoice'] ?? false) ? '1' : '0', 'Auto-kirim invoice via WA');
+        Setting::set('store_whatsapp_number', $validated['store_whatsapp_number'] ?? '', 'Nomor WhatsApp toko untuk bukti pembayaran');
 
         return back()->with('success', 'Pengaturan WhatsApp disimpan.');
     }

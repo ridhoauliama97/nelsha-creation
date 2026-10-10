@@ -10,6 +10,7 @@ use App\Models\Unit;
 use App\Models\Warehouse;
 use App\Services\AuditLogService;
 use App\Services\StockMutationService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -97,6 +98,7 @@ class ProductController extends Controller
             'max_stock' => 'nullable|integer|min:0',
             'tax_type' => 'nullable|in:exclusive,inclusive',
             'tax_rate' => 'nullable|numeric|min:0|max:100',
+            'is_published' => 'nullable|boolean',
             ...$this->compositeRules($request),
             ...$this->unitRules(),
         ]);
@@ -122,6 +124,7 @@ class ProductController extends Controller
                 'tax_type' => $request->input('tax_type', 'exclusive'),
                 'tax_rate' => $request->input('tax_rate', 11.00),
                 'is_composite' => $request->boolean('is_composite'),
+                'is_published' => $request->boolean('is_published'),
             ]);
 
             // ponytail: the product ID only exists after insert, so the barcode is stamped right after
@@ -224,6 +227,7 @@ class ProductController extends Controller
             'max_stock' => 'nullable|integer|min:0',
             'tax_type' => 'nullable|in:exclusive,inclusive',
             'tax_rate' => 'nullable|numeric|min:0|max:100',
+            'is_published' => 'nullable|boolean',
             ...$this->compositeRules($request),
             ...$this->unitRules(),
         ]);
@@ -263,6 +267,7 @@ class ProductController extends Controller
                 'tax_type' => $request->input('tax_type', 'exclusive'),
                 'tax_rate' => $request->input('tax_rate', 11.00),
                 'is_composite' => $request->boolean('is_composite'),
+                'is_published' => $request->boolean('is_published'),
             ]);
 
             if ($request->boolean('is_composite')) {
@@ -480,6 +485,66 @@ class ProductController extends Controller
                 ]
             );
         }
+    }
+
+    /**
+     * Toggle product publish status. Returns a redirect because the caller is
+     * an Inertia request — plain JSON would make the client throw
+     * "All Inertia requests must receive a valid Inertia response".
+     */
+    public function togglePublish(Product $product): RedirectResponse
+    {
+        $product->update([
+            'is_published' => ! $product->is_published,
+        ]);
+
+        $this->auditLogService->log(
+            event: 'product.publish_toggled',
+            module: 'products',
+            auditable: $product,
+            description: $product->is_published
+                ? 'Produk dipublikasikan ke toko.'
+                : 'Produk dibatalkan publikasinya dari toko.',
+            after: ['is_published' => $product->is_published]
+        );
+
+        return redirect()
+            ->back()
+            ->with('success', trans('products.publishSuccess'));
+    }
+
+    /**
+     * Bulk publish/unpublish selected products (redirect back — the caller is
+     * always an Inertia request).
+     */
+    public function bulkPublish(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'ids' => 'required|array|min:1',
+            'ids.*' => 'integer|exists:products,id',
+            'published' => 'required|boolean',
+        ]);
+
+        $affected = Product::whereIn('id', $validated['ids'])
+            ->where('is_published', '!=', $validated['published'])
+            ->get();
+
+        Product::whereIn('id', $affected->pluck('id'))
+            ->update(['is_published' => $validated['published']]);
+
+        $affected->each(fn (Product $product) => $this->auditLogService->log(
+            event: 'product.publish_toggled',
+            module: 'products',
+            auditable: $product,
+            description: $validated['published']
+                ? 'Produk dipublikasikan ke toko (massal).'
+                : 'Produk dibatalkan publikasinya dari toko (massal).',
+            after: ['is_published' => $validated['published']]
+        ));
+
+        return redirect()->back()->with('success', trans('products.bulkPublishSuccess', [
+            'count' => count($affected),
+        ]));
     }
 
     private function productAuditPayload(Product $product): array

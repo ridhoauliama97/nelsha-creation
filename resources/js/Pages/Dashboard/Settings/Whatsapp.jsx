@@ -14,6 +14,7 @@ export default function Whatsapp({ settings, waStatus }) {
         wa_enabled: settings.wa_enabled || false,
         wa_auto_reminder: settings.wa_auto_reminder || false,
         wa_auto_invoice: settings.wa_auto_invoice || false,
+        store_whatsapp_number: settings.store_whatsapp_number || '',
     });
 
     const [status, setStatus] = useState(
@@ -218,6 +219,23 @@ export default function Whatsapp({ settings, waStatus }) {
                             />
                             {t('settings.whatsapp.autoInvoice')}
                         </label>
+                    </div>
+
+                    <div>
+                        <label className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">
+                            {t('settings.whatsapp.storeWhatsappNumber')}
+                        </label>
+                        <input
+                            type="tel"
+                            aria-label={t('settings.whatsapp.storeWhatsappNumber')}
+                            value={data.store_whatsapp_number}
+                            onChange={(e) => setData('store_whatsapp_number', e.target.value)}
+                            className="h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-800 placeholder-slate-400 transition-colors focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                            placeholder="0812xxxxxxx"
+                        />
+                        <p className="mt-1 text-xs text-slate-400">
+                            {t('settings.whatsapp.storeWhatsappNumberHint')}
+                        </p>
                     </div>
 
                     <div className="flex justify-end border-t border-slate-100 pt-4 dark:border-slate-800">

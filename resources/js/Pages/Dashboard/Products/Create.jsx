@@ -6,6 +6,7 @@ import ImageDropzone from '@/Components/Dashboard/ImageDropzone';
 import Input from '@/Components/Dashboard/Input';
 import Textarea from '@/Components/Dashboard/TextArea';
 import InputSelect from '@/Components/Dashboard/InputSelect';
+import Checkbox from '@/Components/Dashboard/Checkbox';
 import toast from 'react-hot-toast';
 import { slugify, uniqueSlug } from '@/Utils/slug';
 import { formatCurrency, formatNumber } from '@/Utils/format';
@@ -40,6 +41,7 @@ export default function Create({ categories, products, units = [], existingSkus 
         tax_type: 'exclusive',
         tax_rate: '11',
         is_composite: false,
+        is_published: false,
         components: [],
         units: [],
     });
@@ -276,6 +278,17 @@ export default function Create({ categories, products, units = [], existingSkus 
                                         value={data.description}
                                         rows={3}
                                     />
+                                </div>
+                                <div className="md:col-span-2">
+                                    <Checkbox
+                                        checked={data.is_published}
+                                        onChange={(e) => setData('is_published', e.target.checked)}
+                                        label={t('products.isPublishedLabel')}
+                                        errors={errors.is_published}
+                                    />
+                                    <p className="mt-1.5 text-xs text-slate-400 dark:text-slate-500">
+                                        {t('products.isPublishedHint')}
+                                    </p>
                                 </div>
                             </div>
                         </div>

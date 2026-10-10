@@ -134,10 +134,10 @@ class PublicPageTranslationsTest extends TestCase
 
             foreach ($m[1] as $key) {
                 $key = substr($key, strlen('public.'));
-                if (!array_key_exists($key, $id)) {
+                if (! array_key_exists($key, $id)) {
                     $missing[] = "{$path}: public.{$key} (id)";
                 }
-                if (!array_key_exists($key, $en)) {
+                if (! array_key_exists($key, $en)) {
                     $missing[] = "{$path}: public.{$key} (en)";
                 }
             }
@@ -163,7 +163,7 @@ class PublicPageTranslationsTest extends TestCase
         foreach ($m[1] as $key) {
             foreach (['id' => $id, 'en' => $en] as $code => $tree) {
                 $path = "welcome.screenshots.item.{$key}";
-                if (!array_key_exists($path, $tree)) {
+                if (! array_key_exists($path, $tree)) {
                     $problems[] = "[{$code}] public.{$path}";
                 }
             }
@@ -187,7 +187,7 @@ class PublicPageTranslationsTest extends TestCase
         }
 
         foreach ($moduleKeys as $key) {
-            if (!isset($counts[$key])) {
+            if (! isset($counts[$key])) {
                 $problems[] = "features.module.{$key} has no FEATURE_COUNT entry";
 
                 continue;
@@ -195,7 +195,7 @@ class PublicPageTranslationsTest extends TestCase
 
             foreach (['id' => $id, 'en' => $en] as $code => $tree) {
                 $present = preg_grep(
-                    '/^features\.module\.' . preg_quote($key, '/') . '\.item\d+$/',
+                    '/^features\.module\.'.preg_quote($key, '/').'\.item\d+$/',
                     array_keys($tree)
                 );
 
@@ -219,7 +219,7 @@ class PublicPageTranslationsTest extends TestCase
         foreach ($m as [$slug, $count]) {
             foreach (['id' => $id, 'en' => $en] as $code => $tree) {
                 $present = preg_grep(
-                    '/^roadmap\.release\.' . preg_quote($slug, '/') . '\.item\d+$/',
+                    '/^roadmap\.release\.'.preg_quote($slug, '/').'\.item\d+$/',
                     array_keys($tree)
                 );
 
@@ -240,7 +240,7 @@ class PublicPageTranslationsTest extends TestCase
         foreach ($m[1] as $key) {
             foreach (['id' => $id, 'en' => $en] as $code => $tree) {
                 foreach (['title', 'desc'] as $field) {
-                    if (!array_key_exists("roadmap.direction.{$key}.{$field}", $tree)) {
+                    if (! array_key_exists("roadmap.direction.{$key}.{$field}", $tree)) {
                         $problems[] = "[{$code}] public.roadmap.direction.{$key}.{$field}";
                     }
                 }
@@ -269,7 +269,7 @@ class PublicPageTranslationsTest extends TestCase
         preg_match_all('/[\'"]([^\'"]+)[\'"]/', $m[1], $branches);
         foreach ($branches[1] as $branch) {
             foreach (['id' => $id, 'en' => $en] as $code => $tree) {
-                if (!array_key_exists("contributing.gitWorkflow.branches.{$branch}", $tree)) {
+                if (! array_key_exists("contributing.gitWorkflow.branches.{$branch}", $tree)) {
                     $problems[] = "[{$code}] public.contributing.gitWorkflow.branches.{$branch}";
                 }
             }
@@ -278,7 +278,7 @@ class PublicPageTranslationsTest extends TestCase
         preg_match_all('/key:\s*[\'"](\w+)[\'"],\s*command:/', $contributing, $m);
         foreach ($m[1] as $key) {
             foreach (['id' => $id, 'en' => $en] as $code => $tree) {
-                if (!array_key_exists("contributing.testing.tools.{$key}", $tree)) {
+                if (! array_key_exists("contributing.testing.tools.{$key}", $tree)) {
                     $problems[] = "[{$code}] public.contributing.testing.tools.{$key}";
                 }
             }
@@ -320,7 +320,7 @@ class PublicPageTranslationsTest extends TestCase
         $allowed = [
             'Nelsha Creations',
             'Nelsha Creations.web.id',
-            'Arya Dwi Putra',
+            'Nelsha Creations',
             'Ridho Aulia Mahqoma Angkat',
             'php artisan test',
             'vendor/bin/pint',
@@ -393,9 +393,9 @@ class PublicPageTranslationsTest extends TestCase
                     continue;
                 }
 
-                $hits = static fn(array $words) => array_filter(
+                $hits = static fn (array $words) => array_filter(
                     $words,
-                    fn($word) => (bool) preg_match('/\b' . preg_quote($word, '/') . '\b/i', $fragment)
+                    fn ($word) => (bool) preg_match('/\b'.preg_quote($word, '/').'\b/i', $fragment)
                 );
 
                 if ($hits($functionWords) !== [] || count($hits($nouns)) >= 2) {
@@ -488,14 +488,14 @@ class PublicPageTranslationsTest extends TestCase
             ['Components/Shared/LanguageSwitcher.jsx'],
             $found,
             'The switcher must live in one place. Two copies of setLanguage + the '
-            . 'language.switch POST is how the public pages ended up swapping the '
-            . 'client language while the server-rendered page stayed in the old one.'
+            .'language.switch POST is how the public pages ended up swapping the '
+            .'client language while the server-rendered page stayed in the old one.'
         );
     }
 
     public static function publicSourceProvider(): array
     {
-        return array_map(fn($path) => [$path], self::PUBLIC_SOURCES);
+        return array_map(fn ($path) => [$path], self::PUBLIC_SOURCES);
     }
 
     #[Test]

@@ -51,10 +51,9 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        // Assign default role to new user
-        // Try 'cashier' first, if not exists try 'user', otherwise no role
-        if (Role::where('name', 'cashier')->exists()) {
-            $user->assignRole('cashier');
+        // Assign 'customer' role to newly registered users (public store registration)
+        if (Role::where('name', 'customer')->exists()) {
+            $user->assignRole('customer');
         } elseif (Role::where('name', 'user')->exists()) {
             $user->assignRole('user');
         }

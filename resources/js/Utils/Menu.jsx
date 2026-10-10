@@ -50,6 +50,63 @@ export default function Menu() {
     // not a hook — see Utils/Permission.jsx.
     const hasAnyPermission = (permissions) => checkPermission(permissions, props.auth);
 
+    // A customer-role buyer gets a dedicated sidebar — the admin section tree
+    // has nothing they can open, so falling back to it only renders empties.
+    const isCustomerOnly =
+        props.auth?.roles?.includes('customer') &&
+        !props.auth.super &&
+        !props.auth.roles.some((role) => ['super-admin', 'cashier'].includes(role));
+
+    if (isCustomerOnly) {
+        return [
+            {
+                key: 'customer',
+                title: t('sidebar.sections.customer'),
+                details: [
+                    {
+                        title: t('sidebar.items.customerHome'),
+                        href: route('dashboard'),
+                        active:
+                            isActiveUrl(url, '/dashboard') &&
+                            !isActiveUrl(url, '/dashboard/pesanan-saya') &&
+                            !isActiveUrl(url, '/dashboard/rekening') &&
+                            !isActiveUrl(url, '/dashboard/notifikasi'),
+                        icon: <IconLayout2 size={20} strokeWidth={1.5} />,
+                        permissions: true,
+                    },
+                    {
+                        title: t('sidebar.items.customerOrders'),
+                        href: route('customer-orders.index'),
+                        active: isActiveUrl(url, '/dashboard/pesanan-saya'),
+                        icon: <IconShoppingCart size={20} strokeWidth={1.5} />,
+                        permissions: true,
+                    },
+                    {
+                        title: t('sidebar.items.customerBank'),
+                        href: route('customer.bank-accounts'),
+                        active: isActiveUrl(url, '/dashboard/rekening'),
+                        icon: <IconCreditCard size={20} strokeWidth={1.5} />,
+                        permissions: true,
+                    },
+                    {
+                        title: t('sidebar.items.customerProfile'),
+                        href: route('profile.edit'),
+                        active: isActiveUrl(url, '/dashboard/profile'),
+                        icon: <IconUserShield size={20} strokeWidth={1.5} />,
+                        permissions: true,
+                    },
+                    {
+                        title: t('sidebar.items.customerNotifications'),
+                        href: route('customer.notifications'),
+                        active: isActiveUrl(url, '/dashboard/notifikasi'),
+                        icon: <IconClipboardCheck size={20} strokeWidth={1.5} />,
+                        permissions: true,
+                    },
+                ],
+            },
+        ];
+    }
+
     // define menu navigations
     const menuNavigation = [
         {
@@ -148,6 +205,13 @@ export default function Menu() {
                     active: isActiveUrl(url, '/dashboard/aging'),
                     icon: <IconChartBar size={20} strokeWidth={1.5} />,
                     permissions: hasAnyPermission(['receivables-access']),
+                },
+                {
+                    title: t('sidebar.items.storeOrders'),
+                    href: route('store-orders.index'),
+                    active: isActiveUrl(url, '/dashboard/store-orders'),
+                    icon: <IconBuildingStore size={20} strokeWidth={1.5} />,
+                    permissions: hasAnyPermission(['store-orders-access']),
                 },
             ],
         },

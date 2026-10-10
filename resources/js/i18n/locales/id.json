@@ -342,6 +342,34 @@
             "submit": "Lanjutkan",
             "safetyTitle": "Proteksi Aksi Admin",
             "safetyBody": "Konfirmasi password ulang membantu menahan aksi sensitif saat sesi admin sudah lama aktif."
+        },
+        "customerRegister": {
+            "meta": "Daftar - Nelsha Creations Store",
+            "joinTitle": "Belanja Lebih Mudah",
+            "joinBody": "Satu akun untuk checkout, lacak pesanan, dan kirim bukti transfer.",
+            "feature1": "Checkout dengan akun Anda",
+            "feature2": "Lacak status pesanan",
+            "feature3": "Kelola rekening pembayaran",
+            "backToStore": "Kembali ke toko",
+            "title": "Buat Akun Pembeli",
+            "subtitle": "Isi data di bawah untuk mulai berbelanja di toko kami.",
+            "avatarLabel": "Foto Profil (opsional)",
+            "avatarAlt": "Preview foto profil",
+            "avatarChoose": "Pilih Foto",
+            "nameLabel": "Nama Lengkap",
+            "namePlaceholder": "Nama sesuai identitas",
+            "phoneLabel": "No. Telepon / WhatsApp",
+            "phonePlaceholder": "08xxxxxxxxxx",
+            "addressLabel": "Alamat Pengiriman",
+            "addressPlaceholder": "Alamat lengkap tempat tinggal",
+            "passwordLabel": "Password",
+            "passwordPlaceholder": "Minimal 8 karakter",
+            "confirmPasswordLabel": "Konfirmasi Password",
+            "confirmPasswordPlaceholder": "Ulangi password",
+            "submit": "Daftar",
+            "processing": "Memproses...",
+            "haveAccount": "Sudah punya akun?",
+            "signIn": "Masuk"
         }
     },
     "sidebar": {
@@ -358,7 +386,8 @@
             "operations": "Operasional",
             "userManagement": "Manajemen User",
             "settings": "Pengaturan",
-            "help": "Bantuan"
+            "help": "Bantuan",
+            "customer": "Akun Saya"
         },
         "items": {
             "dashboard": "Dashboard",
@@ -371,6 +400,7 @@
             "salesReturns": "Retur Penjualan",
             "receivables": "Piutang",
             "agingReminders": "Aging & Pengingat",
+            "storeOrders": "Pesanan Online",
             "discountApproval": "Approval Diskon",
             "stockOpname": "Stock Opname",
             "stockMutations": "Mutasi Stok",
@@ -407,7 +437,12 @@
             "warehouses": "Gudang / Cabang",
             "units": "Satuan",
             "whatsApp": "WhatsApp",
-            "documentation": "Dokumentasi"
+            "documentation": "Dokumentasi",
+            "customerHome": "Beranda",
+            "customerOrders": "Pesanan Saya",
+            "customerBank": "Rekening Saya",
+            "customerProfile": "Profil",
+            "customerNotifications": "Notifikasi"
         }
     },
     "components": {
@@ -523,6 +558,18 @@
     "products": {
         "title": "Produk",
         "addProduct": "Tambah Produk",
+        "publish": "Publikasikan ke toko",
+        "publishCTA": "Ke Toko",
+        "unpublish": "Batalkan publikasi dari toko",
+        "publishedBadge": "Di toko",
+        "publishedToast": "Produk berhasil dipublikasikan ke toko.",
+        "unpublishedToast": "Produk ditarik dari toko.",
+        "bulkPublishedToast": "Produk terpilih dipublikasikan.",
+        "bulkUnpublishedToast": "Publikasi produk terpilih dibatalkan.",
+        "isPublishedLabel": "Publikasikan di toko online",
+        "isPublishedHint": "Produk yang dipublikasikan tampil di halaman utama toko (/toko) dan bisa dibeli pembeli online.",
+        "bulkPublish": "Publikasikan",
+        "bulkUnpublish": "Batalkan Publikasi",
         "editProduct": "Edit Produk",
         "productList": "Daftar Produk",
         "barcode": "Barcode",
@@ -2003,7 +2050,9 @@
             "save": "Simpan Pengaturan",
             "testSendTitle": "Test Kirim Pesan",
             "targetNumber": "Nomor telepon tujuan",
-            "send": "Kirim"
+            "send": "Kirim",
+            "storeWhatsappNumber": "Nomor WhatsApp Toko",
+            "storeWhatsappNumberHint": "Nomor WhatsApp untuk bukti pembayaran oleh pelanggan (format: 08xxxxxxxxxx)"
         },
         "units": {
             "headTitle": "Pengaturan Satuan",
@@ -2703,6 +2752,7 @@
     },
     "public": {
         "nav": {
+            "store": "Toko",
             "features": "Fitur",
             "documentation": "Dokumentasi",
             "roadmap": "Roadmap",
@@ -2715,7 +2765,7 @@
             "tagline": "Sistem kasir open source untuk UMKM",
             "github": "GitHub",
             "license": "Lisensi MIT",
-            "madeBy": "Dibuat oleh",
+            "madeBy": "Copyright",
             "updatedBy": "Updated & Maintained by"
         },
         "welcome": {
@@ -3384,6 +3434,260 @@
             "profile": "Profil",
             "security": "Keamanan",
             "notifications": "Notifikasi"
+        }
+    },
+    "store": {
+        "title": "Toko",
+        "hero": {
+            "title": "Selamat Datang di Toko Kami",
+            "subtitle": "Temukan produk-produk pilihan dengan harga terbaik"
+        },
+        "search": {
+            "placeholder": "Cari produk..."
+        },
+        "filter": {
+            "allCategories": "Semua Kategori"
+        },
+        "sort": {
+            "latest": "Terbaru",
+            "priceLow": "Harga Terendah",
+            "priceHigh": "Harga Tertinggi",
+            "bestSelling": "Terlaris",
+            "topRated": "Rating Tertinggi"
+        },
+        "nav": {
+            "cart": "Keranjang",
+            "myOrders": "Pesanan Saya",
+            "login": "Masuk"
+        },
+        "empty": {
+            "noProducts": "Belum ada produk yang dipublikasikan."
+        },
+        "product": {
+            "sold": "{{count}} terjual",
+            "reviews": "ulasan",
+            "noDescription": "Tidak ada deskripsi produk.",
+            "shippingInfo": "Pengiriman ke seluruh Indonesia",
+            "addToCart": "Tambah ke Keranjang",
+            "loginToBuy": "Masuk untuk membeli produk ini",
+            "inStock": "stok {{stock}}",
+            "soldOut": "Stok habis",
+            "soldOutBadge": "Habis",
+            "soldOutHint": "Produk ini sedang tidak tersedia."
+        },
+        "breadcrumb": {
+            "home": "Toko",
+            "myOrders": "Pesanan Saya"
+        },
+        "reviews": {
+            "title": "Ulasan Produk",
+            "yourReview": "Ulasan Anda",
+            "noReviews": "Belum ada ulasan untuk produk ini.",
+            "anonymous": "Anonim",
+            "writeReview": "Tulis Ulasan",
+            "rating": "Rating",
+            "comment": "Komentar",
+            "commentPlaceholder": "Tulis pengalaman Anda dengan produk ini...",
+            "submitting": "Mengirim...",
+            "submit": "Kirim Ulasan"
+        },
+        "related": {
+            "title": "Produk Terkait"
+        },
+        "checkout": {
+            "title": "Checkout",
+            "personalData": "Data Diri",
+            "name": "Nama Lengkap",
+            "email": "Email",
+            "phone": "No. Telepon",
+            "address": "Alamat Pengiriman",
+            "paymentMethod": "Metode Pembayaran",
+            "note": "Catatan",
+            "notePlaceholder": "Catatan untuk penjual (opsional)",
+            "orderSummary": "Ringkasan Pesanan",
+            "total": "Total",
+            "processing": "Memproses...",
+            "placeOrder": "Buat Pesanan",
+            "continueShopping": "Lanjut Belanja",
+            "paymentProofHint": "Setelah pesanan dibuat, bukti pembayaran dikirim manual via WhatsApp."
+        },
+        "success": {
+            "title": "Pesanan Berhasil Dibuat!",
+            "subtitle": "Silakan lakukan pembayaran dan kirim bukti via WhatsApp",
+            "orderDetails": "Detail Pesanan",
+            "invoiceNumber": "No. Invoice",
+            "copy": "Salin",
+            "copied": "Tersalin!",
+            "total": "Total",
+            "paymentMethod": "Metode Pembayaran",
+            "status": "Status",
+            "statusPending": "Menunggu Pembayaran",
+            "items": "Item Pesanan",
+            "paymentProofTitle": "Kirim Bukti Pembayaran",
+            "paymentProofDesc": "Klik tombol di bawah untuk mengirim bukti pembayaran via WhatsApp",
+            "sendViaWhatsApp": "Kirim via WhatsApp",
+            "noWhatsApp": "Nomor WhatsApp belum dikonfigurasi. Silakan hubungi penjual langsung.",
+            "waNumber": "WhatsApp",
+            "viewOrders": "Lihat Pesanan",
+            "continueShopping": "Lanjut Belanja"
+        },
+        "orders": {
+            "title": "Pesanan Saya",
+            "items": "item",
+            "empty": "Belum ada pesanan.",
+            "startShopping": "Mulai Belanja",
+            "status": {
+                "pending": "Menunggu",
+                "processing": "Diproses",
+                "shipped": "Dikirim",
+                "completed": "Selesai",
+                "cancelled": "Dibatalkan"
+            }
+        },
+        "orderDetail": {
+            "title": "Pesanan {{invoice}}",
+            "items": "Item Pesanan",
+            "total": "Total",
+            "writeReview": "Tulis Ulasan",
+            "reviewDesc": "Bagikan pengalaman Anda dengan produk yang sudah diproses ini.",
+            "info": "Info Pesanan",
+            "status": "Status",
+            "orderDate": "Tanggal Pesanan",
+            "paymentMethod": "Metode Pembayaran",
+            "note": "Catatan"
+        },
+        "cart": {
+            "pageTitle": "Keranjang",
+            "empty": "Keranjang belanja masih kosong.",
+            "remove": "Hapus item",
+            "clearAll": "Kosongkan keranjang",
+            "toCheckout": "Lanjut ke Checkout",
+            "increase": "Tambah jumlah",
+            "decrease": "Kurangi jumlah",
+            "overStockHint": "Beberapa produk di keranjang melebihi stok tersedia. Kurangi jumlahnya atau masukkan ulang produk lain.",
+            "exceedsStock": "Melebihi stok — tersedia {{stock}}.",
+            "soldOut": "Produk sedang habis atau tidak ditemukan.",
+            "stockCapped": "Stok \"{{title}}\" hanya tersedia {{stock}}.",
+            "stockPartial": "Stok \"{{title}}\" hanya cukup untuk {{qty}} item.",
+            "added": "\"{{title}}\" masuk ke keranjang.",
+            "emptyCart": "Keranjang belanja kosong."
+        },
+        "waOrderIntro": "Halo, saya baru membuat pesanan dan akan kirim bukti transfer.",
+        "waOrderInvoice": "Invoice: {{invoice}}",
+        "waOrderItemLine": "- {{title}} x{{qty}} = Rp {{total}}",
+        "waOrderTotal": "Total: Rp {{total}}",
+        "waOrderBank": "Transfer ke {{bank}} {{number}} atas nama {{name}}.",
+        "waOrderClosing": "Bukti transfer saya terlampir di chat berikut. Mohon konfirmasi. Terima kasih!"
+    },
+    "storeOrders": {
+        "title": "Pesanan Online",
+        "subtitle": "Kelola pesanan yang masuk dari toko online: proses, kirim, selesaikan, atau batalkan.",
+        "searchPlaceholder": "Cari invoice atau nama pelanggan...",
+        "orderList": "Daftar Pesanan",
+        "empty": "Belum ada pesanan online.",
+        "tabs": {
+            "all": "Semua",
+            "pending": "Menunggu",
+            "processing": "Diproses",
+            "shipped": "Dikirim",
+            "completed": "Selesai",
+            "cancelled": "Dibatalkan",
+            "unpaid": "Belum Bayar"
+        },
+        "table": {
+            "invoice": "Invoice",
+            "customer": "Pelanggan",
+            "items": "Item",
+            "total": "Total",
+            "payment": "Pembayaran",
+            "status": "Status",
+            "address": "Alamat",
+            "note": "Catatan",
+            "detail": "Detail pesanan"
+        },
+        "payment": {
+            "paid": "Dibayar",
+            "unpaid": "Belum dibayar"
+        },
+        "statuses": {
+            "pending": "Menunggu",
+            "processing": "Diproses",
+            "shipped": "Dikirim",
+            "completed": "Selesai",
+            "cancelled": "Dibatalkan"
+        },
+        "actions": {
+            "processing": "Proses",
+            "shipped": "Kirim",
+            "completed": "Selesaikan",
+            "cancel": "Batalkan",
+            "confirmPayment": "Konfirmasi Bayar"
+        },
+        "unpaidBanner": {
+            "title": "Nilai pesanan yang belum dibayar"
+        },
+        "cancelTitle": "Batalkan pesanan ini?",
+        "cancelHint": "Stok produk akan dikembalikan dan jumlah terjual di toko akan berkurang.",
+        "wa": {
+            "intro": "Halo, status pesanan toko online Anda berubah.",
+            "statusLine": "Pesanan {{invoice}} kini berstatus: {{status}}.",
+            "orderLine": "Nilai pesanan: Rp {{total}}. Terima kasih telah berbelanja!"
+        }
+    },
+    "customerDashboard": {
+        "title": "Pesanan Saya",
+        "subtitle": "Halo {{name}}, ini ringkasan pesanan toko online Anda.",
+        "cards": {
+            "total": "Total Pesanan",
+            "pending": "Menunggu",
+            "processing": "Diproses",
+            "shipped": "Dikirim",
+            "completed": "Selesai",
+            "cancelled": "Dibatalkan"
+        },
+        "totalSpent": "Total belanja (non-batal)",
+        "recentOrders": "Pesanan Terbaru",
+        "itemsSuffix": "item",
+        "emptyOrders": "Belum ada pesanan.",
+        "noBankAccounts": "Belum ada rekening bank.",
+        "quickLinks": "Menu Saya",
+        "bankAccounts": "Rekening Bank Saya",
+        "orders": {
+            "title": "Pesanan Saya",
+            "subtitle": "Semua pesanan toko online milik akun Anda.",
+            "empty": "Belum ada pesanan.",
+            "startShopping": "Mulai Belanja"
+        },
+        "orderDetail": {
+            "title": "Pesanan {{invoice}}",
+            "subtitle": "Rincian pesanan dan status dikirimnya barang.",
+            "items": "Item Pesanan",
+            "total": "Total",
+            "info": "Info Pesanan",
+            "bank": "Rekening Tujuan",
+            "reviewTitle": "Beri Ulasan",
+            "reviewHint": "Ulasan tersedia setelah pesanan diproses admin.",
+            "pendingHint": "Pesanan masih menunggu konfirmasi admin. Kirim bukti transfer via WhatsApp setelah transfer."
+        },
+        "bank": {
+            "title": "Rekening Bank Saya",
+            "subtitle": "Rekening pembayaran milik Anda untuk bukti transfer.",
+            "add": "Tambah Rekening",
+            "addTitle": "Tambah Rekening Bank",
+            "editTitle": "Edit Rekening Bank",
+            "default": "Utama",
+            "empty": "Belum ada rekening bank terdaftar.",
+            "deleteTitle": "Hapus rekening ini?",
+            "setDefault": "Jadikan rekening utama",
+            "fields": {
+                "bankName": "Nama Bank",
+                "accountNumber": "Nomor Rekening",
+                "accountName": "Nama Pemilik"
+            }
+        },
+        "notifications": {
+            "title": "Notifikasi",
+            "subtitle": "Atur jenis notifikasi yang Anda terima."
         }
     }
 }

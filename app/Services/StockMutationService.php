@@ -8,6 +8,7 @@ use App\Models\SalesReturn;
 use App\Models\StockMutation;
 use App\Models\StockOpname;
 use App\Models\SupplierReturn;
+use App\Models\Transaction;
 
 class StockMutationService
 {
@@ -281,6 +282,57 @@ class StockMutationService
                 'stock_mutation_id' => $mutation->id,
                 'supplier_return_id' => $supplierReturn->id,
                 'document_number' => $supplierReturn->document_number,
+                'mutation_type' => $mutation->mutation_type,
+                'qty' => $qty,
+            ],
+        );
+
+        return $mutation;
+    }
+
+    public function recordOnlineOrderRestock(
+        Product $product,
+        Transaction $transaction,
+        int $qty,
+        int $stockBefore,
+        int $stockAfter,
+        ?int $userId = null
+    ): StockMutation {
+        $mutation = StockMutation::create([
+            'product_id' => $product->id,
+            'reference_type' => 'transaction',
+            'reference_id' => $transaction->id,
+            'mutation_type' => 'in',
+            'qty' => $qty,
+            'stock_before' => $stockBefore,
+            'stock_after' => $stockAfter,
+            'notes' => 'Stok kembali dari pembatalan pesanan online '.$transaction->invoice,
+            'created_by' => $userId,
+        ]);
+
+        $this->auditLogService->log(
+            event: 'stock.adjusted',
+            module: 'stock',
+            auditable: $product,
+            description: 'Stok kembali dari pembatalan pesanan online '.$transaction->invoice,
+            before: [
+                'product_id' => $product->id,
+                'stock_before' => $stockBefore,
+                'stock_after' => $stockBefore,
+                'difference' => 0,
+                'reference' => $transaction->invoice,
+            ],
+            after: [
+                'product_id' => $product->id,
+                'stock_before' => $stockBefore,
+                'stock_after' => $stockAfter,
+                'difference' => $stockAfter - $stockBefore,
+                'reference' => $transaction->invoice,
+            ],
+            meta: [
+                'stock_mutation_id' => $mutation->id,
+                'transaction_id' => $transaction->id,
+                'invoice' => $transaction->invoice,
                 'mutation_type' => $mutation->mutation_type,
                 'qty' => $qty,
             ],

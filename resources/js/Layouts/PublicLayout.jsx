@@ -7,6 +7,7 @@ import ThemeToggle from '@/Components/Shared/ThemeToggle';
 const GITHUB_URL = 'https://github.com/ridhoauliama97/nelsha-creation';
 
 export const NAV_LINKS = [
+    { key: 'store', href: '/toko' },
     { key: 'features', href: '/fitur' },
     { key: 'documentation', href: '/dokumentasi' },
     { key: 'roadmap', href: '/roadmap' },
@@ -130,12 +131,11 @@ export default function PublicLayout({ children, active = '' }) {
                         <p className="text-sm text-slate-500">
                             &copy; {new Date().getFullYear()} {t('public.footer.madeBy')}{' '}
                             <a
-                                href="https://github.com/aryadwiputra"
-                                target="_blank"
+                                href="/"
                                 rel="noopener noreferrer"
                                 className="text-primary-500 hover:underline"
                             >
-                                Arya Dwi Putra
+                                Nelsha Creations
                             </a>
                         </p>
                         <div className="text-xs text-slate-500">

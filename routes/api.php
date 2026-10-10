@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\PaymentWebhookController;
 use App\Http\Controllers\Api\PosApiController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\StoreApiController;
 use App\Http\Controllers\Api\SupplierController;
 use App\Http\Controllers\Api\WarehouseController;
 use Illuminate\Support\Facades\Route;
@@ -31,6 +32,12 @@ Route::prefix('v1')->group(function () {
     Route::prefix('auth')->group(function () {
         Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('api.auth.login');
         Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,10')->name('api.auth.register');
+    });
+
+    // Public store front (guest-readable, readonly)
+    Route::prefix('store')->name('api.store.')->group(function () {
+        Route::get('/products', [StoreApiController::class, 'products'])->name('products.index');
+        Route::get('/products/{product}', [StoreApiController::class, 'product'])->name('products.show');
     });
 
     // Protected endpoints (Sanctum token required)
