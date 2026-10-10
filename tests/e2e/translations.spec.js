@@ -95,7 +95,17 @@ async function switchTo(page, languageLabel) {
         { timeout: 15_000 }
     );
     await option.click();
-    await persisted;
+    const response = await persisted;
+
+    // The status has to be checked. waitForResponse resolves for a 419 or a 500 just
+    // as happily as for a 200, and a switch that was rejected — CSRF, say — leaves
+    // the locale unpersisted while every later assertion still believes otherwise.
+    // That is how a test can fail later with "Store Settings missing in the English
+    // UI", which names a page problem when the real one is a rejected request.
+    expect(
+        response.status(),
+        `language/switch rejected the change to ${languageLabel}`
+    ).toBeLessThan(400);
 
     // Belt and braces: the document attribute must agree before any assertion.
     await expect(page.locator('html')).toHaveAttribute(
@@ -323,44 +333,44 @@ test.describe('translation + component consistency', () => {
         await expect(page.getByRole('button', { name: /^filter$/i }).first()).toHaveCount(1);
     });
 
-    test('view toggle is labelled and translated on every list page', async ({ page }) => {
-        // Seven pages carry the same grid/list toggle, copy-pasted. Four hardcoded
-        // title="Grid View", one (Roles) had its own key pair whose id value was
-        // still the English "Grid View", and Users had neither a title nor an
-        // aria-label at all — an icon-only button a screen reader announces as
-        // just "button". Now one key pair everywhere, and every toggle carries the
-        // same accessible name.
-        const pages = [
-            'roles',
-            'users',
-            'products',
-            'categories',
-            'customers',
-            'suppliers',
-            'permissions',
-        ];
+    // Seven pages carry the same grid/list toggle, copy-pasted. Four hardcoded
+    // title="Grid View", one (Roles) had its own key pair whose id value was
+    // still the English "Grid View", and Users had neither a title nor an
+    // aria-label at all — an icon-only button a screen reader announces as just
+    // "button". Now one key pair everywhere, and every toggle carries the same
+    // accessible name.
+    const viewTogglePages = [
+        'roles',
+        'users',
+        'products',
+        'categories',
+        'customers',
+        'suppliers',
+        'permissions',
+    ];
 
-        await useLocale(page, 'id');
+    // Read the two toggles straight out of the DOM. Scoping by the title text
+    // means an unlabelled button elsewhere on the page cannot influence the
+    // result either way, which is the whole point of the check.
+    const readToggles = (page) =>
+        page.$$eval('button[title]', (nodes) =>
+            nodes
+                .map((n) => ({
+                    title: n.getAttribute('title'),
+                    aria: n.getAttribute('aria-label'),
+                }))
+                .filter((n) => n.title && /tampilan|view/i.test(n.title))
+        );
 
-        // Read the two toggles straight out of the DOM. Scoping by the title text
-        // means an unlabelled button elsewhere on the page cannot influence the
-        // result either way, which is the whole point of the check.
-        const toggles = (slug) =>
-            page.$$eval('button[title]', (nodes) =>
-                nodes
-                    .map((n) => ({
-                        title: n.getAttribute('title'),
-                        aria: n.getAttribute('aria-label'),
-                    }))
-                    .filter((n) => n.title && /tampilan|view/i.test(n.title))
-            );
-
-        await useLocale(page, 'id');
-
-        for (const slug of pages) {
+    for (const slug of viewTogglePages) {
+        // One test per page, both languages. Checking seven pages in one test meant
+        // fourteen navigations inside a single 60s budget, which is how a page that
+        // passes alone fails inside the suite.
+        test(`${slug} view toggle is labelled and translated`, async ({ page }) => {
+            await useLocale(page, 'id');
             await gotoRendered(page, `/dashboard/${slug}`, 'h1');
 
-            const found = await toggles(slug);
+            const found = await readToggles(page);
 
             expect(
                 found.map((t) => t.title),
@@ -373,19 +383,16 @@ test.describe('translation + component consistency', () => {
             for (const t of found) {
                 expect(t.aria, `${slug}: aria-label must match the title`).toBe(t.title);
             }
-        }
 
-        await switchTo(page, 'English');
-
-        for (const slug of pages) {
+            await switchTo(page, 'English');
             await gotoRendered(page, `/dashboard/${slug}`, 'h1');
 
             expect(
-                (await toggles(slug)).map((t) => t.title),
+                (await readToggles(page)).map((t) => t.title),
                 `${slug}: both toggles should read as English in the English shell`
             ).toEqual(['Grid view', 'List view']);
-        }
-    });
+        });
+    }
 
     test('documentation notice never leaks an unresolved placeholder', async ({ page }) => {
         // documentation.untranslatedNotice carries {{language}}, and the catalogue
@@ -532,53 +539,98 @@ test.describe('translation + component consistency', () => {
         },
     ];
 
-    test('settings module has no untranslated copy', async ({ page }) => {
-        await useLocale(page, 'en');
+    test.describe('settings', () => {
+        // One test per page, not one test looping all ten.
+        //
+        // The looped version did ten pages of navigation and assertions inside a
+        // single 60s budget, which it only cleared because it ran alone: against
+        // the whole suite it failed on "Store Settings missing" after timing out.
+        // Splitting gives each page its own budget and names the page that broke,
+        // which is the difference between a usable failure and a mystery.
+        for (const { path, headings, title } of settingsPages) {
+            test(`${path} has no untranslated copy`, async ({ page }) => {
+                await useLocale(page, 'en');
+                await gotoRendered(page, path, 'main');
+                await expect(page.locator('h1').first()).toBeVisible();
 
-        for (const { path, headings } of settingsPages) {
-            await gotoRendered(page, path, 'main');
-            await expect(page.locator('h1').first()).toBeVisible();
+                for (const heading of headings) {
+                    await expect(
+                        page.getByText(heading, { exact: false }).first(),
+                        `"${heading}" missing on ${path} in the English UI`
+                    ).toBeVisible();
+                }
 
-            for (const heading of headings) {
-                await expect(
-                    page.getByText(heading, { exact: false }).first(),
-                    `"${heading}" missing on ${path} in the English UI`
-                ).toBeVisible();
-            }
+                // Button labels come from the shared Button / component catalog, so a
+                // leak here means a page passed raw copy instead.
+                await expectAbsent(
+                    page,
+                    [
+                        /Pengaturan/,
+                        /Satuan berhasil/,
+                        /Gagal menyimpan/i,
+                        /Gagal menghapus/i,
+                        /Belum ada/,
+                        /\bSimpan\b/,
+                        /\bNonaktif\b/,
+                    ],
+                    `Indonesian copy leaked onto ${path} in the English UI`
+                );
+            });
 
-            // Button labels come from the shared Button / component catalog, so a
-            // leak here means a page passed raw copy instead.
-            await expectAbsent(
-                page,
-                [
-                    /Pengaturan/,
-                    /Satuan berhasil/,
-                    /Gagal menyimpan/i,
-                    /Gagal menghapus/i,
-                    /Belum ada/,
-                    /\bSimpan\b/,
-                    /\bNonaktif\b/,
-                ],
-                `Indonesian copy leaked onto ${path} in the English UI`
-            );
+            // <Head title> feeds the browser tab and the browser history. A stale
+            // Indonesian title there is the most visible leftover of a partial pass,
+            // and it is invisible to innerText, so it needs its own check.
+            test(`${path} document title is translated`, async ({ page }) => {
+                await useLocale(page, 'en');
+                await gotoRendered(page, path, 'main');
+
+                const documentTitle = await page.title();
+
+                expect(documentTitle, `document title for ${path} is not English`).not.toMatch(
+                    /Pengaturan|Gudang|Satuan|Rekening Bank|Pengaturan Printer/
+                );
+                expect(documentTitle, `document title for ${path} is not "${title}"`).toContain(
+                    title
+                );
+            });
         }
     });
 
-    test('settings document titles are translated', async ({ page }) => {
-        await useLocale(page, 'en');
+    test('a locale switch survives a full page load', async ({ page }) => {
+        // SetLocale reads the user column, then the session, then the cookie, then
+        // Accept-Language, and every test in this file shares one admin row. So a
+        // switch that has not reached users.locale by the time the next navigation
+        // happens renders the previous language, and an English-UI assertion fails
+        // with a message that blames the page instead of the state.
+        //
+        // The subtlety is which <html lang> you read. After a switch it has been
+        // written client-side by setLanguage(), synchronously, before the POST is
+        // even sent — so reading it there proves nothing. After page.goto() it is
+        // written by app.blade.php from what SetLocale resolved, which is the only
+        // reading that means anything.
+        await gotoRendered(page, '/dashboard/products', 'h1');
 
-        // <Head title> feeds the browser tab and the browser history. A stale
-        // Indonesian title there is the most visible leftover of a partial pass,
-        // and it is invisible to innerText, so it needs its own check.
-        for (const { path, title: expectedTitle } of settingsPages) {
-            await gotoRendered(page, path, 'main');
-            const title = await page.title();
-            expect(title, `document title for ${path} is not English`).not.toMatch(
-                /Pengaturan|Gudang|Satuan|Rekening Bank|Pengaturan Printer/
-            );
-            expect(title, `document title for ${path} is not "${expectedTitle}"`).toContain(
-                expectedTitle
-            );
+        for (const [label, code, forbidden] of [
+            ['English', 'en', /Gudang/],
+            ['Indonesia', 'id', /Warehouse/],
+        ]) {
+            await switchTo(page, label);
+
+            await page.goto('/dashboard/settings/warehouses');
+            await page.locator('h1').first().waitFor({ state: 'visible', timeout: 20_000 });
+
+            expect(
+                await page.locator('html').getAttribute('lang'),
+                `after switching to ${label} and reloading, the server still rendered the previous language`
+            ).toContain(code);
+
+            // Cross-check the copy itself, which is what the page-level assertions
+            // actually read. A warehouse page titled "Gudang" in the English shell is
+            // the leak, whatever the attribute says.
+            expect(
+                await page.title(),
+                `${label}: server-rendered copy disagrees with the requested locale`
+            ).not.toMatch(forbidden);
         }
     });
 
