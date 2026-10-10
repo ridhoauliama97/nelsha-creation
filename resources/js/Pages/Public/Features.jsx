@@ -17,7 +17,7 @@ import {
     IconApi,
 } from "@tabler/icons-react";
 
-const GITHUB_URL = "https://github.com/ridhoauliama97/Nelsha Creations";
+const GITHUB_URL = "https://github.com/ridhoauliama97/nelsha-creation";
 
 /**
  * The module catalogue, as icons plus translation keys.

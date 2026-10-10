@@ -12,13 +12,13 @@ import {
     IconShieldCheck,
 } from "@tabler/icons-react";
 
-const GITHUB_URL = "https://github.com/ridhoauliama97/Nelsha Creations";
+const GITHUB_URL = "https://github.com/ridhoauliama97/nelsha-creation";
 
 /** Branch table rows. Branch names are identifiers, so only the purpose is a key. */
 const BRANCHES = ["main", "development", "feature/*", "fix/*", "release/*"];
 
 /** Commands run before the dev server. Only the trailing comment is copy. */
-const SETUP_COMMANDS = (twoTerminals) => `git clone https://github.com/ridhoauliama97/Nelsha Creations
+const SETUP_COMMANDS = (twoTerminals) => `git clone https://github.com/ridhoauliama97/nelsha-creation
 cd point-of-sales
 cp .env.example .env
 composer install && npm install

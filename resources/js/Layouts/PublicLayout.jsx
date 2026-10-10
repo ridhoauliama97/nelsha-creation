@@ -4,7 +4,7 @@ import { IconShoppingCart, IconStar } from '@tabler/icons-react';
 import LanguageSwitcher from '@/Components/Shared/LanguageSwitcher';
 import ThemeToggle from '@/Components/Shared/ThemeToggle';
 
-const GITHUB_URL = 'https://github.com/ridhoauliama97/Nelsha Creations';
+const GITHUB_URL = 'https://github.com/ridhoauliama97/nelsha-creation';
 
 export const NAV_LINKS = [
     { key: 'features', href: '/fitur' },

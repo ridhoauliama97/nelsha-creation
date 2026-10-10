@@ -4,7 +4,7 @@ Open-source POS. Laravel 13 + Inertia 3.0 + React 19. Current version `v2.11.0` 
 
 ## Repo & Git
 
-**Only push to the fork `Nelsha Creations`** (`git@github.com:ridhoauliama97/Nelsha Creations.git`). Remote `origin` (`aryadwiputra/point-of-sales`) is read-only upstream — the registered account gets 403. Don't waste time trying to push to `origin`.
+**Only push to the fork `Nelsha Creations`** (`git@github.com:ridhoauliama97/nelsha-creation.git`). Remote `origin` (`aryadwiputra/point-of-sales`) is read-only upstream — the registered account gets 403. Don't waste time trying to push to `origin`.
 
 **Branches:** `main` (production, protected, PR-only from `development`) · `development` (integration) · `feature/*` and `fix/*` branch off `development` · `release/X.Y.Z` cut from `development`, merged to `main` + tagged, then merged back to `development`. Never push directly to `main`.
 

@@ -19,7 +19,7 @@ Repo ini menggunakan **Git Flow** dengan branch sebagai berikut:
 ### 1. Clone & Setup
 
 ```bash
-git clone https://github.com/ridhoauliama97/Nelsha Creations.git
+git clone https://github.com/ridhoauliama97/nelsha-creation.git
 cd point-of-sales
 cp .env.example .env
 composer install && PUPPETEER_SKIP_DOWNLOAD=true npm install
